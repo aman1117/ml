@@ -275,8 +275,8 @@ rank by the odds that a chunk is relevant given the terms it contains. Three ste
 - $k_1 = 1.2$ is the saturation speed (0: only present or not, $\infty$: the raw count).
 - $b = 0.75$ is the length normalisation (0: none, 1: full).
 
-The factor $k_1 + 1$ only rescales: one hit in a chunk of average length then counts exactly
-1. It doesn't change the ranking.
+The factor $k_1 + 1$ only rescales: one hit in a chunk of average length then counts as exactly
+one. It doesn't change the ranking.
 
 ![BM25 curves](images/bm25_curves.svg)
 

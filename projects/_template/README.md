@@ -1,4 +1,4 @@
-# Project NN: <name>
+# Project NN: \<name>
 
 One sentence: who uses it and what it does for them.
 

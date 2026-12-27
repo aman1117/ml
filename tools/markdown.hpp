@@ -100,6 +100,69 @@ inline std::string without_code(const std::string& line) {
     return out;
 }
 
+struct Item {
+    std::size_t indent;
+    char mark;  ///< '-', '*' or '+', or what follows the number: '.' or ')'
+    i64 number;
+};
+/// The list item that starts on this line, if one does.
+inline std::optional<Item> item(const std::string& l) {
+    const std::size_t b = l.find_first_not_of(' ');
+    if (b == std::string::npos) return std::nullopt;
+    std::size_t e = b;
+    while (e < l.size() && e - b < 9 && std::isdigit(static_cast<unsigned char>(l[e]))) ++e;
+    if (e >= l.size() || std::string(e > b ? ".)" : "-*+").find(l[e]) == std::string::npos) return std::nullopt;
+    if (e + 1 < l.size() && l[e + 1] != ' ') return std::nullopt;
+    return Item{b, l[e], e > b ? std::stoll(l.substr(b, e - b)) : 0};
+}
+
+/// The text of one paragraph, heading, list item or table cell. `code` and the inside of formulas are blanked out.
+struct Piece {
+    std::string text;
+    std::vector<int> line;  // the line number of every byte
+};
+inline std::vector<Piece> pieces(const Doc& d) {
+    std::vector<Piece> out;
+    Piece now;
+    const auto flush = [&] {
+        std::string& t = now.text;
+        t = without_code(t);
+        for (std::size_t i = 0; i < t.size(); ++i) {
+            if (t[i] == '\\') ++i;
+            else if (t[i] == '$') {
+                const std::string mark = t.compare(i, 2, "$$") == 0 ? "$$" : "$";
+                const std::size_t from = i + mark.size(), to = t.find(mark, from);
+                if (to == std::string::npos) break;
+                std::fill(t.begin() + static_cast<std::ptrdiff_t>(from), t.begin() + static_cast<std::ptrdiff_t>(to), 'x');
+                i = to + mark.size() - 1;
+            }
+        }
+        if (!t.empty()) out.push_back(std::move(now));
+        now = {};
+    };
+    const auto add = [&](const std::string& s, std::size_t i) {
+        now.text += s + "\n";
+        now.line.insert(now.line.end(), s.size() + 1, static_cast<int>(i) + 1);
+    };
+    for (std::size_t i = 0; i < d.prose.size(); ++i) {
+        const std::string& l = d.prose[i];
+        const std::string t = strip(l);
+        if (t.empty() || t[0] == '|' || t[0] == '#' || item(l)) flush();
+        if (t.empty()) continue;
+        if (t[0] != '|') {
+            add(l, i);
+            continue;
+        }
+        for (std::size_t b = 1, e; b < t.size(); b = e + 1) {  // a table row: cell by cell
+            for (e = b; e < t.size() && !(t[e] == '|' && t[e - 1] != '\\');) ++e;
+            add(t.substr(b, e - b), i);
+            flush();
+        }
+    }
+    flush();
+    return out;
+}
+
 /// GitHub's anchor for a heading: lower case, punctuation dropped, spaces to hyphens.
 inline std::string slug(const std::string& heading) {
     std::string t;
@@ -454,10 +517,95 @@ class Linter {
         for (const Fence& f : d.fences)
             if (f.language == "mermaid") mermaid(f, say);
         programs(d, say);
+        accidents(d, say);
+        tables(d, say);
+        for (const Piece& p : pieces(d)) tags(p, say), tildes(p, say);
         return out;
     }
 
   private:
+    /// A | ends a table cell even inside of `code`, and cells beyond the last column are not shown.
+    template <class Say> static void tables(const Doc& d, const Say& say) {
+        const auto cells = [](const std::string& line) {
+            const std::string t = strip(line);
+            int n = 1;
+            for (std::size_t i = 1; i + 1 < t.size(); ++i) n += t[i] == '|' && t[i - 1] != '\\';
+            return n;
+        };
+        for (std::size_t i = 1; i < d.prose.size(); ++i) {
+            const std::string rule = strip(d.prose[i]);
+            if (!contains(rule, "-") || !contains(rule, "|") || rule.find_first_not_of("|-: ") != std::string::npos) continue;
+            const int want = cells(d.prose[i - 1]);
+            for (std::size_t j = i + 1; j < d.prose.size() && contains(d.prose[j], "|"); ++j)
+                if (const int n = cells(d.prose[j]); n != want) say(static_cast<int>(j) + 1, f("a table row with {} cells below a header with {} (inside of a cell, write \\| for |)", n, want));
+        }
+    }
+    /// <name> in a text is taken for an HTML tag, and the reader does not see it.
+    template <class Say> static void tags(const Piece& p, const Say& say) {
+        static const std::set<std::string> html = {"a", "b", "br", "code", "details", "div", "em", "h1", "h2", "h3", "hr", "i", "img", "kbd", "li", "ol", "p", "picture",
+                                                   "pre", "source", "span", "strong", "sub", "summary", "sup", "table", "tbody", "td", "th", "thead", "tr", "ul"};
+        const std::string& t = p.text;
+        for (std::size_t i = 0; i + 1 < t.size(); ++i) {
+            if (t[i] != '<' || (i > 0 && t[i - 1] == '\\')) continue;
+            std::size_t b = i + 1 + (t[i + 1] == '/'), e = b;
+            while (e < t.size() && (std::isalnum(static_cast<unsigned char>(t[e])) || t[e] == '-')) ++e;
+            if (e == b || !std::isalpha(static_cast<unsigned char>(t[b])) || e >= t.size() || std::string(":@.+").find(t[e]) != std::string::npos) continue;  // <https://...> is a link
+            if (const std::size_t end = t.find_first_of("<>", e); end == std::string::npos || t[end] == '<' || html.count(lower(t.substr(b, e - b)))) continue;
+            say(p.line[i], "is read as an HTML tag and not shown: " + t.substr(i, t.find('>', i) - i + 1) + " (write \\< or use `code`)");
+        }
+    }
+    /// "~5 ... (~\$6": two single tildes strike the text between them through. The second one does it if there is no
+    /// space before it, and no letter or digit after it.
+    template <class Say> static void tildes(const Piece& p, const Say& say) {
+        const auto punctuation = [](char32_t c) {
+            return c < 128 ? std::ispunct(static_cast<int>(c)) != 0 : c == 0xA7 || c == 0xAB || c == 0xB7 || c == 0xBB || (c >= 0x2010 && c <= 0x205E);
+        };
+        const std::string& t = p.text;
+        std::map<std::size_t, bool> open;  // for ~ and for ~~: did one start before?
+        for (std::size_t i = 0; i < t.size(); ++i) {
+            if (t[i] == '\\') {
+                ++i;
+                continue;
+            }
+            if (t[i] != '~') continue;
+            const std::size_t b = i;
+            while (i + 1 < t.size() && t[i + 1] == '~') ++i;
+            const std::size_t n = i + 1 - b;
+            if (n > 2) continue;
+            std::size_t k = b;  // the character before, which may have several bytes
+            while (k > 0 && (static_cast<unsigned char>(t[--k]) & 0xC0) == 0x80) {}
+            const char32_t before = b == 0 ? U' ' : utf8_decode(t.substr(k, b - k)).at(0), after = i + 1 < t.size() ? utf8_decode(t.substr(i + 1, 4)).at(0) : U' ';
+            const bool space_before = before == ' ' || before == '\n', space_after = after == ' ' || after == '\n';
+            const bool starts = !space_after && (!punctuation(after) || space_before || punctuation(before));
+            const bool ends = !space_before && (!punctuation(before) || space_after || punctuation(after));
+            if (ends && open[n]) {
+                say(p.line[b], "strikes through the text before it: " + replace_all(utf8_prefix(t.substr(k, 24), 20), "\n", " ") + " (write \\~)");
+                open[n] = false;
+            } else if (starts) open[n] = true;
+        }
+    }
+    /// A wrapped line that happens to start with "1. ", "+ " or ">" becomes a list or a quote in the middle of a
+    /// sentence. And in a list, only the first number counts: "1. a 2. b" and below "3. c" is shown as 1 and 2.
+    template <class Say> void accidents(const Doc& d, const Say& say) {
+        for (std::size_t i = 1; i < d.prose.size(); ++i) {
+            const std::string& line = d.prose[i];
+            const std::string before = strip(d.prose[i - 1]), text = strip(line);
+            if (before.empty() || text.empty() || before[0] == '#') continue;
+            const bool goes_on = std::isalnum(static_cast<unsigned char>(before.back())) || std::string(",([=+<").find(before.back()) != std::string::npos;
+            const int at = static_cast<int>(i) + 1;
+            if (text[0] == '>' && before[0] != '>' && goes_on) say(at, "a line that starts with > becomes a quote: " + utf8_prefix(text, 40));
+            const std::optional<Item> here = item(line);
+            if (!here) continue;
+            const bool numbered = here->mark == '.' || here->mark == ')';
+            std::optional<Item> previous;  // the item before this one in the same list
+            for (std::size_t j = i; j-- > 0 && !strip(d.prose[j]).empty() && !previous;)
+                if (const std::optional<Item> x = item(d.prose[j]); x && x->indent == here->indent && x->mark == here->mark) previous = x;
+            if (previous && numbered && here->number != previous->number + 1 && here->number != previous->number)
+                say(at, f("this item says {}, but it is shown as {}", here->number, previous->number + 1));
+            const bool sublist = !numbered && here->mark != '+' && item(d.prose[i - 1]).has_value();
+            if (!previous && goes_on && !sublist && (!numbered || here->number == 1)) say(at, "a wrapped line becomes a list: " + utf8_prefix(text, 40) + " (end the line before with a colon if it is one)");
+        }
+    }
     template <class Say> void link(const Doc& d, const Link& k, const Say& say) {
         const std::string& t = k.target;
         if (t.starts_with("mailto:")) return;

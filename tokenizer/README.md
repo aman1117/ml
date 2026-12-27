@@ -24,7 +24,7 @@ sentence costs 7× more in Hindi.
 
 | File | What it teaches |
 |------|-----------------|
-| `bpe.hpp`, `bpe.cpp` | Byte-level BPE from scratch: the GPT-2 and GPT-4 pre-tokenization regexes as two small scanners, training with **incremental pair counts** and a heap (3,840 merges from 210 KB in ~0.02 s), encoding by merge rank with a heap over a linked list + a chunk cache, decoding of invalid UTF-8, special tokens (`<|endoftext|>`, ChatML), save/load JSON. `bpe.cpp` trains and saves `tokenizer.json`. |
+| `bpe.hpp`, `bpe.cpp` | Byte-level BPE from scratch: the GPT-2 and GPT-4 pre-tokenization regexes as two small scanners, training with **incremental pair counts** and a heap (3,840 merges from 210 KB in ~0.02 s), encoding by merge rank with a heap over a linked list + a chunk cache, decoding of invalid UTF-8, special tokens (`<\|endoftext\|>`, ChatML), save/load JSON. `bpe.cpp` trains and saves `tokenizer.json`. |
 | `unicode.hpp` | Reading UTF-8 one character at a time, and the tables that tell letters, digits and spaces apart in every script. |
 | `bpe_visual.cpp` | Step-by-step terminal walkthrough: characters → UTF-8 bytes → regex chunks → 10 merges on a tiny corpus (pair-count table, the winning pair, the new token, the sequence shrinking) → encoding a new word with the learned merges → the real tokenizer on English, numbers, code, French, Chinese, emoji, with coloured token boundaries. |
 | `bpe_check.cpp` | The tokenizer's `gradient_check.cpp`: round-trips on random Unicode (emoji, ZWJ, CJK, combining marks, random code points) and on random bytes, fast encoder == naive encoder == replaying the merges, fast trainer == naive trainer (same merges, including ties and `"aaaa"`), determinism, truncation, special tokens never split, vocabulary bookkeeping, JSON. Optional comparison with GPT-2's own merges, if you download them. ~0.2 s. |
@@ -603,7 +603,7 @@ and serving (stop sequences, streaming UTF-8, token-based billing and rate limit
 | Training text | 210 KB English Markdown | WebText (~40 GB) | multilingual web + code, many TB |
 | Merges | 3,840 | 50,000 | ~128k–200k vocabulary |
 | Regex | GPT-4 style (a small scanner) | GPT-2 | GPT-4 style and newer |
-| Special tokens | `<|endoftext|>`, ChatML | `<|endoftext|>` | chat roles, tools, end-of-turn, fill-in-the-middle |
+| Special tokens | `<\|endoftext\|>`, ChatML | `<\|endoftext\|>` | chat roles, tools, end-of-turn, fill-in-the-middle |
 | Speed | ~0.006 s for 210 KB (one thread, cached) | — | Rust, multi-threaded, GB/s |
 
 What changes at scale is engineering, not the algorithm: the trainer runs over
