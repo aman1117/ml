@@ -15,6 +15,10 @@ on this repo's own trained models, so every number below is one you can reproduc
 > to be here: every fine-tune needs an eval to say whether it helped. Sections 5–7
 > recap the statistics from scratch, so no stats background is assumed.
 
+<!-- maths -->
+> **Maths for this module:** [Precision and recall](https://github.com/aman1117/math/blob/main/metrics/README.md#precision-and-recall) (precision, recall, F1) · [Confidence intervals](https://github.com/aman1117/math/blob/main/statistics/README.md#confidence-intervals) (error bars) · [The bootstrap](https://github.com/aman1117/math/blob/main/statistics/README.md#the-bootstrap) (error bars without a formula) · [Less noise: pairs, strata and control variates](https://github.com/aman1117/math/blob/main/inference/README.md#less-noise-pairs-strata-and-control-variates) (paired comparisons) · [Errors, power and sample size](https://github.com/aman1117/math/blob/main/inference/README.md#errors-power-and-sample-size) (how many questions you need) · [Many tests at once](https://github.com/aman1117/math/blob/main/inference/README.md#many-tests-at-once) (trying many prompts) · [Covariance and correlation](https://github.com/aman1117/math/blob/main/expectation/README.md#covariance-and-correlation) (questions that belong together) · [Comparing answers and texts](https://github.com/aman1117/math/blob/main/metrics/README.md#comparing-answers-and-texts) (comparing texts). [Every section, with the lessons that explain it](https://github.com/aman1117/math/blob/main/where_used/ml.md#evals).
+<!-- /maths -->
+
 ## Files
 
 | File | What it teaches |

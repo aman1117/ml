@@ -10,6 +10,10 @@ read. Every `*_autograd.cpp` program in this repo is built on it.
 
 > **Prerequisite:** [`../mlp/`](../mlp/), sections 5 and 6 (loss, chain rule, backprop by hand).
 
+<!-- maths -->
+> **Maths for this module:** [The chain rule](https://github.com/aman1117/math/blob/main/derivatives/README.md#the-chain-rule) (one step back) · [The chain rule over many paths](https://github.com/aman1117/math/blob/main/backprop/README.md#the-chain-rule-over-many-paths) (values that are used twice) · [DAGs, topological order and the critical path](https://github.com/aman1117/math/blob/main/graphs/README.md#dags-topological-order-and-the-critical-path) (the order of the backward pass) · [Jacobians and why reverse mode is cheap](https://github.com/aman1117/math/blob/main/backprop/README.md#jacobians-and-why-reverse-mode-is-cheap) (why it starts at the loss) · [Gradient of a matrix product](https://github.com/aman1117/math/blob/main/backprop/README.md#gradient-of-a-matrix-product) (matrix products) · [Transpose, reshape and broadcasting](https://github.com/aman1117/math/blob/main/matrices/README.md#transpose-reshape-and-broadcasting) (undoing a broadcast) · [Checking a gradient](https://github.com/aman1117/math/blob/main/backprop/README.md#checking-a-gradient) (proving it right). [Every section, with the lessons that explain it](https://github.com/aman1117/math/blob/main/where_used/ml.md#autograd).
+<!-- /maths -->
+
 ## Files
 
 | File | What it teaches |

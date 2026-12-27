@@ -17,6 +17,10 @@ and a tiny mixture-of-experts layer. It trains on the same 3.9 KB story as `../r
 > real LLaMAs use; we stay with characters ($V = 44$, as in [`../rnn/`](../rnn/)) so the
 > losses compare with the earlier folders.
 
+<!-- maths -->
+> **Maths for this module:** [Rotations and complex numbers](https://github.com/aman1117/math/blob/main/geometry/README.md#rotations-and-complex-numbers) (RoPE) · [Length and distance](https://github.com/aman1117/math/blob/main/vectors/README.md#length-and-distance) (RMSNorm) · [Softmax, temperature and log-sum-exp](https://github.com/aman1117/math/blob/main/exponents_logs/README.md#softmax-temperature-and-log-sum-exp) (attention) · [Ratios and amplification](https://github.com/aman1117/math/blob/main/units/README.md#ratios-and-amplification) (fewer key and value heads) · [Remember instead of recompute](https://github.com/aman1117/math/blob/main/complexity/README.md#remember-instead-of-recompute) (the KV cache) · [S-curves and non-linearity](https://github.com/aman1117/math/blob/main/functions/README.md#s-curves-and-non-linearity) (SwiGLU) · [Multiply choices, add cases](https://github.com/aman1117/math/blob/main/counting/README.md#multiply-choices-add-cases) (counting parameters) · [Transpose, reshape and broadcasting](https://github.com/aman1117/math/blob/main/matrices/README.md#transpose-reshape-and-broadcasting) (heads and groups). [Every section, with the lessons that explain it](https://github.com/aman1117/math/blob/main/where_used/ml.md#llama).
+<!-- /maths -->
+
 ## Files
 
 | File | What it teaches |
