@@ -522,7 +522,7 @@ class Linter {
                     while (b > 0 && (std::isalnum(static_cast<unsigned char>(l[b - 1])) || std::string("_/.-*<>").find(l[b - 1]) != std::string::npos)) --b;
                     const std::string name = l.substr(b, p + 4 - b);
                     if (name.find_first_of("*<>") != std::string::npos || contains(l.substr(b > 24 ? b - 24 : 0, std::min<std::size_t>(b, 24)), "github.com") || contains(name, "//")) continue;
-                    if (contains(l.substr(p + 4, 11), "](https://")) continue;  // the text of a link to another repository
+                    if (const auto end = l.find(']', p); end != std::string::npos && l.compare(end, 10, "](https://") == 0 && l.rfind('[', p) != std::string::npos) continue;  // the text of a link to another repository
                     if (!known_file(folder, name)) say(static_cast<int>(i) + 1, "no such file: " + name);
                 }
         }
