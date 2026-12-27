@@ -55,7 +55,7 @@ itself: the six READMEs you have already read, so you can judge every answer you
    `./run rag/rag_pipeline "what does the causal mask do?"`. If you have Ollama or
    another OpenAI-compatible server on your machine, set `OPENAI_BASE_URL` and `RAG_MODEL`
    and run it again.
-9. Read section 14 and run `./run rag/rag_autograd` (~27 s).
+9. Read section 14 and run `./run rag/rag_autograd` (~22 s).
 10. Read sections 15–18, answer the interview questions out loud, do the exercises.
 
 To redraw the pictures: `./run rag/make_figures`.
@@ -440,7 +440,7 @@ right), with the RNN chunks between MLP and LSTM. The two directions hold only 1
 
 On qa.jsonl the trained encoder lifts dense recall@5 from 0.447 (random init) to 0.596
 and MRR from 0.367 to 0.428 (`./run rag/embed`, ~6 s). Over 4 seeds (each also re-draws
-the held-out split), `./run rag/embed --seeds 0 1 2 3` (~24 s) gives dense recall@5
+the held-out split), `./run rag/embed --seeds 0 1 2 3` (~21 s) gives dense recall@5
 $0.603 \pm 0.007$ (0.596–0.614) and hybrid recall@5 $0.711 \pm 0.022$ (0.675–0.737). Here $\pm$ is
 the standard deviation over the 4 seeds, not a confidence interval. Four seeds can look calmer
 than the truth: over 8 seeds dense gives $0.604 \pm 0.023$. So seed noise alone moves these

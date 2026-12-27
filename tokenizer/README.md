@@ -446,9 +446,9 @@ corpus.
 
 ```
                V     params bytes/tok val b/tok ctx bytes val nats/tok train bpb  val bpb best val  uniform   time
-chars        122    371,424      1.00     1.002       128        2.332     3.134    3.359    3.359    6.919   145s
-BPE-512      515    446,880      1.82     1.792       232        3.325     2.223    2.678    2.678    5.028   170s
-BPE-4096    4099  1,135,008      3.36     3.124       430        5.984     0.896    2.764    2.519    3.842   405s
+chars        122    371,424      1.00     1.002       128        2.332     3.134    3.359    3.359    6.919    51s
+BPE-512      515    446,880      1.82     1.792       232        3.325     2.223    2.678    2.678    5.028    51s
+BPE-4096    4099  1,135,008      3.36     3.124       430        5.984     0.896    2.764    2.519    3.842    78s
 ```
 
 `bytes/tok` is measured on the training text and `val b/tok` on the held-out text; the loss of

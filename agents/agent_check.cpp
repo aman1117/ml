@@ -62,17 +62,19 @@ void tools_checks() {
         checks.report("read_file blocks " + repr(path),
                       registry->call("read_file", args_of({{"path", path}})).error_kind == "permission_denied");
 
-    const fs::path link = repo_path("agents/out/escape_link.txt");
+    const fs::path link = repo_path("agents/out/escape_link.txt"), secret = fs::temp_directory_path() / "agent_check_secret.txt";
     fs::create_directories(link.parent_path());
     fs::remove(link);
+    write_file(secret.string(), "a file outside of the repo");
     std::error_code no_links;  // Windows may not let us make one
-    fs::create_symlink("/etc/hosts", link, no_links);
+    fs::create_symlink(secret, link, no_links);
     if (!no_links) {
-        checks.report("read_file blocks a symlink that escapes the repo",
-                      registry->call("read_file", args_of({{"path", "agents/out/escape_link.txt"}})).error_kind ==
-                          "permission_denied");
+        r = registry->call("read_file", args_of({{"path", "agents/out/escape_link.txt"}}));
+        checks.report("read_file blocks a symlink that escapes the repo", r.error_kind == "permission_denied",
+                      r.error_kind == "permission_denied" ? "" : r.error_kind + ": " + r.content);
         fs::remove(link);
     }
+    fs::remove(secret);
     r = registry->call("read_file", args_of({{"path", "mlp/README.md"}}));
     checks.report("read_file reads a repo file, capped",
                   r.ok && r.data["truncated"].boolean() && utf8_len(r.data["content"].str()) == 2000);

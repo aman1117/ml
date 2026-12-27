@@ -29,8 +29,8 @@ and a tiny mixture-of-experts layer. It trains on the same 3.9 KB story as `../r
 | `rope_visual.cpp` | Step-by-step terminal walkthrough: the frequency of every pair of dimensions, each pair drawn as an ASCII clock hand turning with the position, the rotation in numbers, the same q, k at different absolute positions giving the same score, the trained model reading a prompt at position 0 and at 1000, long-range decay, and which query heads share which K/V head. |
 | `gradient_check.cpp` | Numerical vs analytic gradients for RMSNorm, RoPE, GQA attention with `n_kv_head` = 4, 2, 1, SwiGLU and a whole block, then every parameter of a tiny LLaMA (GQA untied, MQA tied); plus RoPE's rotation and relative-position properties. 79 checks, under a second. |
 | `generate.hpp`, `generate.cpp` | Prompt → continuation with a **GQA KV cache** of shape `(n_layer, n_kv_head, window, head_size)` that **slides** (a rolling buffer, never re-prefilled). Proves cached == full recompute inside the window and == sliding-window attention beyond it. KV-cache memory for MHA/GQA/MQA and for real models from their published configs, FLOPs per token, `--benchmark`. |
-| `llama_autograd.hpp`, `llama_autograd.cpp` | (a) The same model on the autograd engine, with RoPE as a complex multiplication; identical logits **and gradients** to the hand-written one. One configurable class: with the numbers of a published config it is that model, with other switches it is GPT-2. (b) GPT vs LLaMA at matched parameter count on the same batches, 3 seeds. (c) Ablation GPT → +RMSNorm → +RoPE → +SwiGLU → −biases → +GQA. (d) What bf16 rounding does to the loss. ~1 min. |
-| `moe.cpp` | A top-2 mixture of 8 SwiGLU experts with a router, the Switch load-balancing loss and expert capacity. Expert utilization with and without the loss, tokens a capacity limit would drop, total vs active parameters. ~1 min. |
+| `llama_autograd.hpp`, `llama_autograd.cpp` | (a) The same model on the autograd engine, with RoPE as a complex multiplication; identical logits **and gradients** to the hand-written one. One configurable class: with the numbers of a published config it is that model, with other switches it is GPT-2. (b) GPT vs LLaMA at matched parameter count on the same batches, 3 seeds. (c) Ablation GPT → +RMSNorm → +RoPE → +SwiGLU → −biases → +GQA. (d) What bf16 rounding does to the loss. ~1.5 min. |
+| `moe.cpp` | A top-2 mixture of 8 SwiGLU experts with a router, the Switch load-balancing loss and expert capacity. Expert utilization with and without the loss, tokens a capacity limit would drop, total vs active parameters. ~30 s. |
 | `make_figures.cpp` → `images/` | Draws every picture in this README from real computations (~5 s once the results of the two programs above exist, a few minutes from scratch). |
 
 ### Suggested order
@@ -43,9 +43,9 @@ and a tiny mixture-of-experts layer. It trains on the same 3.9 KB story as `../r
 4. Read section 7 and run `./run llama/gradient_check`.
 5. Train: `./run llama/llama` (~10 s). Then talk to it:
    `./run llama/generate` and type `The keeper`.
-6. Read sections 8–9, then run `./run llama/llama_autograd` (~1 min) and
+6. Read sections 8–9, then run `./run llama/llama_autograd` (~1.5 min) and
    `./run llama/generate --benchmark`.
-7. Read section 10 and run `./run llama/moe` (~1 min).
+7. Read section 10 and run `./run llama/moe` (~30 s).
 8. Read sections 11–14, then answer the interview questions out loud and do the
    exercises.
 
@@ -598,7 +598,7 @@ after the window fills; re-running up to 256 tokens costs ~3 ms per token.
 
 `./run llama/generate --benchmark`: our trained model ~0.14 → 0.015 ms/token (~9×
 faster) over 128 tokens (four windows' worth, no re-prefill); the 256-window random
-model ~2.4 → 0.045 ms/token (~50×). The exact numbers vary a little from run to run.
+model ~2.2 → 0.045 ms/token (~50×). The exact numbers vary a little from run to run.
 
 **KV cache memory**, as printed by `generate.cpp`:
 
