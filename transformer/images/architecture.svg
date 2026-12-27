@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 938 822.8" width="1250.67" height="1097.07" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<style>.m{font-family:Menlo,Consolas,'DejaVu Sans Mono','Liberation Mono',monospace}</style>
+<defs>
+<clipPath id="c0"><rect x="5" y="29.4" width="926" height="786.4"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="938" height="822.8" fill="#ffffff"/>
+<rect x="23.77" y="223.06" width="550.85" height="395.64" fill="#fafafa" rx="10.66" ry="10.66" stroke="grey" stroke-width="1.4" stroke-dasharray="5.18 2.24"/>
+<rect x="124.7" y="192.1" width="11.37" height="450.69" fill="#fdf1c7" stroke="#d4b106" stroke-width="1.2"/>
+<rect x="13.11" y="776.96" width="525.97" height="34.4" fill="#f5f5f5" rx="6.4" ry="6.4" stroke="black" stroke-width="2"/>
+<rect x="13.11" y="692.67" width="234.55" height="51.61" fill="#dbe9f6" rx="6.4" ry="6.4" stroke="#1f77b4" stroke-width="2"/>
+<rect x="283.2" y="692.67" width="255.88" height="51.61" fill="#dbe9f6" rx="6.4" ry="6.4" stroke="#1f77b4" stroke-width="2"/>
+<path d="M130.38 776.96L130.38 749.74" fill="none" stroke="black" stroke-width="1.6"/>
+<path d="M130.38 744.62L133.58 751.02 127.18 751.02Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M411.14 776.96L411.14 749.74" fill="none" stroke="black" stroke-width="1.6"/>
+<path d="M411.14 744.62L414.34 751.02 407.94 751.02Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M130.38 692.32L130.38 671.98" fill="none" stroke="black" stroke-width="1.6"/>
+<path d="M130.38 666.86L133.58 673.26 127.18 673.26Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M411.14 692.32L148.24 653.17" fill="none" stroke="black" stroke-width="1.6"/>
+<path d="M143.18 652.42L149.98 650.19 149.04 656.52Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M136.07 591.18L299.4 591.18" fill="none" stroke="black" stroke-width="1.4"/>
+<path d="M304.52 591.18L298.12 594.38 298.12 587.98Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="304.52" y="576.73" width="149.26" height="28.9" fill="#ece4f5" rx="6.4" ry="6.4" stroke="#9467bd" stroke-width="2"/>
+<path d="M379.15 576.73L379.15 561.89" fill="none" stroke="black" stroke-width="1.6"/>
+<path d="M379.15 556.77L382.35 563.17 375.95 563.17Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="201.46" y="470.76" width="355.38" height="86.01" fill="#ffe8cc" rx="6.4" ry="6.4" stroke="#ff7f0e" stroke-width="2"/>
+<path d="M379.15 470.76L379.15 448.75" fill="none" stroke="black" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M379.15 448.75L148.3 448.75" fill="none" stroke="black" stroke-width="1.6"/>
+<path d="M143.18 448.75L149.58 445.55 149.58 451.95Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M136.07 395.08L299.4 395.08" fill="none" stroke="black" stroke-width="1.4"/>
+<path d="M304.52 395.08L298.12 398.28 298.12 391.88Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="304.52" y="380.63" width="149.26" height="28.9" fill="#ece4f5" rx="6.4" ry="6.4" stroke="#9467bd" stroke-width="2"/>
+<path d="M379.15 380.63L379.15 365.79" fill="none" stroke="black" stroke-width="1.6"/>
+<path d="M379.15 360.67L382.35 367.07 375.95 367.07Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="201.46" y="305.63" width="355.38" height="55.05" fill="#e3f4e1" rx="6.4" ry="6.4" stroke="#2ca02c" stroke-width="2"/>
+<path d="M379.15 305.63L379.15 283.61" fill="none" stroke="black" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M379.15 283.61L148.3 283.61" fill="none" stroke="black" stroke-width="1.6"/>
+<path d="M143.18 283.61L149.58 280.41 149.58 286.81Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M130.38 195.54L130.38 193.78" fill="none" stroke="black" stroke-width="1.6"/>
+<path d="M130.38 188.66L133.58 195.06 127.18 195.06Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="55.75" y="159.07" width="149.26" height="28.9" fill="#ece4f5" rx="6.4" ry="6.4" stroke="#9467bd" stroke-width="2"/>
+<path d="M130.38 159.07L130.38 146.99" fill="none" stroke="black" stroke-width="1.6"/>
+<path d="M130.38 141.87L133.58 148.27 127.18 148.27Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="45.09" y="96.8" width="326.95" height="44.72" fill="#fbe3e3" rx="6.4" ry="6.4" stroke="#d62728" stroke-width="2"/>
+<path d="M208.57 96.45L208.57 83.68" fill="none" stroke="black" stroke-width="1.6"/>
+<path d="M208.57 78.56L211.77 84.96 205.37 84.96Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="16.66" y="47.26" width="383.82" height="30.96" fill="#f5f5f5" rx="6.4" ry="6.4" stroke="black" stroke-width="2"/>
+<path d="M617.26 494.16L926.45 494.16" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round"/>
+<circle cx="130.38" cy="654.48" r="12.08" fill="white" stroke="black" stroke-width="1.6"/>
+<circle cx="130.38" cy="448.75" r="12.08" fill="white" stroke="black" stroke-width="1.6"/>
+<circle cx="130.38" cy="283.61" r="12.08" fill="white" stroke="black" stroke-width="1.6"/>
+<text x="276.09" y="797.13" font-size="11" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">input text &quot;The keeper&quot;  →  token ids  19 28 25 1 31 25 …     shape (B, T)</text>
+<text x="130.38" y="714.84" font-size="11" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">token embedding  <tspan font-style="italic">wte</tspan></text>
+<text x="130.38" y="728.04" font-size="11" fill="#1a1a1a" text-anchor="middle">(44, 64) = 2,816 parameters</text>
+<text x="411.14" y="714.84" font-size="11" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">position embedding  <tspan font-style="italic">wpe</tspan></text>
+<text x="411.14" y="728.04" font-size="11" fill="#1a1a1a" text-anchor="middle">(32, 64) = 2,048 parameters</text>
+<text x="379.15" y="594.15" font-size="11" fill="#1a1a1a" text-anchor="middle">LayerNorm 1</text>
+<text x="379.15" y="496.94" font-size="11" fill="#1a1a1a" text-anchor="middle">masked multi-head self-attention</text>
+<text x="379.15" y="510.14" font-size="11" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">4 heads × 16 dims     <tspan font-style="italic">q</tspan>, <tspan font-style="italic">k</tspan>, <tspan font-style="italic">v</tspan> = <tspan font-style="italic">x</tspan> <tspan font-style="italic">W</tspan><tspan dy="2.2" font-size="7.92" font-style="italic">q</tspan><tspan dy="-2.2">, </tspan><tspan font-style="italic">x</tspan> <tspan font-style="italic">W</tspan><tspan dy="2.2" font-size="7.92" font-style="italic">k</tspan><tspan dy="-2.2">, </tspan><tspan font-style="italic">x</tspan> <tspan font-style="italic">W</tspan><tspan dy="2.2" font-size="7.92" font-style="italic">v</tspan></text>
+<text x="379.15" y="523.34" font-size="11" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">softmax(<tspan font-style="italic">q</tspan> <tspan font-style="italic">k</tspan><tspan dy="-4.18" font-size="7.92" font-style="italic">T</tspan><tspan dy="4.18"> / √16</tspan> + mask) <tspan font-style="italic">v</tspan>  →  concat  →  <tspan font-style="italic">W</tspan><tspan dy="2.2" font-size="7.92" font-style="italic">o</tspan></text>
+<text x="379.15" y="536.54" font-size="11" fill="#1a1a1a" text-anchor="middle">16,640 parameters</text>
+<text x="379.15" y="398.05" font-size="11" fill="#1a1a1a" text-anchor="middle">LayerNorm 2</text>
+<text x="379.15" y="329.52" font-size="11" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">MLP:  Linear 64 → 256  →  GELU  →  Linear 256 → 64</text>
+<text x="379.15" y="342.72" font-size="11" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">(each token on its own)   33,088 parameters</text>
+<text x="130.38" y="176.49" font-size="11" fill="#1a1a1a" text-anchor="middle">final LayerNorm</text>
+<text x="208.57" y="115.53" font-size="11" fill="#1a1a1a" text-anchor="middle">output head (unembedding)</text>
+<text x="208.57" y="128.73" font-size="11" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">logits = <tspan font-style="italic">x</tspan> <tspan font-style="italic">W</tspan><tspan dy="2.2" font-size="7.92" font-style="italic">head</tspan><tspan dy="-2.2">   (64, 44) = 2,816 parameters</tspan></text>
+<text x="208.57" y="65.71" font-size="11" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">softmax → next-character probabilities   (B, T, V) = (B, T, 44)</text>
+<text x="130.38" y="658.8" font-size="16" fill="#1a1a1a" text-anchor="middle">+</text>
+<text x="151.71" y="642.78" font-size="11" fill="#1a1a1a">x = wte[ids] + wpe[0..T−1]</text>
+<text x="563.95" y="242.76" font-size="12.5" fill="#555555" text-anchor="end" font-weight="bold">× 2 blocks</text>
+<text x="563.95" y="257.76" font-size="12.5" fill="#555555" text-anchor="end" font-weight="bold">(n_layer = 2)</text>
+<text x="77.08" y="425.84" font-size="12" fill="#8a6d00" text-anchor="middle" font-weight="bold" transform="rotate(-90 77.08 422.6)" xml:space="preserve">residual stream  x   (B, T, C) = (B, T, 64)</text>
+<text x="261.88" y="443.24" font-size="11" fill="#1a1a1a" text-anchor="middle">x = x + Attn(LN(x))</text>
+<text x="130.38" y="453.07" font-size="16" fill="#1a1a1a" text-anchor="middle">+</text>
+<text x="261.88" y="278.11" font-size="11" fill="#1a1a1a" text-anchor="middle">x = x + MLP(LN(x))</text>
+<text x="130.38" y="287.93" font-size="16" fill="#1a1a1a" text-anchor="middle">+</text>
+<rect x="446.37" y="56.92" width="107.24" height="63.94" fill="#fffbe6" rx="5.75" ry="5.75" stroke="#d4b106" stroke-width="0.8"/>
+<text x="499.98" y="71.29" font-size="11.5" fill="#1a1a1a" text-anchor="middle">after &quot;The keeper&quot;:</text>
+<text x="499.98" y="85.09" font-size="11.5" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">'␣'  89%</text>
+<text x="499.98" y="98.89" font-size="11.5" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">'.'  10%</text>
+<text x="499.98" y="112.69" font-size="11.5" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">','  1%</text>
+<text x="771.85" y="68.31" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Shapes (training batch)</text>
+<text x="617.26" y="98.6" font-size="10.5" fill="#1a1a1a" font-weight="bold">tensor</text>
+<text x="741.65" y="98.47" font-size="10" fill="#1a1a1a" font-weight="bold" class="m">shape</text>
+<text x="926.45" y="98.47" font-size="10" fill="#1a1a1a" text-anchor="end" font-weight="bold" class="m">B=16, T=32</text>
+<text x="617.26" y="123.37" font-size="10.5" fill="#1a1a1a">ids</text>
+<text x="741.65" y="123.24" font-size="10" fill="#1a1a1a" class="m">(B, T)</text>
+<text x="926.45" y="123.24" font-size="10" fill="#1a1a1a" text-anchor="end" class="m">(16, 32)</text>
+<text x="617.26" y="148.14" font-size="10.5" fill="#1a1a1a">x (residual stream)</text>
+<text x="741.65" y="148.01" font-size="10" fill="#1a1a1a" class="m">(B, T, C)</text>
+<text x="926.45" y="148.01" font-size="10" fill="#1a1a1a" text-anchor="end" class="m">(16, 32, 64)</text>
+<text x="617.26" y="172.91" font-size="10.5" fill="#1a1a1a">q, k, v per head</text>
+<text x="741.65" y="172.78" font-size="10" fill="#1a1a1a" class="m">(B, nh, T, hs)</text>
+<text x="926.45" y="172.78" font-size="10" fill="#1a1a1a" text-anchor="end" class="m">(16, 4, 32, 16)</text>
+<text x="617.26" y="197.68" font-size="10.5" fill="#1a1a1a">scores, weights A</text>
+<text x="741.65" y="197.55" font-size="10" fill="#1a1a1a" class="m">(B, nh, T, T)</text>
+<text x="926.45" y="197.55" font-size="10" fill="#1a1a1a" text-anchor="end" class="m">(16, 4, 32, 32)</text>
+<text x="617.26" y="222.45" font-size="10.5" fill="#1a1a1a">MLP hidden</text>
+<text x="741.65" y="222.32" font-size="10" fill="#1a1a1a" class="m">(B, T, 4C)</text>
+<text x="926.45" y="222.32" font-size="10" fill="#1a1a1a" text-anchor="end" class="m">(16, 32, 256)</text>
+<text x="617.26" y="247.22" font-size="10.5" fill="#1a1a1a">logits</text>
+<text x="741.65" y="247.09" font-size="10" fill="#1a1a1a" class="m">(B, T, V)</text>
+<text x="926.45" y="247.09" font-size="10" fill="#1a1a1a" text-anchor="end" class="m">(16, 32, 44)</text>
+<text x="771.85" y="329.78" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Parameters</text>
+<text x="617.26" y="360.07" font-size="10.5" fill="#1a1a1a">token embedding</text>
+<text x="926.45" y="360.07" font-size="10.5" fill="#1a1a1a" text-anchor="end" class="m" xml:space="preserve">2,816   (3%)</text>
+<text x="617.26" y="384.84" font-size="10.5" fill="#1a1a1a">position embedding</text>
+<text x="926.45" y="384.84" font-size="10.5" fill="#1a1a1a" text-anchor="end" class="m" xml:space="preserve">2,048   (2%)</text>
+<text x="617.26" y="409.61" font-size="10.5" fill="#1a1a1a">attention</text>
+<text x="926.45" y="409.61" font-size="10.5" fill="#1a1a1a" text-anchor="end" class="m" xml:space="preserve">33,280  (31%)</text>
+<text x="617.26" y="434.38" font-size="10.5" fill="#1a1a1a">MLP</text>
+<text x="926.45" y="434.38" font-size="10.5" fill="#1a1a1a" text-anchor="end" class="m" xml:space="preserve">66,176  (61%)</text>
+<text x="617.26" y="459.15" font-size="10.5" fill="#1a1a1a">LayerNorms</text>
+<text x="926.45" y="459.15" font-size="10.5" fill="#1a1a1a" text-anchor="end" class="m" xml:space="preserve">640   (1%)</text>
+<text x="617.26" y="483.92" font-size="10.5" fill="#1a1a1a">output head</text>
+<text x="926.45" y="483.92" font-size="10.5" fill="#1a1a1a" text-anchor="end" class="m" xml:space="preserve">2,816   (3%)</text>
+<text x="617.26" y="512.13" font-size="10.5" fill="#1a1a1a" font-weight="bold">total</text>
+<text x="926.45" y="512.13" font-size="10.5" fill="#1a1a1a" text-anchor="end" font-weight="bold" class="m" xml:space="preserve">107,776       </text>
+<text x="617.26" y="544.69" font-size="10.5" fill="#444444">formula: L·(12d² + 13d) + (V + T)·d + 2d + V·d</text>
+<text x="617.26" y="560.44" font-size="10.5" fill="#444444" xml:space="preserve">= 107,776 ✔   (12·L·d² alone = 98,304)</text>
+<text x="468" y="17.25" font-size="15" fill="#1a1a1a" text-anchor="middle">A decoder-only Transformer (mini-GPT): the real model in this folder</text>
+</svg>

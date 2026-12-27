@@ -1,0 +1,225 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 974 426.8" width="1298.67" height="569.07" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<style>.m{font-family:Menlo,Consolas,'DejaVu Sans Mono','Liberation Mono',monospace}</style>
+<defs>
+<clipPath id="c0"><rect x="34.28" y="81.73" width="335.35" height="335.35"/></clipPath>
+<clipPath id="c1"><rect x="381.64" y="79.02" width="585.36" height="340.78"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="974" height="426.8" fill="#ffffff"/>
+<g clip-path="url(#c0)">
+<g shape-rendering="crispEdges">
+<path d="M35.28 82.73H68.62V116.07H35.28Z" fill="#a1d99b"/>
+<path d="M68.62 82.73H368.64V116.07H68.62Z" fill="#e6e6e6"/>
+<path d="M35.28 116.07H101.95V149.4H35.28Z" fill="#a1d99b"/>
+<path d="M101.95 116.07H368.64V149.4H101.95Z" fill="#e6e6e6"/>
+<path d="M35.28 149.4H135.29V182.74H35.28Z" fill="#a1d99b"/>
+<path d="M135.29 149.4H368.64V182.74H135.29Z" fill="#e6e6e6"/>
+<path d="M35.28 182.74H168.62V216.07H35.28Z" fill="#a1d99b"/>
+<path d="M168.62 182.74H368.64V216.07H168.62Z" fill="#e6e6e6"/>
+<path d="M35.28 216.07H201.96V249.41H35.28Z" fill="#a1d99b"/>
+<path d="M201.96 216.07H368.64V249.41H201.96Z" fill="#e6e6e6"/>
+<path d="M35.28 249.41H235.29V282.75H35.28Z" fill="#a1d99b"/>
+<path d="M235.29 249.41H368.64V282.75H235.29Z" fill="#e6e6e6"/>
+<path d="M35.28 282.75H268.63V316.08H35.28Z" fill="#a1d99b"/>
+<path d="M268.63 282.75H368.64V316.08H268.63Z" fill="#e6e6e6"/>
+<path d="M35.28 316.08H301.97V349.42H35.28Z" fill="#a1d99b"/>
+<path d="M301.97 316.08H368.64V349.42H301.97Z" fill="#e6e6e6"/>
+<path d="M35.28 349.42H335.3V382.75H35.28Z" fill="#a1d99b"/>
+<path d="M335.3 349.42H368.64V382.75H335.3Z" fill="#e6e6e6"/>
+<path d="M35.28 382.75H368.64V416.09H35.28Z" fill="#a1d99b"/>
+</g>
+</g>
+<path d="M35.28 82.73L35.28 416.09" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M35.28 416.09L368.64 416.09" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M35.28 82.73L368.64 82.73" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M368.64 82.73L368.64 416.09" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M51.95 82.73L51.95 79.23" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="51.95" y="73.71" font-size="12" fill="#1a1a1a" text-anchor="middle" class="m">T</text>
+<path d="M85.29 82.73L85.29 79.23" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="85.29" y="73.71" font-size="12" fill="#1a1a1a" text-anchor="middle" class="m">h</text>
+<path d="M118.62 82.73L118.62 79.23" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="118.62" y="73.71" font-size="12" fill="#1a1a1a" text-anchor="middle" class="m">e</text>
+<path d="M151.96 82.73L151.96 79.23" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="151.96" y="73.71" font-size="12" fill="#1a1a1a" text-anchor="middle" class="m">␣</text>
+<path d="M185.29 82.73L185.29 79.23" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="185.29" y="73.71" font-size="12" fill="#1a1a1a" text-anchor="middle" class="m">k</text>
+<path d="M218.63 82.73L218.63 79.23" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="218.63" y="73.71" font-size="12" fill="#1a1a1a" text-anchor="middle" class="m">e</text>
+<path d="M251.96 82.73L251.96 79.23" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="251.96" y="73.71" font-size="12" fill="#1a1a1a" text-anchor="middle" class="m">e</text>
+<path d="M285.3 82.73L285.3 79.23" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="285.3" y="73.71" font-size="12" fill="#1a1a1a" text-anchor="middle" class="m">p</text>
+<path d="M318.63 82.73L318.63 79.23" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="318.63" y="73.71" font-size="12" fill="#1a1a1a" text-anchor="middle" class="m">e</text>
+<path d="M351.97 82.73L351.97 79.23" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="351.97" y="73.71" font-size="12" fill="#1a1a1a" text-anchor="middle" class="m">r</text>
+<text x="201.96" y="58.4" font-size="11" fill="#1a1a1a" text-anchor="middle">may attend to (key)</text>
+<path d="M35.28 99.4L31.78 99.4" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="28.78" y="102.64" font-size="12" fill="#1a1a1a" text-anchor="end" class="m">T</text>
+<path d="M35.28 132.74L31.78 132.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="28.78" y="135.98" font-size="12" fill="#1a1a1a" text-anchor="end" class="m">h</text>
+<path d="M35.28 166.07L31.78 166.07" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="28.78" y="169.31" font-size="12" fill="#1a1a1a" text-anchor="end" class="m">e</text>
+<path d="M35.28 199.41L31.78 199.41" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="28.78" y="202.65" font-size="12" fill="#1a1a1a" text-anchor="end" class="m">␣</text>
+<path d="M35.28 232.74L31.78 232.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="28.78" y="235.98" font-size="12" fill="#1a1a1a" text-anchor="end" class="m">k</text>
+<path d="M35.28 266.08L31.78 266.08" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="28.78" y="269.32" font-size="12" fill="#1a1a1a" text-anchor="end" class="m">e</text>
+<path d="M35.28 299.41L31.78 299.41" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="28.78" y="302.65" font-size="12" fill="#1a1a1a" text-anchor="end" class="m">e</text>
+<path d="M35.28 332.75L31.78 332.75" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="28.78" y="335.99" font-size="12" fill="#1a1a1a" text-anchor="end" class="m">p</text>
+<path d="M35.28 366.08L31.78 366.08" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="28.78" y="369.32" font-size="12" fill="#1a1a1a" text-anchor="end" class="m">e</text>
+<path d="M35.28 399.42L31.78 399.42" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="28.78" y="402.66" font-size="12" fill="#1a1a1a" text-anchor="end" class="m">r</text>
+<text x="11.28" y="252.38" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 11.28 249.41)">query token (row t)</text>
+<text x="51.95" y="102.64" font-size="12" fill="#145214" text-anchor="middle">✓</text>
+<text x="85.29" y="102.64" font-size="12" fill="#999999" text-anchor="middle">·</text>
+<text x="118.62" y="102.64" font-size="12" fill="#999999" text-anchor="middle">·</text>
+<text x="151.96" y="102.64" font-size="12" fill="#999999" text-anchor="middle">·</text>
+<text x="185.29" y="102.64" font-size="12" fill="#999999" text-anchor="middle">·</text>
+<text x="218.63" y="102.64" font-size="12" fill="#999999" text-anchor="middle">·</text>
+<text x="251.96" y="102.64" font-size="12" fill="#999999" text-anchor="middle">·</text>
+<text x="285.3" y="102.64" font-size="12" fill="#999999" text-anchor="middle">·</text>
+<text x="318.63" y="102.64" font-size="12" fill="#999999" text-anchor="middle">·</text>
+<text x="351.97" y="102.64" font-size="12" fill="#999999" text-anchor="middle">·</text>
+<text x="51.95" y="135.98" font-size="12" fill="#145214" text-anchor="middle">✓</text>
+<text x="85.29" y="135.98" font-size="12" fill="#145214" text-anchor="middle">✓</text>
+<text x="118.62" y="135.98" font-size="12" fill="#999999" text-anchor="middle">·</text>
+<text x="151.96" y="135.98" font-size="12" fill="#999999" text-anchor="middle">·</text>
+<text x="185.29" y="135.98" font-size="12" fill="#999999" text-anchor="middle">·</text>
+<text x="218.63" y="135.98" font-size="12" fill="#999999" text-anchor="middle">·</text>
+<text x="251.96" y="135.98" font-size="12" fill="#999999" text-anchor="middle">·</text>
+<text x="285.3" y="135.98" font-size="12" fill="#999999" text-anchor="middle">·</text>
+<text x="318.63" y="135.98" font-size="12" fill="#999999" text-anchor="middle">·</text>
+<text x="351.97" y="135.98" font-size="12" fill="#999999" text-anchor="middle">·</text>
+<text x="51.95" y="169.31" font-size="12" fill="#145214" text-anchor="middle">✓</text>
+<text x="85.29" y="169.31" font-size="12" fill="#145214" text-anchor="middle">✓</text>
+<text x="118.62" y="169.31" font-size="12" fill="#145214" text-anchor="middle">✓</text>
+<text x="151.96" y="169.31" font-size="12" fill="#999999" text-anchor="middle">·</text>
+<text x="185.29" y="169.31" font-size="12" fill="#999999" text-anchor="middle">·</text>
+<text x="218.63" y="169.31" font-size="12" fill="#999999" text-anchor="middle">·</text>
+<text x="251.96" y="169.31" font-size="12" fill="#999999" text-anchor="middle">·</text>
+<text x="285.3" y="169.31" font-size="12" fill="#999999" text-anchor="middle">·</text>
+<text x="318.63" y="169.31" font-size="12" fill="#999999" text-anchor="middle">·</text>
+<text x="351.97" y="169.31" font-size="12" fill="#999999" text-anchor="middle">·</text>
+<text x="51.95" y="202.65" font-size="12" fill="#145214" text-anchor="middle">✓</text>
+<text x="85.29" y="202.65" font-size="12" fill="#145214" text-anchor="middle">✓</text>
+<text x="118.62" y="202.65" font-size="12" fill="#145214" text-anchor="middle">✓</text>
+<text x="151.96" y="202.65" font-size="12" fill="#145214" text-anchor="middle">✓</text>
+<text x="185.29" y="202.65" font-size="12" fill="#999999" text-anchor="middle">·</text>
+<text x="218.63" y="202.65" font-size="12" fill="#999999" text-anchor="middle">·</text>
+<text x="251.96" y="202.65" font-size="12" fill="#999999" text-anchor="middle">·</text>
+<text x="285.3" y="202.65" font-size="12" fill="#999999" text-anchor="middle">·</text>
+<text x="318.63" y="202.65" font-size="12" fill="#999999" text-anchor="middle">·</text>
+<text x="351.97" y="202.65" font-size="12" fill="#999999" text-anchor="middle">·</text>
+<text x="51.95" y="235.98" font-size="12" fill="#145214" text-anchor="middle">✓</text>
+<text x="85.29" y="235.98" font-size="12" fill="#145214" text-anchor="middle">✓</text>
+<text x="118.62" y="235.98" font-size="12" fill="#145214" text-anchor="middle">✓</text>
+<text x="151.96" y="235.98" font-size="12" fill="#145214" text-anchor="middle">✓</text>
+<text x="185.29" y="235.98" font-size="12" fill="#145214" text-anchor="middle">✓</text>
+<text x="218.63" y="235.98" font-size="12" fill="#999999" text-anchor="middle">·</text>
+<text x="251.96" y="235.98" font-size="12" fill="#999999" text-anchor="middle">·</text>
+<text x="285.3" y="235.98" font-size="12" fill="#999999" text-anchor="middle">·</text>
+<text x="318.63" y="235.98" font-size="12" fill="#999999" text-anchor="middle">·</text>
+<text x="351.97" y="235.98" font-size="12" fill="#999999" text-anchor="middle">·</text>
+<text x="51.95" y="269.32" font-size="12" fill="#145214" text-anchor="middle">✓</text>
+<text x="85.29" y="269.32" font-size="12" fill="#145214" text-anchor="middle">✓</text>
+<text x="118.62" y="269.32" font-size="12" fill="#145214" text-anchor="middle">✓</text>
+<text x="151.96" y="269.32" font-size="12" fill="#145214" text-anchor="middle">✓</text>
+<text x="185.29" y="269.32" font-size="12" fill="#145214" text-anchor="middle">✓</text>
+<text x="218.63" y="269.32" font-size="12" fill="#145214" text-anchor="middle">✓</text>
+<text x="251.96" y="269.32" font-size="12" fill="#999999" text-anchor="middle">·</text>
+<text x="285.3" y="269.32" font-size="12" fill="#999999" text-anchor="middle">·</text>
+<text x="318.63" y="269.32" font-size="12" fill="#999999" text-anchor="middle">·</text>
+<text x="351.97" y="269.32" font-size="12" fill="#999999" text-anchor="middle">·</text>
+<text x="51.95" y="302.65" font-size="12" fill="#145214" text-anchor="middle">✓</text>
+<text x="85.29" y="302.65" font-size="12" fill="#145214" text-anchor="middle">✓</text>
+<text x="118.62" y="302.65" font-size="12" fill="#145214" text-anchor="middle">✓</text>
+<text x="151.96" y="302.65" font-size="12" fill="#145214" text-anchor="middle">✓</text>
+<text x="185.29" y="302.65" font-size="12" fill="#145214" text-anchor="middle">✓</text>
+<text x="218.63" y="302.65" font-size="12" fill="#145214" text-anchor="middle">✓</text>
+<text x="251.96" y="302.65" font-size="12" fill="#145214" text-anchor="middle">✓</text>
+<text x="285.3" y="302.65" font-size="12" fill="#999999" text-anchor="middle">·</text>
+<text x="318.63" y="302.65" font-size="12" fill="#999999" text-anchor="middle">·</text>
+<text x="351.97" y="302.65" font-size="12" fill="#999999" text-anchor="middle">·</text>
+<text x="51.95" y="335.99" font-size="12" fill="#145214" text-anchor="middle">✓</text>
+<text x="85.29" y="335.99" font-size="12" fill="#145214" text-anchor="middle">✓</text>
+<text x="118.62" y="335.99" font-size="12" fill="#145214" text-anchor="middle">✓</text>
+<text x="151.96" y="335.99" font-size="12" fill="#145214" text-anchor="middle">✓</text>
+<text x="185.29" y="335.99" font-size="12" fill="#145214" text-anchor="middle">✓</text>
+<text x="218.63" y="335.99" font-size="12" fill="#145214" text-anchor="middle">✓</text>
+<text x="251.96" y="335.99" font-size="12" fill="#145214" text-anchor="middle">✓</text>
+<text x="285.3" y="335.99" font-size="12" fill="#145214" text-anchor="middle">✓</text>
+<text x="318.63" y="335.99" font-size="12" fill="#999999" text-anchor="middle">·</text>
+<text x="351.97" y="335.99" font-size="12" fill="#999999" text-anchor="middle">·</text>
+<text x="51.95" y="369.32" font-size="12" fill="#145214" text-anchor="middle">✓</text>
+<text x="85.29" y="369.32" font-size="12" fill="#145214" text-anchor="middle">✓</text>
+<text x="118.62" y="369.32" font-size="12" fill="#145214" text-anchor="middle">✓</text>
+<text x="151.96" y="369.32" font-size="12" fill="#145214" text-anchor="middle">✓</text>
+<text x="185.29" y="369.32" font-size="12" fill="#145214" text-anchor="middle">✓</text>
+<text x="218.63" y="369.32" font-size="12" fill="#145214" text-anchor="middle">✓</text>
+<text x="251.96" y="369.32" font-size="12" fill="#145214" text-anchor="middle">✓</text>
+<text x="285.3" y="369.32" font-size="12" fill="#145214" text-anchor="middle">✓</text>
+<text x="318.63" y="369.32" font-size="12" fill="#145214" text-anchor="middle">✓</text>
+<text x="351.97" y="369.32" font-size="12" fill="#999999" text-anchor="middle">·</text>
+<text x="51.95" y="402.66" font-size="12" fill="#145214" text-anchor="middle">✓</text>
+<text x="85.29" y="402.66" font-size="12" fill="#145214" text-anchor="middle">✓</text>
+<text x="118.62" y="402.66" font-size="12" fill="#145214" text-anchor="middle">✓</text>
+<text x="151.96" y="402.66" font-size="12" fill="#145214" text-anchor="middle">✓</text>
+<text x="185.29" y="402.66" font-size="12" fill="#145214" text-anchor="middle">✓</text>
+<text x="218.63" y="402.66" font-size="12" fill="#145214" text-anchor="middle">✓</text>
+<text x="251.96" y="402.66" font-size="12" fill="#145214" text-anchor="middle">✓</text>
+<text x="285.3" y="402.66" font-size="12" fill="#145214" text-anchor="middle">✓</text>
+<text x="318.63" y="402.66" font-size="12" fill="#145214" text-anchor="middle">✓</text>
+<text x="351.97" y="402.66" font-size="12" fill="#145214" text-anchor="middle">✓</text>
+<text x="201.96" y="41.53" font-size="12.5" fill="#1a1a1a" text-anchor="middle">the causal mask: row t sees only 0..t</text>
+<text x="382.64" y="96.92" font-size="12" fill="#1a1a1a" font-weight="bold">row t of ONE forward pass on the whole text</text>
+<text x="735.57" y="96.92" font-size="12" fill="#1a1a1a" font-weight="bold">= a separate run on the prefix 0..t</text>
+<text x="382.64" y="121.24" font-size="11" fill="#666666" class="m">t=0</text>
+<text x="429.3" y="121.37" font-size="11.5" fill="#1a1a1a" class="m">&quot;T&quot;</text>
+<text x="592.65" y="121.37" font-size="11.5" fill="#145214" class="m" xml:space="preserve">→ 'h'  98%</text>
+<text x="735.57" y="121.24" font-size="11" fill="#555555" class="m">max |logit difference| = 0e+00</text>
+<text x="382.64" y="143.1" font-size="11" fill="#666666" class="m">t=1</text>
+<text x="429.3" y="143.23" font-size="11.5" fill="#1a1a1a" class="m">&quot;Th&quot;</text>
+<text x="592.65" y="143.23" font-size="11.5" fill="#145214" class="m" xml:space="preserve">→ 'e'  99%</text>
+<text x="735.57" y="143.1" font-size="11" fill="#555555" class="m">max |logit difference| = 0e+00</text>
+<text x="382.64" y="164.95" font-size="11" fill="#666666" class="m">t=2</text>
+<text x="429.3" y="165.09" font-size="11.5" fill="#1a1a1a" class="m">&quot;The&quot;</text>
+<text x="592.65" y="165.09" font-size="11.5" fill="#145214" class="m" xml:space="preserve">→ '␣'  79%</text>
+<text x="735.57" y="164.95" font-size="11" fill="#555555" class="m">max |logit difference| = 0e+00</text>
+<text x="382.64" y="186.81" font-size="11" fill="#666666" class="m">t=3</text>
+<text x="429.3" y="186.94" font-size="11.5" fill="#1a1a1a" class="m">&quot;The &quot;</text>
+<text x="592.65" y="186.94" font-size="11.5" fill="#333333" class="m" xml:space="preserve">→ 'g'  28%</text>
+<text x="735.57" y="186.81" font-size="11" fill="#555555" class="m">max |logit difference| = 3e-15</text>
+<text x="382.64" y="208.67" font-size="11" fill="#666666" class="m">t=4</text>
+<text x="429.3" y="208.8" font-size="11.5" fill="#1a1a1a" class="m">&quot;The k&quot;</text>
+<text x="592.65" y="208.8" font-size="11.5" fill="#145214" class="m" xml:space="preserve">→ 'e'  99%</text>
+<text x="735.57" y="208.67" font-size="11" fill="#555555" class="m">max |logit difference| = 4e-15</text>
+<text x="382.64" y="230.52" font-size="11" fill="#666666" class="m">t=5</text>
+<text x="429.3" y="230.66" font-size="11.5" fill="#1a1a1a" class="m">&quot;The ke&quot;</text>
+<text x="592.65" y="230.66" font-size="11.5" fill="#145214" class="m">→ 'e' 100%</text>
+<text x="735.57" y="230.52" font-size="11" fill="#555555" class="m">max |logit difference| = 5e-15</text>
+<text x="382.64" y="252.38" font-size="11" fill="#666666" class="m">t=6</text>
+<text x="429.3" y="252.52" font-size="11.5" fill="#1a1a1a" class="m">&quot;The kee&quot;</text>
+<text x="592.65" y="252.52" font-size="11.5" fill="#145214" class="m">→ 'p' 100%</text>
+<text x="735.57" y="252.38" font-size="11" fill="#555555" class="m">max |logit difference| = 5e-15</text>
+<text x="382.64" y="274.24" font-size="11" fill="#666666" class="m">t=7</text>
+<text x="429.3" y="274.37" font-size="11.5" fill="#1a1a1a" class="m">&quot;The keep&quot;</text>
+<text x="592.65" y="274.37" font-size="11.5" fill="#145214" class="m">→ 'e' 100%</text>
+<text x="735.57" y="274.24" font-size="11" fill="#555555" class="m">max |logit difference| = 0e+00</text>
+<text x="382.64" y="296.09" font-size="11" fill="#666666" class="m">t=8</text>
+<text x="429.3" y="296.23" font-size="11.5" fill="#1a1a1a" class="m">&quot;The keepe&quot;</text>
+<text x="592.65" y="296.23" font-size="11.5" fill="#145214" class="m">→ 'r' 100%</text>
+<text x="735.57" y="296.09" font-size="11" fill="#555555" class="m">max |logit difference| = 0e+00</text>
+<text x="382.64" y="317.95" font-size="11" fill="#666666" class="m">t=9</text>
+<text x="429.3" y="318.09" font-size="11.5" fill="#1a1a1a" class="m">&quot;The keeper&quot;</text>
+<text x="592.65" y="318.09" font-size="11.5" fill="#333333" class="m" xml:space="preserve">→ '␣'  89%</text>
+<text x="735.57" y="317.95" font-size="11" fill="#555555" class="m">max |logit difference| = 0e+00</text>
+<rect x="385.64" y="356.85" width="460.82" height="50.14" fill="#fffbe6" rx="5.75" ry="5.75" stroke="#d4b106" stroke-width="0.8"/>
+<text x="391.39" y="371.22" font-size="11.5" fill="#1a1a1a">Training: ONE pass over T tokens gives T next-token predictions (and T losses) at once,</text>
+<text x="391.39" y="385.02" font-size="11.5" fill="#1a1a1a">each one exactly what autoregressive generation would compute after that prefix.</text>
+<text x="391.39" y="398.82" font-size="11.5" fill="#1a1a1a">Without the mask, row t could peek at token t+1, the very thing it must predict.</text>
+<text x="500.64" y="16.5" font-size="14" fill="#1a1a1a" text-anchor="middle">Why the causal mask makes parallel training = autoregressive generation (real model, &quot;The keeper&quot;)</text>
+</svg>

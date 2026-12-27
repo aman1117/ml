@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 1010.45 383.62" width="1347.27" height="511.5" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="106.88" y="61.32" width="391.12" height="248.62"/></clipPath>
+<clipPath id="c1"><rect x="611.88" y="61.32" width="391.12" height="248.62"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="1010.45" height="383.62" fill="#ffffff"/>
+<g clip-path="url(#c0)">
+<rect x="107.88" y="73.53" width="11.42" height="30.26" fill="#1f77b4"/>
+<rect x="107.88" y="112.32" width="8.31" height="30.26" fill="#7fb2de"/>
+<rect x="107.88" y="151.11" width="134.96" height="30.26" fill="#ff7f0e"/>
+<rect x="107.88" y="189.9" width="268.36" height="30.26" fill="#2ca02c"/>
+<rect x="107.88" y="228.69" width="2.6" height="30.26" fill="#9467bd"/>
+<rect x="107.88" y="267.47" width="11.42" height="30.26" fill="#d62728"/>
+</g>
+<path d="M107.88 62.32L107.88 308.94" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M107.88 308.94L497 308.94" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M107.88 308.94L107.88 312.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="107.88" y="322.94" font-size="10" fill="#1a1a1a" text-anchor="middle">0k</text>
+<path d="M188.99 308.94L188.99 312.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="188.99" y="322.94" font-size="10" fill="#1a1a1a" text-anchor="middle">20k</text>
+<path d="M270.09 308.94L270.09 312.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="270.09" y="322.94" font-size="10" fill="#1a1a1a" text-anchor="middle">40k</text>
+<path d="M351.19 308.94L351.19 312.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="351.19" y="322.94" font-size="10" fill="#1a1a1a" text-anchor="middle">60k</text>
+<path d="M432.3 308.94L432.3 312.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="432.3" y="322.94" font-size="10" fill="#1a1a1a" text-anchor="middle">80k</text>
+<text x="302.44" y="337.29" font-size="11" fill="#1a1a1a" text-anchor="middle">parameters</text>
+<path d="M107.88 88.66L104.38 88.66" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="101.38" y="91.63" font-size="11" fill="#1a1a1a" text-anchor="end">token embedding</text>
+<path d="M107.88 127.45L104.38 127.45" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="101.38" y="130.42" font-size="11" fill="#1a1a1a" text-anchor="end">position embedding</text>
+<path d="M107.88 166.24L104.38 166.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="101.38" y="169.21" font-size="11" fill="#1a1a1a" text-anchor="end">attention</text>
+<path d="M107.88 205.02L104.38 205.02" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="101.38" y="207.99" font-size="11" fill="#1a1a1a" text-anchor="end">MLP</text>
+<path d="M107.88 243.81L104.38 243.81" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="101.38" y="246.78" font-size="11" fill="#1a1a1a" text-anchor="end">LayerNorms</text>
+<path d="M107.88 282.6L104.38 282.6" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="101.38" y="285.57" font-size="11" fill="#1a1a1a" text-anchor="end">output head</text>
+<text x="123.67" y="91.49" font-size="10.5" fill="#1a1a1a" xml:space="preserve">2,816  (2.6%)</text>
+<text x="120.56" y="130.28" font-size="10.5" fill="#1a1a1a" xml:space="preserve">2,048  (1.9%)</text>
+<text x="247.21" y="169.07" font-size="10.5" fill="#1a1a1a" xml:space="preserve">33,280  (30.9%)</text>
+<text x="380.61" y="207.86" font-size="10.5" fill="#1a1a1a" xml:space="preserve">66,176  (61.4%)</text>
+<text x="114.85" y="246.65" font-size="10.5" fill="#1a1a1a" xml:space="preserve">640  (0.6%)</text>
+<text x="123.67" y="285.44" font-size="10.5" fill="#1a1a1a" xml:space="preserve">2,816  (2.6%)</text>
+<text x="302.44" y="39.4" font-size="12" fill="#1a1a1a" text-anchor="middle">our mini-GPT: L=2, d=64, V=44, T=32</text>
+<text x="302.44" y="53.8" font-size="12" fill="#1a1a1a" text-anchor="middle">total 107,776 parameters</text>
+<g clip-path="url(#c1)">
+<rect x="612.88" y="73.53" width="182.78" height="30.26" fill="#1f77b4"/>
+<rect x="612.88" y="112.32" width="3.72" height="30.26" fill="#7fb2de"/>
+<rect x="612.88" y="151.11" width="134.24" height="30.26" fill="#ff7f0e"/>
+<rect x="612.88" y="189.9" width="268.36" height="30.26" fill="#2ca02c"/>
+<rect x="612.88" y="228.69" width="0.18" height="30.26" fill="#9467bd"/>
+<rect x="612.88" y="267.47" width="0" height="30.26" fill="#d62728"/>
+</g>
+<path d="M612.88 62.32L612.88 308.94" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M612.88 308.94L1002 308.94" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M612.88 308.94L612.88 312.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="612.88" y="322.94" font-size="10" fill="#1a1a1a" text-anchor="middle">0M</text>
+<path d="M707.59 308.94L707.59 312.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="707.59" y="322.94" font-size="10" fill="#1a1a1a" text-anchor="middle">20M</text>
+<path d="M802.3 308.94L802.3 312.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="802.3" y="322.94" font-size="10" fill="#1a1a1a" text-anchor="middle">40M</text>
+<path d="M897.01 308.94L897.01 312.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="897.01" y="322.94" font-size="10" fill="#1a1a1a" text-anchor="middle">60M</text>
+<path d="M991.72 308.94L991.72 312.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="991.72" y="322.94" font-size="10" fill="#1a1a1a" text-anchor="middle">80M</text>
+<text x="807.44" y="337.29" font-size="11" fill="#1a1a1a" text-anchor="middle">parameters</text>
+<path d="M612.88 88.66L609.38 88.66" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="606.38" y="91.63" font-size="11" fill="#1a1a1a" text-anchor="end">token embedding</text>
+<path d="M612.88 127.45L609.38 127.45" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="606.38" y="130.42" font-size="11" fill="#1a1a1a" text-anchor="end">position embedding</text>
+<path d="M612.88 166.24L609.38 166.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="606.38" y="169.21" font-size="11" fill="#1a1a1a" text-anchor="end">attention</text>
+<path d="M612.88 205.02L609.38 205.02" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="606.38" y="207.99" font-size="11" fill="#1a1a1a" text-anchor="end">MLP</text>
+<path d="M612.88 243.81L609.38 243.81" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="606.38" y="246.78" font-size="11" fill="#1a1a1a" text-anchor="end">LayerNorms</text>
+<path d="M612.88 282.6L609.38 282.6" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="606.38" y="285.57" font-size="11" fill="#1a1a1a" text-anchor="end">output head</text>
+<text x="801.55" y="91.49" font-size="10.5" fill="#1a1a1a" xml:space="preserve">38,597,376  (31.0%)</text>
+<text x="622.5" y="130.28" font-size="10.5" fill="#1a1a1a" xml:space="preserve">786,432  (0.6%)</text>
+<text x="753.02" y="169.07" font-size="10.5" fill="#1a1a1a" xml:space="preserve">28,348,416  (22.8%)</text>
+<text x="887.13" y="207.86" font-size="10.5" fill="#1a1a1a" xml:space="preserve">56,669,184  (45.5%)</text>
+<text x="618.96" y="246.65" font-size="10.5" fill="#1a1a1a" xml:space="preserve">38,400  (0.0%)</text>
+<text x="618.77" y="285.44" font-size="10.5" fill="#1a1a1a">0 (shares the token embedding)</text>
+<text x="807.44" y="39.4" font-size="12" fill="#1a1a1a" text-anchor="middle">GPT-2 small: L=12, d=768, V=50,257, T=1,024 (tied head)</text>
+<text x="807.44" y="53.8" font-size="12" fill="#1a1a1a" text-anchor="middle">total 124,439,808 parameters</text>
+<text x="554.94" y="17.25" font-size="15" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">Where the parameters live:  12·d² per layer (attention 4d², MLP 8d²) + embeddings</text>
+<text x="504" y="359.41" font-size="11.5" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">Ours: 12·L·d² = 98,304 = 91% of all parameters.   GPT-2 small: 12·L·d² = 84.9M = 68%, the token embedding 38.6M = 31% (a 50k-token vocabulary is big).</text>
+<text x="504" y="373.21" font-size="11.5" fill="#1a1a1a" text-anchor="middle">In both, the MLPs hold about twice as many weights as attention. In very large models (d ≥ 4096) the 12·L·d² term is almost everything.</text>
+</svg>

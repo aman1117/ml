@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 1010.45 650" width="1347.27" height="866.67" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="32.62" y="29.4" width="970.38" height="283.49"/></clipPath>
+<clipPath id="c1"><rect x="32.62" y="356.81" width="458.43" height="270.09"/></clipPath>
+<clipPath id="c2"><rect x="544.57" y="356.81" width="458.43" height="270.09"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="1010.45" height="650" fill="#ffffff"/>
+<path d="M54.37 253.76L953.58 253.76 953.58 262.94 984.71 244.58 953.58 226.22 953.58 235.4 54.37 235.4Z" fill="#fdf1c7" stroke="#d4b106" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="57.83" y="97.71" width="103.75" height="55.07" fill="#dbe9f6" rx="9.34" ry="9.34" stroke="#1f77b4" stroke-width="2"/>
+<path d="M109.71 152.79L109.71 229.06" fill="none" stroke="#1f77b4" stroke-width="2"/>
+<path d="M109.71 234.18L106.51 227.78 112.91 227.78Z" fill="#1f77b4" stroke="#1f77b4" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="189.25" y="94.65" width="152.17" height="61.19" fill="#ffe8cc" rx="10.38" ry="10.38" stroke="#ff7f0e" stroke-width="2"/>
+<path d="M216.92 234.18L216.92 160.97" fill="none" stroke="#555555" stroke-width="1.6"/>
+<path d="M216.92 155.85L220.12 162.25 213.72 162.25Z" fill="#555555" stroke="#555555" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M313.76 155.85L313.76 227.83" fill="none" stroke="#ff7f0e" stroke-width="2"/>
+<path d="M313.76 232.95L310.56 226.55 316.96 226.55Z" fill="#ff7f0e" stroke="#ff7f0e" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="358.72" y="94.65" width="152.17" height="61.19" fill="#e3f4e1" rx="10.38" ry="10.38" stroke="#2ca02c" stroke-width="2"/>
+<path d="M386.39 234.18L386.39 160.97" fill="none" stroke="#555555" stroke-width="1.6"/>
+<path d="M386.39 155.85L389.59 162.25 383.19 162.25Z" fill="#555555" stroke="#555555" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M483.23 155.85L483.23 227.83" fill="none" stroke="#2ca02c" stroke-width="2"/>
+<path d="M483.23 232.95L480.03 226.55 486.43 226.55Z" fill="#2ca02c" stroke="#2ca02c" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="528.19" y="94.65" width="152.17" height="61.19" fill="#ffe8cc" rx="10.38" ry="10.38" stroke="#ff7f0e" stroke-width="2"/>
+<path d="M555.85 234.18L555.85 160.97" fill="none" stroke="#555555" stroke-width="1.6"/>
+<path d="M555.85 155.85L559.05 162.25 552.65 162.25Z" fill="#555555" stroke="#555555" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M652.69 155.85L652.69 227.83" fill="none" stroke="#ff7f0e" stroke-width="2"/>
+<path d="M652.69 232.95L649.49 226.55 655.89 226.55Z" fill="#ff7f0e" stroke="#ff7f0e" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="697.65" y="94.65" width="152.17" height="61.19" fill="#e3f4e1" rx="10.38" ry="10.38" stroke="#2ca02c" stroke-width="2"/>
+<path d="M725.32 234.18L725.32 160.97" fill="none" stroke="#555555" stroke-width="1.6"/>
+<path d="M725.32 155.85L728.52 162.25 722.12 162.25Z" fill="#555555" stroke="#555555" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M822.16 155.85L822.16 227.83" fill="none" stroke="#2ca02c" stroke-width="2"/>
+<path d="M822.16 232.95L818.96 226.55 825.36 226.55Z" fill="#2ca02c" stroke="#2ca02c" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="867.12" y="97.71" width="110.67" height="55.07" fill="#fbe3e3" rx="9.34" ry="9.34" stroke="#d62728" stroke-width="2"/>
+<path d="M922.45 234.18L922.45 157.91" fill="none" stroke="#d62728" stroke-width="2"/>
+<path d="M922.45 152.79L925.65 159.19 919.25 159.19Z" fill="#d62728" stroke="#d62728" stroke-width="0.6" stroke-linejoin="round"/>
+<circle cx="313.76" cy="244.58" r="13.14" fill="white" stroke="black" stroke-width="1.6"/>
+<circle cx="483.23" cy="244.58" r="13.14" fill="white" stroke="black" stroke-width="1.6"/>
+<circle cx="652.69" cy="244.58" r="13.14" fill="white" stroke="black" stroke-width="1.6"/>
+<circle cx="822.16" cy="244.58" r="13.14" fill="white" stroke="black" stroke-width="1.6"/>
+<text x="109.71" y="121.62" font-size="11" fill="#1a1a1a" text-anchor="middle">embed</text>
+<text x="109.71" y="134.82" font-size="11" fill="#1a1a1a" text-anchor="middle">wte + wpe</text>
+<text x="265.34" y="121.62" font-size="11" fill="#1a1a1a" text-anchor="middle">LN → attention 0</text>
+<text x="265.34" y="134.82" font-size="11" fill="#1a1a1a" text-anchor="middle">(talk to other tokens)</text>
+<text x="434.81" y="121.62" font-size="11" fill="#1a1a1a" text-anchor="middle">LN → MLP 0</text>
+<text x="434.81" y="134.82" font-size="11" fill="#1a1a1a" text-anchor="middle">(think per token)</text>
+<text x="604.27" y="128.22" font-size="11" fill="#1a1a1a" text-anchor="middle">LN → attention 1</text>
+<text x="773.74" y="128.22" font-size="11" fill="#1a1a1a" text-anchor="middle">LN → MLP 1</text>
+<text x="922.45" y="121.62" font-size="11" fill="#1a1a1a" text-anchor="middle">LN → head</text>
+<text x="922.45" y="134.82" font-size="11" fill="#1a1a1a" text-anchor="middle">→ logits</text>
+<text x="517.81" y="46.01" font-size="12.5" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">Every sublayer READS the stream (through a LayerNorm) and ADDS its result back:   x ← x + f(LN(x))</text>
+<text x="517.81" y="290.79" font-size="12.5" fill="#8a6d00" text-anchor="middle" font-weight="bold" xml:space="preserve">the residual stream x  (one vector of C numbers per token, flowing up the network)</text>
+<text x="313.76" y="248.9" font-size="16" fill="#1a1a1a" text-anchor="middle">+</text>
+<text x="210" y="198.46" font-size="10.5" fill="#555555" text-anchor="end">read</text>
+<text x="320.68" y="192.16" font-size="10.5" fill="#ff7f0e">write</text>
+<text x="320.68" y="204.76" font-size="10.5" fill="#ff7f0e">(add)</text>
+<text x="483.23" y="248.9" font-size="16" fill="#1a1a1a" text-anchor="middle">+</text>
+<text x="652.69" y="248.9" font-size="16" fill="#1a1a1a" text-anchor="middle">+</text>
+<text x="822.16" y="248.9" font-size="16" fill="#1a1a1a" text-anchor="middle">+</text>
+<g clip-path="url(#c1)">
+<rect x="54.37" y="593.05" width="34.58" height="32.85" fill="#1f77b4"/>
+<rect x="140.81" y="574.96" width="34.58" height="50.94" fill="#ff7f0e"/>
+<rect x="227.26" y="465.08" width="34.58" height="160.82" fill="#2ca02c"/>
+<rect x="313.7" y="556.6" width="34.58" height="69.3" fill="#ff7f0e"/>
+<rect x="400.15" y="540.62" width="34.58" height="85.28" fill="#2ca02c"/>
+<rect x="88.94" y="593.05" width="34.58" height="32.85" fill="#fdf1c7" stroke="#d4b106" stroke-width="0.8"/>
+<rect x="175.39" y="565.22" width="34.58" height="60.68" fill="#fdf1c7" stroke="#d4b106" stroke-width="0.8"/>
+<rect x="261.83" y="447.84" width="34.58" height="178.06" fill="#fdf1c7" stroke="#d4b106" stroke-width="0.8"/>
+<rect x="348.28" y="434.69" width="34.58" height="191.21" fill="#fdf1c7" stroke="#d4b106" stroke-width="0.8"/>
+<rect x="434.73" y="419.68" width="34.58" height="206.22" fill="#fdf1c7" stroke="#d4b106" stroke-width="0.8"/>
+</g>
+<path d="M33.62 357.81L33.62 625.9" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M33.62 625.9L490.05 625.9" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M88.94 625.9L88.94 629.4" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="88.94" y="639.9" font-size="10" fill="#1a1a1a" text-anchor="middle">embed</text>
+<path d="M175.39 625.9L175.39 629.4" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="175.39" y="639.9" font-size="10" fill="#1a1a1a" text-anchor="middle">attn 0</text>
+<path d="M261.83 625.9L261.83 629.4" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="261.83" y="639.9" font-size="10" fill="#1a1a1a" text-anchor="middle">MLP 0</text>
+<path d="M348.28 625.9L348.28 629.4" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="348.28" y="639.9" font-size="10" fill="#1a1a1a" text-anchor="middle">attn 1</text>
+<path d="M434.73 625.9L434.73 629.4" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="434.73" y="639.9" font-size="10" fill="#1a1a1a" text-anchor="middle">MLP 1</text>
+<path d="M33.62 625.9L30.12 625.9" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="27.12" y="628.6" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M33.62 585.17L30.12 585.17" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="27.12" y="587.87" font-size="10" fill="#1a1a1a" text-anchor="end">1</text>
+<path d="M33.62 544.45L30.12 544.45" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="27.12" y="547.15" font-size="10" fill="#1a1a1a" text-anchor="end">2</text>
+<path d="M33.62 503.72L30.12 503.72" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="27.12" y="506.42" font-size="10" fill="#1a1a1a" text-anchor="end">3</text>
+<path d="M33.62 462.99L30.12 462.99" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="27.12" y="465.69" font-size="10" fill="#1a1a1a" text-anchor="end">4</text>
+<path d="M33.62 422.27L30.12 422.27" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="27.12" y="424.97" font-size="10" fill="#1a1a1a" text-anchor="end">5</text>
+<path d="M33.62 381.54L30.12 381.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="27.12" y="384.24" font-size="10" fill="#1a1a1a" text-anchor="end">6</text>
+<text x="11.28" y="494.83" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 11.28 491.86)">mean length per token</text>
+<text x="261.83" y="334.89" font-size="12" fill="#1a1a1a" text-anchor="middle">forward: each sublayer adds an update to x</text>
+<text x="261.83" y="349.29" font-size="12" fill="#1a1a1a" text-anchor="middle">(trained model, averaged over the whole text)</text>
+<rect x="39.62" y="363.81" width="192.16" height="32.68" fill="#ffffff" rx="3" ry="3" stroke="#cccccc" stroke-width="0.8" opacity="0.88"/>
+<rect x="44.84" y="370.18" width="19.95" height="6.84" fill="#ff7f0e"/>
+<text x="70.5" y="376.16" font-size="9.5" fill="#1a1a1a">size of the update it writes ‖f(LN(x))‖</text>
+<rect x="44.84" y="383.29" width="19.95" height="6.84" fill="#fdf1c7" stroke="#d4b106" stroke-width="0.8"/>
+<text x="70.5" y="389.27" font-size="9.5" fill="#1a1a1a">size of the stream after it ‖x‖</text>
+<g clip-path="url(#c2)">
+<rect x="566.32" y="613.29" width="65.52" height="12.61" fill="#c6dbef" stroke="#1f77b4" stroke-width="0.8"/>
+<rect x="653.67" y="609.95" width="65.52" height="15.95" fill="#c6dbef" stroke="#1f77b4" stroke-width="0.8"/>
+<rect x="741.03" y="602.44" width="65.52" height="23.46" fill="#c6dbef" stroke="#1f77b4" stroke-width="0.8"/>
+<rect x="828.38" y="544" width="65.52" height="81.9" fill="#c6dbef" stroke="#1f77b4" stroke-width="0.8"/>
+<rect x="915.74" y="392.78" width="65.52" height="233.12" fill="#c6dbef" stroke="#1f77b4" stroke-width="0.8"/>
+</g>
+<path d="M545.57 357.81L545.57 625.9" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M545.57 625.9L1002 625.9" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M599.07 625.9L599.07 629.4" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="599.07" y="639.9" font-size="10" fill="#1a1a1a" text-anchor="middle">after MLP 1</text>
+<path d="M686.43 625.9L686.43 629.4" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="686.43" y="639.9" font-size="10" fill="#1a1a1a" text-anchor="middle">before MLP 1</text>
+<path d="M773.79 625.9L773.79 629.4" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="773.79" y="639.9" font-size="10" fill="#1a1a1a" text-anchor="middle">before attn 1</text>
+<path d="M861.14 625.9L861.14 629.4" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="861.14" y="639.9" font-size="10" fill="#1a1a1a" text-anchor="middle">before MLP 0</text>
+<path d="M948.5 625.9L948.5 629.4" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="948.5" y="639.9" font-size="10" fill="#1a1a1a" text-anchor="middle">before attn 0</text>
+<path d="M545.57 625.9L542.07 625.9" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="539.07" y="628.6" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M545.57 594.37L542.07 594.37" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="539.07" y="597.07" font-size="10" fill="#1a1a1a" text-anchor="end">2.5</text>
+<path d="M545.57 562.83L542.07 562.83" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="539.07" y="565.53" font-size="10" fill="#1a1a1a" text-anchor="end">5.0</text>
+<path d="M545.57 531.3L542.07 531.3" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="539.07" y="534" font-size="10" fill="#1a1a1a" text-anchor="end">7.5</text>
+<path d="M545.57 499.76L542.07 499.76" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="539.07" y="502.46" font-size="10" fill="#1a1a1a" text-anchor="end">10.0</text>
+<path d="M545.57 468.23L542.07 468.23" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="539.07" y="470.93" font-size="10" fill="#1a1a1a" text-anchor="end">12.5</text>
+<path d="M545.57 436.69L542.07 436.69" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="539.07" y="439.39" font-size="10" fill="#1a1a1a" text-anchor="end">15.0</text>
+<path d="M545.57 405.16L542.07 405.16" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="539.07" y="407.86" font-size="10" fill="#1a1a1a" text-anchor="end">17.5</text>
+<path d="M545.57 373.62L542.07 373.62" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="539.07" y="376.32" font-size="10" fill="#1a1a1a" text-anchor="end">20.0</text>
+<text x="509.33" y="494.83" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 509.33 491.86)">‖dL/dx‖ relative to the top</text>
+<text x="599.07" y="609.29" font-size="10.5" fill="#1a1a1a" text-anchor="middle">1.00</text>
+<text x="686.43" y="605.95" font-size="10.5" fill="#1a1a1a" text-anchor="middle">1.26</text>
+<text x="773.79" y="598.44" font-size="10.5" fill="#1a1a1a" text-anchor="middle">1.86</text>
+<text x="861.14" y="540" font-size="10.5" fill="#1a1a1a" text-anchor="middle">6.49</text>
+<text x="948.5" y="388.78" font-size="10.5" fill="#1a1a1a" text-anchor="middle">18.48</text>
+<text x="773.79" y="334.89" font-size="12" fill="#1a1a1a" text-anchor="middle">backward: each '+' passes the gradient on unchanged and adds the</text>
+<text x="773.79" y="349.29" font-size="12" fill="#1a1a1a" text-anchor="middle">branch's share: one path from the top never shrinks (unlike BPTT in ../rnn/)</text>
+<text x="517.81" y="17.25" font-size="15" fill="#1a1a1a" text-anchor="middle">The residual stream view of a Transformer</text>
+</svg>

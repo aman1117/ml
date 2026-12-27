@@ -584,5 +584,13 @@ template <class R = float> Saved<R> load_model(const std::string& path) {
         s.history = History{a.get<double>("history.loss").vec(), a.get<double>("history.lr").vec(), a.get<double>("history.grad_norm").vec(), a.get<double>("history.time").vec()};
     return s;
 }
+/// The same weights in double precision: rounding noise can't hide anything when you look closely.
+inline GPT<double> to_double(GPT<float>& model) {
+    GPT<double> out(model.config);
+    const Params<float> from = model.params();
+    const Params<double> to = out.params();
+    for (std::size_t i = 0; i < from.size(); ++i) *to[i].value = from[i].value->as<double>();
+    return out;
+}
 
 }  // namespace transformer

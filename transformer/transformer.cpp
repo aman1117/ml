@@ -27,22 +27,26 @@ int main(int argc, char** argv) {
     const i64 top_k = args.integer("--top-k", 0, "sample from the k most likely characters only (0 = all)");
     const std::string save = args.str("--save", repo_path("transformer/model.bin"));
     args.done();
+    // The matrices are small: more threads would mostly wait for each other.
+    set_num_threads(std::min(4, num_threads()));
 
     const Corpus corpus = load_text(file);
     const i64 V = c.vocab_size = corpus.vocab.size();
     const double uniform = std::log(static_cast<double>(V));
-    print("data: {} chars, vocab size V = {}, uniform guessing = ln({}) = {:.3f} per char (perplexity {})", corpus.data.size(), V, V, uniform, V);
+    print("data: {} chars, vocab size V = {}, uniform guessing = ln({}) = {:.3f} per char (perplexity {})",
+          corpus.data.size(), V, V, uniform, V);
     const i64 n = GPT<float>(c).n_params();
     if (n != param_count_formula(c)) throw std::logic_error("the parameter formula is wrong");
-    print("model: n_layer={} n_head={} d_model={} block_size={} -> {:,} parameters (12·L·d² = {:,})\n", c.n_layer, c.n_head, c.d_model, c.block_size, n,
-          12 * c.n_layer * c.d_model * c.d_model);
+    print("model: n_layer={} n_head={} d_model={} block_size={} -> {:,} parameters (12·L·d² = {:,})\n", c.n_layer,
+          c.n_head, c.d_model, c.block_size, n, 12 * c.n_layer * c.d_model * c.d_model);
 
     const double t0 = now();
     auto [model, history] = train(corpus.data, c, o, &corpus.vocab);
     print("\ntrained in {:.1f} s", now() - t0);
 
     const double final_loss = evaluate(model, corpus.data);
-    print("loss over the whole text: {:.3f} per char = perplexity {:.2f} (uniform guessing: {:.3f}, perplexity {})", final_loss, std::exp(final_loss), uniform, V);
+    print("loss over the whole text: {:.3f} per char = perplexity {:.2f} (uniform guessing: {:.3f}, perplexity {})",
+          final_loss, std::exp(final_loss), uniform, V);
 
     Generator rng(0);
     const std::vector<i64> ids = model.generate({corpus.data[0]}, 400, temperature, top_k, rng);
