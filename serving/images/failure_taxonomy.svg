@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 794.45 419.6" width="1059.27" height="559.47" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="109.88" y="23.48" width="677.12" height="358.46"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="794.45" height="419.6" fill="#ffffff"/>
+<g clip-path="url(#c0)">
+<rect x="110.88" y="40.68" width="24.93" height="20.94" fill="#d62728"/>
+<rect x="110.88" y="68.24" width="81.02" height="20.94" fill="#1f77b4"/>
+<rect x="110.88" y="95.79" width="93.48" height="20.94" fill="#d62728"/>
+<rect x="110.88" y="123.35" width="14.02" height="20.94" fill="#1f77b4"/>
+<rect x="110.88" y="150.91" width="24.93" height="20.94" fill="#1f77b4"/>
+<rect x="110.88" y="178.46" width="0" height="20.94" fill="#d62728"/>
+<rect x="110.88" y="206.02" width="24.93" height="20.94" fill="#1f77b4"/>
+<rect x="110.88" y="233.57" width="15.58" height="20.94" fill="#1f77b4"/>
+<rect x="110.88" y="261.13" width="88.81" height="20.94" fill="#1f77b4"/>
+<rect x="110.88" y="288.68" width="299.14" height="20.94" fill="#1f77b4"/>
+<rect x="110.88" y="316.24" width="489.22" height="20.94" fill="#1f77b4"/>
+<rect x="110.88" y="343.79" width="0" height="20.94" fill="#1f77b4"/>
+</g>
+<path d="M110.88 24.48L110.88 380.94" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M110.88 380.94L786 380.94" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M110.88 380.94L110.88 384.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="110.88" y="394.94" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<path d="M188.78 380.94L188.78 384.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="188.78" y="394.94" font-size="10" fill="#1a1a1a" text-anchor="middle">50</text>
+<path d="M266.68 380.94L266.68 384.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="266.68" y="394.94" font-size="10" fill="#1a1a1a" text-anchor="middle">100</text>
+<path d="M344.58 380.94L344.58 384.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="344.58" y="394.94" font-size="10" fill="#1a1a1a" text-anchor="middle">150</text>
+<path d="M422.48 380.94L422.48 384.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="422.48" y="394.94" font-size="10" fill="#1a1a1a" text-anchor="middle">200</text>
+<path d="M500.38 380.94L500.38 384.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="500.38" y="394.94" font-size="10" fill="#1a1a1a" text-anchor="middle">250</text>
+<path d="M578.29 380.94L578.29 384.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="578.29" y="394.94" font-size="10" fill="#1a1a1a" text-anchor="middle">300</text>
+<path d="M656.19 380.94L656.19 384.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="656.19" y="394.94" font-size="10" fill="#1a1a1a" text-anchor="middle">350</text>
+<path d="M734.09 380.94L734.09 384.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="734.09" y="394.94" font-size="10" fill="#1a1a1a" text-anchor="middle">400</text>
+<text x="448.44" y="409.29" font-size="11" fill="#1a1a1a" text-anchor="middle">requests (a request can have several modes)</text>
+<path d="M110.88 51.15L107.38 51.15" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="104.38" y="53.85" font-size="10" fill="#1a1a1a" text-anchor="end">timeout</text>
+<path d="M110.88 78.71L107.38 78.71" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="104.38" y="81.41" font-size="10" fill="#1a1a1a" text-anchor="end">validation_4xx</text>
+<path d="M110.88 106.27L107.38 106.27" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="104.38" y="108.97" font-size="10" fill="#1a1a1a" text-anchor="end">overload_429</text>
+<path d="M110.88 133.82L107.38 133.82" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="104.38" y="136.52" font-size="10" fill="#1a1a1a" text-anchor="end">slow_client</text>
+<path d="M110.88 161.38L107.38 161.38" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="104.38" y="164.08" font-size="10" fill="#1a1a1a" text-anchor="end">client_disconnect</text>
+<path d="M110.88 188.93L107.38 188.93" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="104.38" y="191.63" font-size="10" fill="#1a1a1a" text-anchor="end">server_error_5xx</text>
+<path d="M110.88 216.49L107.38 216.49" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="104.38" y="219.19" font-size="10" fill="#1a1a1a" text-anchor="end">empty_output</text>
+<path d="M110.88 244.04L107.38 244.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="104.38" y="246.74" font-size="10" fill="#1a1a1a" text-anchor="end">degenerate_repetition</text>
+<path d="M110.88 271.6L107.38 271.6" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="104.38" y="274.3" font-size="10" fill="#1a1a1a" text-anchor="end">max_token_truncation</text>
+<path d="M110.88 299.15L107.38 299.15" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="104.38" y="301.85" font-size="10" fill="#1a1a1a" text-anchor="end">unknown_chars</text>
+<path d="M110.88 326.71L107.38 326.71" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="104.38" y="329.41" font-size="10" fill="#1a1a1a" text-anchor="end">context_truncation</text>
+<path d="M110.88 354.27L107.38 354.27" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="104.38" y="356.97" font-size="10" fill="#1a1a1a" text-anchor="end">latency_outlier</text>
+<text x="142.04" y="53.85" font-size="10" fill="#1a1a1a">16 (1.6%), first at 0.3 s</text>
+<text x="198.13" y="81.41" font-size="10" fill="#1a1a1a">52 (5.3%), first at 0.7 s</text>
+<text x="210.59" y="108.97" font-size="10" fill="#1a1a1a">60 (6.2%), first at 12.0 s</text>
+<text x="131.13" y="136.52" font-size="10" fill="#1a1a1a">9 (0.9%), first at 1.9 s</text>
+<text x="142.04" y="164.08" font-size="10" fill="#1a1a1a">16 (1.6%), first at 0.1 s</text>
+<text x="117.11" y="191.63" font-size="10" fill="#1a1a1a">0 (0.0%)</text>
+<text x="142.04" y="219.19" font-size="10" fill="#1a1a1a">16 (1.6%), first at 0.4 s</text>
+<text x="132.69" y="246.74" font-size="10" fill="#1a1a1a">10 (1.0%), first at 1.3 s</text>
+<text x="205.92" y="274.3" font-size="10" fill="#1a1a1a">57 (5.9%), first at 1.4 s</text>
+<text x="416.25" y="301.85" font-size="10" fill="#1a1a1a">192 (19.8%), first at 2.6 s</text>
+<text x="606.33" y="329.41" font-size="10" fill="#1a1a1a">314 (32.3%), first at 0.1 s</text>
+<text x="117.11" y="356.97" font-size="10" fill="#1a1a1a">0 (0.0%)</text>
+<text x="448.44" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">Failure modes in 972 logged requests (monitor.cpp)</text>
+<rect x="579.61" y="184.65" width="200.39" height="36.12" fill="#ffffff" rx="3" ry="3" stroke="#cccccc" stroke-width="0.8" opacity="0.88"/>
+<rect x="585.38" y="191.68" width="22.05" height="7.56" fill="#d62728"/>
+<text x="613.73" y="198.3" font-size="10.5" fill="#1a1a1a">counts against the availability SLO</text>
+<rect x="585.38" y="206.17" width="22.05" height="7.56" fill="#1f77b4"/>
+<text x="613.73" y="212.79" font-size="10.5" fill="#1a1a1a">quality / input / client issue</text>
+</svg>

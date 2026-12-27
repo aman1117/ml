@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 866 390.8" width="1154.67" height="521.07" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="5" y="5" width="854" height="378.8"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="866" height="390.8" fill="#ffffff"/>
+<path d="M130.25 181.84L201.04 116.24" fill="none" stroke="black" stroke-width="2"/>
+<path d="M204.8 112.76L202.28 119.46 197.93 114.76Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M130.25 206.96L211.4 269.77" fill="none" stroke="#ff7f0e" stroke-width="2"/>
+<path d="M215.45 272.9L208.43 271.51 212.35 266.45Z" fill="#ff7f0e" stroke="#ff7f0e" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M336.15 288.6L394.93 288.6" fill="none" stroke="#ff7f0e" stroke-width="2"/>
+<path d="M400.05 288.6L393.65 291.8 393.65 285.4Z" fill="#ff7f0e" stroke="#ff7f0e" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M503 112.76L626.25 176.35" fill="none" stroke="black" stroke-width="2"/>
+<path d="M630.8 178.7L623.65 178.61 626.58 172.92Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M520.75 288.6L533.38 288.6" fill="none" stroke="#ff7f0e" stroke-width="2"/>
+<path d="M538.5 288.6L532.1 291.8 532.1 285.4Z" fill="#ff7f0e" stroke="#ff7f0e" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M602.4 282.32L638.9 218.93" fill="none" stroke="#ff7f0e" stroke-width="2"/>
+<path d="M641.45 214.5L641.03 221.64 635.48 218.45Z" fill="#ff7f0e" stroke="#ff7f0e" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M677.66 194.4L728.63 194.4" fill="none" stroke="black" stroke-width="2"/>
+<path d="M733.75 194.4L727.35 197.6 727.35 191.2Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="23.75" y="164.57" width="106.5" height="59.66" fill="white" rx="8.52" ry="8.52" stroke="black" stroke-width="2"/>
+<rect x="204.8" y="53.1" width="298.2" height="94.2" fill="#dbe9f6" rx="8.52" ry="8.52" stroke="#1f77b4" stroke-width="2"/>
+<rect x="215.45" y="244.64" width="120.7" height="87.92" fill="#ffe8cc" rx="8.52" ry="8.52" stroke="#ff7f0e" stroke-width="2"/>
+<rect x="400.05" y="244.64" width="120.7" height="87.92" fill="#ffe8cc" rx="8.52" ry="8.52" stroke="#ff7f0e" stroke-width="2"/>
+<rect x="733.75" y="164.57" width="106.5" height="59.66" fill="white" rx="8.52" ry="8.52" stroke="black" stroke-width="2"/>
+<circle cx="652.1" cy="194.4" r="24.14" fill="white" stroke="black" stroke-width="2"/>
+<text x="77" y="190.11" font-size="13" fill="#1a1a1a" text-anchor="middle">x</text>
+<text x="77" y="205.71" font-size="13" fill="#1a1a1a" text-anchor="middle">(N, d_in)</text>
+<text x="353.9" y="89.04" font-size="12" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">W0  (d_in × d_out)</text>
+<text x="353.9" y="103.44" font-size="12" fill="#1a1a1a" text-anchor="middle">FROZEN</text>
+<text x="353.9" y="117.84" font-size="12" fill="#1a1a1a" text-anchor="middle">no gradient, no optimizer state</text>
+<text x="275.8" y="277.44" font-size="12" fill="#1a1a1a" text-anchor="middle">A</text>
+<text x="275.8" y="291.84" font-size="12" fill="#1a1a1a" text-anchor="middle">(d_in × r)</text>
+<text x="275.8" y="306.24" font-size="12" fill="#1a1a1a" text-anchor="middle">random init</text>
+<text x="460.4" y="277.44" font-size="12" fill="#1a1a1a" text-anchor="middle">B</text>
+<text x="460.4" y="291.84" font-size="12" fill="#1a1a1a" text-anchor="middle">(r × d_out)</text>
+<text x="460.4" y="306.24" font-size="12" fill="#1a1a1a" text-anchor="middle">zero init</text>
+<text x="787" y="190.11" font-size="13" fill="#1a1a1a" text-anchor="middle">y</text>
+<text x="787" y="205.71" font-size="13" fill="#1a1a1a" text-anchor="middle">(N, d_out)</text>
+<text x="368.1" y="265.55" font-size="11" fill="#ff7f0e" text-anchor="middle">h = xA</text>
+<text x="368.1" y="278.75" font-size="11" fill="#ff7f0e" text-anchor="middle">(N, r)</text>
+<text x="570.45" y="292.38" font-size="14" fill="#ff7f0e" text-anchor="middle" font-weight="bold">× α/r</text>
+<text x="652.1" y="200.34" font-size="22" fill="#1a1a1a" text-anchor="middle">+</text>
+<text x="432" y="21.7" font-size="15" fill="#1a1a1a" text-anchor="middle" font-weight="bold" xml:space="preserve">y = x W0 + (α/r) · (x A) B          ΔW = (α/r) A B has rank ≤ r</text>
+<text x="758.6" y="96.25" font-size="11" fill="#ff7f0e" text-anchor="middle">trainable per matrix:</text>
+<text x="758.6" y="109.45" font-size="11" fill="#ff7f0e" text-anchor="middle">r·(d_in + d_out)</text>
+<text x="758.6" y="122.65" font-size="11" fill="#ff7f0e" text-anchor="middle">instead of d_in·d_out</text>
+<text x="432" y="373.38" font-size="10.5" fill="#444444" text-anchor="middle" xml:space="preserve">B = 0 at init → ΔW = 0: the model starts exactly at the pretrained one.   After training: merge W0 ← W0 + (α/r)AB, zero extra inference cost.</text>
+</svg>

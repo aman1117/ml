@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 1010 462.8" width="1346.67" height="617.07" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="5" y="25.4" width="998" height="430.4"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="1010" height="462.8" fill="#ffffff"/>
+<rect x="50.69" y="372.77" width="26.67" height="33.42" fill="#fdf1c7" stroke="black" stroke-width="1"/>
+<rect x="77.36" y="372.77" width="79.77" height="33.42" fill="#ff7f0e" stroke="black" stroke-width="1"/>
+<rect x="157.13" y="372.77" width="812.95" height="33.42" fill="#8fd08f" stroke="black" stroke-width="1"/>
+<rect x="15.58" y="84.13" width="134.08" height="91.15" fill="#dbe9f6" rx="14.37" ry="14.37" stroke="#222222" stroke-width="1.5"/>
+<rect x="181.58" y="84.13" width="134.08" height="91.15" fill="#ece4f5" rx="14.37" ry="14.37" stroke="#222222" stroke-width="1.5"/>
+<path d="M150.65 129.7L175.46 129.7" fill="none" stroke="#222222" stroke-width="1.8"/>
+<path d="M180.58 129.7L174.18 132.9 174.18 126.5Z" fill="#222222" stroke="#222222" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="347.58" y="84.13" width="134.08" height="91.15" fill="#fdf1c7" rx="14.37" ry="14.37" stroke="#222222" stroke-width="1.5"/>
+<path d="M316.65 129.7L341.46 129.7" fill="none" stroke="#222222" stroke-width="1.8"/>
+<path d="M346.58 129.7L340.18 132.9 340.18 126.5Z" fill="#222222" stroke="#222222" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="513.58" y="84.13" width="134.08" height="91.15" fill="#ffe8cc" rx="14.37" ry="14.37" stroke="#222222" stroke-width="1.5"/>
+<path d="M482.65 129.7L507.46 129.7" fill="none" stroke="#222222" stroke-width="1.8"/>
+<path d="M512.58 129.7L506.18 132.9 506.18 126.5Z" fill="#222222" stroke="#222222" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="679.58" y="84.13" width="134.08" height="91.15" fill="#ffe8cc" rx="14.37" ry="14.37" stroke="#222222" stroke-width="1.5"/>
+<path d="M648.65 129.7L673.46 129.7" fill="none" stroke="#222222" stroke-width="1.8"/>
+<path d="M678.58 129.7L672.18 132.9 672.18 126.5Z" fill="#222222" stroke="#222222" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="845.58" y="84.13" width="134.08" height="91.15" fill="#e3f4e1" rx="14.37" ry="14.37" stroke="#222222" stroke-width="1.5"/>
+<path d="M814.65 129.7L839.46 129.7" fill="none" stroke="#222222" stroke-width="1.8"/>
+<path d="M844.58 129.7L838.18 132.9 838.18 126.5Z" fill="#222222" stroke="#222222" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="836" y="233" width="153.23" height="60.77" fill="#fbe3e3" rx="9.58" ry="9.58" stroke="#222222" stroke-width="1.5"/>
+<path d="M912.62 176.28L912.62 226.88" fill="none" stroke="#222222" stroke-width="1.8"/>
+<path d="M912.62 232L909.42 225.6 915.82 225.6Z" fill="#222222" stroke="#222222" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="491.23" y="233" width="280.92" height="60.77" fill="white" rx="9.58" ry="9.58" stroke="#222222" stroke-width="1.5"/>
+<path d="M835 263.39L778.27 263.39" fill="none" stroke="#222222" stroke-width="1.8"/>
+<path d="M773.15 263.39L779.55 260.19 779.55 266.59Z" fill="#222222" stroke="#222222" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="89" y="233" width="319.23" height="60.77" fill="#f2f2f2" rx="9.58" ry="9.58" stroke="#222222" stroke-width="1.5"/>
+<text x="82.62" y="119.47" font-size="11" fill="#1a1a1a" text-anchor="middle">client</text>
+<text x="82.62" y="132.67" font-size="11" fill="#1a1a1a" text-anchor="middle">POST /v1/</text>
+<text x="82.62" y="145.87" font-size="11" fill="#1a1a1a" text-anchor="middle">completions</text>
+<text x="248.62" y="119.47" font-size="11" fill="#1a1a1a" text-anchor="middle">handler thread</text>
+<text x="248.62" y="132.67" font-size="11" fill="#1a1a1a" text-anchor="middle">parse + validate</text>
+<text x="248.62" y="145.87" font-size="11" fill="#1a1a1a" text-anchor="middle">(400 if bad)</text>
+<text x="414.62" y="126.07" font-size="11" fill="#1a1a1a" text-anchor="middle">bounded queue</text>
+<text x="414.62" y="139.27" font-size="11" fill="#1a1a1a" text-anchor="middle">(429 if full)</text>
+<text x="580.62" y="119.47" font-size="11" fill="#1a1a1a" text-anchor="middle">engine thread</text>
+<text x="580.62" y="132.67" font-size="11" fill="#1a1a1a" text-anchor="middle">admit: KV blocks</text>
+<text x="580.62" y="145.87" font-size="11" fill="#1a1a1a" text-anchor="middle">+ PREFILL</text>
+<text x="746.62" y="119.47" font-size="11" fill="#1a1a1a" text-anchor="middle">DECODE steps</text>
+<text x="746.62" y="132.67" font-size="11" fill="#1a1a1a" text-anchor="middle">(batched with</text>
+<text x="746.62" y="145.87" font-size="11" fill="#1a1a1a" text-anchor="middle">other requests)</text>
+<text x="912.62" y="119.47" font-size="11" fill="#1a1a1a" text-anchor="middle">stream tokens</text>
+<text x="912.62" y="132.67" font-size="11" fill="#1a1a1a" text-anchor="middle">(SSE chunks)</text>
+<text x="912.62" y="145.87" font-size="11" fill="#1a1a1a" text-anchor="middle">or JSON</text>
+<text x="912.62" y="259.76" font-size="11" fill="#1a1a1a" text-anchor="middle">1 JSON log line</text>
+<text x="912.62" y="272.96" font-size="11" fill="#1a1a1a" text-anchor="middle">+ /metrics update</text>
+<text x="631.69" y="259.76" font-size="11" fill="#1a1a1a" text-anchor="middle">monitor.cpp: SLIs, failure modes,</text>
+<text x="631.69" y="272.96" font-size="11" fill="#1a1a1a" text-anchor="middle">drift, alerts, eval cases</text>
+<text x="248.62" y="259.76" font-size="11" fill="#1a1a1a" text-anchor="middle">timeout_s (504), client gone (499),</text>
+<text x="248.62" y="272.96" font-size="11" fill="#1a1a1a" text-anchor="middle">slow body (408), shutdown (503)</text>
+<text x="746.62" y="57.17" font-size="10.5" fill="#b35900" text-anchor="middle">↻ one token per step,</text>
+<text x="746.62" y="69.77" font-size="10.5" fill="#b35900" text-anchor="middle">until max_tokens or stop</text>
+<text x="248.62" y="312.21" font-size="10" fill="#555555" text-anchor="middle">every stage can fail; every failure is logged with a type</text>
+<text x="50.69" y="361.45" font-size="10.5" fill="#1a1a1a">the median request of the load test, to scale: queue 0.12 ms, first token after 0.47 ms, then 50 tokens at 0.074 ms each: 4.0 ms in total</text>
+<text x="563.6" y="392.62" font-size="10.5" fill="#1a1a1a" text-anchor="middle">decode: one engine step per token, shared with the other running requests</text>
+<text x="103.91" y="421.59" font-size="10" fill="#1a1a1a" text-anchor="middle">queue + prefill</text>
+<text x="504" y="17.25" font-size="15" fill="#1a1a1a" text-anchor="middle">The life of a request in serving/server.hpp</text>
+</svg>

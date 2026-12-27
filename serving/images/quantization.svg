@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 1226.45 376.4" width="1635.27" height="501.87" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="43.74" y="63.48" width="345.94" height="277.82"/></clipPath>
+<clipPath id="c1"><rect x="434.86" y="63.48" width="345.94" height="277.82"/></clipPath>
+<clipPath id="c2"><rect x="873.06" y="63.48" width="345.94" height="277.82"/></clipPath>
+<clipPath id="c3"><rect x="434.86" y="63.48" width="345.94" height="277.82"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="1226.45" height="376.4" fill="#ffffff"/>
+<g clip-path="url(#c0)">
+<rect x="60.37" y="93.24" width="36.79" height="247.06" fill="#1f77b4"/>
+<rect x="106.35" y="209.14" width="36.79" height="131.16" fill="#1f77b4"/>
+<rect x="152.34" y="267.07" width="36.79" height="73.23" fill="#1f77b4"/>
+<rect x="198.32" y="264.35" width="36.79" height="75.95" fill="#1f77b4"/>
+<rect x="244.3" y="293.32" width="36.79" height="46.98" fill="#1f77b4"/>
+<rect x="290.28" y="292.44" width="36.79" height="47.86" fill="#1f77b4"/>
+<rect x="336.26" y="288.82" width="36.79" height="51.48" fill="#1f77b4"/>
+</g>
+<path d="M44.74 64.48L44.74 340.3" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M44.74 340.3L388.68 340.3" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M78.77 340.3L78.77 343.8" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="78.77" y="354.3" font-size="10" fill="#1a1a1a" text-anchor="middle">fp32</text>
+<path d="M124.75 340.3L124.75 343.8" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="124.75" y="354.3" font-size="10" fill="#1a1a1a" text-anchor="middle">fp16</text>
+<path d="M170.73 340.3L170.73 343.8" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="170.73" y="354.3" font-size="10" fill="#1a1a1a" text-anchor="middle">int8</text>
+<text x="170.73" y="366.3" font-size="10" fill="#1a1a1a" text-anchor="middle">tensor</text>
+<path d="M216.71 340.3L216.71 343.8" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="216.71" y="354.3" font-size="10" fill="#1a1a1a" text-anchor="middle">int8</text>
+<text x="216.71" y="366.3" font-size="10" fill="#1a1a1a" text-anchor="middle">channel</text>
+<path d="M262.69 340.3L262.69 343.8" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="262.69" y="354.3" font-size="10" fill="#1a1a1a" text-anchor="middle">int4</text>
+<text x="262.69" y="366.3" font-size="10" fill="#1a1a1a" text-anchor="middle">channel</text>
+<path d="M308.67 340.3L308.67 343.8" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="308.67" y="354.3" font-size="10" fill="#1a1a1a" text-anchor="middle">int4</text>
+<text x="308.67" y="366.3" font-size="10" fill="#1a1a1a" text-anchor="middle">group 64</text>
+<path d="M354.65 340.3L354.65 343.8" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="354.65" y="354.3" font-size="10" fill="#1a1a1a" text-anchor="middle">int4</text>
+<text x="354.65" y="366.3" font-size="10" fill="#1a1a1a" text-anchor="middle">group 32</text>
+<path d="M44.74 340.3L41.24 340.3" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="38.24" y="343" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M44.74 281.61L41.24 281.61" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="38.24" y="284.31" font-size="10" fill="#1a1a1a" text-anchor="end">100</text>
+<path d="M44.74 222.93L41.24 222.93" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="38.24" y="225.63" font-size="10" fill="#1a1a1a" text-anchor="end">200</text>
+<path d="M44.74 164.24L41.24 164.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="38.24" y="166.94" font-size="10" fill="#1a1a1a" text-anchor="end">300</text>
+<path d="M44.74 105.56L41.24 105.56" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="38.24" y="108.26" font-size="10" fill="#1a1a1a" text-anchor="end">400</text>
+<text x="11.28" y="205.36" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 11.28 202.39)">model size (KB)</text>
+<text x="124.75" y="205.62" font-size="10.5" fill="#1a1a1a" text-anchor="middle">1.9×</text>
+<text x="170.73" y="263.55" font-size="10.5" fill="#1a1a1a" text-anchor="middle">3.4×</text>
+<text x="216.71" y="260.83" font-size="10.5" fill="#1a1a1a" text-anchor="middle">3.3×</text>
+<text x="262.69" y="289.8" font-size="10.5" fill="#1a1a1a" text-anchor="middle">5.3×</text>
+<text x="308.67" y="288.92" font-size="10.5" fill="#1a1a1a" text-anchor="middle">5.2×</text>
+<text x="354.65" y="285.3" font-size="10.5" fill="#1a1a1a" text-anchor="middle">4.8×</text>
+<text x="216.71" y="40.15" font-size="13" fill="#1a1a1a" text-anchor="middle">Size, and how many times smaller</text>
+<text x="216.71" y="55.75" font-size="13" fill="#1a1a1a" text-anchor="middle">(embeddings + LayerNorms stay fp32)</text>
+<g clip-path="url(#c1)">
+<rect x="451.49" y="340.3" width="28.42" height="0" fill="#9467bd"/>
+<rect x="498.87" y="340.3" width="28.42" height="0" fill="#9467bd"/>
+<rect x="546.24" y="306.5" width="28.42" height="33.8" fill="#9467bd"/>
+<rect x="593.62" y="320.98" width="28.42" height="19.32" fill="#9467bd"/>
+<rect x="640.99" y="100.46" width="28.42" height="239.84" fill="#9467bd"/>
+<rect x="688.37" y="108.5" width="28.42" height="231.8" fill="#9467bd"/>
+<rect x="735.74" y="110.11" width="28.42" height="230.19" fill="#9467bd"/>
+</g>
+<path d="M435.86 64.48L435.86 340.3" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M435.86 340.3L779.8 340.3" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M465.71 340.3L465.71 343.8" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="465.71" y="354.3" font-size="10" fill="#1a1a1a" text-anchor="middle">fp32</text>
+<path d="M513.08 340.3L513.08 343.8" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="513.08" y="354.3" font-size="10" fill="#1a1a1a" text-anchor="middle">fp16</text>
+<path d="M560.46 340.3L560.46 343.8" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="560.46" y="354.3" font-size="10" fill="#1a1a1a" text-anchor="middle">int8</text>
+<text x="560.46" y="366.3" font-size="10" fill="#1a1a1a" text-anchor="middle">tensor</text>
+<path d="M607.83 340.3L607.83 343.8" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="607.83" y="354.3" font-size="10" fill="#1a1a1a" text-anchor="middle">int8</text>
+<text x="607.83" y="366.3" font-size="10" fill="#1a1a1a" text-anchor="middle">channel</text>
+<path d="M655.2 340.3L655.2 343.8" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="655.2" y="354.3" font-size="10" fill="#1a1a1a" text-anchor="middle">int4</text>
+<text x="655.2" y="366.3" font-size="10" fill="#1a1a1a" text-anchor="middle">channel</text>
+<path d="M702.58 340.3L702.58 343.8" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="702.58" y="354.3" font-size="10" fill="#1a1a1a" text-anchor="middle">int4</text>
+<text x="702.58" y="366.3" font-size="10" fill="#1a1a1a" text-anchor="middle">group 64</text>
+<path d="M749.95 340.3L749.95 343.8" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="749.95" y="354.3" font-size="10" fill="#1a1a1a" text-anchor="middle">int4</text>
+<text x="749.95" y="366.3" font-size="10" fill="#1a1a1a" text-anchor="middle">group 32</text>
+<path d="M435.86 340.3L432.36 340.3" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="429.36" y="343" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M435.86 296L432.36 296" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="429.36" y="298.7" font-size="10" fill="#1a1a1a" text-anchor="end">2</text>
+<path d="M435.86 251.7L432.36 251.7" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="429.36" y="254.4" font-size="10" fill="#1a1a1a" text-anchor="end">4</text>
+<path d="M435.86 207.4L432.36 207.4" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="429.36" y="210.1" font-size="10" fill="#1a1a1a" text-anchor="end">6</text>
+<path d="M435.86 163.11L432.36 163.11" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="429.36" y="165.81" font-size="10" fill="#1a1a1a" text-anchor="end">8</text>
+<path d="M435.86 118.81L432.36 118.81" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="429.36" y="121.51" font-size="10" fill="#1a1a1a" text-anchor="end">10</text>
+<path d="M435.86 74.51L432.36 74.51" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="429.36" y="77.21" font-size="10" fill="#1a1a1a" text-anchor="end">12</text>
+<text x="407.96" y="205.36" font-size="11" fill="#6b4c9a" text-anchor="middle" transform="rotate(-90 407.96 202.39)">% of next-character predictions that change</text>
+<text x="607.83" y="55.75" font-size="13" fill="#1a1a1a" text-anchor="middle">Quality: int8 is nearly free, int4 is not</text>
+<g clip-path="url(#c2)">
+<rect x="889.69" y="323.66" width="44.67" height="16.64" fill="#7f7f7f"/>
+<rect x="1001.36" y="330.79" width="44.67" height="9.51" fill="#7f7f7f"/>
+<rect x="1113.03" y="226.96" width="44.67" height="113.34" fill="#7f7f7f"/>
+<rect x="934.36" y="156.42" width="44.67" height="183.88" fill="#d62728"/>
+<rect x="1046.03" y="319.69" width="44.67" height="20.61" fill="#d62728"/>
+<rect x="1157.7" y="203.98" width="44.67" height="136.32" fill="#d62728"/>
+</g>
+<path d="M874.06 64.48L874.06 340.3" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M874.06 340.3L1218 340.3" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M934.36 340.3L934.36 343.8" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="934.36" y="354.3" font-size="10" fill="#1a1a1a" text-anchor="middle">int8</text>
+<text x="934.36" y="366.3" font-size="10" fill="#1a1a1a" text-anchor="middle">tensor</text>
+<path d="M1046.03 340.3L1046.03 343.8" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="1046.03" y="354.3" font-size="10" fill="#1a1a1a" text-anchor="middle">int8</text>
+<text x="1046.03" y="366.3" font-size="10" fill="#1a1a1a" text-anchor="middle">channel</text>
+<path d="M1157.7 340.3L1157.7 343.8" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="1157.7" y="354.3" font-size="10" fill="#1a1a1a" text-anchor="middle">int4</text>
+<text x="1157.7" y="366.3" font-size="10" fill="#1a1a1a" text-anchor="middle">group 32</text>
+<path d="M874.06 340.3L870.56 340.3" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="867.56" y="343" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M874.06 285.77L870.56 285.77" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="867.56" y="288.47" font-size="10" fill="#1a1a1a" text-anchor="end">5</text>
+<path d="M874.06 231.24L870.56 231.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="867.56" y="233.94" font-size="10" fill="#1a1a1a" text-anchor="end">10</text>
+<path d="M874.06 176.71L870.56 176.71" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="867.56" y="179.41" font-size="10" fill="#1a1a1a" text-anchor="end">15</text>
+<path d="M874.06 122.18L870.56 122.18" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="867.56" y="124.88" font-size="10" fill="#1a1a1a" text-anchor="end">20</text>
+<path d="M874.06 67.65L870.56 67.65" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="867.56" y="70.35" font-size="10" fill="#1a1a1a" text-anchor="end">25</text>
+<text x="846.16" y="205.36" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 846.16 202.39)">% of next-character predictions that change</text>
+<text x="956.69" y="128.35" font-size="9.5" fill="#1a1a1a" text-anchor="middle">40% of the</text>
+<text x="956.69" y="139.75" font-size="9.5" fill="#1a1a1a" text-anchor="middle">other weights</text>
+<text x="956.69" y="151.15" font-size="9.5" fill="#1a1a1a" text-anchor="middle">become 0</text>
+<text x="1068.36" y="291.63" font-size="9.5" fill="#1a1a1a" text-anchor="middle">1% of the</text>
+<text x="1068.36" y="303.03" font-size="9.5" fill="#1a1a1a" text-anchor="middle">other weights</text>
+<text x="1068.36" y="314.43" font-size="9.5" fill="#1a1a1a" text-anchor="middle">become 0</text>
+<text x="1180.03" y="175.91" font-size="9.5" fill="#1a1a1a" text-anchor="middle">16% of the</text>
+<text x="1180.03" y="187.31" font-size="9.5" fill="#1a1a1a" text-anchor="middle">other weights</text>
+<text x="1180.03" y="198.71" font-size="9.5" fill="#1a1a1a" text-anchor="middle">become 0</text>
+<text x="1046.03" y="55.75" font-size="13" fill="#1a1a1a" text-anchor="middle">The outlier problem</text>
+<rect x="1005.32" y="70.48" width="206.68" height="32.68" fill="#ffffff" rx="3" ry="3" stroke="#cccccc" stroke-width="0.8" opacity="0.88"/>
+<rect x="1010.54" y="76.84" width="19.95" height="6.84" fill="#7f7f7f"/>
+<text x="1036.19" y="82.83" font-size="9.5" fill="#1a1a1a">original weights</text>
+<rect x="1010.54" y="89.95" width="19.95" height="6.84" fill="#d62728"/>
+<text x="1036.19" y="95.94" font-size="9.5" fill="#1a1a1a">one column of W_v × 50 (same function)</text>
+<g clip-path="url(#c3)">
+<path d="M465.71 327.8L513.08 327.7 560.46 324.39 607.83 326.86 655.2 98.83 702.58 110.28 749.95 132.67" fill="none" stroke="#ff7f0e" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="465.71" cy="327.8" r="3" fill="#ff7f0e" stroke="#ff7f0e" stroke-width="1"/>
+<circle cx="513.08" cy="327.7" r="3" fill="#ff7f0e" stroke="#ff7f0e" stroke-width="1"/>
+<circle cx="560.46" cy="324.39" r="3" fill="#ff7f0e" stroke="#ff7f0e" stroke-width="1"/>
+<circle cx="607.83" cy="326.86" r="3" fill="#ff7f0e" stroke="#ff7f0e" stroke-width="1"/>
+<circle cx="655.2" cy="98.83" r="3" fill="#ff7f0e" stroke="#ff7f0e" stroke-width="1"/>
+<circle cx="702.58" cy="110.28" r="3" fill="#ff7f0e" stroke="#ff7f0e" stroke-width="1"/>
+<circle cx="749.95" cy="132.67" r="3" fill="#ff7f0e" stroke="#ff7f0e" stroke-width="1"/>
+</g>
+<path d="M779.8 64.48L779.8 340.3" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M779.8 327.8L783.3 327.8" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="786.3" y="330.5" font-size="10" fill="#1a1a1a">0</text>
+<path d="M779.8 296.56L783.3 296.56" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="786.3" y="299.26" font-size="10" fill="#1a1a1a">0.005</text>
+<path d="M779.8 265.32L783.3 265.32" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="786.3" y="268.02" font-size="10" fill="#1a1a1a">0.010</text>
+<path d="M779.8 234.08L783.3 234.08" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="786.3" y="236.78" font-size="10" fill="#1a1a1a">0.015</text>
+<path d="M779.8 202.84L783.3 202.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="786.3" y="205.54" font-size="10" fill="#1a1a1a">0.020</text>
+<path d="M779.8 171.6L783.3 171.6" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="786.3" y="174.3" font-size="10" fill="#1a1a1a">0.025</text>
+<path d="M779.8 140.35L783.3 140.35" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="786.3" y="143.05" font-size="10" fill="#1a1a1a">0.030</text>
+<path d="M779.8 109.11L783.3 109.11" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="786.3" y="111.81" font-size="10" fill="#1a1a1a">0.035</text>
+<path d="M779.8 77.87L783.3 77.87" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="786.3" y="80.57" font-size="10" fill="#1a1a1a">0.040</text>
+<text x="821.6" y="205.36" font-size="11" fill="#b35900" text-anchor="middle" transform="rotate(-90 821.6 202.39)">extra loss on the memorized training text</text>
+<text x="631.37" y="17.25" font-size="15" fill="#1a1a1a" text-anchor="middle">Weight quantization of the mini-GPT, compared with fp32 on held-out text</text>
+</svg>
