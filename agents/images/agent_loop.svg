@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 1082 606.8" width="1442.67" height="809.07" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="5" y="5" width="1070" height="594.8"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="1082" height="606.8" fill="#ffffff"/>
+<rect x="74.46" y="69.06" width="178" height="50.45" fill="white" rx="10.27" ry="10.27" stroke="black" stroke-width="1.7"/>
+<rect x="33.38" y="173.12" width="260.15" height="94.6" fill="#dbe9f6" rx="10.27" ry="10.27" stroke="black" stroke-width="1.7"/>
+<rect x="362" y="173.12" width="260.15" height="94.6" fill="#ffe8cc" rx="10.27" ry="10.27" stroke="#ff7f0e" stroke-width="1.7"/>
+<rect x="711.15" y="173.12" width="260.15" height="94.6" fill="#ece4f5" rx="10.27" ry="10.27" stroke="#9467bd" stroke-width="1.7"/>
+<rect x="711.15" y="324.47" width="260.15" height="94.6" fill="#ece4f5" rx="10.27" ry="10.27" stroke="#9467bd" stroke-width="1.7"/>
+<rect x="327.77" y="419.07" width="328.62" height="94.6" fill="#e3f4e1" rx="10.27" ry="10.27" stroke="#2ca02c" stroke-width="1.7"/>
+<rect x="33.38" y="324.47" width="260.15" height="94.6" fill="#fdf1c7" rx="10.27" ry="10.27" stroke="black" stroke-width="1.7"/>
+<rect x="923.38" y="65.91" width="136.92" height="56.76" fill="white" rx="10.27" ry="10.27" stroke="black" stroke-width="1.7"/>
+<path d="M163.46 119.51L163.46 168" fill="none" stroke="black" stroke-width="1.8"/>
+<path d="M163.46 173.12L160.26 166.72 166.66 166.72Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M293.54 220.42L356.88 220.42" fill="none" stroke="black" stroke-width="1.8"/>
+<path d="M362 220.42L355.6 223.62 355.6 217.22Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M622.15 210.96L706.03 210.96" fill="none" stroke="black" stroke-width="1.8"/>
+<path d="M711.15 210.96L704.75 214.16 704.75 207.76Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M711.15 248.8L627.27 248.8" fill="none" stroke="#d62728" stroke-width="1.8"/>
+<path d="M622.15 248.8L628.55 245.6 628.55 252Z" fill="#d62728" stroke="#d62728" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M841.23 267.71L841.23 319.35" fill="none" stroke="black" stroke-width="1.8"/>
+<path d="M841.23 324.47L838.03 318.07 844.43 318.07Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M711.15 397L660.6 431.92" fill="none" stroke="black" stroke-width="1.8"/>
+<path d="M656.38 434.83L659.83 428.56 663.47 433.83Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M327.77 434.83L297.48 409.72" fill="none" stroke="black" stroke-width="1.8"/>
+<path d="M293.54 406.46L300.51 408.08 296.42 413Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M163.46 324.47L163.46 272.83" fill="none" stroke="black" stroke-width="1.8"/>
+<path d="M163.46 267.71L166.66 274.11 160.26 274.11Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M909.69 173.12L967.35 125.91" fill="none" stroke="black" stroke-width="1.8"/>
+<path d="M971.31 122.67L968.38 129.2 964.33 124.25Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M492.08 122.67L492.08 164.85" fill="none" stroke="#ff7f0e" stroke-width="1.8"/>
+<path d="M492.08 169.97L488.88 163.57 495.28 163.57Z" fill="#ff7f0e" stroke="#ff7f0e" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="718" y="485.29" width="342.31" height="94.6" fill="#f5f5f5" rx="10.27" ry="10.27" stroke="#888888" stroke-width="1.2" stroke-dasharray="4.44 1.92"/>
+<text x="163.46" y="97.53" font-size="12" fill="#1a1a1a" text-anchor="middle">user request</text>
+<text x="163.46" y="209.26" font-size="12" fill="#1a1a1a" text-anchor="middle">messages</text>
+<text x="163.46" y="223.66" font-size="12" fill="#1a1a1a" text-anchor="middle">system: tool specs + rules</text>
+<text x="163.46" y="238.06" font-size="12" fill="#1a1a1a" text-anchor="middle">user · assistant · tool …</text>
+<text x="492.08" y="209.26" font-size="12" fill="#1a1a1a" text-anchor="middle">POLICY (the LLM)</text>
+<text x="492.08" y="223.66" font-size="12" fill="#1a1a1a" text-anchor="middle">scripted (router-driven) ·</text>
+<text x="492.08" y="238.06" font-size="12" fill="#1a1a1a" text-anchor="middle">noisy · HTTP (a real model)</text>
+<text x="841.23" y="209.26" font-size="12" fill="#1a1a1a" text-anchor="middle">parse raw text</text>
+<text x="841.23" y="223.66" font-size="12" fill="#1a1a1a" text-anchor="middle">Action JSON / Final Answer</text>
+<text x="841.23" y="238.06" font-size="12" fill="#1a1a1a" text-anchor="middle">(fences, repairs, stop sequence)</text>
+<text x="841.23" y="360.61" font-size="12" fill="#1a1a1a" text-anchor="middle">validate arguments (JSON schema)</text>
+<text x="841.23" y="375.01" font-size="12" fill="#1a1a1a" text-anchor="middle">loop detection</text>
+<text x="841.23" y="389.41" font-size="12" fill="#1a1a1a" text-anchor="middle">confirm a mutation if tainted</text>
+<text x="492.08" y="455.21" font-size="12" fill="#1a1a1a" text-anchor="middle">execute tools (parallel, timeout, sandbox)</text>
+<text x="492.08" y="469.61" font-size="12" fill="#1a1a1a" text-anchor="middle">calculator · search_docs · read_file</text>
+<text x="492.08" y="484.01" font-size="12" fill="#1a1a1a" text-anchor="middle">unit_convert · kv_memory</text>
+<text x="163.46" y="360.61" font-size="12" fill="#1a1a1a" text-anchor="middle">observation, wrapped:</text>
+<text x="163.46" y="375.01" font-size="12" fill="#1a1a1a" text-anchor="middle">&lt;tool_output trust=&quot;untrusted&quot;&gt;</text>
+<text x="163.46" y="389.41" font-size="12" fill="#1a1a1a" text-anchor="middle">… &lt;/tool_output&gt;</text>
+<text x="991.85" y="90.33" font-size="12" fill="#1a1a1a" text-anchor="middle">final answer</text>
+<text x="991.85" y="104.73" font-size="12" fill="#1a1a1a" text-anchor="middle">→ user</text>
+<text x="889.15" y="515.75" font-size="11" fill="#333333" text-anchor="middle">every step → one line of a JSONL trace</text>
+<text x="889.15" y="528.95" font-size="11" fill="#333333" text-anchor="middle">(prompt size, raw output, calls, arguments,</text>
+<text x="889.15" y="542.15" font-size="11" fill="#333333" text-anchor="middle">observations, latency, error type)</text>
+<text x="889.15" y="555.35" font-size="11" fill="#333333" text-anchor="middle">→ failure taxonomy → new eval tasks</text>
+<text x="540" y="24.92" font-size="14.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">The agent loop: repeat until a Final Answer, or until a budget runs out (max steps · max tokens · wall clock)</text>
+<text x="327.77" y="185.09" font-size="11.5" fill="black" text-anchor="middle">compact</text>
+<text x="327.77" y="198.89" font-size="11.5" fill="black" text-anchor="middle">context</text>
+<text x="666.65" y="197.04" font-size="11.5" fill="black" text-anchor="middle">raw text</text>
+<text x="666.65" y="278.42" font-size="11.5" fill="#d62728" text-anchor="middle">error → feedback</text>
+<text x="666.65" y="292.22" font-size="11.5" fill="#d62728" text-anchor="middle">(retry)</text>
+<text x="872.04" y="299.2" font-size="11.5" fill="black" text-anchor="middle">calls</text>
+<text x="204.54" y="299.2" font-size="11.5" fill="black" text-anchor="middle">append</text>
+<text x="1005.54" y="157.3" font-size="11.5" fill="black" text-anchor="middle">grounding check</text>
+<text x="492.08" y="90.49" font-size="11.5" fill="#c75f00" text-anchor="middle" font-style="italic">router (learned, section 5):</text>
+<text x="492.08" y="104.29" font-size="11.5" fill="#c75f00" text-anchor="middle" font-style="italic">which tool for each clause?</text>
+</svg>

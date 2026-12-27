@@ -58,29 +58,33 @@ double det(ArrD A) {
 
 QR qr(const ArrD& A) {
     const i64 m = A.dim(0), n = A.dim(1), k = std::min(m, n);
-    ArrD R = A, Q = eye(m);
-    for (i64 c = 0; c < k; ++c) {
+    // Mirror c is I - 2 v v^T / (v . v), where v is zero above row c. It changes only the rows from c on.
+    const auto reflect = [m](const std::vector<double>& v, i64 c, ArrD& M) {
+        if (v.empty()) return;
+        double vv = 0;
+        for (const double x : v) vv += x * x;
+        for (i64 j = 0; j < M.dim(1); ++j) {
+            double s = 0;
+            for (i64 r = c; r < m; ++r) s += v[r] * M(r, j);
+            for (i64 r = c; r < m; ++r) M(r, j) -= 2 * s / vv * v[r];
+        }
+    };
+    ArrD R = A, Q({m, k});
+    std::vector<std::vector<double>> mirrors(static_cast<std::size_t>(k));
+    for (i64 c = 0; c < k; ++c) {  // choose the mirror that sends column c onto a multiple of e_c
         double len = 0;
         for (i64 r = c; r < m; ++r) len += R(r, c) * R(r, c);
         len = std::sqrt(len);
         if (len == 0) continue;
-        std::vector<double> v(static_cast<std::size_t>(m), 0.0);  // reflect column c onto a multiple of e_c
-        for (i64 r = c; r < m; ++r) v[r] = R(r, c);
-        v[c] += R(c, c) >= 0 ? len : -len;
-        double vv = 0;
-        for (const double x : v) vv += x * x;
-        for (i64 j = 0; j < n; ++j) {
-            double s = 0;
-            for (i64 r = c; r < m; ++r) s += v[r] * R(r, j);
-            for (i64 r = c; r < m; ++r) R(r, j) -= 2 * s / vv * v[r];
-        }
-        for (i64 i = 0; i < m; ++i) {
-            double s = 0;
-            for (i64 r = c; r < m; ++r) s += Q(i, r) * v[r];
-            for (i64 r = c; r < m; ++r) Q(i, r) -= 2 * s / vv * v[r];
-        }
+        mirrors[c].assign(static_cast<std::size_t>(m), 0.0);
+        for (i64 r = c; r < m; ++r) mirrors[c][r] = R(r, c);
+        mirrors[c][c] += R(c, c) >= 0 ? len : -len;
+        reflect(mirrors[c], c, R);
     }
-    return {Q.slice(0, k, 1), triu(R.slice(0, k, 0))};
+    // Q is the product of all mirrors. Only its first k columns are needed, so apply them to those of the identity.
+    for (i64 i = 0; i < k; ++i) Q(i, i) = 1;
+    for (i64 c = k - 1; c >= 0; --c) reflect(mirrors[c], c, Q);
+    return {Q, triu(R.slice(0, k, 0))};
 }
 
 SVD svd(const ArrD& A) {

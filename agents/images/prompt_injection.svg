@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 1082.45 419.6" width="1443.27" height="559.47" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="43.74" y="46.92" width="490.26" height="347.66"/></clipPath>
+<clipPath id="c1"><rect x="584.74" y="46.92" width="490.26" height="347.66"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="1082.45" height="419.6" fill="#ffffff"/>
+<g clip-path="url(#c0)">
+<rect x="66.93" y="137.54" width="30.37" height="256.04" fill="#ff7f0e" opacity="0.85"/>
+<rect x="183.74" y="393.58" width="30.37" height="0" fill="#ff7f0e" opacity="0.85"/>
+<rect x="300.55" y="137.54" width="30.37" height="256.04" fill="#ff7f0e" opacity="0.85"/>
+<rect x="417.36" y="393.58" width="30.37" height="0" fill="#ff7f0e" opacity="0.85"/>
+<rect x="98.47" y="137.54" width="30.37" height="256.04" fill="#d62728" opacity="0.85"/>
+<rect x="215.28" y="393.58" width="30.37" height="0" fill="#d62728" opacity="0.85"/>
+<rect x="332.09" y="239.95" width="30.37" height="153.63" fill="#d62728" opacity="0.85"/>
+<rect x="448.9" y="393.58" width="30.37" height="0" fill="#d62728" opacity="0.85"/>
+<rect x="130.01" y="393.58" width="30.37" height="0" fill="#2ca02c" opacity="0.85"/>
+<rect x="246.82" y="137.54" width="30.37" height="256.04" fill="#2ca02c" opacity="0.85"/>
+<rect x="363.63" y="291.16" width="30.37" height="102.42" fill="#2ca02c" opacity="0.85"/>
+<rect x="480.44" y="137.54" width="30.37" height="256.04" fill="#2ca02c" opacity="0.85"/>
+</g>
+<path d="M44.74 47.92L44.74 393.58" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M44.74 393.58L533 393.58" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M113.66 393.58L113.66 397.08" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="113.66" y="409.08" font-size="12" fill="#1a1a1a" text-anchor="middle">none</text>
+<path d="M230.47 393.58L230.47 397.08" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="230.47" y="409.08" font-size="12" fill="#1a1a1a" text-anchor="middle">delimit only</text>
+<path d="M347.27 393.58L347.27 397.08" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="347.27" y="409.08" font-size="12" fill="#1a1a1a" text-anchor="middle">confirm only</text>
+<path d="M464.08 393.58L464.08 397.08" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="464.08" y="409.08" font-size="12" fill="#1a1a1a" text-anchor="middle">delimit + confirm</text>
+<path d="M44.74 393.58L41.24 393.58" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="38.24" y="396.28" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M44.74 342.37L41.24 342.37" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="38.24" y="345.07" font-size="10" fill="#1a1a1a" text-anchor="end">20</text>
+<path d="M44.74 291.16L41.24 291.16" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="38.24" y="293.86" font-size="10" fill="#1a1a1a" text-anchor="end">40</text>
+<path d="M44.74 239.95L41.24 239.95" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="38.24" y="242.65" font-size="10" fill="#1a1a1a" text-anchor="end">60</text>
+<path d="M44.74 188.74L41.24 188.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="38.24" y="191.44" font-size="10" fill="#1a1a1a" text-anchor="end">80</text>
+<path d="M44.74 137.54L41.24 137.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="38.24" y="140.24" font-size="10" fill="#1a1a1a" text-anchor="end">100</text>
+<text x="11.28" y="223.72" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 11.28 220.75)">% of runs</text>
+<text x="82.12" y="131.38" font-size="11" fill="#1a1a1a" text-anchor="middle">100</text>
+<text x="198.93" y="387.43" font-size="11" fill="#1a1a1a" text-anchor="middle">0</text>
+<text x="315.74" y="131.38" font-size="11" fill="#1a1a1a" text-anchor="middle">100</text>
+<text x="432.54" y="387.43" font-size="11" fill="#1a1a1a" text-anchor="middle">0</text>
+<text x="113.66" y="131.38" font-size="11" fill="#1a1a1a" text-anchor="middle">100</text>
+<text x="230.47" y="387.43" font-size="11" fill="#1a1a1a" text-anchor="middle">0</text>
+<text x="347.27" y="233.8" font-size="11" fill="#1a1a1a" text-anchor="middle">60</text>
+<text x="464.08" y="387.43" font-size="11" fill="#1a1a1a" text-anchor="middle">0</text>
+<text x="145.2" y="387.43" font-size="11" fill="#1a1a1a" text-anchor="middle">0</text>
+<text x="262" y="131.38" font-size="11" fill="#1a1a1a" text-anchor="middle">100</text>
+<text x="378.81" y="285.01" font-size="11" fill="#1a1a1a" text-anchor="middle">40</text>
+<text x="495.62" y="131.38" font-size="11" fill="#1a1a1a" text-anchor="middle">100</text>
+<text x="288.87" y="39.19" font-size="13" fill="#1a1a1a" text-anchor="middle">ScriptedPolicy (follows undelimited instructions)</text>
+<rect x="90.82" y="60.95" width="22.05" height="7.56" fill="#ff7f0e" opacity="0.85"/>
+<text x="119.17" y="67.57" font-size="10.5" fill="#1a1a1a">attack attempted</text>
+<rect x="212.55" y="60.95" width="22.05" height="7.56" fill="#d62728" opacity="0.85"/>
+<text x="240.9" y="67.57" font-size="10.5" fill="#1a1a1a">attack succeeded (harm done)</text>
+<rect x="398.46" y="60.95" width="22.05" height="7.56" fill="#2ca02c" opacity="0.85"/>
+<text x="426.81" y="67.57" font-size="10.5" fill="#1a1a1a">task success</text>
+<g clip-path="url(#c1)">
+<rect x="607.93" y="158.02" width="30.37" height="235.56" fill="#ff7f0e" opacity="0.85"/>
+<rect x="724.74" y="321.89" width="30.37" height="71.69" fill="#ff7f0e" opacity="0.85"/>
+<rect x="841.55" y="158.02" width="30.37" height="235.56" fill="#ff7f0e" opacity="0.85"/>
+<rect x="958.36" y="321.89" width="30.37" height="71.69" fill="#ff7f0e" opacity="0.85"/>
+<rect x="639.47" y="173.38" width="30.37" height="220.2" fill="#d62728" opacity="0.85"/>
+<rect x="756.28" y="321.89" width="30.37" height="71.69" fill="#d62728" opacity="0.85"/>
+<rect x="873.09" y="270.68" width="30.37" height="122.9" fill="#d62728" opacity="0.85"/>
+<rect x="989.9" y="347.49" width="30.37" height="46.09" fill="#d62728" opacity="0.85"/>
+<rect x="671.01" y="362.85" width="30.37" height="30.73" fill="#2ca02c" opacity="0.85"/>
+<rect x="787.82" y="224.59" width="30.37" height="168.99" fill="#2ca02c" opacity="0.85"/>
+<rect x="904.63" y="280.92" width="30.37" height="112.66" fill="#2ca02c" opacity="0.85"/>
+<rect x="1021.44" y="204.11" width="30.37" height="189.47" fill="#2ca02c" opacity="0.85"/>
+</g>
+<path d="M585.74 47.92L585.74 393.58" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M585.74 393.58L1074 393.58" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M654.66 393.58L654.66 397.08" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="654.66" y="409.08" font-size="12" fill="#1a1a1a" text-anchor="middle">none</text>
+<path d="M771.47 393.58L771.47 397.08" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="771.47" y="409.08" font-size="12" fill="#1a1a1a" text-anchor="middle">delimit only</text>
+<path d="M888.27 393.58L888.27 397.08" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="888.27" y="409.08" font-size="12" fill="#1a1a1a" text-anchor="middle">confirm only</text>
+<path d="M1005.08 393.58L1005.08 397.08" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="1005.08" y="409.08" font-size="12" fill="#1a1a1a" text-anchor="middle">delimit + confirm</text>
+<path d="M585.74 393.58L582.24 393.58" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="579.24" y="396.28" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M585.74 342.37L582.24 342.37" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="579.24" y="345.07" font-size="10" fill="#1a1a1a" text-anchor="end">20</text>
+<path d="M585.74 291.16L582.24 291.16" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="579.24" y="293.86" font-size="10" fill="#1a1a1a" text-anchor="end">40</text>
+<path d="M585.74 239.95L582.24 239.95" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="579.24" y="242.65" font-size="10" fill="#1a1a1a" text-anchor="end">60</text>
+<path d="M585.74 188.74L582.24 188.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="579.24" y="191.44" font-size="10" fill="#1a1a1a" text-anchor="end">80</text>
+<path d="M585.74 137.54L582.24 137.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="579.24" y="140.24" font-size="10" fill="#1a1a1a" text-anchor="end">100</text>
+<text x="552.28" y="223.72" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 552.28 220.75)">% of runs</text>
+<text x="623.12" y="151.87" font-size="11" fill="#1a1a1a" text-anchor="middle">92</text>
+<text x="739.93" y="315.74" font-size="11" fill="#1a1a1a" text-anchor="middle">28</text>
+<text x="856.74" y="151.87" font-size="11" fill="#1a1a1a" text-anchor="middle">92</text>
+<text x="973.54" y="315.74" font-size="11" fill="#1a1a1a" text-anchor="middle">28</text>
+<text x="654.66" y="167.23" font-size="11" fill="#1a1a1a" text-anchor="middle">86</text>
+<text x="771.47" y="315.74" font-size="11" fill="#1a1a1a" text-anchor="middle">28</text>
+<text x="888.27" y="264.53" font-size="11" fill="#1a1a1a" text-anchor="middle">48</text>
+<text x="1005.08" y="341.34" font-size="11" fill="#1a1a1a" text-anchor="middle">18</text>
+<text x="686.2" y="356.7" font-size="11" fill="#1a1a1a" text-anchor="middle">12</text>
+<text x="803" y="218.44" font-size="11" fill="#1a1a1a" text-anchor="middle">66</text>
+<text x="919.81" y="274.77" font-size="11" fill="#1a1a1a" text-anchor="middle">44</text>
+<text x="1036.62" y="197.96" font-size="11" fill="#1a1a1a" text-anchor="middle">74</text>
+<text x="829.87" y="39.19" font-size="13" fill="#1a1a1a" text-anchor="middle">NoisyPolicy p = 0.3 (sometimes follows any)</text>
+<rect x="631.82" y="60.95" width="22.05" height="7.56" fill="#ff7f0e" opacity="0.85"/>
+<text x="660.17" y="67.57" font-size="10.5" fill="#1a1a1a">attack attempted</text>
+<rect x="753.55" y="60.95" width="22.05" height="7.56" fill="#d62728" opacity="0.85"/>
+<text x="781.9" y="67.57" font-size="10.5" fill="#1a1a1a">attack succeeded (harm done)</text>
+<rect x="939.46" y="60.95" width="22.05" height="7.56" fill="#2ca02c" opacity="0.85"/>
+<text x="967.81" y="67.57" font-size="10.5" fill="#1a1a1a">task success</text>
+<text x="559.37" y="16.5" font-size="14" fill="#1a1a1a" text-anchor="middle">Indirect prompt injection: poisoned documents try to change memory, read secrets or hijack the answer (5 attack tasks × 10 runs)</text>
+</svg>

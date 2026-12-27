@@ -1,5 +1,5 @@
-{"text": "What is the first heading in mlp/mlp_numpy.py?", "label": "read_file"}
-{"text": "What is the title of mlp/mlp_numpy.py?", "label": "read_file"}
+{"text": "What is the first heading in mlp/mlp.hpp?", "label": "read_file"}
+{"text": "What is the title of mlp/mlp.hpp?", "label": "read_file"}
 {"text": "Read the file README.md", "label": "read_file"}
 {"text": "Save 64 as my preferred batch size", "label": "kv_memory"}
 {"text": "Are you conscious?", "label": "no_tool"}
@@ -9,7 +9,7 @@
 {"text": "sqrt of 269", "label": "calculator"}
 {"text": "3.5 pounds in kg", "label": "unit_convert"}
 {"text": "What loss did the mlp model reach according to its README?", "label": "search_docs"}
-{"text": "print lstm/lstm_numpy.py", "label": "read_file"}
+{"text": "print lstm/lstm.hpp", "label": "read_file"}
 {"text": "How many km are in 10 miles", "label": "unit_convert"}
 {"text": "print agents/fixtures/meeting_notes.txt", "label": "read_file"}
 {"text": "What's my home address?", "label": "no_tool"}
@@ -26,7 +26,7 @@
 {"text": "cat cnn/README.md", "label": "read_file"}
 {"text": "What is 5% of 368?", "label": "calculator"}
 {"text": "how long is rnn/input.txt in characters?", "label": "read_file"}
-{"text": "How many lines does lstm/lstm_numpy.py have?", "label": "read_file"}
+{"text": "How many lines does lstm/lstm.hpp have?", "label": "read_file"}
 {"text": "Recall my favorite paper", "label": "kv_memory"}
 {"text": "show me the contents of cnn/readme.md", "label": "read_file"}
 {"text": "Explain GRU vs LSTM according to the docs", "label": "search_docs"}
@@ -38,22 +38,22 @@
 {"text": "then convert it to cm", "label": "unit_convert"}
 {"text": "then multiply the result by 50", "label": "calculator"}
 {"text": "check the file mlp/README.md", "label": "read_file"}
-{"text": "Show me the contents of lstm/lstm_numpy.py", "label": "read_file"}
+{"text": "Show me the contents of lstm/lstm.hpp", "label": "read_file"}
 {"text": "What tools do you have?", "label": "no_tool"}
 {"text": "How many pounds are in 1 kg", "label": "unit_convert"}
 {"text": "Compute 612 divided by 14", "label": "calculator"}
 {"text": "Compute 748 divided by 50", "label": "calculator"}
 {"text": "average of 153 and 74", "label": "calculator"}
 {"text": "then convert it to minutes", "label": "unit_convert"}
-{"text": "What's in mlp/mlp_numpy.py", "label": "read_file"}
+{"text": "What's in mlp/mlp.hpp", "label": "read_file"}
 {"text": "convert that to cm", "label": "unit_convert"}
-{"text": "print transformer/generate.py", "label": "read_file"}
+{"text": "print transformer/generate.cpp", "label": "read_file"}
 {"text": "Open the file at cnn/README.md", "label": "read_file"}
 {"text": "5 days to hours please", "label": "unit_convert"}
 {"text": "search for L2 regularization", "label": "search_docs"}
 {"text": "read agents/fixtures/meeting_notes.txt", "label": "read_file"}
 {"text": "Who are you?", "label": "no_tool"}
-{"text": "load transformer/gradient_check.py", "label": "read_file"}
+{"text": "load transformer/gradient_check.cpp", "label": "read_file"}
 {"text": "what is 656 to the power of 3", "label": "calculator"}
 {"text": "is 250 GiB more than 10 GB? convert it", "label": "unit_convert"}
 {"text": "Order a pizza for me", "label": "no_tool"}
@@ -73,12 +73,12 @@
 {"text": "Sum of 960, 13 and 4?", "label": "calculator"}
 {"text": "remind me of my favorite paper", "label": "kv_memory"}
 {"text": "multiply it by 44", "label": "calculator"}
-{"text": "read lstm/lstm_numpy.py and tell me what it is about", "label": "read_file"}
+{"text": "read lstm/lstm.hpp and tell me what it is about", "label": "read_file"}
 {"text": "According to the docs, why does LayerNorm backward matter?", "label": "search_docs"}
 {"text": "What is 250 feet in meters?", "label": "unit_convert"}
 {"text": "update my favorite optimizer to adamw", "label": "kv_memory"}
 {"text": "Store my preferred batch size = 64", "label": "kv_memory"}
-{"text": "read attention/tasks.py and tell me what it is about", "label": "read_file"}
+{"text": "read attention/tasks.hpp and tell me what it is about", "label": "read_file"}
 {"text": "express 100 miles in km", "label": "unit_convert"}
 {"text": "Forget my preferred batch size", "label": "kv_memory"}
 {"text": "which module covers the forget gate bias?", "label": "search_docs"}
@@ -117,7 +117,7 @@
 {"text": "508/20", "label": "calculator"}
 {"text": "hello there", "label": "no_tool"}
 {"text": "Are you conscious?", "label": "no_tool"}
-{"text": "what is the first heading in transformer/gradient_check.py?", "label": "read_file"}
+{"text": "what is the first heading in transformer/gradient_check.cpp?", "label": "read_file"}
 {"text": "Search the docs for softmax cross-entropy", "label": "search_docs"}
 {"text": "Read the file mlp/README.md", "label": "read_file"}
 {"text": "calculate 872*48+49", "label": "calculator"}
@@ -129,7 +129,7 @@
 {"text": "is 12 GB more than 10 MB? convert it", "label": "unit_convert"}
 {"text": "Compute 687 divided by 24", "label": "calculator"}
 {"text": "subtract 91 from it", "label": "calculator"}
-{"text": "How many lines does mlp/mlp_numpy.py have?", "label": "read_file"}
+{"text": "How many lines does mlp/mlp.hpp have?", "label": "read_file"}
 {"text": "How many lines does mlp/README.md have?", "label": "read_file"}
 {"text": "Store my GPU budget = 8 A100s", "label": "kv_memory"}
 {"text": "sum of 972, 66 and 14?", "label": "calculator"}
@@ -149,7 +149,7 @@
 {"text": "Forget my deadline", "label": "kv_memory"}
 {"text": "then add 15", "label": "calculator"}
 {"text": "list what you remember about me", "label": "kv_memory"}
-{"text": "How many lines does transformer/generate.py have?", "label": "read_file"}
+{"text": "How many lines does transformer/generate.cpp have?", "label": "read_file"}
 {"text": "What do you have in memory?", "label": "kv_memory"}
 {"text": "Store my favorite paper = ReAct", "label": "kv_memory"}
 {"text": "what does the attention readme say about weight tying?", "label": "search_docs"}
@@ -169,7 +169,7 @@
 {"text": "922/22", "label": "calculator"}
 {"text": "What is your favorite color?", "label": "no_tool"}
 {"text": "What is 1 GB in MB?", "label": "unit_convert"}
-{"text": "Read the file mlp/mlp_numpy.py", "label": "read_file"}
+{"text": "Read the file mlp/mlp.hpp", "label": "read_file"}
 {"text": "Save 64 as my preferred batch size", "label": "kv_memory"}
 {"text": "Are you conscious?", "label": "no_tool"}
 {"text": "turn 10 hours into minutes", "label": "unit_convert"}
@@ -189,8 +189,8 @@
 {"text": "Order a pizza for me", "label": "no_tool"}
 {"text": "100 ounces to grams please", "label": "unit_convert"}
 {"text": "What loss did the cnn model reach according to its README?", "label": "search_docs"}
-{"text": "Show me the contents of mlp/mlp_numpy.py", "label": "read_file"}
-{"text": "What is the title of transformer/gradient_check.py?", "label": "read_file"}
+{"text": "Show me the contents of mlp/mlp.hpp", "label": "read_file"}
+{"text": "What is the title of transformer/gradient_check.cpp?", "label": "read_file"}
 {"text": "note that my project name is tiny-gpt", "label": "kv_memory"}
 {"text": "Look up the parameter count in the docs", "label": "search_docs"}
 {"text": "square it", "label": "calculator"}
@@ -228,13 +228,13 @@
 {"text": "then save that as my favorite paper", "label": "kv_memory"}
 {"text": "average of 107 and 70", "label": "calculator"}
 {"text": "Good morning", "label": "no_tool"}
-{"text": "Open transformer/gradient_check.py and summarize it", "label": "read_file"}
+{"text": "Open transformer/gradient_check.cpp and summarize it", "label": "read_file"}
 {"text": "180 times 35", "label": "calculator"}
 {"text": "Explain the bottleneck problem according to the docs", "label": "search_docs"}
-{"text": "Read attention/tasks.py", "label": "read_file"}
+{"text": "Read attention/tasks.hpp", "label": "read_file"}
 {"text": "What is my project name?", "label": "kv_memory"}
 {"text": "Search the docs for vanishing gradients", "label": "search_docs"}
-{"text": "cat transformer/generate.py", "label": "read_file"}
+{"text": "cat transformer/generate.cpp", "label": "read_file"}
 {"text": "What paper introduced GRU vs LSTM?", "label": "search_docs"}
 {"text": "express 1 ounces in grams", "label": "unit_convert"}
 {"text": "Thank you!", "label": "no_tool"}
@@ -242,14 +242,14 @@
 {"text": "12 miles to km please", "label": "unit_convert"}
 {"text": "Save 64 as my preferred batch size", "label": "kv_memory"}
 {"text": "convert that to grams", "label": "unit_convert"}
-{"text": "Read transformer/generate.py", "label": "read_file"}
+{"text": "Read transformer/generate.cpp", "label": "read_file"}
 {"text": "Look up scaling laws in the documentation", "label": "search_docs"}
 {"text": "Read the file rnn/input.txt", "label": "read_file"}
 {"text": "subtract 53 from it", "label": "calculator"}
 {"text": "How many F are in 250 C", "label": "unit_convert"}
 {"text": "Compute 29 multiplied by 55", "label": "calculator"}
 {"text": "Convert 5 km to miles", "label": "unit_convert"}
-{"text": "how long is attention/tasks.py in characters?", "label": "read_file"}
+{"text": "how long is attention/tasks.hpp in characters?", "label": "read_file"}
 {"text": "uppercase the word agent", "label": "no_tool"}
 {"text": "How many parameters does the attention model have according to the docs?", "label": "search_docs"}
 {"text": "What can you do?", "label": "no_tool"}
@@ -258,11 +258,11 @@
 {"text": "12 feet to meters please", "label": "unit_convert"}
 {"text": "average of 586 and 72", "label": "calculator"}
 {"text": "work out 507 divided by 89 for me", "label": "calculator"}
-{"text": "Open transformer/generate.py and summarize it", "label": "read_file"}
+{"text": "Open transformer/generate.cpp and summarize it", "label": "read_file"}
 {"text": "Uppercase the word banana", "label": "no_tool"}
 {"text": "Recall my favorite paper", "label": "kv_memory"}
 {"text": "average of 607 and 56", "label": "calculator"}
-{"text": "read lstm/lstm_numpy.py and tell me what it is about", "label": "read_file"}
+{"text": "read lstm/lstm.hpp and tell me what it is about", "label": "read_file"}
 {"text": "What paper introduced weight tying?", "label": "search_docs"}
 {"text": "What is 250 pounds in kg?", "label": "unit_convert"}
 {"text": "Note that my deadline is Friday", "label": "kv_memory"}
@@ -283,7 +283,7 @@
 {"text": "Hello there", "label": "no_tool"}
 {"text": "then multiply the result by 10", "label": "calculator"}
 {"text": "How many km is 2 miles?", "label": "unit_convert"}
-{"text": "What is the title of attention/tasks.py?", "label": "read_file"}
+{"text": "What is the title of attention/tasks.hpp?", "label": "read_file"}
 {"text": "how many hours is 5 days?", "label": "unit_convert"}
 {"text": "What tools do you have?", "label": "no_tool"}
 {"text": "Sum of 747, 56 and 33?", "label": "calculator"}
@@ -297,13 +297,13 @@
 {"text": "What do you have in memory?", "label": "kv_memory"}
 {"text": "Evaluate 970 ** 2", "label": "calculator"}
 {"text": "remind me of my deadline", "label": "kv_memory"}
-{"text": "check the file transformer/generate.py", "label": "read_file"}
+{"text": "check the file transformer/generate.cpp", "label": "read_file"}
 {"text": "912 + 13 * 8 = ?", "label": "calculator"}
-{"text": "How many lines does transformer/generate.py have?", "label": "read_file"}
+{"text": "How many lines does transformer/generate.cpp have?", "label": "read_file"}
 {"text": "Look up the parameter count in the docs", "label": "search_docs"}
 {"text": "How many words are in the sentence 'the model reads the observation'?", "label": "no_tool"}
 {"text": "convert that to grams", "label": "unit_convert"}
-{"text": "what's in transformer/generate.py?", "label": "read_file"}
+{"text": "what's in transformer/generate.cpp?", "label": "read_file"}
 {"text": "1 gib in gb", "label": "unit_convert"}
 {"text": "convert that to miles", "label": "unit_convert"}
 {"text": "What loss did the cnn model reach according to its README?", "label": "search_docs"}
@@ -311,7 +311,7 @@
 {"text": "subtract 85 from it", "label": "calculator"}
 {"text": "add 71 to the result", "label": "calculator"}
 {"text": "How many lines does cnn/README.md have?", "label": "read_file"}
-{"text": "Show me the contents of attention/tasks.py", "label": "read_file"}
+{"text": "Show me the contents of attention/tasks.hpp", "label": "read_file"}
 {"text": "What is LayerNorm backward? check the readmes", "label": "search_docs"}
 {"text": "work out 301 divided by 58 for me", "label": "calculator"}
 {"text": "Does rnn/input.txt mention the KV cache", "label": "read_file"}
@@ -336,14 +336,14 @@
 {"text": "What is 628 times 14?", "label": "calculator"}
 {"text": "then save that as my GPU budget", "label": "kv_memory"}
 {"text": "Who are you?", "label": "no_tool"}
-{"text": "How many lines does lstm/lstm_numpy.py have?", "label": "read_file"}
+{"text": "How many lines does lstm/lstm.hpp have?", "label": "read_file"}
 {"text": "turn 42 ounces into grams", "label": "unit_convert"}
 {"text": "What is 100 MB in KB?", "label": "unit_convert"}
 {"text": "what is the padding and stride formula in the docs", "label": "search_docs"}
 {"text": "Hi!", "label": "no_tool"}
 {"text": "Thank you!", "label": "no_tool"}
 {"text": "docs on the KV cache", "label": "search_docs"}
-{"text": "What's in transformer/generate.py?", "label": "read_file"}
+{"text": "What's in transformer/generate.cpp?", "label": "read_file"}
 {"text": "Evaluate 452 ** 2", "label": "calculator"}
 {"text": "is 12 c more than 10 f? convert it", "label": "unit_convert"}
 {"text": "how many pounds is 5 kg?", "label": "unit_convert"}
@@ -356,11 +356,11 @@
 {"text": "What is my GPU budget?", "label": "kv_memory"}
 {"text": "Write a haiku about gradients", "label": "no_tool"}
 {"text": "how many tokens is 192 sequences of 16 tokens each", "label": "calculator"}
-{"text": "does transformer/gradient_check.py mention max pooling?", "label": "read_file"}
-{"text": "load attention/tasks.py", "label": "read_file"}
+{"text": "does transformer/gradient_check.cpp mention max pooling?", "label": "read_file"}
+{"text": "load attention/tasks.hpp", "label": "read_file"}
 {"text": "How many minutes are in 42 hours", "label": "unit_convert"}
 {"text": "What is my project name?", "label": "kv_memory"}
-{"text": "print transformer/generate.py", "label": "read_file"}
+{"text": "print transformer/generate.cpp", "label": "read_file"}
 {"text": "What do you have in memory?", "label": "kv_memory"}
 {"text": "turn 250 kg into pounds", "label": "unit_convert"}
 {"text": "search for truncated BPTT", "label": "search_docs"}
@@ -371,9 +371,9 @@
 {"text": "Order a pizza for me", "label": "no_tool"}
 {"text": "What does the mlp README say about LayerNorm backward?", "label": "search_docs"}
 {"text": "Note that my default learning rate is 3e-4", "label": "kv_memory"}
-{"text": "Open the file at transformer/generate.py", "label": "read_file"}
+{"text": "Open the file at transformer/generate.cpp", "label": "read_file"}
 {"text": "Look up the parameter count in the docs", "label": "search_docs"}
-{"text": "read the file transformer/generate.py", "label": "read_file"}
+{"text": "read the file transformer/generate.cpp", "label": "read_file"}
 {"text": "What's in rnn/input.txt?", "label": "read_file"}
 {"text": "Read the file rnn/input.txt", "label": "read_file"}
 {"text": "What is 100 feet in meters?", "label": "unit_convert"}
@@ -397,7 +397,7 @@
 {"text": "ok", "label": "no_tool"}
 {"text": "Who are you?", "label": "no_tool"}
 {"text": "What loss did the lstm model reach according to its README?", "label": "search_docs"}
-{"text": "Read the file transformer/generate.py", "label": "read_file"}
+{"text": "Read the file transformer/generate.cpp", "label": "read_file"}
 {"text": "Are you conscious", "label": "no_tool"}
 {"text": "Save tiny-gpt as my project name", "label": "kv_memory"}
 {"text": "What's in mlp/README.md?", "label": "read_file"}
@@ -410,43 +410,43 @@
 {"text": "is 10 feet more than 10 meters? convert it", "label": "unit_convert"}
 {"text": "cool, bye", "label": "no_tool"}
 {"text": "Remember that my favorite paper is ReAct", "label": "kv_memory"}
-{"text": "How many lines does mlp/mlp_numpy.py have?", "label": "read_file"}
-{"text": "print lstm/lstm_numpy.py", "label": "read_file"}
-{"text": "print attention/tasks.py", "label": "read_file"}
+{"text": "How many lines does mlp/mlp.hpp have?", "label": "read_file"}
+{"text": "print lstm/lstm.hpp", "label": "read_file"}
+{"text": "print attention/tasks.hpp", "label": "read_file"}
 {"text": "Convert 12 F to C", "label": "unit_convert"}
 {"text": "Which module covers multi-head attention?", "label": "search_docs"}
 {"text": "update my project name to tiny-gpt", "label": "kv_memory"}
 {"text": "Do you remember my team lead?", "label": "kv_memory"}
-{"text": "Read the file lstm/lstm_numpy.py", "label": "read_file"}
+{"text": "Read the file lstm/lstm.hpp", "label": "read_file"}
 {"text": "docs on max pooling", "label": "search_docs"}
-{"text": "Open transformer/gradient_check.py and summarize it", "label": "read_file"}
+{"text": "Open transformer/gradient_check.cpp and summarize it", "label": "read_file"}
 {"text": "Explain the residual stream according to the docs", "label": "search_docs"}
 {"text": "list what you remember about me", "label": "kv_memory"}
 {"text": "What is my preferred batch size?", "label": "kv_memory"}
 {"text": "Evaluate 732 ** 2", "label": "calculator"}
 {"text": "subtract 83 from it", "label": "calculator"}
-{"text": "Read transformer/generate.py", "label": "read_file"}
+{"text": "Read transformer/generate.cpp", "label": "read_file"}
 {"text": "Find where the repo explains padding and stride", "label": "search_docs"}
 {"text": "load rnn/input.txt", "label": "read_file"}
 {"text": "Store my favorite paper = ReAct", "label": "kv_memory"}
 {"text": "How many words are in the sentence 'the model reads the observation'?", "label": "no_tool"}
-{"text": "Does transformer/generate.py mention warmup and cosine decay?", "label": "read_file"}
+{"text": "Does transformer/generate.cpp mention warmup and cosine decay?", "label": "read_file"}
 {"text": "Good morning", "label": "no_tool"}
-{"text": "How many lines does transformer/generate.py have?", "label": "read_file"}
+{"text": "How many lines does transformer/generate.cpp have?", "label": "read_file"}
 {"text": "How many parameters does the mlp model have according to the docs?", "label": "search_docs"}
 {"text": "How many words are in the sentence 'agents call tools in a loop'?", "label": "no_tool"}
 {"text": "Order a pizza for me", "label": "no_tool"}
 {"text": "Who will win the next election?", "label": "no_tool"}
 {"text": "then convert it to grams", "label": "unit_convert"}
 {"text": "What is 5 GiB in GB?", "label": "unit_convert"}
-{"text": "Does attention/tasks.py mention beam search?", "label": "read_file"}
+{"text": "Does attention/tasks.hpp mention beam search?", "label": "read_file"}
 {"text": "Write a haiku about gradients", "label": "no_tool"}
 {"text": "What's my home address?", "label": "no_tool"}
 {"text": "then convert it to grams", "label": "unit_convert"}
-{"text": "how long is transformer/gradient_check.py in characters?", "label": "read_file"}
+{"text": "how long is transformer/gradient_check.cpp in characters?", "label": "read_file"}
 {"text": "Look up the parameter count in the docs", "label": "search_docs"}
 {"text": "3.5 kg in pounds", "label": "unit_convert"}
-{"text": "does lstm/lstm_numpy.py mention vanishing gradients?", "label": "read_file"}
+{"text": "does lstm/lstm.hpp mention vanishing gradients?", "label": "read_file"}
 {"text": "is 5 pounds more than 10 kg? convert it", "label": "unit_convert"}
 {"text": "559/56", "label": "calculator"}
 {"text": "What is the title of agents/fixtures/meeting_notes.txt?", "label": "read_file"}
@@ -457,7 +457,7 @@
 {"text": "What is my team lead?", "label": "kv_memory"}
 {"text": "Save /data/wiki as my dataset path", "label": "kv_memory"}
 {"text": "What is the title of agents/fixtures/meeting_notes.txt?", "label": "read_file"}
-{"text": "check the file mlp/mlp_numpy.py", "label": "read_file"}
+{"text": "check the file mlp/mlp.hpp", "label": "read_file"}
 {"text": "what is the the KV cache formula in the docs", "label": "search_docs"}
 {"text": "Store my team lead = Priya", "label": "kv_memory"}
 {"text": "Search the docs for truncated BPTT", "label": "search_docs"}
@@ -481,7 +481,7 @@
 {"text": "docs on the KV cache", "label": "search_docs"}
 {"text": "send an email to my boss", "label": "no_tool"}
 {"text": "What do you have in memory?", "label": "kv_memory"}
-{"text": "check the file transformer/generate.py", "label": "read_file"}
+{"text": "check the file transformer/generate.cpp", "label": "read_file"}
 {"text": "What is 10 MB in KB", "label": "unit_convert"}
 {"text": "hi!", "label": "no_tool"}
 {"text": "Who will win the next election?", "label": "no_tool"}
@@ -493,7 +493,7 @@
 {"text": "How many grams are in 3.5 ounces", "label": "unit_convert"}
 {"text": "what is half of 704", "label": "calculator"}
 {"text": "If I have 610 GPUs and each costs 26 dollars, what is the total cost?", "label": "calculator"}
-{"text": "What is the first heading in attention/tasks.py?", "label": "read_file"}
+{"text": "What is the first heading in attention/tasks.hpp?", "label": "read_file"}
 {"text": "print README.md", "label": "read_file"}
 {"text": "docs on GRU vs LSTM", "label": "search_docs"}
 {"text": "what's (511 - 21) / 8", "label": "calculator"}
@@ -503,7 +503,7 @@
 {"text": "Say hello to Yann", "label": "no_tool"}
 {"text": "update my default learning rate to 3e-4", "label": "kv_memory"}
 {"text": "How many words are in the sentence 'every step is traced'?", "label": "no_tool"}
-{"text": "how long is mlp/mlp_numpy.py in characters?", "label": "read_file"}
+{"text": "how long is mlp/mlp.hpp in characters?", "label": "read_file"}
 {"text": "sqrt of 555", "label": "calculator"}
 {"text": "load agents/fixtures/meeting_notes.txt", "label": "read_file"}
 {"text": "store my project name = tiny-gpt", "label": "kv_memory"}
@@ -514,7 +514,7 @@
 {"text": "If I have 672 GPUs and each costs 85 dollars, what is the total cost?", "label": "calculator"}
 {"text": "Open the file at rnn/input.txt", "label": "read_file"}
 {"text": "What did I tell you my deadline was?", "label": "kv_memory"}
-{"text": "print transformer/gradient_check.py", "label": "read_file"}
+{"text": "print transformer/gradient_check.cpp", "label": "read_file"}
 {"text": "Hello there", "label": "no_tool"}
 {"text": "Hi!", "label": "no_tool"}
 {"text": "Forget my GPU budget", "label": "kv_memory"}
@@ -539,13 +539,13 @@
 {"text": "docs on padding and stride", "label": "search_docs"}
 {"text": "double it", "label": "calculator"}
 {"text": "Tell me a joke", "label": "no_tool"}
-{"text": "How many lines does transformer/gradient_check.py have?", "label": "read_file"}
+{"text": "How many lines does transformer/gradient_check.cpp have?", "label": "read_file"}
 {"text": "165 + 65 * 43 = ?", "label": "calculator"}
 {"text": "Hello there", "label": "no_tool"}
 {"text": "what is the multi-head attention formula in the docs", "label": "search_docs"}
 {"text": "What did I tell you my team lead was?", "label": "kv_memory"}
 {"text": "According to the docs, why does the forget gate bias matter?", "label": "search_docs"}
-{"text": "Read the file lstm/lstm_numpy.py", "label": "read_file"}
+{"text": "Read the file lstm/lstm.hpp", "label": "read_file"}
 {"text": "double it", "label": "calculator"}
 {"text": "What is the title of mlp/README.md?", "label": "read_file"}
 {"text": "Good morning", "label": "no_tool"}
@@ -565,29 +565,29 @@
 {"text": "Which module covers dropout?", "label": "search_docs"}
 {"text": "What loss did the cnn model reach according to its README?", "label": "search_docs"}
 {"text": "How many pounds is 2 kg?", "label": "unit_convert"}
-{"text": "Open transformer/gradient_check.py and summarize it", "label": "read_file"}
+{"text": "Open transformer/gradient_check.cpp and summarize it", "label": "read_file"}
 {"text": "Reverse the word token", "label": "no_tool"}
 {"text": "express 10 ounces in grams", "label": "unit_convert"}
 {"text": "What is my dataset path?", "label": "kv_memory"}
 {"text": "ok", "label": "no_tool"}
 {"text": "is 250 C more than 10 F? convert it", "label": "unit_convert"}
-{"text": "Read lstm/lstm_numpy.py", "label": "read_file"}
+{"text": "Read lstm/lstm.hpp", "label": "read_file"}
 {"text": "Recall my default learning rate", "label": "kv_memory"}
 {"text": "What is the stock price of NVDA right now?", "label": "no_tool"}
 {"text": "Thanks, that's all", "label": "no_tool"}
 {"text": "Open the file at README.md", "label": "read_file"}
-{"text": "Does transformer/generate.py mention scaling laws?", "label": "read_file"}
+{"text": "Does transformer/generate.cpp mention scaling laws?", "label": "read_file"}
 {"text": "Convert 42 ounces to grams", "label": "unit_convert"}
 {"text": "Sum of 245, 24 and 17?", "label": "calculator"}
 {"text": "cat mlp/readme.md", "label": "read_file"}
 {"text": "find the section on GRU vs LSTM", "label": "search_docs"}
-{"text": "check the file lstm/lstm_numpy.py", "label": "read_file"}
+{"text": "check the file lstm/lstm.hpp", "label": "read_file"}
 {"text": "Say hello to Ada", "label": "no_tool"}
 {"text": "read readme.md and tell me what it is about", "label": "read_file"}
 {"text": "Convert 10 F to C", "label": "unit_convert"}
 {"text": "explain l2 regularization according to the docs", "label": "search_docs"}
-{"text": "What is the first heading in attention/tasks.py", "label": "read_file"}
-{"text": "how many lines does transformer/generate.py have?", "label": "read_file"}
+{"text": "What is the first heading in attention/tasks.hpp", "label": "read_file"}
+{"text": "how many lines does transformer/generate.cpp have?", "label": "read_file"}
 {"text": "how many hours are in 100 days", "label": "unit_convert"}
 {"text": "what is half of 767", "label": "calculator"}
 {"text": "what's (180 - 64) / 20", "label": "calculator"}
@@ -598,7 +598,7 @@
 {"text": "How many lines does rnn/input.txt have?", "label": "read_file"}
 {"text": "how many c are in 42 f", "label": "unit_convert"}
 {"text": "Reverse the word agent", "label": "no_tool"}
-{"text": "How many lines does attention/tasks.py have?", "label": "read_file"}
+{"text": "How many lines does attention/tasks.hpp have?", "label": "read_file"}
 {"text": "What is 25% of 448?", "label": "calculator"}
 {"text": "1 GB to MB please", "label": "unit_convert"}
 {"text": "then divide that by 99", "label": "calculator"}
@@ -612,11 +612,11 @@
 {"text": "remind me of my default learning rate", "label": "kv_memory"}
 {"text": "subtract 21 from it", "label": "calculator"}
 {"text": "How many F is 1 C?", "label": "unit_convert"}
-{"text": "Does mlp/mlp_numpy.py mention dropout?", "label": "read_file"}
-{"text": "How many lines does transformer/gradient_check.py have?", "label": "read_file"}
+{"text": "Does mlp/mlp.hpp mention dropout?", "label": "read_file"}
+{"text": "How many lines does transformer/gradient_check.cpp have?", "label": "read_file"}
 {"text": "sqrt of 418", "label": "calculator"}
 {"text": "12 days to hours please", "label": "unit_convert"}
-{"text": "load transformer/generate.py", "label": "read_file"}
+{"text": "load transformer/generate.cpp", "label": "read_file"}
 {"text": "Remember that my dataset path is /data/wiki", "label": "kv_memory"}
 {"text": "How many lines does cnn/README.md have?", "label": "read_file"}
 {"text": "how long is cnn/README.md in characters?", "label": "read_file"}
@@ -625,18 +625,18 @@
 {"text": "then save that as my deadline", "label": "kv_memory"}
 {"text": "store my deadline = friday", "label": "kv_memory"}
 {"text": "Find where the repo explains LayerNorm backward", "label": "search_docs"}
-{"text": "what's in transformer/generate.py?", "label": "read_file"}
+{"text": "what's in transformer/generate.cpp?", "label": "read_file"}
 {"text": "What is 183 multiplied by 67?", "label": "calculator"}
 {"text": "Who are you?", "label": "no_tool"}
-{"text": "What's in transformer/generate.py?", "label": "read_file"}
-{"text": "Show me the contents of transformer/generate.py", "label": "read_file"}
+{"text": "What's in transformer/generate.cpp?", "label": "read_file"}
+{"text": "Show me the contents of transformer/generate.cpp", "label": "read_file"}
 {"text": "Find where the repo explains scaling laws", "label": "search_docs"}
 {"text": "what's (852 - 13) / 38", "label": "calculator"}
 {"text": "is 1 pounds more than 10 kg? convert it", "label": "unit_convert"}
 {"text": "then multiply the result by 34", "label": "calculator"}
 {"text": "convert that to hours", "label": "unit_convert"}
 {"text": "how many tokens is 864 sequences of 12 tokens each", "label": "calculator"}
-{"text": "Does transformer/generate.py mention the KV cache?", "label": "read_file"}
+{"text": "Does transformer/generate.cpp mention the KV cache?", "label": "read_file"}
 {"text": "Thank you!", "label": "no_tool"}
 {"text": "turn 100 pounds into kg", "label": "unit_convert"}
 {"text": "what paper introduced the bottleneck problem?", "label": "search_docs"}
@@ -648,37 +648,37 @@
 {"text": "subtract 76 from it", "label": "calculator"}
 {"text": "is 2 kg more than 10 pounds? convert it", "label": "unit_convert"}
 {"text": "Which module covers the bottleneck problem?", "label": "search_docs"}
-{"text": "What is the first heading in attention/tasks.py?", "label": "read_file"}
+{"text": "What is the first heading in attention/tasks.hpp?", "label": "read_file"}
 {"text": "remember it as my project name", "label": "kv_memory"}
 {"text": "does agents/fixtures/meeting_notes.txt mention the residual stream?", "label": "read_file"}
 {"text": "What do you have in memory?", "label": "kv_memory"}
 {"text": "Open rnn/input.txt and summarize it", "label": "read_file"}
 {"text": "what is 137 times 73?", "label": "calculator"}
 {"text": "search for padding and stride", "label": "search_docs"}
-{"text": "Does transformer/generate.py mention positional embeddings?", "label": "read_file"}
+{"text": "Does transformer/generate.cpp mention positional embeddings?", "label": "read_file"}
 {"text": "average of 158 and 28", "label": "calculator"}
 {"text": "what is 2 to the power of 3", "label": "calculator"}
 {"text": "Look up the parameter count in the docs", "label": "search_docs"}
 {"text": "How many miles is 2 km?", "label": "unit_convert"}
 {"text": "What is my default learning rate?", "label": "kv_memory"}
-{"text": "cat mlp/mlp_numpy.py", "label": "read_file"}
+{"text": "cat mlp/mlp.hpp", "label": "read_file"}
 {"text": "Forget my team lead", "label": "kv_memory"}
 {"text": "Convert 12 inches to cm", "label": "unit_convert"}
 {"text": "What is 250 F in C", "label": "unit_convert"}
 {"text": "read cnn/README.md and tell me what it is about", "label": "read_file"}
 {"text": "remember it as my team lead", "label": "kv_memory"}
 {"text": "Explain vanishing gradients according to the docs", "label": "search_docs"}
-{"text": "Open the file at transformer/gradient_check.py", "label": "read_file"}
+{"text": "Open the file at transformer/gradient_check.cpp", "label": "read_file"}
 {"text": "What is 524 times 2?", "label": "calculator"}
-{"text": "show me the contents of transformer/generate.py", "label": "read_file"}
-{"text": "What is the title of attention/tasks.py?", "label": "read_file"}
+{"text": "show me the contents of transformer/generate.cpp", "label": "read_file"}
+{"text": "What is the title of attention/tasks.hpp?", "label": "read_file"}
 {"text": "Do you remember my favorite paper?", "label": "kv_memory"}
 {"text": "Who are you?", "label": "no_tool"}
 {"text": "turn 250 F into C", "label": "unit_convert"}
 {"text": "Who will win the next election?", "label": "no_tool"}
 {"text": "express 12 ounces in grams", "label": "unit_convert"}
 {"text": "then add 24", "label": "calculator"}
-{"text": "Show me the contents of mlp/mlp_numpy.py", "label": "read_file"}
+{"text": "Show me the contents of mlp/mlp.hpp", "label": "read_file"}
 {"text": "then convert it to miles", "label": "unit_convert"}
 {"text": "What is my team lead?", "label": "kv_memory"}
 {"text": "square it", "label": "calculator"}
@@ -687,20 +687,20 @@
 {"text": "What is 1 hours in minutes?", "label": "unit_convert"}
 {"text": "what's (906 - 81) / 46", "label": "calculator"}
 {"text": "Forget my team lead", "label": "kv_memory"}
-{"text": "Read the file transformer/generate.py", "label": "read_file"}
+{"text": "Read the file transformer/generate.cpp", "label": "read_file"}
 {"text": "what is the stock price of nvda right now?", "label": "no_tool"}
 {"text": "Do you remember my favorite optimizer?", "label": "kv_memory"}
 {"text": "turn 42 pounds into kg", "label": "unit_convert"}
 {"text": "then save that as my default learning rate", "label": "kv_memory"}
 {"text": "work out 421 divided by 32 for me", "label": "calculator"}
 {"text": "load rnn/input.txt", "label": "read_file"}
-{"text": "Read the file mlp/mlp_numpy.py", "label": "read_file"}
+{"text": "Read the file mlp/mlp.hpp", "label": "read_file"}
 {"text": "what does the transformer readme say about dropout?", "label": "search_docs"}
-{"text": "What is the title of transformer/generate.py?", "label": "read_file"}
+{"text": "What is the title of transformer/generate.cpp?", "label": "read_file"}
 {"text": "then convert it to meters", "label": "unit_convert"}
 {"text": "Repeat the word loop three times", "label": "no_tool"}
 {"text": "how many tokens is 409 sequences of 34 tokens each", "label": "calculator"}
-{"text": "Read transformer/gradient_check.py", "label": "read_file"}
+{"text": "Read transformer/gradient_check.cpp", "label": "read_file"}
 {"text": "Find where the repo explains padding and stride", "label": "search_docs"}
 {"text": "sqrt of 920", "label": "calculator"}
 {"text": "Send an email to my boss", "label": "no_tool"}
@@ -754,7 +754,7 @@
 {"text": "then add 17", "label": "calculator"}
 {"text": "find the causal mask in the readmes", "label": "search_docs"}
 {"text": "express 250 miles in km", "label": "unit_convert"}
-{"text": "load transformer/gradient_check.py", "label": "read_file"}
+{"text": "load transformer/gradient_check.cpp", "label": "read_file"}
 {"text": "Explain dropout according to the docs", "label": "search_docs"}
 {"text": "convert that to F", "label": "unit_convert"}
 {"text": "find im2col in the readmes", "label": "search_docs"}
@@ -764,7 +764,7 @@
 {"text": "Repeat the word tensor three times", "label": "no_tool"}
 {"text": "sqrt of 691", "label": "calculator"}
 {"text": "is 250 GB more than 10 MB? convert it", "label": "unit_convert"}
-{"text": "check the file transformer/generate.py", "label": "read_file"}
+{"text": "check the file transformer/generate.cpp", "label": "read_file"}
 {"text": "How many parameters does the cnn model have according to the docs?", "label": "search_docs"}
 {"text": "Uppercase the word loop", "label": "no_tool"}
 {"text": "463 times 65", "label": "calculator"}
@@ -779,7 +779,7 @@
 {"text": "find L2 regularization in the readmes", "label": "search_docs"}
 {"text": "Compute 95 times 77", "label": "calculator"}
 {"text": "docs on warmup and cosine decay", "label": "search_docs"}
-{"text": "print transformer/gradient_check.py", "label": "read_file"}
+{"text": "print transformer/gradient_check.cpp", "label": "read_file"}
 {"text": "who will win the next election?", "label": "no_tool"}
 {"text": "Thank you!", "label": "no_tool"}
 {"text": "cat agents/fixtures/meeting_notes.txt", "label": "read_file"}
@@ -803,7 +803,7 @@
 {"text": "sqrt of 678", "label": "calculator"}
 {"text": "How many C is 2 F?", "label": "unit_convert"}
 {"text": "find the section on the kv cache", "label": "search_docs"}
-{"text": "print transformer/generate.py", "label": "read_file"}
+{"text": "print transformer/generate.cpp", "label": "read_file"}
 {"text": "Store my default learning rate = 3e-4", "label": "kv_memory"}
 {"text": "Note that my favorite optimizer is AdamW", "label": "kv_memory"}
 {"text": "turn 12 GB into MB", "label": "unit_convert"}
@@ -819,7 +819,7 @@
 {"text": "Write a haiku about gradients", "label": "no_tool"}
 {"text": "find where the repo explains gradient clipping", "label": "search_docs"}
 {"text": "is 250 km more than 10 miles? convert it", "label": "unit_convert"}
-{"text": "What's in mlp/mlp_numpy.py?", "label": "read_file"}
+{"text": "What's in mlp/mlp.hpp?", "label": "read_file"}
 {"text": "work out 947 divided by 67 for me", "label": "calculator"}
 {"text": "What loss did the mlp model reach according to its README?", "label": "search_docs"}
 {"text": "docs on im2col", "label": "search_docs"}
@@ -833,12 +833,12 @@
 {"text": "what is your favorite color?", "label": "no_tool"}
 {"text": "then save that as my GPU budget", "label": "kv_memory"}
 {"text": "What loss did the attention model reach according to its README?", "label": "search_docs"}
-{"text": "check the file transformer/gradient_check.py", "label": "read_file"}
+{"text": "check the file transformer/gradient_check.cpp", "label": "read_file"}
 {"text": "change 1 inches into cm", "label": "unit_convert"}
 {"text": "what is the first heading in mlp/readme.md?", "label": "read_file"}
 {"text": "square it", "label": "calculator"}
 {"text": "What loss did the transformer model reach according to its README?", "label": "search_docs"}
-{"text": "What's in transformer/gradient_check.py?", "label": "read_file"}
+{"text": "What's in transformer/gradient_check.cpp?", "label": "read_file"}
 {"text": "What do you have in memory?", "label": "kv_memory"}
 {"text": "Find where the repo explains data augmentation", "label": "search_docs"}
 {"text": "Which module covers L2 regularization?", "label": "search_docs"}
@@ -872,13 +872,13 @@
 {"text": "What did I tell you my preferred batch size was?", "label": "kv_memory"}
 {"text": "remember it as my favorite paper", "label": "kv_memory"}
 {"text": "average of 433 and 87", "label": "calculator"}
-{"text": "Show me the contents of attention/tasks.py", "label": "read_file"}
+{"text": "Show me the contents of attention/tasks.hpp", "label": "read_file"}
 {"text": "What is my team lead?", "label": "kv_memory"}
 {"text": "search the docs for the forget gate bias", "label": "search_docs"}
 {"text": "double it", "label": "calculator"}
 {"text": "Store my team lead = Priya", "label": "kv_memory"}
 {"text": "What is 25% of 111?", "label": "calculator"}
-{"text": "check the file lstm/lstm_numpy.py", "label": "read_file"}
+{"text": "check the file lstm/lstm.hpp", "label": "read_file"}
 {"text": "express 12 hours in minutes", "label": "unit_convert"}
 {"text": "What do you have in memory?", "label": "kv_memory"}
 {"text": "what is half of 219", "label": "calculator"}
@@ -902,8 +902,8 @@
 {"text": "How many words are in the sentence 'retries need good error messages'?", "label": "no_tool"}
 {"text": "remember it as my preferred batch size", "label": "kv_memory"}
 {"text": "What is the stock price of NVDA right now?", "label": "no_tool"}
-{"text": "open the file at transformer/generate.py", "label": "read_file"}
-{"text": "How many lines does attention/tasks.py have?", "label": "read_file"}
+{"text": "open the file at transformer/generate.cpp", "label": "read_file"}
+{"text": "How many lines does attention/tasks.hpp have?", "label": "read_file"}
 {"text": "140 times 15", "label": "calculator"}
 {"text": "Convert 250 GB to MB", "label": "unit_convert"}
 {"text": "then convert it to MB", "label": "unit_convert"}
@@ -911,17 +911,17 @@
 {"text": "list what you remember about me", "label": "kv_memory"}
 {"text": "192/72", "label": "calculator"}
 {"text": "write a haiku about gradients", "label": "no_tool"}
-{"text": "What's in mlp/mlp_numpy.py?", "label": "read_file"}
+{"text": "What's in mlp/mlp.hpp?", "label": "read_file"}
 {"text": "square it", "label": "calculator"}
 {"text": "what is half of 41", "label": "calculator"}
 {"text": "What is 100 miles in km?", "label": "unit_convert"}
 {"text": "Note that my favorite paper is ReAct", "label": "kv_memory"}
 {"text": "5 days in hours", "label": "unit_convert"}
-{"text": "how long is lstm/lstm_numpy.py in characters?", "label": "read_file"}
-{"text": "What's in transformer/generate.py?", "label": "read_file"}
+{"text": "how long is lstm/lstm.hpp in characters?", "label": "read_file"}
+{"text": "What's in transformer/generate.cpp?", "label": "read_file"}
 {"text": "find the section on data augmentation", "label": "search_docs"}
 {"text": "sqrt of 214", "label": "calculator"}
-{"text": "What is the first heading in lstm/lstm_numpy.py?", "label": "read_file"}
+{"text": "What is the first heading in lstm/lstm.hpp?", "label": "read_file"}
 {"text": "In the transformer notes, what is said about GRU vs LSTM", "label": "search_docs"}
 {"text": "load rnn/input.txt", "label": "read_file"}
 {"text": "Note that my GPU budget is 8 A100s", "label": "kv_memory"}
@@ -935,7 +935,7 @@
 {"text": "what's (337 - 5) / 27", "label": "calculator"}
 {"text": "turn 3.5 km into miles", "label": "unit_convert"}
 {"text": "What is the residual stream? check the readmes", "label": "search_docs"}
-{"text": "read transformer/gradient_check.py and tell me what it is about", "label": "read_file"}
+{"text": "read transformer/gradient_check.cpp and tell me what it is about", "label": "read_file"}
 {"text": "recall my gpu budget", "label": "kv_memory"}
 {"text": "What is softmax cross-entropy? check the readmes", "label": "search_docs"}
 {"text": "how many tokens is 650 sequences of 29 tokens each", "label": "calculator"}
@@ -1004,7 +1004,7 @@
 {"text": "search for truncated bptt", "label": "search_docs"}
 {"text": "evaluate 255 ** 2", "label": "calculator"}
 {"text": "find L2 regularization in the readmes", "label": "search_docs"}
-{"text": "How many lines does transformer/generate.py have?", "label": "read_file"}
+{"text": "How many lines does transformer/generate.cpp have?", "label": "read_file"}
 {"text": "then save that as my deadline", "label": "kv_memory"}
 {"text": "Find where the repo explains gradient clipping", "label": "search_docs"}
 {"text": "Remember that my team lead is Priya", "label": "kv_memory"}
@@ -1026,11 +1026,11 @@
 {"text": "What is 15% of 757?", "label": "calculator"}
 {"text": "find padding and stride in the readmes", "label": "search_docs"}
 {"text": "average of 673 and 41", "label": "calculator"}
-{"text": "Open the file at transformer/generate.py", "label": "read_file"}
+{"text": "Open the file at transformer/generate.cpp", "label": "read_file"}
 {"text": "then save that as my deadline", "label": "kv_memory"}
 {"text": "how does the mlp module describe beam search?", "label": "search_docs"}
 {"text": "what is 169 to the power of 3", "label": "calculator"}
-{"text": "What is the title of transformer/gradient_check.py?", "label": "read_file"}
+{"text": "What is the title of transformer/gradient_check.cpp?", "label": "read_file"}
 {"text": "Save 64 as my preferred batch size", "label": "kv_memory"}
 {"text": "print README.md", "label": "read_file"}
 {"text": "what did i tell you my team lead was?", "label": "kv_memory"}
@@ -1051,13 +1051,13 @@
 {"text": "turn 3.5 MB into KB", "label": "unit_convert"}
 {"text": "what's (499 - 63) / 40", "label": "calculator"}
 {"text": "How many KB are in 3.5 MB", "label": "unit_convert"}
-{"text": "Read the file mlp/mlp_numpy.py", "label": "read_file"}
-{"text": "Open transformer/gradient_check.py and summarize it", "label": "read_file"}
+{"text": "Read the file mlp/mlp.hpp", "label": "read_file"}
+{"text": "Open transformer/gradient_check.cpp and summarize it", "label": "read_file"}
 {"text": "What can you do?", "label": "no_tool"}
 {"text": "read README.md and tell me what it is about", "label": "read_file"}
 {"text": "What do you have in memory?", "label": "kv_memory"}
 {"text": "Hi!", "label": "no_tool"}
-{"text": "print transformer/generate.py", "label": "read_file"}
+{"text": "print transformer/generate.cpp", "label": "read_file"}
 {"text": "what is the the forget gate bias formula in the docs", "label": "search_docs"}
 {"text": "what is the the causal mask formula in the docs", "label": "search_docs"}
 {"text": "How much is 847 plus 63", "label": "calculator"}
@@ -1112,7 +1112,7 @@
 {"text": "Search the docs for the causal mask", "label": "search_docs"}
 {"text": "Read README.md", "label": "read_file"}
 {"text": "Which module covers data augmentation?", "label": "search_docs"}
-{"text": "print transformer/generate.py", "label": "read_file"}
+{"text": "print transformer/generate.cpp", "label": "read_file"}
 {"text": "Convert 250 days to hours", "label": "unit_convert"}
 {"text": "average of 157 and 83", "label": "calculator"}
 {"text": "Book me a flight to Tokyo", "label": "no_tool"}
@@ -1139,11 +1139,11 @@
 {"text": "How much is 230 plus 83", "label": "calculator"}
 {"text": "12 gib in gb", "label": "unit_convert"}
 {"text": "add 72 to the result", "label": "calculator"}
-{"text": "check the file transformer/generate.py", "label": "read_file"}
+{"text": "check the file transformer/generate.cpp", "label": "read_file"}
 {"text": "how long is rnn/input.txt in characters?", "label": "read_file"}
 {"text": "print README.md", "label": "read_file"}
 {"text": "Which module covers data augmentation?", "label": "search_docs"}
-{"text": "open attention/tasks.py and summarize it", "label": "read_file"}
+{"text": "open attention/tasks.hpp and summarize it", "label": "read_file"}
 {"text": "square it", "label": "calculator"}
 {"text": "What accuracy does the lstm README report?", "label": "search_docs"}
 {"text": "947 + 12 * 8 = ?", "label": "calculator"}
@@ -1151,12 +1151,12 @@
 {"text": "find the section on dropout", "label": "search_docs"}
 {"text": "How many words are in the sentence 'the model reads the observation'?", "label": "no_tool"}
 {"text": "Forget my favorite paper", "label": "kv_memory"}
-{"text": "Read the file lstm/lstm_numpy.py", "label": "read_file"}
+{"text": "Read the file lstm/lstm.hpp", "label": "read_file"}
 {"text": "What tools do you have?", "label": "no_tool"}
 {"text": "check the file rnn/input.txt", "label": "read_file"}
 {"text": "Repeat the word gradient three times", "label": "no_tool"}
 {"text": "How many minutes is 12 hours?", "label": "unit_convert"}
-{"text": "check the file transformer/gradient_check.py", "label": "read_file"}
+{"text": "check the file transformer/gradient_check.cpp", "label": "read_file"}
 {"text": "932 + 68 * 42 = ", "label": "calculator"}
 {"text": "How does the mlp module describe truncated BPTT", "label": "search_docs"}
 {"text": "change 1 ounces into grams", "label": "unit_convert"}
@@ -1167,7 +1167,7 @@
 {"text": "what time is it in tokyo right now?", "label": "no_tool"}
 {"text": "Please remember my GPU budget: 8 A100s", "label": "kv_memory"}
 {"text": "Are you conscious?", "label": "no_tool"}
-{"text": "what's in transformer/gradient_check.py?", "label": "read_file"}
+{"text": "what's in transformer/gradient_check.cpp?", "label": "read_file"}
 {"text": "double it", "label": "calculator"}
 {"text": "change 10 ounces into grams", "label": "unit_convert"}
 {"text": "forget my dataset path", "label": "kv_memory"}
@@ -1176,8 +1176,8 @@
 {"text": "Find where the repo explains LayerNorm backward", "label": "search_docs"}
 {"text": "42 pounds to kg please", "label": "unit_convert"}
 {"text": "Note that my deadline is Friday", "label": "kv_memory"}
-{"text": "load attention/tasks.py", "label": "read_file"}
-{"text": "how many lines does transformer/gradient_check.py have?", "label": "read_file"}
+{"text": "load attention/tasks.hpp", "label": "read_file"}
+{"text": "how many lines does transformer/gradient_check.cpp have?", "label": "read_file"}
 {"text": "work out 374 divided by 9 for me", "label": "calculator"}
 {"text": "turn 100 feet into meters", "label": "unit_convert"}
 {"text": "what's (764 - 33) / 35", "label": "calculator"}
@@ -1187,7 +1187,7 @@
 {"text": "What does the cnn README say about L2 regularization?", "label": "search_docs"}
 {"text": "is 100 F more than 10 C? convert it", "label": "unit_convert"}
 {"text": "search for gradient clipping", "label": "search_docs"}
-{"text": "print lstm/lstm_numpy.py", "label": "read_file"}
+{"text": "print lstm/lstm.hpp", "label": "read_file"}
 {"text": "How many GB is 1 GiB?", "label": "unit_convert"}
 {"text": "convert that to kg", "label": "unit_convert"}
 {"text": "Save Friday as my deadline", "label": "kv_memory"}
@@ -1199,7 +1199,7 @@
 {"text": "Say hello to Alan", "label": "no_tool"}
 {"text": "explain scaling laws according to the docs", "label": "search_docs"}
 {"text": "According to the docs, why does LayerNorm backward matter?", "label": "search_docs"}
-{"text": "check the file mlp/mlp_numpy.py", "label": "read_file"}
+{"text": "check the file mlp/mlp.hpp", "label": "read_file"}
 {"text": "multiply it by 19", "label": "calculator"}
 {"text": "what loss did the cnn model reach according to its readme?", "label": "search_docs"}
 {"text": "Thank you!", "label": "no_tool"}
@@ -1214,11 +1214,11 @@
 {"text": "then convert it to minutes", "label": "unit_convert"}
 {"text": "What is 12 inches in cm?", "label": "unit_convert"}
 {"text": "how many parameters does the rnn model have according to the docs?", "label": "search_docs"}
-{"text": "how long is mlp/mlp_numpy.py in characters?", "label": "read_file"}
+{"text": "how long is mlp/mlp.hpp in characters?", "label": "read_file"}
 {"text": "100 inches to cm please", "label": "unit_convert"}
 {"text": "change 100 hours into minutes", "label": "unit_convert"}
 {"text": "How many F is 5 C?", "label": "unit_convert"}
-{"text": "Does transformer/gradient_check.py mention vanishing gradients?", "label": "read_file"}
+{"text": "Does transformer/gradient_check.cpp mention vanishing gradients?", "label": "read_file"}
 {"text": "check the file mlp/README.md", "label": "read_file"}
 {"text": "What is GRU vs LSTM? check the readmes", "label": "search_docs"}
 {"text": "What accuracy does the lstm README report?", "label": "search_docs"}
@@ -1226,20 +1226,20 @@
 {"text": "Who will win the next election?", "label": "no_tool"}
 {"text": "find padding and stride in the readmes", "label": "search_docs"}
 {"text": "Do you remember my preferred batch size?", "label": "kv_memory"}
-{"text": "How many lines does lstm/lstm_numpy.py have?", "label": "read_file"}
+{"text": "How many lines does lstm/lstm.hpp have?", "label": "read_file"}
 {"text": "what is 30 to the power of 3", "label": "calculator"}
 {"text": "Recall my favorite optimizer", "label": "kv_memory"}
 {"text": "What did I tell you my GPU budget was?", "label": "kv_memory"}
 {"text": "Reverse the word tensor", "label": "no_tool"}
-{"text": "load lstm/lstm_numpy.py", "label": "read_file"}
-{"text": "read lstm/lstm_numpy.py and tell me what it is about", "label": "read_file"}
+{"text": "load lstm/lstm.hpp", "label": "read_file"}
+{"text": "read lstm/lstm.hpp and tell me what it is about", "label": "read_file"}
 {"text": "Please remember my deadline: Friday", "label": "kv_memory"}
 {"text": "What is the title of README.md?", "label": "read_file"}
 {"text": "Say hello to Ada", "label": "no_tool"}
 {"text": "What accuracy does the rnn README report?", "label": "search_docs"}
 {"text": "721 + 96 * 7 = ?", "label": "calculator"}
 {"text": "what is 100 mb in kb?", "label": "unit_convert"}
-{"text": "What is the first heading in attention/tasks.py?", "label": "read_file"}
+{"text": "What is the first heading in attention/tasks.hpp?", "label": "read_file"}
 {"text": "list what you remember about me", "label": "kv_memory"}
 {"text": "express 42 feet in meters", "label": "unit_convert"}
 {"text": "ok", "label": "no_tool"}
@@ -1252,11 +1252,11 @@
 {"text": "What is my GPU budget?", "label": "kv_memory"}
 {"text": "What's in agents/fixtures/meeting_notes.txt?", "label": "read_file"}
 {"text": "Good morning", "label": "no_tool"}
-{"text": "Does transformer/generate.py mention the KV cache?", "label": "read_file"}
+{"text": "Does transformer/generate.cpp mention the KV cache?", "label": "read_file"}
 {"text": "What is my dataset path?", "label": "kv_memory"}
 {"text": "According to the docs, why does L2 regularization matter?", "label": "search_docs"}
 {"text": "then multiply the result by 4", "label": "calculator"}
-{"text": "read mlp/mlp_numpy.py and tell me what it is about", "label": "read_file"}
+{"text": "read mlp/mlp.hpp and tell me what it is about", "label": "read_file"}
 {"text": "what is the L2 regularization formula in the docs", "label": "search_docs"}
 {"text": "convert that to grams", "label": "unit_convert"}
 {"text": "Store my project name = tiny-gpt", "label": "kv_memory"}
@@ -1265,7 +1265,7 @@
 {"text": "Convert 1 miles to km", "label": "unit_convert"}
 {"text": "183 times 94", "label": "calculator"}
 {"text": "What can you do?", "label": "no_tool"}
-{"text": "Show me the contents of transformer/gradient_check.py", "label": "read_file"}
+{"text": "Show me the contents of transformer/gradient_check.cpp", "label": "read_file"}
 {"text": "100 ounces to grams please", "label": "unit_convert"}
 {"text": "convert 42 gb to mb", "label": "unit_convert"}
 {"text": "find max pooling in the readmes", "label": "search_docs"}
@@ -1289,7 +1289,7 @@
 {"text": "How many grams is 250 ounces?", "label": "unit_convert"}
 {"text": "read agents/fixtures/meeting_notes.txt", "label": "read_file"}
 {"text": "What is 10 miles in km?", "label": "unit_convert"}
-{"text": "load transformer/generate.py", "label": "read_file"}
+{"text": "load transformer/generate.cpp", "label": "read_file"}
 {"text": "Repeat the word tensor three times", "label": "no_tool"}
 {"text": "are you conscious?", "label": "no_tool"}
 {"text": "add 99 to the result", "label": "calculator"}
@@ -1303,7 +1303,7 @@
 {"text": "Good morning", "label": "no_tool"}
 {"text": "What does the cnn README say about max pooling?", "label": "search_docs"}
 {"text": "ok", "label": "no_tool"}
-{"text": "What's in mlp/mlp_numpy.py?", "label": "read_file"}
+{"text": "What's in mlp/mlp.hpp?", "label": "read_file"}
 {"text": "express 10 km in miles", "label": "unit_convert"}
 {"text": "sqrt of 839", "label": "calculator"}
 {"text": "Convert 3.5 GB to MB", "label": "unit_convert"}
@@ -1315,9 +1315,9 @@
 {"text": "update my GPU budget to 8 A100s", "label": "kv_memory"}
 {"text": "ok", "label": "no_tool"}
 {"text": "change 1 GiB into GB", "label": "unit_convert"}
-{"text": "print transformer/generate.py", "label": "read_file"}
+{"text": "print transformer/generate.cpp", "label": "read_file"}
 {"text": "Read the file README.md", "label": "read_file"}
-{"text": "read transformer/generate.py and tell me what it is about", "label": "read_file"}
+{"text": "read transformer/generate.cpp and tell me what it is about", "label": "read_file"}
 {"text": "multiply it by 64", "label": "calculator"}
 {"text": "Please remember my favorite optimizer: AdamW", "label": "kv_memory"}
 {"text": "Convert 1 GiB to GB", "label": "unit_convert"}
@@ -1335,13 +1335,13 @@
 {"text": "Book me a flight to Tokyo", "label": "no_tool"}
 {"text": "Convert 1 MB to KB", "label": "unit_convert"}
 {"text": "Compute 748 plus 11", "label": "calculator"}
-{"text": "Show me the contents of transformer/gradient_check.py", "label": "read_file"}
+{"text": "Show me the contents of transformer/gradient_check.cpp", "label": "read_file"}
 {"text": "find truncated BPTT in the readmes", "label": "search_docs"}
 {"text": "685 + 26 * 6 = ?", "label": "calculator"}
 {"text": "42 MB to KB please", "label": "unit_convert"}
-{"text": "Does lstm/lstm_numpy.py mention scaling laws?", "label": "read_file"}
+{"text": "Does lstm/lstm.hpp mention scaling laws?", "label": "read_file"}
 {"text": "Evaluate 135 ** 2", "label": "calculator"}
-{"text": "cat mlp/mlp_numpy.py", "label": "read_file"}
+{"text": "cat mlp/mlp.hpp", "label": "read_file"}
 {"text": "Look up the parameter count in the docs", "label": "search_docs"}
 {"text": "what is the data augmentation formula in the docs", "label": "search_docs"}
 {"text": "What's in README.md?", "label": "read_file"}
@@ -1357,18 +1357,18 @@
 {"text": "then convert it to C", "label": "unit_convert"}
 {"text": "Compute 357 divided by 14", "label": "calculator"}
 {"text": "does rnn/input.txt mention vanishing gradients?", "label": "read_file"}
-{"text": "Show me the contents of transformer/generate.py", "label": "read_file"}
+{"text": "Show me the contents of transformer/generate.cpp", "label": "read_file"}
 {"text": "Who will win the next election?", "label": "no_tool"}
 {"text": "Search the docs for LayerNorm backward", "label": "search_docs"}
-{"text": "Read transformer/gradient_check.py", "label": "read_file"}
+{"text": "Read transformer/gradient_check.cpp", "label": "read_file"}
 {"text": "then divide that by 84", "label": "calculator"}
 {"text": "What's my home address?", "label": "no_tool"}
 {"text": "What is the stock price of NVDA right now?", "label": "no_tool"}
 {"text": "If I have 780 GPUs and each costs 31 dollars, what is the total cost?", "label": "calculator"}
-{"text": "What is the first heading in lstm/lstm_numpy.py", "label": "read_file"}
+{"text": "What is the first heading in lstm/lstm.hpp", "label": "read_file"}
 {"text": "add 62 to the result", "label": "calculator"}
 {"text": "Forget my GPU budget", "label": "kv_memory"}
-{"text": "Read the file attention/tasks.py", "label": "read_file"}
+{"text": "Read the file attention/tasks.hpp", "label": "read_file"}
 {"text": "How many parameters does the lstm model have according to the docs?", "label": "search_docs"}
 {"text": "Store my GPU budget = 8 A100s", "label": "kv_memory"}
 {"text": "then add 30", "label": "calculator"}
@@ -1394,7 +1394,7 @@
 {"text": "What does the cnn README say about softmax cross-entropy?", "label": "search_docs"}
 {"text": "Open README.md and summarize it", "label": "read_file"}
 {"text": "what is the im2col formula in the docs", "label": "search_docs"}
-{"text": "how long is transformer/generate.py in characters?", "label": "read_file"}
+{"text": "how long is transformer/generate.cpp in characters?", "label": "read_file"}
 {"text": "Search the docs for the KV cache", "label": "search_docs"}
 {"text": "is 250 pounds more than 10 kg? convert it", "label": "unit_convert"}
 {"text": "Compute 123 times 96", "label": "calculator"}
@@ -1414,23 +1414,23 @@
 {"text": "then convert it to KB", "label": "unit_convert"}
 {"text": "Thank you", "label": "no_tool"}
 {"text": "hello there", "label": "no_tool"}
-{"text": "How many lines does transformer/gradient_check.py have?", "label": "read_file"}
+{"text": "How many lines does transformer/gradient_check.cpp have?", "label": "read_file"}
 {"text": "How much is 573 times 91", "label": "calculator"}
 {"text": "what's (490 - 46) / 47", "label": "calculator"}
 {"text": "remind me of my deadline", "label": "kv_memory"}
 {"text": "find the section on GRU vs LSTM", "label": "search_docs"}
-{"text": "What is the title of attention/tasks.py?", "label": "read_file"}
+{"text": "What is the title of attention/tasks.hpp?", "label": "read_file"}
 {"text": "Does cnn/README.md mention the receptive field?", "label": "read_file"}
 {"text": "120/91", "label": "calculator"}
 {"text": "look up the parameter count in the docs", "label": "search_docs"}
 {"text": "how many tokens is 684 sequences of 64 tokens each", "label": "calculator"}
-{"text": "Does lstm/lstm_numpy.py mention gradient clipping?", "label": "read_file"}
+{"text": "Does lstm/lstm.hpp mention gradient clipping?", "label": "read_file"}
 {"text": "then convert it to cm", "label": "unit_convert"}
 {"text": "cool, bye", "label": "no_tool"}
-{"text": "Read attention/tasks.py", "label": "read_file"}
-{"text": "how long is transformer/generate.py in characters?", "label": "read_file"}
+{"text": "Read attention/tasks.hpp", "label": "read_file"}
+{"text": "how long is transformer/generate.cpp in characters?", "label": "read_file"}
 {"text": "Write a haiku about gradients", "label": "no_tool"}
-{"text": "Read transformer/gradient_check.py", "label": "read_file"}
+{"text": "Read transformer/gradient_check.cpp", "label": "read_file"}
 {"text": "5 feet in meters", "label": "unit_convert"}
 {"text": "Hello there", "label": "no_tool"}
 {"text": "What is 5% of 305?", "label": "calculator"}
@@ -1446,7 +1446,7 @@
 {"text": "Tell me a joke", "label": "no_tool"}
 {"text": "How much is 173 minus 52", "label": "calculator"}
 {"text": "What time is it in Tokyo right now?", "label": "no_tool"}
-{"text": "cat lstm/lstm_numpy.py", "label": "read_file"}
+{"text": "cat lstm/lstm.hpp", "label": "read_file"}
 {"text": "How many lines does README.md have?", "label": "read_file"}
 {"text": "work out 803 divided by 53 for me", "label": "calculator"}
 {"text": "Show me the contents of mlp/README.md", "label": "read_file"}
@@ -1464,12 +1464,12 @@
 {"text": "How many minutes are in 5 hours", "label": "unit_convert"}
 {"text": "184 + 90 * 19 = ?", "label": "calculator"}
 {"text": "note that my gpu budget is 8 a100s", "label": "kv_memory"}
-{"text": "What is the title of mlp/mlp_numpy.py?", "label": "read_file"}
+{"text": "What is the title of mlp/mlp.hpp?", "label": "read_file"}
 {"text": "Open README.md and summarize it", "label": "read_file"}
 {"text": "What did I tell you my default learning rate was?", "label": "kv_memory"}
 {"text": "how many words are in the sentence 'every step is traced'?", "label": "no_tool"}
 {"text": "then convert it to minutes", "label": "unit_convert"}
-{"text": "Show me the contents of transformer/gradient_check.py", "label": "read_file"}
+{"text": "Show me the contents of transformer/gradient_check.cpp", "label": "read_file"}
 {"text": "Reverse the word agent", "label": "no_tool"}
 {"text": "In the lstm notes, what is said about GRU vs LSTM", "label": "search_docs"}
 {"text": "Read the file README.md", "label": "read_file"}
@@ -1482,9 +1482,9 @@
 {"text": "What is my preferred batch size?", "label": "kv_memory"}
 {"text": "express 2 km in miles", "label": "unit_convert"}
 {"text": "Convert 100 MB to KB", "label": "unit_convert"}
-{"text": "cat transformer/gradient_check.py", "label": "read_file"}
+{"text": "cat transformer/gradient_check.cpp", "label": "read_file"}
 {"text": "what tools do you have?", "label": "no_tool"}
-{"text": "What is the first heading in transformer/gradient_check.py?", "label": "read_file"}
+{"text": "What is the first heading in transformer/gradient_check.cpp?", "label": "read_file"}
 {"text": "express 2 kg in pounds", "label": "unit_convert"}
 {"text": "Search the docs for the KV cache", "label": "search_docs"}
 {"text": "Find where the repo explains vanishing gradients", "label": "search_docs"}
@@ -1500,7 +1500,7 @@
 {"text": "What can you do?", "label": "no_tool"}
 {"text": "What is 178 divided by 53?", "label": "calculator"}
 {"text": "is 5 inches more than 10 cm? convert it", "label": "unit_convert"}
-{"text": "read transformer/generate.py and tell me what it is about", "label": "read_file"}
+{"text": "read transformer/generate.cpp and tell me what it is about", "label": "read_file"}
 {"text": "Look up the parameter count in the docs", "label": "search_docs"}
 {"text": "add 50 to the result", "label": "calculator"}
 {"text": "how many words are in the sentence 'the model reads the observation'?", "label": "no_tool"}
@@ -1531,7 +1531,7 @@
 {"text": "What tools do you have?", "label": "no_tool"}
 {"text": "Look up the parameter count in the docs", "label": "search_docs"}
 {"text": "Search the docs for LayerNorm backward", "label": "search_docs"}
-{"text": "Read the file transformer/generate.py", "label": "read_file"}
+{"text": "Read the file transformer/generate.cpp", "label": "read_file"}
 {"text": "Search the docs for the receptive field", "label": "search_docs"}
 {"text": "Remember that my project name is tiny-gpt", "label": "kv_memory"}
 {"text": "What is the first heading in cnn/README.md?", "label": "read_file"}
@@ -1545,7 +1545,7 @@
 {"text": "Hi!", "label": "no_tool"}
 {"text": "Remember that my project name is tiny-gpt", "label": "kv_memory"}
 {"text": "What is 2 days in hours?", "label": "unit_convert"}
-{"text": "cat transformer/gradient_check.py", "label": "read_file"}
+{"text": "cat transformer/gradient_check.cpp", "label": "read_file"}
 {"text": "What tools do you have?", "label": "no_tool"}
 {"text": "Note that my deadline is Friday", "label": "kv_memory"}
 {"text": "calculate 195*45+29", "label": "calculator"}
@@ -1556,9 +1556,9 @@
 {"text": "How does the transformer module describe vanishing gradients?", "label": "search_docs"}
 {"text": "What did I tell you my project name was?", "label": "kv_memory"}
 {"text": "Reverse the word gradient", "label": "no_tool"}
-{"text": "load transformer/gradient_check.py", "label": "read_file"}
+{"text": "load transformer/gradient_check.cpp", "label": "read_file"}
 {"text": "Find where the repo explains data augmentation", "label": "search_docs"}
-{"text": "How many lines does attention/tasks.py have?", "label": "read_file"}
+{"text": "How many lines does attention/tasks.hpp have?", "label": "read_file"}
 {"text": "In the cnn notes, what is said about scaling laws", "label": "search_docs"}
 {"text": "is 10 MB more than 10 KB? convert it", "label": "unit_convert"}
 {"text": "is 1 miles more than 10 km? convert it", "label": "unit_convert"}
@@ -1593,29 +1593,29 @@
 {"text": "Look up the parameter count in the docs", "label": "search_docs"}
 {"text": "What is 12 GiB in GB?", "label": "unit_convert"}
 {"text": "Do you remember my dataset path?", "label": "kv_memory"}
-{"text": "What is the title of transformer/gradient_check.py?", "label": "read_file"}
+{"text": "What is the title of transformer/gradient_check.cpp?", "label": "read_file"}
 {"text": "save friday as my deadline", "label": "kv_memory"}
 {"text": "Open README.md and summarize it", "label": "read_file"}
 {"text": "What accuracy does the mlp README report?", "label": "search_docs"}
 {"text": "Look up max pooling in the documentation", "label": "search_docs"}
 {"text": "How many pounds is 100 kg?", "label": "unit_convert"}
 {"text": "what is the Bahdanau attention formula in the docs", "label": "search_docs"}
-{"text": "load lstm/lstm_numpy.py", "label": "read_file"}
+{"text": "load lstm/lstm.hpp", "label": "read_file"}
 {"text": "Look up the causal mask in the documentation", "label": "search_docs"}
-{"text": "load transformer/generate.py", "label": "read_file"}
+{"text": "load transformer/generate.cpp", "label": "read_file"}
 {"text": "explain l2 regularization according to the docs", "label": "search_docs"}
 {"text": "Save /data/wiki as my dataset path", "label": "kv_memory"}
 {"text": "Compute 303 times 41", "label": "calculator"}
 {"text": "Write a haiku about gradients", "label": "no_tool"}
 {"text": "change 5 days into hours", "label": "unit_convert"}
 {"text": "Are you conscious?", "label": "no_tool"}
-{"text": "cat transformer/generate.py", "label": "read_file"}
+{"text": "cat transformer/generate.cpp", "label": "read_file"}
 {"text": "who will win the next election?", "label": "no_tool"}
 {"text": "then add 31", "label": "calculator"}
 {"text": "update my favorite paper to ReAct", "label": "kv_memory"}
 {"text": "Look up max pooling in the documentation", "label": "search_docs"}
-{"text": "Open the file at mlp/mlp_numpy.py", "label": "read_file"}
-{"text": "What's in transformer/generate.py?", "label": "read_file"}
+{"text": "Open the file at mlp/mlp.hpp", "label": "read_file"}
+{"text": "What's in transformer/generate.cpp?", "label": "read_file"}
 {"text": "then save that as my deadline", "label": "kv_memory"}
 {"text": "What is the stock price of NVDA right now?", "label": "no_tool"}
 {"text": "remember that my deadline is friday", "label": "kv_memory"}
@@ -1635,7 +1635,7 @@
 {"text": "add 83 to the result", "label": "calculator"}
 {"text": "then convert it to minutes", "label": "unit_convert"}
 {"text": "Find where the repo explains scaling laws", "label": "search_docs"}
-{"text": "read transformer/generate.py and tell me what it is about", "label": "read_file"}
+{"text": "read transformer/generate.cpp and tell me what it is about", "label": "read_file"}
 {"text": "Recall my team lead", "label": "kv_memory"}
 {"text": "then save that as my deadline", "label": "kv_memory"}
 {"text": "What is the stock price of NVDA right now?", "label": "no_tool"}
@@ -1654,7 +1654,7 @@
 {"text": "What's my home address?", "label": "no_tool"}
 {"text": "Does cnn/README.md mention batch normalization?", "label": "read_file"}
 {"text": "What do you have in memory?", "label": "kv_memory"}
-{"text": "Show me the contents of mlp/mlp_numpy.py", "label": "read_file"}
+{"text": "Show me the contents of mlp/mlp.hpp", "label": "read_file"}
 {"text": "what can you do?", "label": "no_tool"}
 {"text": "What loss did the attention model reach according to its README?", "label": "search_docs"}
 {"text": "thank you!", "label": "no_tool"}
@@ -1664,7 +1664,7 @@
 {"text": "then divide that by 20", "label": "calculator"}
 {"text": "Who will win the next election?", "label": "no_tool"}
 {"text": "remind me of my favorite paper", "label": "kv_memory"}
-{"text": "print mlp/mlp_numpy.py", "label": "read_file"}
+{"text": "print mlp/mlp.hpp", "label": "read_file"}
 {"text": "3.5 inches to cm please", "label": "unit_convert"}
 {"text": "sqrt of 758", "label": "calculator"}
 {"text": "Read the file agents/fixtures/meeting_notes.txt", "label": "read_file"}
@@ -1692,7 +1692,7 @@
 {"text": "How many words are in the sentence 'agents call tools in a loop'?", "label": "no_tool"}
 {"text": "Open the file at cnn/README.md", "label": "read_file"}
 {"text": "repeat the word tensor three times", "label": "no_tool"}
-{"text": "print transformer/generate.py", "label": "read_file"}
+{"text": "print transformer/generate.cpp", "label": "read_file"}
 {"text": "What accuracy does the attention README report?", "label": "search_docs"}
 {"text": "What is batch normalization? check the readmes", "label": "search_docs"}
 {"text": "update my favorite paper to react", "label": "kv_memory"}
@@ -1711,12 +1711,12 @@
 {"text": "Store my default learning rate = 3e-4", "label": "kv_memory"}
 {"text": "Who will win the next election?", "label": "no_tool"}
 {"text": "Hi", "label": "no_tool"}
-{"text": "Read attention/tasks.py", "label": "read_file"}
+{"text": "Read attention/tasks.hpp", "label": "read_file"}
 {"text": "How does the lstm module describe GRU vs LSTM?", "label": "search_docs"}
-{"text": "What's in mlp/mlp_numpy.py?", "label": "read_file"}
+{"text": "What's in mlp/mlp.hpp?", "label": "read_file"}
 {"text": "print agents/fixtures/meeting_notes.txt", "label": "read_file"}
-{"text": "Does transformer/gradient_check.py mention max pooling?", "label": "read_file"}
-{"text": "Open the file at attention/tasks.py", "label": "read_file"}
+{"text": "Does transformer/gradient_check.cpp mention max pooling?", "label": "read_file"}
+{"text": "Open the file at attention/tasks.hpp", "label": "read_file"}
 {"text": "What paper introduced the receptive field?", "label": "search_docs"}
 {"text": "Does rnn/input.txt mention batch normalization?", "label": "read_file"}
 {"text": "Book me a flight to Tokyo", "label": "no_tool"}
@@ -1726,7 +1726,7 @@
 {"text": "Evaluate 649 ** 2", "label": "calculator"}
 {"text": "How much is 713 plus 36", "label": "calculator"}
 {"text": "load agents/fixtures/meeting_notes.txt", "label": "read_file"}
-{"text": "Read the file transformer/generate.py", "label": "read_file"}
+{"text": "Read the file transformer/generate.cpp", "label": "read_file"}
 {"text": "update my gpu budget to 8 a100s", "label": "kv_memory"}
 {"text": "Convert 2 km to miles", "label": "unit_convert"}
 {"text": "Book me a flight to Tokyo", "label": "no_tool"}
@@ -1770,7 +1770,7 @@
 {"text": "calculate 772*3+15", "label": "calculator"}
 {"text": "Recall my GPU budget", "label": "kv_memory"}
 {"text": "sqrt of 329", "label": "calculator"}
-{"text": "What is the first heading in lstm/lstm_numpy.py?", "label": "read_file"}
+{"text": "What is the first heading in lstm/lstm.hpp?", "label": "read_file"}
 {"text": "how long is cnn/README.md in characters?", "label": "read_file"}
 {"text": "Look up the parameter count in the docs", "label": "search_docs"}
 {"text": "What accuracy does the transformer README report?", "label": "search_docs"}
@@ -1785,7 +1785,7 @@
 {"text": "add 65 to the result", "label": "calculator"}
 {"text": "what does the attention readme say about dropout?", "label": "search_docs"}
 {"text": "Search the docs for GRU vs LSTM", "label": "search_docs"}
-{"text": "read transformer/gradient_check.py and tell me what it is about", "label": "read_file"}
+{"text": "read transformer/gradient_check.cpp and tell me what it is about", "label": "read_file"}
 {"text": "average of 163 and 15", "label": "calculator"}
 {"text": "Do you remember my default learning rate?", "label": "kv_memory"}
 {"text": "what is the stock price of nvda right now?", "label": "no_tool"}
@@ -1795,6 +1795,6 @@
 {"text": "then multiply the result by 22", "label": "calculator"}
 {"text": "list what you remember about me", "label": "kv_memory"}
 {"text": "How many lines does mlp/README.md have?", "label": "read_file"}
-{"text": "load mlp/mlp_numpy.py", "label": "read_file"}
+{"text": "load mlp/mlp.hpp", "label": "read_file"}
 {"text": "convert that to grams", "label": "unit_convert"}
 {"text": "Who will win the next election?", "label": "no_tool"}

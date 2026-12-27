@@ -390,7 +390,7 @@ double Generator::standard_normal() {
         const std::uint64_t m = r >> 1 & 0x000FFFFFFFFFFFFFULL;
         double x = static_cast<double>(m) * z.w[i];
         if (negative) x = -x;
-        if (m < z.k[i]) return x;  // 99.3% of draws end here
+        if (m < z.k[i]) return x;  // about 98.5% of all draws end here
         if (i == 0) {              // the tail beyond r
             for (;;) {
                 const double xx = -kNorInvR * std::log1p(-random());

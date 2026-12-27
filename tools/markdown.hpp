@@ -211,7 +211,7 @@ inline bool italic_at(const std::string& s, std::size_t at) {
     bool italic = false, math = false;
     for (std::size_t i = 0; i < at; ++i) {
         if (s[i] == '$') math = !math;
-        if (math || s[i] != '*') continue;
+        if (math || s[i] != '*' || (i && s[i - 1] == '\\')) continue;
         std::size_t n = 1;
         while (i + n < s.size() && s[i + n] == '*') ++n;
         const bool bullet = (i == 0 || s[i - 1] == '\n') && i + n < s.size() && s[i + n] == ' ';

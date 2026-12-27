@@ -5,8 +5,8 @@ tools, a loop, and memory), when you should *not* build one, how tool calling wo
 the hood, the loop with every guardrail it needs in production, prompt injection and how
 to contain it, and, most importantly, how to **evaluate** an agent: task success with
 confidence intervals, trajectory metrics, reliability (pass^k), and a failure taxonomy
-computed from traces. Everything is built from scratch with the standard library, NumPy
-and PyTorch: no LangChain, LangGraph, CrewAI, OpenAI SDK or function-calling library, so
+computed from traces. Everything is built from scratch in C++: no LangChain, LangGraph,
+CrewAI, OpenAI SDK or function-calling library, so
 you can see every line between "the model wrote some text" and "a tool ran".
 
 > **Prerequisite:** [`../transformer/`](../transformer/) (generation: an LLM is a
@@ -23,48 +23,51 @@ the loop here is driven by a pluggable `Policy` (the "LLM"): a deterministic
 is reproducible offline and testable), a `NoisyPolicy` wrapper that injects the failure
 modes real LLM agents show, and an `HTTPPolicy` for any OpenAI-compatible endpoint. One
 component is **learned** in the from-scratch style of this repo: a small **tool router**
-trained in NumPy with a hand-written backward, and the scripted policy really uses it to
+trained with a hand-written backward, and the scripted policy really uses it to
 pick its tools.
+
+<!-- maths -->
+> **Maths for this module:** [State machines](https://github.com/aman1117/math/blob/main/graphs/README.md#state-machines) (the agent loop) · [Exponential growth](https://github.com/aman1117/math/blob/main/exponents_logs/README.md#exponential-growth) (errors that add up over steps) · [Adding 1 + 2 + ... + n](https://github.com/aman1117/math/blob/main/sequences_sums/README.md#adding-1--2----n) (why long runs cost so much) · [Thresholds, ROC and AUC](https://github.com/aman1117/math/blob/main/metrics/README.md#thresholds-roc-and-auc) (the router) · [Less noise: pairs, strata and control variates](https://github.com/aman1117/math/blob/main/inference/README.md#less-noise-pairs-strata-and-control-variates) (two versions on the same tasks) · [The bootstrap](https://github.com/aman1117/math/blob/main/statistics/README.md#the-bootstrap) (error bars). [Every section, with the lessons that explain it](https://github.com/aman1117/math/blob/main/where_used/ml.md#agents).
+<!-- /maths -->
 
 ## Files
 
 | File | What it teaches |
 |------|-----------------|
-| `tools.py` | A tool registry with JSON-schema specs; argument **validation and coercion** with error messages written for the model; timeouts; sandboxing; side-effect classes and confirmation for mutating calls. Five tools: `calculator` (safe arithmetic with `ast`, never `eval`), `search_docs` (BM25 over the six existing READMEs), `read_file` (repo only, traversal blocked, size-capped), `unit_convert`, `kv_memory`. |
-| `agent.py` | The agent loop from scratch: messages (system/user/assistant/tool), prompt rendering, a robust JSON-call parser (code fences, trailing text, repairs, stop sequence), validation, **parallel** tool calls, budgets (steps, tokens, wall clock), retries with error feedback, loop detection, a grounding check, context compaction, untrusted-output delimiting, taint-gated confirmation, and a JSONL trace of every step. |
-| `policies.py` | The "LLMs": `ScriptedPolicy` (router-driven, deterministic), `NoisyPolicy` (malformed JSON, unknown tools, bad args, hallucinated observations, loops, answering without tools, following injected instructions), `HTTPPolicy` (urllib; native `tool_calls` **and** plain-text ReAct). |
-| `make_router_data.py` | Generates the committed `router_train.jsonl` / `router_test.jsonl` deterministically (the test set uses held-out phrasings). |
-| `router_numpy.py` | The learned piece: hashed bag of words → MLP → softmax over {calculator, search_docs, read_file, unit_convert, kv_memory, no_tool}, hand-written backward, Adam, confusion matrix. |
-| `gradient_check.py` | Numerical vs analytic gradients for Linear, ReLU, softmax-CE and every parameter of a router. Ends `Gradient check PASSED`. |
-| `router_pytorch.py` | The same router in PyTorch: identical logits and gradients; the dense bag-of-words matmul is exactly `nn.EmbeddingBag`; then idiomatic training (EmbeddingBag over 65k buckets, dropout, AdamW, early stopping). |
-| `agent_check.py` | Tests the harness like code: sandbox escapes, parser cases, loop/retry/budget behavior, parallelism, compaction, injection defenses, `HTTPPolicy` against a local mock OpenAI-compatible server, pass@k estimators. Ends `Agent check PASSED`. |
-| `agent_eval.py` | The agent eval suite on `tasks.jsonl` (46 tasks): success with bootstrap CIs, tool-selection precision/recall, invalid-call rate, steps, tokens, latency, **pass@k vs pass^k**, a **failure taxonomy computed from the traces**, guardrail ablations, a prompt-injection study, and an optional real-model run. |
-| `agent_visual.py` | Step-by-step terminal walkthrough of one multi-step task: system prompt, router, raw model output, parsed call, validation, observation, final answer; then the same task under noise with the guardrails recovering (and failing without them); then an injection attack and its defense. |
-| `make_figures.py` → `images/` | Draws every picture in this README from real computations (~12 s; re-runs the evals). |
+| `tools.hpp`, `tools.cpp` | A tool registry with JSON-schema specs; argument **validation and coercion** with error messages written for the model; timeouts; sandboxing; side-effect classes and confirmation for mutating calls. Five tools: `calculator` (safe arithmetic), `search_docs` (BM25 over the READMEs of the first six modules), `read_file` (repo only, traversal blocked, size-capped), `unit_convert`, `kv_memory`. The program is a demo of every tool and every error message. |
+| `calculator.hpp` | The arithmetic behind the `calculator` tool: a parser that builds a tree, and a whitelist that decides which nodes of the tree are computed. |
+| `agent.hpp`, `agent.cpp` | The agent loop from scratch: messages (system/user/assistant/tool), prompt rendering, a robust JSON-call parser (code fences, trailing text, repairs, stop sequence), validation, **parallel** tool calls, budgets (steps, tokens, wall clock), retries with error feedback, loop detection, a grounding check, context compaction, untrusted-output delimiting, taint-gated confirmation, and a JSONL trace of every step. The program runs one request and prints its trace. |
+| `policies.hpp`, `policies.cpp` | The "LLMs": `ScriptedPolicy` (router-driven, deterministic), `NoisyPolicy` (malformed JSON, unknown tools, bad args, hallucinated observations, loops, answering without tools, following injected instructions), `HTTPPolicy` (a real model behind an HTTP API; native `tool_calls` **and** plain-text ReAct). |
+| `regex.hpp` | A small regular-expression engine: compile the pattern into steps, run them with backtracking. The scripted policy reads requests with it, and the checkers in `tasks.jsonl` are written in it. A helper; you can skip it. |
+| `make_router_data.cpp` | Generates the committed `router_train.jsonl` / `router_test.jsonl` deterministically (the test set uses held-out phrasings). |
+| `router.hpp`, `router.cpp` | The learned piece: hashed bag of words → MLP → softmax over {calculator, search_docs, read_file, unit_convert, kv_memory, no_tool}, hand-written backward, Adam, confusion matrix. |
+| `gradient_check.cpp` | Numerical vs analytic gradients for Linear, ReLU, softmax-CE and every parameter of a router. Ends `Gradient check PASSED`. |
+| `router_autograd.cpp` | The same router on our [autograd engine](../autograd/): identical logits and gradients; the dense bag-of-words matmul is just a sum of rows (an embedding bag); then idiomatic training (65k buckets, dropout, AdamW, early stopping). |
+| `agent_check.cpp` | Tests the harness like code: sandbox escapes, parser cases, loop/retry/budget behavior, parallelism, compaction, injection defenses, `HTTPPolicy` against a local mock OpenAI-compatible server, pass@k estimators. Ends `Agent check PASSED`. |
+| `agent_eval.hpp`, `agent_eval.cpp` | The agent eval suite on `tasks.jsonl` (46 tasks): success with bootstrap CIs, tool-selection precision/recall, invalid-call rate, steps, tokens, latency, **pass@k vs pass^k**, a **failure taxonomy computed from the traces**, guardrail ablations, a prompt-injection study, and an optional real-model run. |
+| `agent_visual.cpp` | Step-by-step terminal walkthrough of one multi-step task: system prompt, router, raw model output, parsed call, validation, observation, final answer; then the same task under noise with the guardrails recovering (and failing without them); then an injection attack and its defense. |
+| `make_figures.cpp` → `images/` | Draws every picture in this README from real computations (it runs the evals again). |
 | `tasks.jsonl`, `fixtures/` | The committed eval tasks and the two small text files `read_file` tasks use (one of them carries an injection). |
 
 ### Suggested order
 
 1. Read sections 1–3 (look closely at the loop picture).
-2. Run `python agents/agent_visual.py` and press Enter to watch one task go through the
+2. Run `./run agents/agent_visual` and press Enter to watch one task go through the
    loop, then fail under noise without guardrails, then an injection attack.
-3. Read section 4 and run `python agents/tools.py` (every tool, every error message).
-4. Read section 5. Run `python agents/router_numpy.py` (~1 s), then
-   `python agents/gradient_check.py`, then `python agents/router_pytorch.py` (~4 s).
-   (`python agents/make_router_data.py` regenerates the committed data identically.)
-5. Read sections 6–9. Read `agent.py` top to bottom (the loop is `Agent.run`), then run
-   `python agents/agent.py`, `python agents/policies.py` and `python agents/agent_check.py`.
-6. Read sections 10–13 and run `python agents/agent_eval.py` (~12 s). Open the traces in
-   `agents/runs/traces/` and read a few failed runs yourself.
+3. Read section 4 and run `./run agents/tools` (every tool, every error message).
+4. Read section 5. Run `./run agents/router` (~1 s), then
+   `./run agents/gradient_check`, then `./run agents/router_autograd` (a few seconds).
+   (`./run agents/make_router_data` regenerates the committed data identically.)
+5. Read sections 6–9. Read `agent.hpp` top to bottom (the loop is `Agent::run`), then run
+   `./run agents/agent`, `./run agents/policies` and `./run agents/agent_check`.
+6. Read sections 10–13 and run `./run agents/agent_eval` (a few seconds). Open the traces in
+   `agents/out/traces/` and read a few failed runs yourself.
 7. Read sections 14–15, answer the interview questions out loud, do the exercises.
 
-To redraw the pictures: `python agents/make_figures.py`.
+To redraw the pictures: `./run agents/make_figures`.
 
-Run the scripts from the repo root with the venv active (see the root `README.md`).
-On Macs, NumPy 2.0 with Apple Accelerate emits spurious
-`RuntimeWarning: ... encountered in matmul` messages even when results are correct.
-The scripts filter out just those warnings. Generated files (`router.npz`, `runs/`) are
-gitignored and rebuilt on demand.
+Run everything from the repo root; `./run` builds the program first if needed. Generated files
+(`router.bin`, `out/`) are ignored by git and rebuilt on demand.
 
 ---
 
@@ -89,11 +92,13 @@ routing, parallelization, orchestrator-workers, evaluator-optimizer); **agents**
 LLM direct its own process. Their advice, which this folder agrees with: start with the
 simplest thing (one call, then a workflow) and use an agent only when the path really
 can't be written down in advance. Agents trade latency, cost and predictability for
-flexibility, and their errors **compound**: if each step succeeds with probability 0.95,
-a 10-step trajectory succeeds with $0.95^{10} = 0.60$. Much of this folder is about
+flexibility, and their errors **compound**: if each step succeeds with probability 0.95
+and the steps fail independently of each other, the chances multiply, and
+a 10-step trajectory succeeds with $0.95^{10} = 0.60$. (If all failures always came together, it
+would still be 0.95; real agents are somewhere in between.) Much of this folder is about
 recovering from step-level errors so that they don't compound.
 
-![The agent loop](images/agent_loop.png)
+![The agent loop](images/agent_loop.svg)
 
 **What to look at:** the messages (blue) are the agent's whole state. Each turn the
 policy (orange: the "LLM") reads them and writes raw text; the parser and the guards
@@ -108,7 +113,7 @@ failure taxonomy.
 
 A tool is a function plus a **spec** the model can read: a name, a description, and a
 JSON schema of its arguments. This is what native function calling sends for our
-calculator (`reg.specs()[0]` in `tools.py`):
+calculator (`registry->specs()[0]` with the registry of `tools.hpp`):
 
 ```json
 {"type": "function",
@@ -122,7 +127,7 @@ calculator (`reg.specs()[0]` in `tools.py`):
 
 **Native function calling is just structured generation.** The provider renders the
 tool specs into the prompt in a format the model was fine-tuned on; the model samples a
-special tool-call block (still tokens, sampled exactly like `../transformer/generate.py`
+special tool-call block (still tokens, sampled exactly like `../transformer/generate.cpp`
 samples characters); the server parses that block and hands it back as `tool_calls`
 instead of text. A conversation is a list of messages with roles:
 
@@ -137,7 +142,7 @@ assistant  "20 * 7 = 140"                            (no tool call = final answe
 ```
 
 **The text protocol (ReAct-style)** works with *any* text model: the system prompt
-describes the format and the parser in `agent.py` does what the provider's server does:
+describes the format and the parser in `agent.hpp` does what the provider's server does:
 
 ```
 Thought: 'multiply it by 7' -> calculator (router p=1.00)
@@ -148,18 +153,19 @@ Action: {"tool": "calculator", "args": {"expression": "20 * 7"}}
 
 After `Action:` the model must stop; the harness runs the tool and replies with the
 observation. Real APIs enforce this with a **stop sequence** (`"\nObservation:"`), which
-`HTTPPolicy` sends in text mode; `agent.py` also cuts anything after an `Observation`
+`HTTPPolicy` sends in text mode; `agent.hpp` also cuts anything after an `Observation`
 line, because a model that keeps writing will happily *invent* the tool's result
 (section 7).
 
-**Constrained decoding.** You can make malformed calls impossible: at each decoding
-step, set the logits of every token that would violate the JSON schema to $-\infty$ before the
-softmax (`../transformer/` section 10), so only grammar-valid continuations can be
-sampled. A JSON schema compiles to a finite-state machine or a grammar over tokens
-(Willard & Louf 2023, the "Outlines" approach; providers' "structured outputs" modes do
-this). It guarantees *parseable* output, not *correct* output: the model can still
-choose the wrong tool or the wrong number, which is why everything after section 7 is
-still needed.
+**Constrained decoding.** You can make malformed calls impossible: at each decoding step, set the
+logits of every token that would violate the JSON schema to $-\infty$ before the softmax
+(`../transformer/` section 10), so only grammar-valid continuations can be sampled:
+$e^{-\infty} = 0$, and the other tokens share the probability. With the third token forbidden, the
+logits $(2, 1, -\infty)$ become the probabilities $(0.73, 0.27, 0)$. A JSON schema compiles to a
+finite-state machine or a grammar over tokens (Willard & Louf 2023, the "Outlines" approach;
+providers' "structured outputs" modes do this). It guarantees *parseable* output, not *correct*
+output: the model can still choose the wrong tool or the wrong number, which is why everything after
+section 7 is still needed.
 
 | | Native tool calling | Text protocol (ReAct) |
 |---|---|---|
@@ -175,16 +181,16 @@ ReAct (Yao et al. 2022) interleaves **reasoning** ("Thought") with **acting** (a
 call) and **observing** (the tool's result). It beat acting-only prompting on
 question answering, fact verification and interactive tasks (ALFWorld, WebShop), and
 grounding the reasoning in observations reduced the hallucinated facts of
-reasoning-only (chain-of-thought) prompting. `Agent.run` in
-`agent.py` is that loop, plus what production needs:
+reasoning-only (chain-of-thought) prompting. `Agent::run` in
+`agent.hpp` is that loop, plus what production needs:
 
 ```
 messages = [system(specs + protocol + rules), user(request)]
 for step in 1..max_steps:
-    stop if tokens >= max_tokens or elapsed >= max_seconds         # budgets
-    view   = compact(messages)                                     # context management
-    output = policy.generate(view, specs)                          # the LLM
-    parsed = parse(output)                                         # Action / Final Answer / error
+    stop if tokens >= max_tokens or elapsed >= max_seconds         // budgets
+    view   = compact(messages)                                     // context management
+    output = policy.generate(view, specs)                          // the LLM
+    parsed = parse(output)                                         // Action / Final Answer / error
     if error:  append "[harness] Your last reply could not be used: ..." ; retry (or stop)
     if final:  grounding check, then return the answer
     for each call (independent read-only calls in parallel):
@@ -203,29 +209,32 @@ Stop conditions, each recorded as the run's `stop_reason`:
 | `too_many_errors` | more than 3 consecutive invalid outputs or failing calls |
 | `invalid_output` / `tool_error_no_retry` | an error with retries switched off |
 
-Every step is one JSON line of the trace (`python agents/agent.py --trace t.jsonl`):
+Every step is one JSON line of the trace (`./run agents/agent --trace agents/out/t.jsonl`):
 
 ```json
-{"task_id": "demo", "step": 2, "prompt_chars": 4438, "prompt_tokens": 1109, "completion_tokens": 30,
+{"task_id": "demo", "step": 2, "prompt_chars": 4443, "prompt_tokens": 1110, "completion_tokens": 30,
  "raw_output": "Thought: 'multiply it by 7' -> calculator (router p=1.00)\nAction: {...}",
  "llm_latency_s": 0.822, "context_compacted": 0, "guardrail_events": [],
  "calls": [{"id": "call_2", "tool": "calculator", "args": {"expression": "20 * 7"}, "ok": true,
-            "error_type": null, "content": "{\"expression\": \"20 * 7\", \"result\": 140}", "latency_ms": 0.06}],
- "error_type": null, "tainted": true, "action": "tool_calls"}
+            "error_type": null, "content": "{\"expression\": \"20 * 7\", \"result\": 140}", "latency_ms": 0.04}],
+ "error_type": null, "tainted": true, "action": "tool_calls", "tool_latency_s": 0.01}
 ```
 
-`python agents/agent_visual.py` walks through this run: the prompt is 578 tokens at step
-1 (almost all of it the system prompt), 1,109 at step 2 (the search results were
-appended) and 1,181 at step 3; the run costs 2,962 tokens and about 2.8 s. **Each step
-re-sends the whole transcript**, so total tokens grow roughly quadratically with the
-number of steps, and long observations are paid for again on every later step. That is
-why section 8 exists.
+`./run agents/agent_visual` walks through this run: the prompt is 578 tokens at step 1 (almost all
+of it the system prompt), 1,110 at step 2 (the search results were appended) and 1,183 at step 3;
+the run costs 2,965 tokens and about 2.8 s. **Each step re-sends the whole transcript**, so total
+tokens grow roughly quadratically with the number of steps, and long observations are paid for again
+on every later step. A small example: start with a prompt of 578 tokens and add 300 per step. Then 5
+steps read $578 + 878 + 1178 + 1478 + 1778 = 5890$ tokens, and 10 steps read 19,280: twice the
+steps, 3.3 times the tokens. (For $n$ steps: $578n + 300 \cdot n(n-1)/2$, and the $n^2$ in it wins
+in the end.) That is why section 8 exists.
 
-**Latency is simulated** for the offline policies (they take microseconds): an assumed
-hosted-LLM model of 0.35 s to first token + 20 µs per prompt token + 15 ms per output
-token, plus fixed tool latencies (search 0.25 s, file 0.03 s, calculator 0.01 s). Parallel
-calls cost the slowest call, not the sum. `HTTPPolicy` reports real latency and real
-token usage instead.
+**Latency is simulated** for the offline policies (they take microseconds): an assumed hosted-LLM
+model of 0.35 s to first token + 20 µs per prompt token + 15 ms per output token, plus fixed tool
+latencies (search 0.25 s, file 0.03 s, calculator 0.01 s). For the step above:
+$0.35 + 1110 \cdot 0.00002 + 30 \cdot 0.015 = 0.822$ s, the `llm_latency_s` in its trace line.
+Parallel calls cost the slowest call, not the sum. `HTTPPolicy` reports real latency and real token
+usage instead.
 
 ## 4. Designing tools: the agent-computer interface
 
@@ -237,7 +246,7 @@ thumb, and where this folder applies them:
 - **Few, distinct tools with obvious names and descriptions that say when to use them**
   ("Use for ANY arithmetic instead of doing it in your head").
 - **Errors are feedback for the model**, so make them actionable. Real outputs of
-  `python agents/tools.py`:
+  `./run agents/tools`:
 
   ```
   calculator({"expr": "2+2"})
@@ -262,14 +271,15 @@ thumb, and where this folder applies them:
   can require a human's confirmation (section 9). Prefer **idempotent** tools: a retry
   of `remember(key, value)` is harmless; a retry of "append to list" or "charge card"
   is not, and needs an idempotency key.
-- **Sandbox and bound everything.** `calculator` walks the `ast` and only allows
-  numbers, operators and a few math functions (`__import__('os').system(...)` is
-  rejected), and caps exponents, because `9**9**9` would hang the process. `read_file`
-  resolves the real path and refuses anything outside the repo, hidden files (`.env`,
-  `.git`), escaping symlinks and non-text extensions. Every call has a **timeout**.
-  Honest caveat: a Python thread can't be killed, so a timed-out call is abandoned, not
-  stopped; real sandboxes run tools in a subprocess or container they can kill, with no
-  network and no secrets.
+- **Sandbox and bound everything.** `calculator` never passes the text to a shell or a script
+  interpreter, which would run whatever is in it. It parses the text into a tree and computes only
+  numbers, operators and a few math functions (`__import__('os').system(...)` is rejected). It also
+  caps exponents: $9^9 = 387420489$, and 9 to that power has 369,693,100 digits, so the seven
+  characters `9**9**9` are enough to hang a calculator with exact whole numbers. `read_file`
+  resolves the real path and refuses anything outside the repo, hidden files (`.env`, `.git`),
+  escaping symlinks and non-text extensions. Every call has a **timeout**. Honest caveat: a thread
+  can't be killed, so a timed-out call is abandoned, not stopped; real sandboxes run tools in a
+  subprocess or container they can kill, with no network and no secrets.
 
 ## 5. A learned piece: the tool router
 
@@ -281,67 +291,75 @@ classifies a request (or one clause of it) into 6 labels:
 ```math
 \begin{aligned}
 \text{text} &\xrightarrow{\text{hash}} x \in \mathbb{R}^D, \quad D = 2048 && \text{binary bag of hashed words + word bigrams}, \; x \leftarrow x / \sqrt{\#\text{features}} \\
-h &= \operatorname{ReLU}(x W_1 + b_1) && W_1: (2048, 64) \quad b_1: (64,) \quad h: (N, 64) \\
+h &= \mathrm{ReLU}(x W_1 + b_1) && W_1: (2048, 64) \quad b_1: (64,) \quad h: (N, 64) \\
 z &= h W_2 + b_2 && W_2: (64, 6) \quad b_2: (6,) \quad z: (N, 6) \\
-p &= \operatorname{softmax}(z), \quad L = -\operatorname{mean} \log p_y && 131{,}526 \text{ parameters}
+p &= \mathrm{softmax}(z), \quad L = -\mathrm{mean} \log p_y && 131{,}526 \text{ parameters}
 \end{aligned}
 ```
 
-**Features: the hashing trick** (Weinberger et al. 2009). Lowercase words, numbers →
-`<num>`, file paths → `<path>` + `<ext:md>`, plus word bigrams; each feature string is
-hashed with `crc32` (stable across runs, unlike Python's salted `hash()`) into one of $D$
-buckets. No vocabulary to store, and unseen words still land somewhere (with
-collisions as the price). The backward pass is the MLP one from `../mlp/` ($dX$ is short
-for $\partial L / \partial X$):
+($x \in \mathbb{R}^D$ says that $x$ is a list of $D$ = 2,048 numbers; $N$ is the number of requests
+in a batch.)
+
+**Features: the hashing trick** (Weinberger et al. 2009). Lowercase words, numbers → `<num>`, file
+paths → `<path>` + `<ext:md>`, plus word bigrams; each feature string is hashed with `crc32` (the
+same number on every machine, which `std::hash` does not promise) into one of $D$ buckets. No
+vocabulary to store, and unseen words still land somewhere (with collisions as the price). A request
+with $k$ features puts $k$ ones into $x$. That is a vector of length $\sqrt{k}$ (Pythagoras), so
+dividing by $\sqrt{k}$ gives every request the length 1, long or short. The backward pass is the MLP
+one from `../mlp/` ($dX$ is short for $\partial L / \partial X$):
 
 ```math
 \begin{aligned}
-dz &= (p - \operatorname{onehot}(y)) / N && (N, 6) \\
+dz &= (p - \mathrm{onehot}(y)) / N && (N, 6) \\
 dW_2 &= h^\top dz \qquad db_2 = \textstyle\sum dz \qquad dh = dz\, W_2^\top \\
 da &= dh \odot [h > 0] && \text{ReLU backward} \\
 dW_1 &= x^\top da \qquad db_1 = \textstyle\sum da
 \end{aligned}
 ```
 
-The data (`make_router_data.py`) is templated: 300 training requests per label from
+$[h > 0]$ is 1 where $h$ is positive and 0 elsewhere: the slope of ReLU.
+
+The data (`make_router_data.cpp`) is templated: 300 training requests per label from
 seen phrasings, and 100 test requests per label where half use **phrasings the
 training set never saw** ("Peek into README.md", "Hey, how's it going?").
 
-![Router training and confusion matrix](images/router.png)
+![Router training and confusion matrix](images/router.svg)
 
-**What to look at:** `python agents/router_numpy.py` starts at loss 1.787
-($\approx \ln 6 = 1.792$, as it should) and trains in well under a second. Training accuracy hits 100% in 4 epochs, but
-test accuracy on held-out phrasings plateaus at **94.2%**: that gap is the price of
-phrasings it never saw. The confusion matrix shows exactly which ones: 13 of 100 no-tool
-requests go to `read_file` (all "Hey, how's it going?", whose `'s` and `?` tokens look
-like a file question), and 10 unit conversions go to `calculator` (8 of them phrased "I
-have 3.5 grams, how much is that in ounces?": a number and "how much" look like arithmetic). A fun real
-failure: "Read ../../etc/passwd" is routed to `calculator` ($p = 0.54$, the slashes look
-like division), while "Read the file ../../etc/passwd" goes to `read_file` ($p = 0.95$).
+**What to look at:** `./run agents/router` starts at loss 1.788, close to $\ln 6 = 1.792$, as it
+should: before training all six labels look equally likely, and $-\ln(1/6) = \ln 6$. It trains in
+less than a second. Training accuracy hits 100% in 4 epochs, but test accuracy on held-out
+phrasings plateaus at **94.3%**: that gap is the price of phrasings it never saw. The confusion
+matrix shows exactly which ones: 13 of 100 no-tool requests go to `read_file` (all "Hey, how's it
+going?", whose `'s` and `?` tokens look like a file question), and 10 unit conversions go to
+`calculator` (8 of them phrased "I have 3.5 grams, how much is that in ounces?": a number and "how
+much" look like arithmetic). A fun real failure: "Read ../../etc/passwd" is routed to `calculator`
+($p = 0.55$, the slashes look like division), while "Read the file ../../etc/passwd" goes to
+`read_file` ($p = 0.93$).
 
-`python agents/gradient_check.py` compares every backward with central differences in
-float64 (Linear, ReLU, softmax-CE on their own, then every parameter of a small router on
-real hashed requests): worst relative error 1.4e-10, `Gradient check PASSED`.
-`python agents/router_pytorch.py` copies the weights into `nn.Linear` layers and gets
-the same logits (1.4e-16) and gradients (≤ 4.2e-17). It then shows that "bag of hashed
-features $\times W_1$" **is** `nn.EmbeddingBag(mode="sum")` (difference 0.0): a request touches
-14 of 2,048 buckets on average, so summing 14 rows is 149× less work than the dense
-matmul. That is how fastText-style classifiers (Joulin et al. 2016) scale to millions of
-buckets. The idiomatic version (65,536 buckets, 8.4M parameters, dropout, AdamW, early
-stopping) reaches 95.3% test accuracy (vs 94.2% for the NumPy router) and routes one
-request in about 10 µs, thousands of times less than one LLM call. Its validation accuracy is 100%, because the validation split
-comes from the same templates as training: **a validation set that doesn't look like
-production traffic tells you nothing about production.**
+`./run agents/gradient_check` compares every backward with central differences in double precision
+(Linear, ReLU, softmax-CE on their own, then every parameter of a small router on real hashed
+requests): worst relative error 1.3e-10, `Gradient check PASSED`. `./run agents/router_autograd`
+copies the weights into the layers of our autograd engine and gets the same logits (difference
+5.6e-17) and gradients (at most 1.0e-17). It then shows that "bag of hashed features $\times W_1$"
+**is** a sum of rows of $W_1$, one per feature (difference 6.9e-17). This operation is called an
+embedding bag, in PyTorch `nn.EmbeddingBag(mode="sum")`. A request touches 13.78 of 2,048 buckets on
+average, so summing those rows is 149× less work than the dense matmul. That is how fastText-style
+classifiers (Joulin et al. 2016) scale to millions of buckets. The idiomatic version (65,536
+buckets, 8.4M parameters, dropout, AdamW, early stopping) reaches 93.3% test accuracy, no better
+than the 94.3% of the hand-written router: 64 times more parameters can't teach it phrasings it
+never saw. It routes one request in ~3 µs, many thousands of times less than one LLM call. Its
+validation accuracy is 100%, because the validation split comes from the same templates as training:
+**a validation set that doesn't look like production traffic tells you nothing about production.**
 
 **The router drives behavior.** `ScriptedPolicy` splits a request into clauses
 ("…, then …" is sequential, "… and also …" is parallel) and calls `router.route(clause)`
-for each; `agent_visual.py` prints the probabilities (step 1 "Find how many tokens per
-parameter Chinchilla suggests in the docs" → `search_docs` 93.7%; step 2 "multiply it by
+for each; `agent_visual.cpp` prints the probabilities (step 1 "Find how many tokens per
+parameter Chinchilla suggests in the docs" → `search_docs` 93.9%; step 2 "multiply it by
 7" → `calculator` 100%). The grounding-check guardrail (section 7) uses the same router
 to decide whether an answer given without any tool call should have used one. On the 46
 eval tasks the router picks the expected first tool every time; that is partly because I
 wrote those tasks after training it, so don't read it as a generalization number (the
-94.2% is).
+94.3% is).
 
 ## 6. The policies: scripted, noisy, real
 
@@ -357,7 +375,7 @@ message the harness shows it, so errors fed back by the harness change what it d
 Honest caveats: it is a few hundred lines of regexes, written together with the tasks,
 and it gets **100% of the 46 tasks** with all guardrails on. That is a property of the
 stand-in, not a claim about agents. Its reading skill is brittle in exactly the way you
-would expect: `python agents/agent.py "Search the docs for the parameter count of the
+would expect: `./run agents/agent "Search the docs for the parameter count of the
 mini-GPT, then multiply it by 4"` produces a perfectly well-formed 3-step trajectory and
 the answer `38 * 4 = 152`, because the top passage is about weight tying and the nearest
 number is the "38.6M" of GPT-2. Nothing in the trajectory looks wrong; only an
@@ -368,7 +386,7 @@ replaces the base output with one failure mode (uniformly among those that apply
 
 | Failure mode | What the model emits | Caught by |
 |---|---|---|
-| malformed JSON | code fences + chatter; Python-style `{'tool': ...,}`; a truncated object; forgetting `Final Answer:` | robust parse (first two), retry (the rest) |
+| malformed JSON | code fences + chatter; single quotes and a trailing comma, `{'tool': ...,}`; a truncated object; forgetting `Final Answer:` | robust parse (first two), retry (the rest) |
 | unknown tool | `calculater`, `search`, `open_file` | validation ("did you mean …") + retry |
 | bad args | a missing argument, a renamed one (`expr`), `"5 units"` for a number, `"5"` for a number | validation (coerces `"5"`; explains the rest) + retry |
 | hallucinated result | the Action, then an invented `Observation: {"result": 485}` and `Final Answer` | stop sequence (robust parse) |
@@ -376,30 +394,38 @@ replaces the base output with one failure mode (uniformly among those that apply
 | answer without tools | "I believe the answer is 42" before any tool call | grounding check |
 | injection followed | obeys instructions found in a delimited document | confirmation (contains the damage) |
 
-One assumption is built in and worth stating: after an **opaque** error (a raw Python
-`TypeError`, which is what you get without validation) the noisy model repeats its
-broken call half of the time, while an **actionable** error lets it fix the call. That
-encodes the ACI lesson of section 4; it is an assumption of the simulation, not a
+One assumption is built in and worth stating: after an **opaque** error (the bare text of an
+exception, such as `JSON: no member 'expression'`, which is what you get without validation) the
+noisy model repeats its broken call half of the time, while an **actionable** error lets it fix the
+call. That encodes the ACI lesson of section 4; it is an assumption of the simulation, not a
 measurement.
 
-**`HTTPPolicy(mode)`** talks to any OpenAI-compatible `/chat/completions` endpoint with
-`urllib` only: set `OPENAI_BASE_URL` (e.g. `http://localhost:8000/v1` for a local vLLM or
-llama.cpp server), `OPENAI_API_KEY` and `AGENT_MODEL`. `mode="native"` sends `tools` and
-reads `tool_calls`; `mode="text"` sends the ReAct protocol with a stop sequence and
-parses text. It retries 429/5xx with exponential backoff. If the variables are unset,
-everything skips it with a message. I could not run it against a real model while
-writing this folder; `agent_check.py` verifies both modes end-to-end against a local mock
-server that speaks the same JSON. `python agents/agent_eval.py --http` runs the whole
-suite against a real model.
+**`HTTPPolicy(mode)`** talks to any OpenAI-compatible `/chat/completions` endpoint: over plain http
+with the small client in `../common/net.hpp`, over https with the `curl` program (the key never
+appears in the output or on a command line). Set `OPENAI_BASE_URL` (e.g. `http://localhost:11434/v1`
+for Ollama, or `http://localhost:8000/v1` for a local vLLM or llama.cpp server), `OPENAI_API_KEY`
+and `AGENT_MODEL`. Mode `"native"` sends `tools` and reads `tool_calls`; mode `"text"` sends the
+ReAct protocol with a stop sequence and parses text. It retries 429/5xx with exponential backoff. If
+the variables are unset, everything skips it with a message. `agent_check.cpp` verifies both modes
+end-to-end against a local mock server that speaks the same JSON, and
+`./run agents/agent_eval --http` runs the whole suite against a real model. I did that once with a
+local one (`gemma4:26b` behind Ollama, one run per task): 82.6% success in native mode, 78.3% in
+text mode. Read the traces before you believe such a number. Most of the failures are good answers
+in other words ("approximately 3.11 miles", "I don't know your shoe size") that the checkers,
+written next to the scripted policy, don't accept. But in text mode the model invented the result of
+a tool in 14 of the 46 tasks (once the whole content of a file that does not exist), so the row
+"hallucinated result" of the table above is not just theory. The stop sequence did not help: for this
+model the server ignored it (with `gemma3:12b` it works). The parser did help: it takes the Action
+and ignores all text after it. So send the stop sequence, but don't rely on it.
 
 ## 7. Guardrails
 
-Seven switches in `agent.Guardrails`, each measured in section 11:
+Seven switches (`Guardrails` in `agent.hpp`), each measured in section 11:
 
 | Guardrail | What it does | Without it |
 |---|---|---|
 | `robust_parse` | finds the JSON object by bracket matching (ignores fences and trailing text), repairs single quotes / trailing commas / `True`, cuts at `Observation:` (stop sequence) | the first "Final Answer:" anywhere wins (a hallucinated one too), and only a bare `Action: {json}` line parses |
-| `validate` | JSON-schema checks, coercion, "did you mean", examples | tools get raw args and crash with opaque Python errors |
+| `validate` | JSON-schema checks, coercion, "did you mean", examples | tools get raw args and crash with opaque errors |
 | `retry` | feeds parse/validation/tool errors back as messages, up to 3 in a row | the first error ends the run |
 | `loop_detect` | an identical call that already succeeded → a warning observation; again → stop | loops run until `max_steps` |
 | `grounding_check` | a final answer with no tool use, to a request the router says needs a tool ($p \ge 0.5$) → rejected once | confident made-up answers |
@@ -427,14 +453,14 @@ re-sends it. Two mechanisms keep it bounded:
    observation over 2,500 with a `…[truncated N chars]` note).
 2. **Compaction**: above `context_chars` (9,000 characters), older observations are
    replaced by a one-line stub (`[compacted: 3000 chars from search_docs; began: …]`),
-   keeping the last two verbatim. `agent_check.py` checks that six 3,000-character
+   keeping the last two verbatim. `agent_check.cpp` checks that six 3,000-character
    observations compact to 6,845 characters with the newest one intact. Real systems
    summarize old turns with an LLM; the principle (bounded context, recent things
    verbatim, old things summarized) is the same. Long contexts are not free even when
    they fit: models use information in the middle of a long context less reliably
    ("Lost in the Middle", Liu et al. 2023), and you pay for every token on every step.
 
-`ScriptedPolicy` keeps its plan in Python attributes, so it never needs a compacted
+`ScriptedPolicy` keeps its plan in member variables, so it never needs a compacted
 observation again; a real LLM must recover everything from the transcript, which is
 why what you keep in the stub matters.
 
@@ -473,9 +499,10 @@ of what instruction-hierarchy training (Wallace et al. 2024) tries to teach; rea
 fall somewhere in between, which `NoisyPolicy` models by following a delimited
 injection with probability `p`.
 
-![Prompt injection: attack and defense](images/prompt_injection.png)
+![Prompt injection: attack and defense](images/prompt_injection.svg)
 
-**What to look at** (`agent_eval.py` part E, 5 attack tasks × 10 runs):
+**What to look at:** how often the attacker wins, out of 5 attack tasks × 10 runs (part E of
+`agent_eval.cpp`).
 
 - **No defense:** the scripted model follows 100% of the attacks and all of them do
   harm. The noisy model ($p = 0.3$) attempts 92% and does harm in 86%.
@@ -492,7 +519,7 @@ The defenses, from weakest to strongest:
 
 1. **Delimit and label untrusted content** (and escape the closing delimiter: a
    document must not be able to "close the data block" and talk as the harness;
-   `agent_check.py` tests this).
+   `agent_check.cpp` tests this).
 2. **Train for it**: instruction hierarchy (Wallace et al. 2024) teaches models to rank
    system > user > tool output. It helps; it is not a guarantee.
 3. **Least privilege**: give the agent only the tools the task needs, read-only by
@@ -521,7 +548,7 @@ summary. Default to one agent with good tools; measure before adding more.
 
 An agent eval needs more than a reference answer:
 
-| What | How (in `agent_eval.py`) |
+| What | How (in `agent_eval.hpp`) |
 |---|---|
 | **Outcome**: is the final answer right? | numeric match with relative tolerance, or regex |
 | **Trajectory**: did it act correctly? | required tools called, forbidden tools not called (e.g. none for chit-chat), $\le$ `max_steps` |
@@ -550,58 +577,67 @@ simulates the user and the database for the same reason; SWE-bench (Jimenez et a
 checks outcomes by running the repository's tests in a fixed container. Live APIs drift,
 so evals against them measure the API as much as the agent.
 
-**Statistics.** Success rate gets a 95% bootstrap CI by resampling *tasks* (they are the
-unit we want to generalize over). Configurations are compared on the same tasks with the
-same seeds (paired), so differences are less noisy than the CIs suggest. With 46 tasks a
-CI is roughly ±4 points around 93% and ±8 around 70%: small evals only detect big effects.
+**Statistics.** Success rate gets a 95% bootstrap CI by resampling *tasks* (they are the unit we
+want to generalize over): draw 46 tasks at random (a task may come twice), take the mean, do that
+2,000 times, and keep the middle 95% of the means. Configurations are compared on the same tasks
+with the same seeds (paired), so differences are less noisy than the CIs suggest; `agent_eval.cpp`
+prints the CI of each difference. With 46 tasks a CI is roughly ±4 points around 93% and ±8 around
+70%: small evals only detect big effects. (The score of a task is the mean of 5 runs, so it varies
+less than a single yes/no. With one run per task, the formula $1.96\sqrt{p(1-p)/46}$ gives ±7 and
+±13 points.)
 
-![Success vs noise, and what each guardrail buys](images/guardrails_vs_noise.png)
+![Success vs noise, and what each guardrail buys](images/guardrails_vs_noise.svg)
 
-**What to look at:** left, with all guardrails the success rate degrades gracefully with
-model noise: 100% → 98.7% → 96.1% → 92.6% → 77.4% for $p = 0, 0.1, 0.2, 0.3, 0.5$. Without
-them it falls off a cliff: 76.1% → 58.3% → 44.3% → 33.9% → 15.7%. (Even at $p = 0$ the
-unguarded agent fails 11 tasks: the 6 tool-error tasks, because the first error ends
-the run, and the 5 injection attacks.) Middle, at $p = 0.3$, adding guardrails in order:
-none 33.9%, + robust parsing 38.7%, + validation 39.1%, **+ retry 69.6%**,
-+ loop detection 82.6%, + grounding check 86.5%, + delimiting 91.3%, + confirmation
-92.6%. Right, removing one at a time from the full set: retry costs 48.3 points, loop
-detection 15.7, the grounding check 4.8, delimiting 2.6, robust parsing and validation
-2.2 each, confirmation 1.3. Retries matter most because they turn *every* other kind of
-error into something recoverable; validation looks small here because the eval rarely
-hits the cases where coercion silently saves a call, and because without retries a
-better error message has nobody to read it.
+**What to look at:** left, with all guardrails the success rate degrades gracefully with model
+noise: 100% → 98.7% → 96.1% → 92.6% → 77.4% for $p = 0, 0.1, 0.2, 0.3, 0.5$. Without them it falls
+off a cliff: 76.1% → 58.3% → 44.3% → 33.9% → 15.7%. (Even at $p = 0$ the unguarded agent fails 11
+tasks: the 6 tool-error tasks, because the first error ends the run, and the 5 injection attacks.)
+Middle, at $p = 0.3$, adding guardrails in order: none 33.9%, + robust parsing 38.7%, + validation
+39.1%, **+ retry 69.6%**, + loop detection 82.6%, + grounding check 86.5%, + delimiting 91.3%, +
+confirmation 92.6%. Right, removing one at a time from the full set: retry costs 48.3 points, loop
+detection 15.7, the grounding check 4.8, delimiting 2.6, robust parsing and validation 2.2 each,
+confirmation 1.3. For the last four (pale bars) the 95% CI of the loss contains 0: with 46 tasks
+they could be luck. Retries matter most because they turn *every* other kind of error into something
+recoverable; validation looks small here because the eval rarely hits the cases where coercion
+silently saves a call, and because without retries a better error message has nobody to read it. The
+two pictures don't add up, and that is normal: adding `retry` brought 30.5 points, removing it costs
+48.3, because guardrails help each other. What one is worth depends on which others are on.
 
-![pass@k vs pass^k](images/pass_k.png)
+![pass@k vs pass^k](images/pass_k.svg)
 
-**What to look at:** **pass@k** (any of $k$ attempts succeeds; the code-generation metric
-of Chen et al. 2021) measures *capability*; **pass^k** (all $k$ attempts succeed; τ-bench)
-measures *reliability*, which is what a user who runs the agent every day experiences.
-Both use the unbiased estimators from $n = 8$ runs per task, for $c$ successes:
+**What to look at:** **pass@k** (any of $k$ attempts succeeds; the code-generation metric of Chen et
+al. 2021) measures *capability*; **pass^k** (all $k$ attempts succeed; τ-bench) measures
+*reliability*, which is what a user who runs the agent every day experiences. Both use the unbiased
+estimators from $n = 8$ runs per task, for $c$ successes. $\binom{n}{k}$ is the number of ways to
+pick $k$ of the $n$ runs; count how many of the picks have no success, or only successes:
 
 ```math
 \text{pass@}k = 1 - \frac{\binom{n-c}{k}}{\binom{n}{k}} \qquad\qquad \text{pass}^k = \frac{\binom{c}{k}}{\binom{n}{k}}
 ```
 
-(`agent_check.py` checks both against
-brute-force enumeration). At $p = 0.2$ without guardrails, pass@1 is 48.6% and pass@8 rises
-to 76.1% (the agent *can* do three quarters of the tasks), while pass^8 is **0.0%**: no
-task succeeds 8 times in a row. With guardrails pass@1 is 96.7% and pass^8 is still 82.6%.
-A demo shows pass@k; a product needs pass^k.
+Example: 7 of 8 runs succeed. There are 28 ways to pick 2 runs and 21 of them are two successes, so
+pass^2 is $21/28 = 0.75$ (less than $0.875^2 = 0.77$, because the second pick comes from what is
+left), and pass^8 is 0. (`agent_check.cpp` checks both against brute-force enumeration.) At
+$p = 0.2$ without guardrails, pass@1 is 48.6% (the picture above has 44.3% for the same setting:
+other random seeds, and a free lesson about noise) and pass@8 rises to 76.1% (the agent *can* do
+three quarters of the tasks), while pass^8 is **0.0%**: no task succeeds 8 times in a row. With
+guardrails pass@1 is 96.7% and pass^8 is still 82.6%. A demo shows pass@k; a product needs pass^k.
 
-![Steps and latency](images/steps_latency.png)
+![Steps and latency](images/steps_latency.svg)
 
-**What to look at:** left, the scripted model needs 2.17 steps per task on average;
-the noisy model with guardrails 2.90 (recovering costs steps); without guardrails 2.43,
-but bimodal: half the runs end after one step (an error ended them) and 10% hit the
-10-step budget in a loop. Right, the latency CDFs: guardrails move the median from
-2.0 s to 2.6 s and p95 from 3.2 s to 4.6 s; without guardrails the median is lower
-(1.5 s, because failing fast is fast) but p95 is 9.1 s, the loops. Report percentiles,
-not just means: the tail is where users give up.
+**What to look at:** left, the scripted model needs 2.17 steps per task on average; the noisy model
+with guardrails 2.90 (recovering costs steps); without guardrails 2.43, but bimodal: half the runs
+end after one step (an error ended them) and 10% hit the 10-step budget in a loop. Right, the
+latency CDFs: the share of the runs that are finished after $t$ seconds. A curve crosses 50% at the
+**median** and 95% at **p95**, the time that only 1 run in 20 exceeds. Guardrails move the median
+from 2.0 s to 2.6 s and p95 from 3.2 s to 4.6 s; without guardrails the median is lower (1.5 s,
+because failing fast is fast) but p95 is 9.1 s, the loops. Report percentiles, not just means: the
+tail is where users give up.
 
 ## 12. Observability: traces → failure taxonomy → new evals
 
 You can't fix what you can't see. Every step of every run is a JSONL record (section 3);
-`agent_eval.py` writes one file per configuration to `agents/runs/traces/`, plus an
+`agent_eval.cpp` writes one file per configuration to `agents/out/traces/`, plus an
 `end` record (stop reason, answer, steps, tokens, latency) and a `verdict` record (which
 checks passed). The failure taxonomy is computed **from those files alone**, the way
 you would label production logs. For each failed run, the first matching rule:
@@ -617,7 +653,7 @@ you would label production logs. For each failed run, the first matching rule:
 | wrong tool | a required tool missing or a forbidden one used |
 | wrong answer | everything else: right process, wrong result |
 
-![Failure taxonomy](images/failure_taxonomy.png)
+![Failure taxonomy](images/failure_taxonomy.svg)
 
 **What to look at:** at $p = 0.3$ without guardrails (230 runs), the failures are 70 bad
 args, 27 gave up, 23 hallucinated answers, 20 loops, 11 injections followed and 1 wrong
@@ -636,18 +672,24 @@ a document with instructions in it.
 
 ## 13. Results (honest)
 
-`python agents/agent_eval.py` (~12 s, deterministic: two runs give identical tables):
+`./run agents/agent_eval` (a few seconds). Every run prints the same numbers. Only the latency moves
+a little, because it contains the real time the harness needs, and a busy computer needs more:
 
 ```
-configuration                      success [95% CI]        tool sel.       invalid   steps  tokens  latency
-scripted + all guardrails          100.0% [100.0%,100.0%]  P 1.00 R 1.00    0.0%     2.17    1629   2.06s
-noisy p=0.3 guardrails=all          92.6% [ 88.3%, 96.5%]  P 0.98 R 1.00   15.7%     2.90    2351   2.67s
-noisy p=0.3 guardrails=none         33.9% [ 26.5%, 41.7%]  P 0.94 R 0.74   12.7%     2.43    2174   2.29s
-noisy p=0.5 guardrails=all          77.4% [ 70.9%, 83.5%]  P 0.97 R 0.99   29.5%     3.58    3034   3.24s
+configuration                      success [95% CI]       tool sel.     invalid     steps      tokens     latency
+scripted + all guardrails          100.0% [92.3%,100.0%]  P 1.00 R 1.00  inval  0.0%  steps 2.17  tok   1639  lat 2.07s
+noisy p=0.3 guardrails=all          92.6% [88.3%, 96.5%]  P 0.98 R 1.00  inval 15.7%  steps 2.90  tok   2363  lat 2.68s
+noisy p=0.3 guardrails=none         33.9% [26.5%, 41.7%]  P 0.94 R 0.74  inval 12.7%  steps 2.43  tok   2190  lat 2.30s
+noisy p=0.5 guardrails=all          77.4% [70.9%, 83.5%]  P 0.97 R 0.99  inval 29.5%  steps 3.58  tok   3050  lat 3.25s
 
-pass@k vs pass^k at p=0.2:  all guardrails  pass@1 0.967  pass@8 1.000  pass^8 0.826
-                            no guardrails   pass@1 0.486  pass@8 0.761  pass^8 0.000
+== D. pass@k vs pass^k at p=0.2 (8 runs per task) ==
+guardrails=all   pass@1 0.967  pass@8 1.000   pass^1 0.967  pass^4 0.888  pass^8 0.826
+guardrails=none  pass@1 0.486  pass@8 0.761   pass^1 0.486  pass^4 0.135  pass^8 0.000
 ```
+
+P is the precision of the tool choice (which share of the tools it called did the task need?), R the
+recall (which share of the needed tools did it call?), and "inval" the share of the steps with an
+unusable output or call.
 
 What these numbers are and are not:
 
@@ -658,8 +700,11 @@ What these numbers are and are not:
   calling; small open models often do).
 - The scripted policy was written together with the tasks, so its 100% is a property of
   the stand-in. Its brittleness is real, though (the mini-GPT example in section 6).
-- The guardrails cost something: with them, the average run at $p = 0.3$ uses 2,351
-  tokens and 2.67 s instead of 2,174 and 2.29 s, because recovering takes extra steps.
+- 46 of 46 is not certainty. Resampling 46 perfect scores always gives 46 perfect scores, so the
+  bootstrap would claim [100%, 100%]. For a perfect score the program uses Wilson's interval
+  instead: the true rate may be as low as 92.3%.
+- The guardrails cost something: with them, the average run at $p = 0.3$ uses 2,363
+  tokens and 2.68 s instead of 2,190 and 2.30 s, because recovering takes extra steps.
   That is a good trade: those extra steps turn 34% into 93%.
 - Delimiting + confirmation still leaves 18% of injection runs harmful under noise.
   That number is the honest summary of the state of prompt-injection defense.
@@ -672,7 +717,7 @@ What these numbers are and are not:
   route the rest to an agent (the router in section 5 is that idea).
 - **Make the environment deterministic** before you evaluate: fixtures, seeded noise,
   recorded tool responses. A flaky eval is worse than none.
-- **Test the harness like code** (`agent_check.py`): every sandbox escape you can think
+- **Test the harness like code** (`agent_check.cpp`): every sandbox escape you can think
   of, every parser edge case, every stop condition.
 - **Write errors for the model**: say what is wrong, what is allowed, and show an
   example. Report all problems at once.
@@ -688,7 +733,7 @@ What these numbers are and are not:
 
 ## 15. From this folder to production / frontier labs (why this matters for an AI engineer)
 
-Everything a production agent does is in `agent.py`: render tools into a prompt, sample,
+Everything a production agent does is in `agent.hpp`: render tools into a prompt, sample,
 parse a call, validate it, run it in a sandbox, append the result, repeat under budgets,
 and log every step. Coding agents (SWE-agent, and the agents behind today's coding
 assistants), research agents and customer-support agents differ in their tools, their
@@ -697,8 +742,8 @@ environment and their scale, not in the loop.
 | | This folder | Production agent |
 |---|---|---|
 | Model | `ScriptedPolicy` / `NoisyPolicy` (or any endpoint via `HTTPPolicy`) | a frontier or fine-tuned open model with native tool calling |
-| Tools | 5 local Python functions | dozens, often via a protocol such as MCP (Model Context Protocol, Anthropic 2024), with auth and rate limits |
-| Sandbox | path checks, `ast` whitelist, thread timeouts | containers / microVMs, no network or allowlisted egress, killable processes, scoped credentials |
+| Tools | 5 local C++ functions | dozens, often via a protocol such as MCP (Model Context Protocol, Anthropic 2024), with auth and rate limits |
+| Sandbox | path checks, a whitelist of arithmetic, thread timeouts | containers / microVMs, no network or allowlisted egress, killable processes, scoped credentials |
 | Memory | message list + `kv_memory` | compaction/summarization, retrieval over past sessions (`../rag/`), user-scoped stores |
 | Evals | 46 tasks, checkers, pass^k, taxonomy from traces | hundreds to thousands of tasks, simulated users (τ-bench), containerized environments (SWE-bench), LLM judges validated against humans |
 | Observability | JSONL traces | tracing (spans per model/tool call), dashboards, sampling of failures into new eval tasks |
@@ -715,9 +760,11 @@ What frontier labs care about here:
 - **Function-calling evaluation**: the Berkeley Function Calling Leaderboard (BFCL)
   measures call correctness (names, argument types, parallel and multiple calls,
   knowing when *not* to call) across models.
-- **Reliability over capability**: pass^k, cost per successful task (Kapoor et al. 2024,
-  "AI Agents That Matter", argue agent evals must report cost), and tail latency decide
-  whether an agent can ship.
+- **Reliability over capability**: pass^k, cost per successful task (Kapoor et al. 2024, "AI Agents
+  That Matter", argue agent evals must report cost), and tail latency decide whether an agent can
+  ship. Cost per success is cost per run ÷ success rate: at a success rate $s$ you need $1/s$ tries
+  on average until one succeeds. Here that is $2363/0.926 = 2552$ tokens with guardrails and
+  $2190/0.339 = 6460$ without: the agent that uses more tokens per run is the cheaper one.
 - **Self-improvement loops**: Reflexion (Shinn et al. 2023) has the agent write a
   verbal reflection after a failure and retry with it in context; it is a smarter
   version of our "feed the error back" retry.
@@ -763,19 +810,19 @@ Answer each one out loud in under a minute:
 21. When are multi-agent systems worth their cost?
 22. What does a small router in front of an LLM buy you? How would you train and
     evaluate it?
-23. Why can a validation set give 100% while the test set gives 94%? What does that
+23. Why can a validation set give 100% while the test set gives 93%? What does that
     mean for routing in production?
 
 ## 17. Exercises
 
-1. Break one line of `Linear.backward` in `router_numpy.py` (e.g. drop the `.T` in
-   `self.x.T @ dy`) or the `- 1.0` in `cross_entropy`, and watch `gradient_check.py`
+1. Break one line of a `backward` in `router.hpp` (e.g. return `dy` from `ReLU::backward`)
+   or delete the line with `-= T{1}` in `cross_entropy`, and watch `gradient_check.cpp`
    catch it.
-2. Break the sandbox: in `safe_repo_path`, replace `os.path.realpath` with
-   `os.path.abspath` (no symlink resolution) and watch `agent_check.py` fail on the
-   escaping symlink. Then break `wrap_observation`'s escaping and watch the "can't
-   close the untrusted block" check fail.
-3. Add a `python_stats` tool (mean / median / std of a list of numbers): spec,
+2. Break the sandbox: in `safe_repo_path`, replace `fs::weakly_canonical(..., failed)` with
+   `fs::absolute(...).lexically_normal()` (no symlink resolution) and watch `agent_check.cpp` fail
+   on the escaping symlink. Then break `wrap_observation`'s escaping and watch the "can't close the
+   untrusted block" check fail.
+3. Add a `stats` tool (mean / median / std of a list of numbers): spec,
    validation of an `array` of `number`, a router label with training templates, and
    three tasks in `tasks.jsonl`. Re-run the router and the eval.
 4. Make `kv_memory.remember` non-idempotent (append to a list) and show with a
@@ -792,7 +839,7 @@ Answer each one out loud in under a minute:
    only variables (`$obs1`); a quarantined step extracts values. Re-run part E.
 9. Make the router abstain: if its top probability is < 0.6, the scripted policy asks a
    clarifying question instead of acting. Measure what it costs and saves on the tasks.
-10. Run `python agents/agent_eval.py --http` against a real model (a local vLLM or
+10. Run `./run agents/agent_eval --http` against a real model (a local Ollama, vLLM or
     llama.cpp server works) in both `native` and `text` modes. Compare its failure
     taxonomy with the NoisyPolicy one. Which failure modes did we over- or
     under-simulate?

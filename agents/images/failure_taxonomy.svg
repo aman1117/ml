@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 758.45 405.2" width="1011.27" height="540.27" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="99.87" y="39.08" width="651.13" height="328.46"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="758.45" height="405.2" fill="#ffffff"/>
+<g clip-path="url(#c0)">
+<rect x="100.87" y="54.92" width="0" height="14.5" fill="#d62728" opacity="0.85"/>
+<rect x="100.87" y="93.07" width="618.22" height="14.5" fill="#d62728" opacity="0.85"/>
+<rect x="100.87" y="131.21" width="176.63" height="14.5" fill="#d62728" opacity="0.85"/>
+<rect x="100.87" y="169.36" width="238.46" height="14.5" fill="#d62728" opacity="0.85"/>
+<rect x="100.87" y="207.51" width="203.13" height="14.5" fill="#d62728" opacity="0.85"/>
+<rect x="100.87" y="245.65" width="97.15" height="14.5" fill="#d62728" opacity="0.85"/>
+<rect x="100.87" y="283.8" width="0" height="14.5" fill="#d62728" opacity="0.85"/>
+<rect x="100.87" y="321.95" width="8.83" height="14.5" fill="#d62728" opacity="0.85"/>
+<rect x="100.87" y="70.18" width="0" height="14.5" fill="#2ca02c" opacity="0.85"/>
+<rect x="100.87" y="108.32" width="0" height="14.5" fill="#2ca02c" opacity="0.85"/>
+<rect x="100.87" y="146.47" width="70.65" height="14.5" fill="#2ca02c" opacity="0.85"/>
+<rect x="100.87" y="184.62" width="0" height="14.5" fill="#2ca02c" opacity="0.85"/>
+<rect x="100.87" y="222.76" width="0" height="14.5" fill="#2ca02c" opacity="0.85"/>
+<rect x="100.87" y="260.91" width="44.16" height="14.5" fill="#2ca02c" opacity="0.85"/>
+<rect x="100.87" y="299.06" width="35.33" height="14.5" fill="#2ca02c" opacity="0.85"/>
+<rect x="100.87" y="337.21" width="0" height="14.5" fill="#2ca02c" opacity="0.85"/>
+</g>
+<path d="M100.87 40.08L100.87 366.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M100.87 366.54L750 366.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M100.87 366.54L100.87 370.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="100.87" y="380.54" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<path d="M189.19 366.54L189.19 370.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="189.19" y="380.54" font-size="10" fill="#1a1a1a" text-anchor="middle">10</text>
+<path d="M277.5 366.54L277.5 370.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="277.5" y="380.54" font-size="10" fill="#1a1a1a" text-anchor="middle">20</text>
+<path d="M365.82 366.54L365.82 370.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="365.82" y="380.54" font-size="10" fill="#1a1a1a" text-anchor="middle">30</text>
+<path d="M454.14 366.54L454.14 370.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="454.14" y="380.54" font-size="10" fill="#1a1a1a" text-anchor="middle">40</text>
+<path d="M542.46 366.54L542.46 370.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="542.46" y="380.54" font-size="10" fill="#1a1a1a" text-anchor="middle">50</text>
+<path d="M630.77 366.54L630.77 370.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="630.77" y="380.54" font-size="10" fill="#1a1a1a" text-anchor="middle">60</text>
+<path d="M719.09 366.54L719.09 370.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="719.09" y="380.54" font-size="10" fill="#1a1a1a" text-anchor="middle">70</text>
+<text x="425.44" y="394.89" font-size="11" fill="#1a1a1a" text-anchor="middle">failed runs (out of 230: 46 tasks × 5, p = 0.3)</text>
+<path d="M100.87 69.8L97.37 69.8" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="94.37" y="72.5" font-size="10" fill="#1a1a1a" text-anchor="end">wrong tool</text>
+<path d="M100.87 107.94L97.37 107.94" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="94.37" y="110.64" font-size="10" fill="#1a1a1a" text-anchor="end">bad args</text>
+<path d="M100.87 146.09L97.37 146.09" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="94.37" y="148.79" font-size="10" fill="#1a1a1a" text-anchor="end">loop</text>
+<path d="M100.87 184.24L97.37 184.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="94.37" y="186.94" font-size="10" fill="#1a1a1a" text-anchor="end">gave up</text>
+<path d="M100.87 222.38L97.37 222.38" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="94.37" y="225.08" font-size="10" fill="#1a1a1a" text-anchor="end">hallucinated answer</text>
+<path d="M100.87 260.53L97.37 260.53" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="94.37" y="263.23" font-size="10" fill="#1a1a1a" text-anchor="end">injection followed</text>
+<path d="M100.87 298.68L97.37 298.68" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="94.37" y="301.38" font-size="10" fill="#1a1a1a" text-anchor="end">budget exceeded</text>
+<path d="M100.87 336.82L97.37 336.82" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="94.37" y="339.52" font-size="10" fill="#1a1a1a" text-anchor="end">wrong answer</text>
+<text x="107.94" y="65.14" font-size="11" fill="#1a1a1a">0</text>
+<text x="107.94" y="80.4" font-size="11" fill="#1a1a1a">0</text>
+<text x="726.15" y="103.28" font-size="11" fill="#1a1a1a">70</text>
+<text x="107.94" y="118.54" font-size="11" fill="#1a1a1a">0</text>
+<text x="284.57" y="141.43" font-size="11" fill="#1a1a1a">20</text>
+<text x="178.59" y="156.69" font-size="11" fill="#1a1a1a">8</text>
+<text x="346.39" y="179.58" font-size="11" fill="#1a1a1a">27</text>
+<text x="107.94" y="194.84" font-size="11" fill="#1a1a1a">0</text>
+<text x="311.06" y="217.72" font-size="11" fill="#1a1a1a">23</text>
+<text x="107.94" y="232.98" font-size="11" fill="#1a1a1a">0</text>
+<text x="205.08" y="255.87" font-size="11" fill="#1a1a1a">11</text>
+<text x="152.09" y="271.13" font-size="11" fill="#1a1a1a">5</text>
+<text x="107.94" y="294.02" font-size="11" fill="#1a1a1a">0</text>
+<text x="143.26" y="309.28" font-size="11" fill="#1a1a1a">4</text>
+<text x="116.77" y="332.16" font-size="11" fill="#1a1a1a">1</text>
+<text x="107.94" y="347.42" font-size="11" fill="#1a1a1a">0</text>
+<text x="425.44" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">Why runs fail, labeled automatically from the JSONL traces</text>
+<text x="425.44" y="31.35" font-size="13" fill="#1a1a1a" text-anchor="middle">(on 120 runs we know the injected mistake: the label fits in 113, 94%)</text>
+<rect x="638.62" y="322.7" width="105.38" height="37.84" fill="#ffffff" rx="3" ry="3" stroke="#cccccc" stroke-width="0.8" opacity="0.88"/>
+<rect x="644.67" y="330.07" width="23.1" height="7.92" fill="#d62728" opacity="0.85"/>
+<text x="674.37" y="337" font-size="11" fill="#1a1a1a">no guardrails</text>
+<rect x="644.67" y="345.25" width="23.1" height="7.92" fill="#2ca02c" opacity="0.85"/>
+<text x="674.37" y="352.18" font-size="11" fill="#1a1a1a">all guardrails</text>
+</svg>

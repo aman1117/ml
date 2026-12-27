@@ -1,7 +1,8 @@
 #pragma once
 /// @file
 /// Dense linear algebra for small matrices, written for clarity: solving, factorising, and the
-/// singular value decomposition. The math repo's `eigen_svd/` module derives each algorithm.
+/// singular value decomposition. The math repo's `eigen_svd/` module explains what they compute, and
+/// derives power iteration and least squares.
 
 #include <complex>
 #include <vector>
@@ -34,7 +35,7 @@ struct Eigen {
     ArrD values, vectors;
 };
 Eigen eigh(const ArrD& A);
-/// Eigenvalues of any square matrix (QR iteration on the Hessenberg form), largest modulus first.
+/// Eigenvalues of any square matrix (QR iteration with shifts), largest modulus first.
 std::vector<std::complex<double>> eigvals(const ArrD& A);
 
 /// The X that minimises |A X - B|^2.
