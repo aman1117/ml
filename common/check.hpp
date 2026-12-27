@@ -8,6 +8,7 @@
 ///     checks.report("mean wait matches the formula", ok, f("{:.3f} vs {:.3f}", sim, exact));
 ///     return checks.finish();      // prints "Estimation check PASSED"
 
+#include <cstdio>
 #include <chrono>
 #include <string>
 #include <string_view>
@@ -26,6 +27,7 @@ class Checks {
         ++n_;
         if (!ok) failed_.emplace_back(name);
         print("  {} {}{}", ok ? "OK  " : "FAIL", name, detail.empty() ? "" : "  (" + std::string(detail) + ")");
+        std::fflush(stdout);  // so that the last line survives a crash
         return ok;
     }
     int count() const { return n_; }

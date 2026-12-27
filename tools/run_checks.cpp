@@ -56,6 +56,7 @@ int main(int argc, char** argv) {
             const RunResult r = run_program({program}, repo_path());
             const bool ok = r.exit_code == 0;
             if (!ok) print("{}", std::string_view(r.output));
+            if (!ok && r.exit_code != 1) print("{} stopped early: exit code {}\n", c, r.exit_code);
             print("{:18} {:42} {}  ({:.1f} s)", module, c, ok ? "PASSED" : "FAILED", r.seconds);
             std::fflush(stdout);
             passed += ok, ++total;

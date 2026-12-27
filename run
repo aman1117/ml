@@ -15,9 +15,16 @@ dir=${LAB_BUILD:-build}${LAB_SAFE:+-safe}
 [ -f "$dir/CMakeCache.txt" ] || cmake -B "$dir" -DCMAKE_BUILD_TYPE=Release ${LAB_SAFE:+-DLAB_SAFE=ON} > /dev/null
 name=${1%.cpp}
 shift
+make_targets() { cmake --build "$dir" --parallel "$(getconf _NPROCESSORS_ONLN)" --target "$@" > "$dir/last_build.log" 2>&1; }
 build() {
-  log=$dir/last_build.log
-  cmake --build "$dir" --parallel "$(getconf _NPROCESSORS_ONLN)" --target "$@" > "$log" 2>&1 || { cat "$log"; exit 1; }
+  make_targets "$@" && return
+  # A file that moved since the last build: look for the programs again, then retry once.
+  if grep -q "No rule to make target" "$dir/last_build.log"; then
+    cmake -B "$dir" > /dev/null
+    make_targets "$@" && return
+  fi
+  cat "$dir/last_build.log"
+  exit 1
 }
 if [ "$name" = checks ]; then
   targets=tools.run_checks
