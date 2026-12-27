@@ -142,7 +142,7 @@ void check_scoring() {
     const std::vector<Tokens> queries = tokenize_all({"What does the causal mask do?", "why divide by sqrt d_k", "forget gate bias LSTM", "im2col matrix multiply", "a query with zzzunknownzzz words"});
     const auto worst = [&](auto fast, auto brute) {
         double diff = 0;
-        for (const Tokens& q : queries) diff = std::max(diff, max_abs_diff(fast(q), brute(q)));
+        for (const Tokens& q : queries) diff = worse(diff, max_abs_diff(fast(q), brute(q)));
         return diff;
     };
     for (const auto& [k1, b] : std::vector<std::pair<double, double>>{{1.2, 0.75}, {2.0, 0.0}, {0.5, 1.0}}) {

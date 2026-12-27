@@ -32,7 +32,7 @@ int main() {
     for (const i64 width : {4, 16, 64, 256, 1024}) {
         const ModeCost c = cost_of_modes(width);
         print("  {:>10,}  {:<11}  {:<9} = {:.1f} runs   {:<14}  {}", c.n_params, duration(c.one_forward_run), duration(c.reverse), c.reverse / c.one_forward_run, duration(c.forward_mode), duration(c.nudging));
-        worst = std::max(worst, c.difference);
+        worst = worse(worst, c.difference);
     }
     print("\n  (Forward mode and nudging: one run measured, times the number of runs.) Reverse and forward");
     print("  mode give the same derivatives, to {:.0e}. Only the bill is different.", worst);

@@ -425,7 +425,7 @@ void fig_causal_mask(GPT<double>& model, const Vocab& vocab) {
         prefix += vocab[ids[t]];
         const double diff =
             max_abs_diff(read(model, {ids.begin(), ids.begin() + t + 1}).row(t), full.row(t));  // a separate run
-        worst = std::max(worst, diff);
+        worst = worse(worst, diff);
         const ArrD p = softmax(full.row(t));
         const i64 guess = argmax(p);
         const double y = 11.0 - 0.8 * static_cast<double>(t);

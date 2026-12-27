@@ -15,6 +15,7 @@
 #include <vector>
 
 #include "common/fmt.hpp"
+#include "common/worse.hpp"
 
 namespace lab {
 

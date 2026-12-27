@@ -38,7 +38,7 @@ bool grad_check(i64 V = 6, i64 H = 8, i64 T = 7, double eps = 1e-5, double tol =
             w[i] = old;
             const double numeric = (up - down) / (2 * eps);
             const double size = std::abs(exact[i]) + std::abs(numeric);
-            worst = std::max(worst, std::abs(exact[i] - numeric) / std::max(size, 1e-12));
+            worst = worse(worst, std::abs(exact[i] - numeric) / std::max(size, 1e-12));
         }
         ok &= worst < tol;
         print("{:5} shape={:8} max relative error = {:.2e}  {}", Weights::names[k], shape_str(w.shape()), worst,

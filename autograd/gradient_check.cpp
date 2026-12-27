@@ -47,7 +47,7 @@ double relative_error(const ArrD& a, const ArrD& b) {
     double difference = 0, largest = 1e-4;  // below that, rounding errors would dominate
     for (i64 i = 0; i < a.size(); ++i) {
         if (!std::isfinite(a[i]) || !std::isfinite(b[i])) return INFINITY;
-        difference = std::max(difference, std::fabs(a[i] - b[i]));
+        difference = worse(difference, std::fabs(a[i] - b[i]));
         largest = std::max({largest, std::fabs(a[i]), std::fabs(b[i])});
     }
     return difference / largest;
@@ -72,7 +72,7 @@ double gradient_error(const std::vector<T>& inputs, const Output& output, T (*lo
             x.value()[i] = old;
             numerical[i] = (up - down) / (2 * eps);
         }
-        worst = std::max(worst, relative_error(x.has_grad() ? x.grad() : ArrD(x.shape()), numerical));
+        worst = worse(worst, relative_error(x.has_grad() ? x.grad() : ArrD(x.shape()), numerical));
     }
     return worst;
 }
@@ -362,7 +362,7 @@ void layers(Checks& c) {
     small.loss(in, out).backward();
     model.loss(in, out).backward();
     double worst = 0;
-    for (std::size_t i = 0; i < a.size(); ++i) worst = std::max(worst, relative_error(a[i].grad().as<double>(), b[i].grad()));
+    for (std::size_t i = 0; i < a.size(); ++i) worst = worse(worst, relative_error(a[i].grad().as<double>(), b[i].grad()));
     c.report("the same GPT in float: the same gradients", worst < 1e-5, f("error {:.0e}", worst));
 }
 
@@ -555,7 +555,7 @@ void optimizers(Checks& c) {
             w.node()->grad = ArrD::of({g});
             opt.step();
             by_hand = formula(by_hand, g);
-            worst = std::max(worst, std::fabs(w.item() - by_hand));
+            worst = worse(worst, std::fabs(w.item() - by_hand));
         }
         c.report(name, worst < 1e-12, f("after 5 steps {:.6f}, by hand {:.6f}", w.item(), by_hand));
     };

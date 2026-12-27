@@ -9,7 +9,7 @@ using namespace evals;
 double max_gap(const std::vector<std::vector<double>>& a, const std::vector<std::vector<double>>& b) {
     double gap = 0;
     for (std::size_t r = 0; r < a.size(); ++r)
-        for (std::size_t i = 0; i < a[r].size(); ++i) gap = std::max(gap, std::fabs(a[r][i] - b[r][i]));
+        for (std::size_t i = 0; i < a[r].size(); ++i) gap = worse(gap, std::fabs(a[r][i] - b[r][i]));
     return gap;
 }
 /// The three GPTs, loaded once.

@@ -58,7 +58,7 @@ void check_against_hand_written(i64 n_kv_head, bool tie) {
     double worst = 0;
     const auto params = by_hand.params();
     const auto named = automatic.named_parameters();
-    for (std::size_t i = 0; i < params.size(); ++i) worst = std::max(worst, max_abs_diff(named[i].second.grad(), *params[i].grad));
+    for (std::size_t i = 0; i < params.size(); ++i) worst = worse(worst, max_abs_diff(named[i].second.grad(), *params[i].grad));
     if (d_logits > 1e-10 || worst > 1e-10 || std::abs(l.item() - loss) > 1e-12) throw std::logic_error("the two models disagree");
     print("  {} n_kv_head={} {}: logits max |diff| = {:.1e}, loss {:.6f} vs {:.6f}, all {} gradient arrays max |diff| = {:.1e}",
           n_kv_head == c.n_head ? "MHA" : n_kv_head == 1 ? "MQA" : "GQA", n_kv_head, tie ? "tied" : "untied", d_logits, l.item(), loss, params.size(), worst);

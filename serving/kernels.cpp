@@ -30,7 +30,7 @@ double check_cache(GPT<double>& model) {
     BatchCache<double> cache(model, B);
     double worst = max_abs_diff(batch_prefill(model, idx.slice(0, 1, 1), cache), full.slice(0, 1, 1).reshape({B, -1}));
     for (i64 t = 1; t < T; ++t)
-        worst = std::max(worst, max_abs_diff(batch_decode(model, idx.col(t).vec(), cache),
+        worst = worse(worst, max_abs_diff(batch_decode(model, idx.col(t).vec(), cache),
                                              full.slice(t, t + 1, 1).reshape({B, -1})));
     return worst;
 }

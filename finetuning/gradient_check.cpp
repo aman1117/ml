@@ -129,7 +129,7 @@ bool part2(Generator& rng) {
     ok &= report("masked cross-entropy", shape_str(logits.shape()), rel_error(d_sft, numerical_grad(sft, logits)));
     double masked = 0;
     for (i64 i = 0; i < d_sft.size(); ++i)
-        if (m[i / V] == 0) masked = std::max(masked, std::fabs(d_sft[i]));
+        if (m[i / V] == 0) masked = worse(masked, std::fabs(d_sft[i]));
     ok &= fact("masked positions: zero gradient", f("max |dlogits| = {:.0e}", masked), masked == 0);
     const double before = sft();
     for (i64 i = 0; i < logits.size(); ++i)
@@ -200,7 +200,7 @@ bool part3(Generator& rng) {
     double worst = 0;
     for (std::size_t k = 0; k < lora.size(); ++k) {
         const double error = rel_error(grads[k], numerical_grad([&] { return sft().value; }, *lora[k].value));
-        worst = std::max(worst, error);
+        worst = worse(worst, error);
         if (lora[k].name.starts_with("h.0.")) ok &= report("SFT  " + lora[k].name, shape_str(lora[k].value->shape()), error);
     }
     ok &= report(f("SFT  all {} A/B tensors, both layers", lora.size()), "(worst)", worst);
@@ -223,7 +223,7 @@ bool part3(Generator& rng) {
     worst = 0;
     for (const Param<double>& p : lora) {
         const ArrD grad = *p.grad;
-        worst = std::max(worst, rel_error(grad, numerical_grad([&] { return dpo(sequence_logprob(model.forward(pairs), targets, mask).logp).value; }, *p.value)));
+        worst = worse(worst, rel_error(grad, numerical_grad([&] { return dpo(sequence_logprob(model.forward(pairs), targets, mask).logp).value; }, *p.value)));
     }
     ok &= report(f("DPO  all {} A/B tensors, both layers", lora.size()), "(worst)", worst);
 

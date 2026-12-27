@@ -164,7 +164,7 @@ void check_quantization() {
     double worst = 0;
     for (const Variant& v : {VARIANTS[1], VARIANTS[2], VARIANTS[3], VARIANTS[6]}) {
         QLinear<double> small(layer, v.scheme, v.group);
-        worst = std::max(worst, max_abs_diff(small.forward(x), matmul(x, small.dequantize()) + layer.b));
+        worst = worse(worst, max_abs_diff(small.forward(x), matmul(x, small.dequantize()) + layer.b));
     }
     checks.report("quantized forward == x · dequantized W + b (4 schemes)", worst < 1e-10,
                   f("max |diff| = {:.1e}", worst));
@@ -188,7 +188,7 @@ void check_quantization() {
     batch_prefill(model, idx.slice(0, 1, 1), cache);
     worst = 0;
     for (i64 t = 1; t < 16; ++t)
-        worst = std::max(worst, max_abs_diff(batch_decode(model, idx.col(t).vec(), cache),
+        worst = worse(worst, max_abs_diff(batch_decode(model, idx.col(t).vec(), cache),
                                              full.slice(t, t + 1, 1).reshape({3, 12})));
     const Array<float> z = randn<float>(rng, {4, 64});
     transformer::GELU<float> gelu;

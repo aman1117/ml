@@ -50,7 +50,7 @@ template <class F> ArrD numerical_grad(const F& loss, ArrD& w, double eps = 1e-5
 template <class F> bool check_grad(const std::string& name, const ArrD& ours, const F& loss, ArrD& w) {
     const ArrD numerical = numerical_grad(loss, w);
     const double error = norm(ours - numerical) / std::max(1e-20, norm(ours) + norm(numerical));
-    worst = std::max(worst, error);
+    worst = worse(worst, error);
     return report(name, w.shape(), error);
 }
 
@@ -138,13 +138,13 @@ bool part3_rope_properties() {
     const auto at = [&](const ArrD& v, i64 m) { return rope_rotate(v, rope_angles<double>(m, 1, hs)); };  // v placed at position m
 
     double stretch = 0;
-    for (const i64 m : {1, 7, 1000}) stretch = std::max(stretch, std::abs(norm(at(q, m)) / norm(q) - 1));
+    for (const i64 m : {1, 7, 1000}) stretch = worse(stretch, std::abs(norm(at(q, m)) / norm(q) - 1));
     bool ok = report("rotation keeps the norm", {hs}, stretch, 1e-12);
     // The same offset m - n at very different absolute positions must give the same score.
     double change = 0;
     for (const i64 offset : {0, 1, 5, 31}) {
         const double base = dot(at(q, offset), at(k, 0));
-        for (const i64 n : {3, 100, 4321}) change = std::max(change, std::abs(dot(at(q, n + offset), at(k, n)) - base) / std::abs(base));
+        for (const i64 n : {3, 100, 4321}) change = worse(change, std::abs(dot(at(q, n + offset), at(k, n)) - base) / std::abs(base));
     }
     ok &= report("q_m·k_n depends only on m - n", {hs}, change, 1e-9);
     // ...and it does change with the offset (otherwise the check above would say nothing).

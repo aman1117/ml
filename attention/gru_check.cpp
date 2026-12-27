@@ -47,7 +47,7 @@ int main() {
                     return Pair(r.all, r.h);
                 });
                 double worst = 0;
-                for (std::size_t i = 0; i < a.size(); ++i) worst = std::max(worst, max_abs_diff(a[i], b[i]));
+                for (std::size_t i = 0; i < a.size(); ++i) worst = worse(worst, max_abs_diff(a[i], b[i]));
                 const std::string name = f("{}, {}, {}", backwards ? "right to left" : "left to right", start ? "given start state" : "start state 0",
                                            short_rows ? "different lengths" : "equal lengths");
                 checks.report(name, worst < 1e-12, f("states and {} gradients, max |diff| = {:.1e}", a.size() - 2, worst));

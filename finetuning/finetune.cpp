@@ -28,7 +28,7 @@ double max_grad_diff(const LoRA<double>& automatic, const transformer::Params<do
     double worst = 0;
     for (std::size_t i = 0; i < a.size(); ++i) {
         if (a[i].first != by_hand[i].name) throw std::logic_error("the adapters are in another order: " + a[i].first + ", " + by_hand[i].name);
-        worst = std::max(worst, max_abs_diff(a[i].second.grad(), *by_hand[i].grad));
+        worst = worse(worst, max_abs_diff(a[i].second.grad(), *by_hand[i].grad));
     }
     return worst;
 }

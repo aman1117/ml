@@ -188,7 +188,7 @@ inline ModeCost cost_of_modes(i64 width) {
     i64 at = 0;
     for (std::size_t k = 0; k < net.params.size(); ++k)
         for (i64 i = 0; i < net.params[k].size(); ++i)
-            if (at++ % every == 0) c.difference = std::max(c.difference, std::fabs(net.forward_mode(k, i) - net.params[k].grad()[i]));
+            if (at++ % every == 0) c.difference = worse(c.difference, std::fabs(net.forward_mode(k, i) - net.params[k].grad()[i]));
     return c;
 }
 

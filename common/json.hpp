@@ -1,6 +1,10 @@
 #pragma once
 /// @file
 /// JSON values, parsing and printing. Objects keep the order in which keys were added.
+///
+/// Finding a key compares it with every key of the object, which is fast for small objects. To use many keys of a
+/// large one, go through members(). A new key may move the others, so copy a value before you store it in the
+/// same object: `Json v = a["x"]; a["y"] = v;`.
 
 #include <initializer_list>
 #include <string>
@@ -48,6 +52,8 @@ class Json {
         for (const Member& x : m) j[x.first] = x.second;
         return j;
     }
+    /// Any number of members, fast. If a key comes twice, its last value counts.
+    static Json from_members(std::vector<Member> m);
 
     /// Throws std::invalid_argument with the position of the first error.
     static Json parse(std::string_view text);

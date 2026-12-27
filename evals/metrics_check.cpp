@@ -118,9 +118,9 @@ void check_pass_at_k() {
                     const i64 right = std::popcount(s & ((1u << c) - 1));
                     ++subsets, any += right > 0, every += right == k;
                 }
-                worst = std::max(
+                worst = worse(
                     worst, std::fabs(pass_at_k(n, c, k) - static_cast<double>(any) / static_cast<double>(subsets)));
-                worst_hat = std::max(worst_hat, std::fabs(pass_hat_k(n, c, k) -
+                worst_hat = worse(worst_hat, std::fabs(pass_hat_k(n, c, k) -
                                                           static_cast<double>(every) / static_cast<double>(subsets)));
             }
     check("pass@k == enumerate all k-subsets (every n <= 8, c, k)", worst < 1e-12, f("max |diff| {:.1e}", worst));
@@ -284,7 +284,7 @@ void check_permutation() {
     }
     std::sort(ps.begin(), ps.end());
     double ks = 0;  // Kolmogorov-Smirnov: the largest gap between the sorted p-values and an even spread
-    for (std::size_t i = 0; i < ps.size(); ++i) ks = std::max(ks, std::fabs(ps[i] - static_cast<double>(i + 1) / 300));
+    for (std::size_t i = 0; i < ps.size(); ++i) ks = worse(ks, std::fabs(ps[i] - static_cast<double>(i + 1) / 300));
     check("H0 true: p-values ~ Uniform(0, 1) (KS distance, 300 tests)", ks < 0.1, f("KS D = {:.3f}", ks));
     const double rate =
         static_cast<double>(std::count_if(ps.begin(), ps.end(), [](double p) { return p < 0.05; })) / 300;

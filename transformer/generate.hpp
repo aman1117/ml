@@ -99,7 +99,7 @@ template <class R> CacheCheck check_cache(GPT<R>& model, std::vector<i64> ids) {
     const Array<R> full = model.forward(ArrI({1, T}, ids)).row(0);  // (T, V): every position at once
     Prefilled<R> state = prefill(model, {ids[0]});
     double diff = max_abs_diff(state.logits, full.row(0));
-    for (i64 t = 1; t < T; ++t) diff = std::max(diff, max_abs_diff(decode_step(model, ids[t], state.cache), full.row(t)));
+    for (i64 t = 1; t < T; ++t) diff = worse(diff, max_abs_diff(decode_step(model, ids[t], state.cache), full.row(t)));
     return {diff, T, state.cache.bytes()};
 }
 

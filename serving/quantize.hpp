@@ -277,7 +277,7 @@ inline VariantResult evaluate_variant(GPT<float>& ref, const Variant& v, const s
         const Array<float>&W = (*before[k].second)->W, Wq = effective_weights(**after[k].second);
         for (i64 i = 0; i < W.size(); ++i) {
             const double e = std::fabs(static_cast<double>(W[i]) - static_cast<double>(Wq[i]));
-            worst = std::max(worst, e), sum += e, ++n;
+            worst = worse(worst, e), sum += e, ++n;
         }
     }
     const Agreement a = compare_models(ref, small, held);

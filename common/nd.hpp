@@ -29,6 +29,7 @@
 #include "common/fmt.hpp"
 #include "common/parallel.hpp"
 #include "common/random.hpp"
+#include "common/worse.hpp"
 
 namespace lab {
 
@@ -279,6 +280,12 @@ inline float tanh(float x) {
 // ---------------------------------------------------------------- element-wise with broadcasting
 
 namespace detail {
+/// The smaller number, or NaN if one of them is NaN (the counterpart of worse()).
+template <class T> T lower(T a, T b) {
+    if constexpr (std::is_floating_point_v<T>)
+        if (std::isnan(b)) return b;
+    return b < a ? b : a;
+}
 
 /// Steps (in elements) of an operand along each output axis: 0 where it is repeated.
 std::vector<i64> broadcast_steps(const Shape& s, const Shape& out);
@@ -375,11 +382,11 @@ template <class T> Mask equal(const Array<T>& a, const Array<T>& b) {
 template <class T> Mask equal(const Array<T>& a, std::type_identity_t<T> s) { return a.map([s](T x) { return x == s; }); }
 
 template <class T> Array<T> maximum(const Array<T>& a, const Array<T>& b) {
-    return detail::binary<T>(a, b, [](T x, T y) { return std::max(x, y); });
+    return detail::binary<T>(a, b, [](T x, T y) { return worse(x, y); });
 }
 template <class T> Array<T> maximum(const Array<T>& a, std::type_identity_t<T> s) { return a.map([s](T x) { return std::max(x, s); }); }
 template <class T> Array<T> minimum(const Array<T>& a, const Array<T>& b) {
-    return detail::binary<T>(a, b, [](T x, T y) { return std::min(x, y); });
+    return detail::binary<T>(a, b, [](T x, T y) { return detail::lower(x, y); });
 }
 template <class T> Array<T> minimum(const Array<T>& a, std::type_identity_t<T> s) { return a.map([s](T x) { return std::min(x, s); }); }
 template <class T> Array<T> clip(const Array<T>& a, std::type_identity_t<T> lo, std::type_identity_t<T> hi) {
@@ -439,8 +446,17 @@ template <class T> T sum(const Array<T>& a) { return pairwise_sum(a.data(), a.si
 template <class T> double mean(const Array<T>& a) {
     return static_cast<double>(sum(a.template as<double>())) / static_cast<double>(a.size());
 }
-template <class T> T max(const Array<T>& a) { return *std::max_element(a.begin(), a.end()); }
-template <class T> T min(const Array<T>& a) { return *std::min_element(a.begin(), a.end()); }
+/// Largest and smallest number; NaN if there is a NaN.
+template <class T> T max(const Array<T>& a) {
+    T m = a[0];
+    for (const T x : a) m = worse(m, x);
+    return m;
+}
+template <class T> T min(const Array<T>& a) {
+    T m = a[0];
+    for (const T x : a) m = detail::lower(m, x);
+    return m;
+}
 template <class T> i64 argmax(const Array<T>& a) { return std::max_element(a.begin(), a.end()) - a.begin(); }
 template <class T> i64 argmin(const Array<T>& a) { return std::min_element(a.begin(), a.end()) - a.begin(); }
 /// Average squared distance from the mean, over all elements.
@@ -509,7 +525,7 @@ template <class T> Array<T> mean(const Array<T>& a, int axis, bool keepdims = fa
 template <class T> Array<T> max(const Array<T>& a, int axis, bool keepdims = false) {
     return detail::reduce_axis<T>(a, axis, keepdims, [](const T* p, i64 n, i64 st) {
         T m = p[0];
-        for (i64 i = 1; i < n; ++i) m = std::max(m, p[i * st]);
+        for (i64 i = 1; i < n; ++i) m = worse(m, p[i * st]);
         return m;
     });
 }
@@ -689,10 +705,11 @@ template <class T> bool allclose(const Array<T>& a, const Array<T>& b, double rt
     }
     return true;
 }
+/// Largest |a[i] - b[i]|; NaN if a number is NaN.
 template <class T> double max_abs_diff(const Array<T>& a, const Array<T>& b) {
     if (a.shape() != b.shape()) shape_error("max_abs_diff", a.shape(), b.shape());
     double m = 0;
-    for (i64 i = 0; i < a.size(); ++i) m = std::max(m, std::fabs(static_cast<double>(a[i]) - static_cast<double>(b[i])));
+    for (i64 i = 0; i < a.size(); ++i) m = worse(m, std::fabs(static_cast<double>(a[i]) - static_cast<double>(b[i])));
     return m;
 }
 

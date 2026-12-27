@@ -4,6 +4,7 @@
 #include <charconv>
 #include <cmath>
 #include <stdexcept>
+#include <unordered_map>
 
 #include "common/text.hpp"
 
@@ -46,15 +47,15 @@ class Parser {
         const char c = peek();
         if (c == '{') {
             ++i_;
-            Json o = Json::object();
-            if (peek() == '}') return ++i_, o;
+            if (peek() == '}') return ++i_, Json::object();
+            std::vector<Json::Member> members;
             for (;;) {
                 if (peek() != '"') fail("expected a quoted key");
-                const std::string k = string();
+                std::string k = string();
                 expect(':');
-                o[k] = value(depth + 1);
+                members.emplace_back(std::move(k), value(depth + 1));
                 if (peek() == ',') ++i_;
-                else return expect('}'), o;
+                else return expect('}'), Json::from_members(std::move(members));
             }
         }
         if (c == '[') {
@@ -153,6 +154,21 @@ class Parser {
 }
 
 }  // namespace
+
+Json Json::from_members(std::vector<Member> m) {
+    Json j = object();
+    if (m.size() <= 16) {
+        for (Member& x : m) j[x.first] = std::move(x.second);
+        return j;
+    }
+    std::unordered_map<std::string, std::size_t> place;
+    for (Member& x : m) {
+        const auto [at, is_new] = place.emplace(x.first, j.obj_.size());
+        if (is_new) j.obj_.push_back(std::move(x));
+        else j.obj_[at->second].second = std::move(x.second);
+    }
+    return j;
+}
 
 Json Json::parse(std::string_view text) { return Parser(text).document(); }
 Json::List Json::parse_lines(std::string_view text) {
