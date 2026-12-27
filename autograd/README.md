@@ -583,6 +583,13 @@ template <class T> class Linear : public Module<T> {
 };
 ```
 
+The first weights are drawn evenly between $-1/\sqrt{n}$ and $1/\sqrt{n}$ for $n$ inputs, exactly like
+PyTorch's `nn.Linear`. That is a standard deviation of $1/\sqrt{3n}$, smaller than the $\sqrt{2/n}$ that
+[`../mlp/`](../mlp/#initialization) recommends for ReLU: the signal shrinks to 0.41 of its size in every
+ReLU layer ([why](https://github.com/aman1117/math/blob/main/optimization/README.md#starting-weights)).
+Two or three layers don't mind, and a transformer repairs the size with LayerNorm. For a deep network
+without it, set `W.value()` yourself, as [`../transformer/`](../transformer/) does.
+
 `Module` keeps two lists: the parameters of this layer (`add_param`) and the layers inside it
 (`add_child`). So a model is a tree, and walking through it finds every parameter with its full
 name, for example `norm1.gamma`. Three things need that list: the optimizer, saving and loading, and
