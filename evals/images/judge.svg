@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 974.45 362" width="1299.27" height="482.67" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="40.96" y="23" width="439.04" height="301.34"/></clipPath>
+<clipPath id="c1"><rect x="527.96" y="23" width="439.04" height="301.34"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="974.45" height="362" fill="#ffffff"/>
+<g clip-path="url(#c0)">
+<rect x="61.83" y="176.88" width="54.8" height="146.46" fill="#a8a8a8"/>
+<rect x="130.33" y="152.89" width="54.8" height="170.45" fill="#808080"/>
+<rect x="198.83" y="156.49" width="54.8" height="166.85" fill="#1f77b4"/>
+<rect x="267.33" y="192.85" width="54.8" height="130.49" fill="#ff7f0e"/>
+<rect x="335.83" y="164.87" width="54.8" height="158.47" fill="#2ca02c"/>
+<rect x="404.33" y="126.35" width="54.8" height="196.99" fill="#9467bd"/>
+</g>
+<path d="M41.96 24L41.96 323.34" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M41.96 323.34L479 323.34" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M89.23 323.34L89.23 326.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="89.23" y="337.34" font-size="10" fill="#1a1a1a" text-anchor="middle">single</text>
+<path d="M157.73 323.34L157.73 326.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="157.73" y="337.34" font-size="10" fill="#1a1a1a" text-anchor="middle">swapped</text>
+<path d="M226.23 323.34L226.23 326.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="226.23" y="337.34" font-size="10" fill="#1a1a1a" text-anchor="middle">swap-debiased</text>
+<path d="M294.73 323.34L294.73 326.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="294.73" y="337.34" font-size="10" fill="#1a1a1a" text-anchor="middle">majority-5</text>
+<path d="M363.23 323.34L363.23 326.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="363.23" y="337.34" font-size="10" fill="#1a1a1a" text-anchor="middle">swap</text>
+<text x="363.23" y="349.34" font-size="10" fill="#1a1a1a" text-anchor="middle">+ majority-5</text>
+<path d="M431.73 323.34L431.73 326.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="431.73" y="337.34" font-size="10" fill="#1a1a1a" text-anchor="middle">pointwise</text>
+<path d="M41.96 323.34L38.46 323.34" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="35.46" y="326.04" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M41.96 267.91L38.46 267.91" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="35.46" y="270.61" font-size="10" fill="#1a1a1a" text-anchor="end">0.2</text>
+<path d="M41.96 212.47L38.46 212.47" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="35.46" y="215.17" font-size="10" fill="#1a1a1a" text-anchor="end">0.4</text>
+<path d="M41.96 157.04L38.46 157.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="35.46" y="159.74" font-size="10" fill="#1a1a1a" text-anchor="end">0.6</text>
+<path d="M41.96 101.61L38.46 101.61" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="35.46" y="104.31" font-size="10" fill="#1a1a1a" text-anchor="end">0.8</text>
+<path d="M41.96 46.17L38.46 46.17" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="35.46" y="48.87" font-size="10" fill="#1a1a1a" text-anchor="end">1.0</text>
+<text x="11.28" y="176.64" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 11.28 173.67)">Cohen's kappa vs human labels</text>
+<g clip-path="url(#c0)">
+<path d="M89.23 240.04L89.23 120.58" fill="none" stroke="#222222" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M84.43 240.04L94.02 240.04" fill="none" stroke="#222222" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M84.43 120.58L94.02 120.58" fill="none" stroke="#222222" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M157.73 207.32L157.73 100.25" fill="none" stroke="#222222" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M152.93 207.32L162.52 207.32" fill="none" stroke="#222222" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M152.93 100.25L162.52 100.25" fill="none" stroke="#222222" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M226.23 215.29L226.23 106.22" fill="none" stroke="#222222" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M221.43 215.29L231.02 215.29" fill="none" stroke="#222222" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M221.43 106.22L231.02 106.22" fill="none" stroke="#222222" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M294.73 250.48L294.73 132.98" fill="none" stroke="#222222" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M289.94 250.48L299.53 250.48" fill="none" stroke="#222222" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M289.94 132.98L299.53 132.98" fill="none" stroke="#222222" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M363.23 220.77L363.23 110.4" fill="none" stroke="#222222" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M358.44 220.77L368.03 220.77" fill="none" stroke="#222222" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M358.44 110.4L368.03 110.4" fill="none" stroke="#222222" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M431.73 179.01L431.73 81.4" fill="none" stroke="#222222" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M426.94 179.01L436.53 179.01" fill="none" stroke="#222222" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M426.94 81.4L436.53 81.4" fill="none" stroke="#222222" stroke-width="1.5" stroke-linejoin="round"/>
+</g>
+<text x="50.7" y="37.86" font-size="10.5" fill="#1a1a1a">40 labeled pairs; error bars = 95% bootstrap CI</text>
+<text x="50.7" y="50.46" font-size="10.5" fill="#1a1a1a">position consistency 75%; first shown wins 61%</text>
+<text x="50.7" y="63.06" font-size="10.5" fill="#1a1a1a">longer answer wins 55% (human: 46%)</text>
+<text x="89.23" y="315.03" font-size="12" fill="white" text-anchor="middle" font-weight="bold">0.53</text>
+<text x="157.73" y="315.03" font-size="12" fill="white" text-anchor="middle" font-weight="bold">0.61</text>
+<text x="226.23" y="315.03" font-size="12" fill="white" text-anchor="middle" font-weight="bold">0.60</text>
+<text x="294.73" y="315.03" font-size="12" fill="white" text-anchor="middle" font-weight="bold">0.47</text>
+<text x="363.23" y="315.03" font-size="12" fill="white" text-anchor="middle" font-weight="bold">0.57</text>
+<text x="431.73" y="315.03" font-size="12" fill="white" text-anchor="middle" font-weight="bold">0.71</text>
+<text x="260.48" y="15.38" font-size="12.5" fill="#1a1a1a" text-anchor="middle">Default judge (position 0.3, verbosity 0.2, noise 0.15)</text>
+<g clip-path="url(#c1)">
+<path d="M548.83 91.81L628.29 88.96 707.75 84.33 787.21 87.91 866.67 79.14 946.13 75.39" fill="none" stroke="#2ca02c" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M548.83 88.21L552.43 91.81 548.83 95.41 545.23 91.81Z" fill="#2ca02c" stroke="#2ca02c" stroke-width="1" stroke-linejoin="round"/>
+<path d="M628.29 85.36L631.89 88.96 628.29 92.56 624.69 88.96Z" fill="#2ca02c" stroke="#2ca02c" stroke-width="1" stroke-linejoin="round"/>
+<path d="M707.75 80.73L711.35 84.33 707.75 87.93 704.15 84.33Z" fill="#2ca02c" stroke="#2ca02c" stroke-width="1" stroke-linejoin="round"/>
+<path d="M787.21 84.31L790.81 87.91 787.21 91.51 783.61 87.91Z" fill="#2ca02c" stroke="#2ca02c" stroke-width="1" stroke-linejoin="round"/>
+<path d="M866.67 75.54L870.27 79.14 866.67 82.74 863.07 79.14Z" fill="#2ca02c" stroke="#2ca02c" stroke-width="1" stroke-linejoin="round"/>
+<path d="M946.13 71.79L949.73 75.39 946.13 78.99 942.53 75.39Z" fill="#2ca02c" stroke="#2ca02c" stroke-width="1" stroke-linejoin="round"/>
+<path d="M548.83 95.33L628.29 95.33 707.75 95.33 787.21 95.33 866.67 95.33 946.13 95.33" fill="none" stroke="#9467bd" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="8.88 3.84"/>
+<path d="M548.83 93.81L628.29 91.71 707.75 89.94 787.21 106.95 866.67 137.11 946.13 172.49" fill="none" stroke="#1f77b4" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M548.83 90.81L551.83 96.81 545.83 96.81Z" fill="#1f77b4" stroke="#1f77b4" stroke-width="1" stroke-linejoin="round"/>
+<path d="M628.29 88.71L631.29 94.71 625.29 94.71Z" fill="#1f77b4" stroke="#1f77b4" stroke-width="1" stroke-linejoin="round"/>
+<path d="M707.75 86.94L710.75 92.94 704.75 92.94Z" fill="#1f77b4" stroke="#1f77b4" stroke-width="1" stroke-linejoin="round"/>
+<path d="M787.21 103.95L790.21 109.95 784.21 109.95Z" fill="#1f77b4" stroke="#1f77b4" stroke-width="1" stroke-linejoin="round"/>
+<path d="M866.67 134.11L869.67 140.11 863.67 140.11Z" fill="#1f77b4" stroke="#1f77b4" stroke-width="1" stroke-linejoin="round"/>
+<path d="M946.13 169.49L949.13 175.49 943.13 175.49Z" fill="#1f77b4" stroke="#1f77b4" stroke-width="1" stroke-linejoin="round"/>
+<path d="M548.83 82.85L628.29 105.82 707.75 131.32 787.21 149.16 866.67 189.18 946.13 233.17" fill="none" stroke="#ff7f0e" stroke-width="2.4" stroke-linejoin="round"/>
+<rect x="545.83" y="79.85" width="6" height="6" fill="#ff7f0e" stroke="#ff7f0e" stroke-width="1"/>
+<rect x="625.29" y="102.82" width="6" height="6" fill="#ff7f0e" stroke="#ff7f0e" stroke-width="1"/>
+<rect x="704.75" y="128.32" width="6" height="6" fill="#ff7f0e" stroke="#ff7f0e" stroke-width="1"/>
+<rect x="784.21" y="146.16" width="6" height="6" fill="#ff7f0e" stroke="#ff7f0e" stroke-width="1"/>
+<rect x="863.67" y="186.18" width="6" height="6" fill="#ff7f0e" stroke="#ff7f0e" stroke-width="1"/>
+<rect x="943.13" y="230.17" width="6" height="6" fill="#ff7f0e" stroke="#ff7f0e" stroke-width="1"/>
+<path d="M548.83 99.21L628.29 112.41 707.75 129.87 787.21 160.14 866.67 194.35 946.13 223.21" fill="none" stroke="#a8a8a8" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="548.83" cy="99.21" r="3" fill="#a8a8a8" stroke="#a8a8a8" stroke-width="1"/>
+<circle cx="628.29" cy="112.41" r="3" fill="#a8a8a8" stroke="#a8a8a8" stroke-width="1"/>
+<circle cx="707.75" cy="129.87" r="3" fill="#a8a8a8" stroke="#a8a8a8" stroke-width="1"/>
+<circle cx="787.21" cy="160.14" r="3" fill="#a8a8a8" stroke="#a8a8a8" stroke-width="1"/>
+<circle cx="866.67" cy="194.35" r="3" fill="#a8a8a8" stroke="#a8a8a8" stroke-width="1"/>
+<circle cx="946.13" cy="223.21" r="3" fill="#a8a8a8" stroke="#a8a8a8" stroke-width="1"/>
+</g>
+<path d="M528.96 24L528.96 323.34" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M528.96 323.34L966 323.34" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M548.83 323.34L548.83 326.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="548.83" y="337.34" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<path d="M628.29 323.34L628.29 326.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="628.29" y="337.34" font-size="10" fill="#1a1a1a" text-anchor="middle">0.1</text>
+<path d="M707.75 323.34L707.75 326.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="707.75" y="337.34" font-size="10" fill="#1a1a1a" text-anchor="middle">0.2</text>
+<path d="M787.21 323.34L787.21 326.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="787.21" y="337.34" font-size="10" fill="#1a1a1a" text-anchor="middle">0.3</text>
+<path d="M866.67 323.34L866.67 326.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="866.67" y="337.34" font-size="10" fill="#1a1a1a" text-anchor="middle">0.4</text>
+<path d="M946.13 323.34L946.13 326.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="946.13" y="337.34" font-size="10" fill="#1a1a1a" text-anchor="middle">0.5</text>
+<text x="747.48" y="351.69" font-size="11" fill="#1a1a1a" text-anchor="middle">position bias of the judge (bonus for the answer shown first)</text>
+<path d="M528.96 323.34L525.46 323.34" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="522.46" y="326.04" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M528.96 285.92L525.46 285.92" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="522.46" y="288.62" font-size="10" fill="#1a1a1a" text-anchor="end">0.1</text>
+<path d="M528.96 248.51L525.46 248.51" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="522.46" y="251.21" font-size="10" fill="#1a1a1a" text-anchor="end">0.2</text>
+<path d="M528.96 211.09L525.46 211.09" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="522.46" y="213.79" font-size="10" fill="#1a1a1a" text-anchor="end">0.3</text>
+<path d="M528.96 173.67L525.46 173.67" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="522.46" y="176.37" font-size="10" fill="#1a1a1a" text-anchor="end">0.4</text>
+<path d="M528.96 136.25L525.46 136.25" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="522.46" y="138.95" font-size="10" fill="#1a1a1a" text-anchor="end">0.5</text>
+<path d="M528.96 98.83L525.46 98.83" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="522.46" y="101.53" font-size="10" fill="#1a1a1a" text-anchor="end">0.6</text>
+<path d="M528.96 61.42L525.46 61.42" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="522.46" y="64.12" font-size="10" fill="#1a1a1a" text-anchor="end">0.7</text>
+<path d="M528.96 24L525.46 24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="522.46" y="26.7" font-size="10" fill="#1a1a1a" text-anchor="end">0.8</text>
+<text x="498.28" y="176.64" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 498.28 173.67)">mean kappa vs human (20 judge seeds)</text>
+<text x="747.48" y="15.38" font-size="12.5" fill="#1a1a1a" text-anchor="middle">Voting averages noise, not bias; swapping removes bias</text>
+<rect x="534.96" y="237.75" width="122.46" height="79.59" fill="#ffffff" rx="3" ry="3" stroke="#cccccc" stroke-width="0.8" opacity="0.88"/>
+<path d="M540.74 248.57L562.78 248.57" fill="none" stroke="#2ca02c" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M551.76 244.97L555.36 248.57 551.76 252.17 548.16 248.57Z" fill="#2ca02c" stroke="#2ca02c" stroke-width="1" stroke-linejoin="round"/>
+<text x="569.08" y="251.4" font-size="10.5" fill="#1a1a1a">swap + majority-5</text>
+<path d="M540.74 263.06L562.78 263.06" fill="none" stroke="#9467bd" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="8.88 3.84"/>
+<text x="569.08" y="265.89" font-size="10.5" fill="#1a1a1a">pointwise</text>
+<path d="M540.74 277.55L562.78 277.55" fill="none" stroke="#1f77b4" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M551.76 274.55L554.76 280.55 548.76 280.55Z" fill="#1f77b4" stroke="#1f77b4" stroke-width="1" stroke-linejoin="round"/>
+<text x="569.08" y="280.38" font-size="10.5" fill="#1a1a1a">swap-debiased</text>
+<path d="M540.74 292.04L562.78 292.04" fill="none" stroke="#ff7f0e" stroke-width="2.4" stroke-linejoin="round"/>
+<rect x="548.76" y="289.04" width="6" height="6" fill="#ff7f0e" stroke="#ff7f0e" stroke-width="1"/>
+<text x="569.08" y="294.87" font-size="10.5" fill="#1a1a1a">majority-5</text>
+<path d="M540.74 306.53L562.78 306.53" fill="none" stroke="#a8a8a8" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="551.76" cy="306.53" r="3" fill="#a8a8a8" stroke="#a8a8a8" stroke-width="1"/>
+<text x="569.08" y="309.36" font-size="10.5" fill="#1a1a1a">single</text>
+</svg>

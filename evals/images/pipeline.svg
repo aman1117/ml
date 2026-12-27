@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 938 405.2" width="1250.67" height="540.27" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="5" y="5" width="926" height="393.2"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="938" height="405.2" fill="#ffffff"/>
+<rect x="20.85" y="50.17" width="194.7" height="126.19" fill="#dbe9f6" rx="7.92" ry="7.92" stroke="#222222" stroke-width="1.5"/>
+<rect x="20.85" y="233.15" width="194.7" height="126.19" fill="#fbe3e3" rx="7.92" ry="7.92" stroke="#222222" stroke-width="1.5"/>
+<path d="M217.55 113.26L246.71 113.26" fill="none" stroke="#222222" stroke-width="2"/>
+<path d="M251.83 113.26L245.43 116.46 245.43 110.06Z" fill="#222222" stroke="#222222" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M251.83 296.25L222.67 296.25" fill="none" stroke="#222222" stroke-width="2"/>
+<path d="M217.55 296.25L223.95 293.05 223.95 299.45Z" fill="#222222" stroke="#222222" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="253.83" y="50.17" width="194.7" height="126.19" fill="#dbe9f6" rx="7.92" ry="7.92" stroke="#222222" stroke-width="1.5"/>
+<rect x="253.83" y="233.15" width="194.7" height="126.19" fill="#e3f4e1" rx="7.92" ry="7.92" stroke="#222222" stroke-width="1.5"/>
+<path d="M450.53 113.26L479.69 113.26" fill="none" stroke="#222222" stroke-width="2"/>
+<path d="M484.81 113.26L478.41 116.46 478.41 110.06Z" fill="#222222" stroke="#222222" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M484.81 296.25L455.65 296.25" fill="none" stroke="#222222" stroke-width="2"/>
+<path d="M450.53 296.25L456.93 293.05 456.93 299.45Z" fill="#222222" stroke="#222222" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="486.81" y="50.17" width="194.7" height="126.19" fill="#ffe8cc" rx="7.92" ry="7.92" stroke="#222222" stroke-width="1.5"/>
+<rect x="486.81" y="233.15" width="194.7" height="126.19" fill="#e3f4e1" rx="7.92" ry="7.92" stroke="#222222" stroke-width="1.5"/>
+<path d="M683.51 113.26L712.67 113.26" fill="none" stroke="#222222" stroke-width="2"/>
+<path d="M717.79 113.26L711.39 116.46 711.39 110.06Z" fill="#222222" stroke="#222222" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M717.79 296.25L688.63 296.25" fill="none" stroke="#222222" stroke-width="2"/>
+<path d="M683.51 296.25L689.91 293.05 689.91 299.45Z" fill="#222222" stroke="#222222" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="719.79" y="50.17" width="194.7" height="126.19" fill="#ffe8cc" rx="7.92" ry="7.92" stroke="#222222" stroke-width="1.5"/>
+<rect x="719.79" y="233.15" width="194.7" height="126.19" fill="#e3f4e1" rx="7.92" ry="7.92" stroke="#222222" stroke-width="1.5"/>
+<path d="M817.14 178.36L817.14 226.03" fill="none" stroke="#222222" stroke-width="2"/>
+<path d="M817.14 231.15L813.94 224.75 820.34 224.75Z" fill="#222222" stroke="#222222" stroke-width="0.6" stroke-linejoin="round"/>
+<text x="468" y="22.4" font-size="14" fill="#1a1a1a" text-anchor="middle" font-weight="bold">One eval example, end to end (./run evals/harness run --task next_word --model gpt)</text>
+<text x="468" y="387.55" font-size="11" fill="#555555" text-anchor="middle" xml:space="preserve">blue = data     orange = the model (the only part that changes between runs)     green = deterministic scoring and statistics     red = the CI gate</text>
+<text x="118.2" y="73.73" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">eval set</text>
+<text x="118.2" y="115.19" font-size="11.5" fill="#1a1a1a" text-anchor="middle">tasks/next_word.jsonl</text>
+<text x="118.2" y="128.99" font-size="11.5" fill="#1a1a1a" text-anchor="middle">id w695, split heldout</text>
+<text x="118.2" y="142.79" font-size="11.5" fill="#1a1a1a" text-anchor="middle">target &quot;sun.&quot;</text>
+<text x="118.2" y="256.71" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">compare vs baseline</text>
+<text x="118.2" y="291.27" font-size="11.5" fill="#1a1a1a" text-anchor="middle">new: gpt@steps=300</text>
+<text x="118.2" y="305.07" font-size="11.5" fill="#1a1a1a" text-anchor="middle">diff -0.153</text>
+<text x="118.2" y="318.87" font-size="11.5" fill="#1a1a1a" text-anchor="middle">McNemar p = 4e-05</text>
+<text x="118.2" y="332.67" font-size="11.5" fill="#1a1a1a" text-anchor="middle">→ REGRESSION: exit 1</text>
+<text x="351.18" y="73.73" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">prompt template</text>
+<text x="351.18" y="115.19" font-size="11.5" fill="#1a1a1a" text-anchor="middle">&quot;{context}&quot;</text>
+<text x="351.18" y="142.79" font-size="11.5" fill="#1a1a1a" text-anchor="middle">&quot;…rning she woke before the &quot;</text>
+<text x="351.18" y="256.71" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">aggregate + error bars</text>
+<text x="351.18" y="298.17" font-size="11.5" fill="#1a1a1a" text-anchor="middle">held-out 0.287</text>
+<text x="351.18" y="311.97" font-size="11.5" fill="#1a1a1a" text-anchor="middle">95% CI [0.227, 0.347]</text>
+<text x="351.18" y="325.77" font-size="11.5" fill="#1a1a1a" text-anchor="middle">clustered SE 0.076</text>
+<text x="584.16" y="73.73" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">model call</text>
+<text x="584.16" y="115.19" font-size="11.5" fill="#1a1a1a" text-anchor="middle">gpt (weights eac952…)</text>
+<text x="584.16" y="128.99" font-size="11.5" fill="#1a1a1a" text-anchor="middle">greedy, stop at a space</text>
+<text x="584.16" y="142.79" font-size="11.5" fill="#1a1a1a" text-anchor="middle">response cache + latency</text>
+<text x="584.16" y="256.71" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">per-example log (JSONL)</text>
+<text x="584.16" y="305.07" font-size="11.5" fill="#1a1a1a" text-anchor="middle">755 lines: input, output,</text>
+<text x="584.16" y="318.87" font-size="11.5" fill="#1a1a1a" text-anchor="middle">score, latency, cached</text>
+<text x="817.14" y="73.73" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">raw output</text>
+<text x="817.14" y="115.19" font-size="11.5" fill="#1a1a1a" text-anchor="middle">&quot;sun&quot;</text>
+<text x="817.14" y="128.99" font-size="11.5" fill="#1a1a1a" text-anchor="middle">seed per example</text>
+<text x="817.14" y="142.79" font-size="11.5" fill="#1a1a1a" text-anchor="middle">(task, id, run seed)</text>
+<text x="817.14" y="256.71" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">normalize + score</text>
+<text x="817.14" y="298.17" font-size="11.5" fill="#1a1a1a" text-anchor="middle">&quot;sun&quot; vs &quot;sun.&quot;</text>
+<text x="817.14" y="311.97" font-size="11.5" fill="#1a1a1a" text-anchor="middle">strict EM 0</text>
+<text x="817.14" y="325.77" font-size="11.5" fill="#1a1a1a" text-anchor="middle">normalized EM 1</text>
+</svg>
