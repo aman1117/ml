@@ -2,7 +2,9 @@
 
 #include <charconv>
 #include <cmath>
+#include <cstdio>
 #include <cstdlib>
+#include <exception>
 #include <stdexcept>
 
 #include "common/text.hpp"
@@ -330,6 +332,27 @@ std::string vformat(std::string_view s, const Arg* args, std::size_t n) {
     }
     return out;
 }
+
+namespace {
+/// An exception that nobody caught ends the program with its message. Without this, Windows ends it silently.
+[[noreturn]] void say_why() {
+    std::fflush(stdout);
+    if (const std::exception_ptr e = std::current_exception()) {
+        try {
+            std::rethrow_exception(e);
+        } catch (const std::exception& x) {
+            std::fprintf(stderr, "error: %s\n", x.what());
+        } catch (...) {
+            std::fprintf(stderr, "error: an unknown exception\n");
+        }
+    } else {
+        std::fprintf(stderr, "error: std::terminate was called\n");
+    }
+    std::fflush(stderr);
+    std::_Exit(1);
+}
+const std::terminate_handler usual = std::set_terminate(say_why);
+}  // namespace
 
 void write_out(std::string_view s) { std::fwrite(s.data(), 1, s.size(), stdout); }
 
