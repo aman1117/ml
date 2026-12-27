@@ -1,0 +1,286 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 1118 693.2" width="1490.67" height="924.27" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<style>.m{font-family:Menlo,Consolas,'DejaVu Sans Mono','Liberation Mono',monospace}</style>
+<defs>
+<clipPath id="c0"><rect x="5" y="25.4" width="1106" height="660.8"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="1118" height="693.2" fill="#ffffff"/>
+<rect x="79.06" y="92.75" width="40.59" height="47.4" fill="#dbe9f6" stroke="black" stroke-width="1"/>
+<rect x="119.65" y="92.75" width="40.59" height="47.4" fill="#dbe9f6" stroke="black" stroke-width="1"/>
+<rect x="160.24" y="92.75" width="40.59" height="47.4" fill="#dbe9f6" stroke="black" stroke-width="1"/>
+<rect x="200.82" y="92.75" width="40.59" height="47.4" fill="#dbe9f6" stroke="black" stroke-width="1"/>
+<rect x="79.06" y="140.15" width="40.59" height="47.4" fill="#dbe9f6" stroke="black" stroke-width="1"/>
+<rect x="119.65" y="140.15" width="40.59" height="47.4" fill="#dbe9f6" stroke="black" stroke-width="1"/>
+<rect x="160.24" y="140.15" width="40.59" height="47.4" fill="#dbe9f6" stroke="black" stroke-width="1"/>
+<rect x="200.82" y="140.15" width="40.59" height="47.4" fill="#dbe9f6" stroke="black" stroke-width="1"/>
+<rect x="79.06" y="187.55" width="40.59" height="47.4" fill="#dbe9f6" stroke="black" stroke-width="1"/>
+<rect x="119.65" y="187.55" width="40.59" height="47.4" fill="#dbe9f6" stroke="black" stroke-width="1"/>
+<rect x="160.24" y="187.55" width="40.59" height="47.4" fill="#dbe9f6" stroke="black" stroke-width="1"/>
+<rect x="200.82" y="187.55" width="40.59" height="47.4" fill="#dbe9f6" stroke="black" stroke-width="1"/>
+<rect x="338.82" y="92.75" width="40.59" height="47.4" fill="#ffe8cc" stroke="black" stroke-width="1"/>
+<rect x="379.41" y="92.75" width="40.59" height="47.4" fill="#ffe8cc" stroke="black" stroke-width="1"/>
+<rect x="420" y="92.75" width="40.59" height="47.4" fill="#ffe8cc" stroke="black" stroke-width="1"/>
+<rect x="460.59" y="92.75" width="40.59" height="47.4" fill="#ffe8cc" stroke="black" stroke-width="1"/>
+<rect x="338.82" y="140.15" width="40.59" height="47.4" fill="#ffe8cc" stroke="black" stroke-width="1"/>
+<rect x="379.41" y="140.15" width="40.59" height="47.4" fill="#ffe8cc" stroke="black" stroke-width="1"/>
+<rect x="420" y="140.15" width="40.59" height="47.4" fill="#ffe8cc" stroke="black" stroke-width="1"/>
+<rect x="460.59" y="140.15" width="40.59" height="47.4" fill="#ffe8cc" stroke="black" stroke-width="1"/>
+<rect x="338.82" y="187.55" width="40.59" height="47.4" fill="#ffe8cc" stroke="black" stroke-width="1"/>
+<rect x="379.41" y="187.55" width="40.59" height="47.4" fill="#ffe8cc" stroke="black" stroke-width="1"/>
+<rect x="420" y="187.55" width="40.59" height="47.4" fill="#ffe8cc" stroke="black" stroke-width="1"/>
+<rect x="460.59" y="187.55" width="40.59" height="47.4" fill="#ffe8cc" stroke="black" stroke-width="1"/>
+<rect x="338.82" y="234.94" width="40.59" height="47.4" fill="#ffe8cc" stroke="black" stroke-width="1"/>
+<rect x="379.41" y="234.94" width="40.59" height="47.4" fill="#ffe8cc" stroke="black" stroke-width="1"/>
+<rect x="420" y="234.94" width="40.59" height="47.4" fill="#ffe8cc" stroke="black" stroke-width="1"/>
+<rect x="460.59" y="234.94" width="40.59" height="47.4" fill="#ffe8cc" stroke="black" stroke-width="1"/>
+<rect x="667.59" y="92.75" width="40.59" height="47.4" fill="#fff3d6" stroke="black" stroke-width="1"/>
+<rect x="708.18" y="92.75" width="40.59" height="47.4" fill="#fff3d6" stroke="black" stroke-width="1"/>
+<rect x="748.76" y="92.75" width="40.59" height="47.4" fill="#fff3d6" stroke="black" stroke-width="1"/>
+<rect x="789.35" y="92.75" width="40.59" height="47.4" fill="#fff3d6" stroke="black" stroke-width="1"/>
+<rect x="667.59" y="140.15" width="40.59" height="47.4" fill="#fff3d6" stroke="black" stroke-width="1"/>
+<rect x="708.18" y="140.15" width="40.59" height="47.4" fill="#fff3d6" stroke="black" stroke-width="1"/>
+<rect x="748.76" y="140.15" width="40.59" height="47.4" fill="#fff3d6" stroke="black" stroke-width="1"/>
+<rect x="789.35" y="140.15" width="40.59" height="47.4" fill="#fff3d6" stroke="black" stroke-width="1"/>
+<rect x="667.59" y="187.55" width="40.59" height="47.4" fill="#fff3d6" stroke="black" stroke-width="1"/>
+<rect x="708.18" y="187.55" width="40.59" height="47.4" fill="#fff3d6" stroke="black" stroke-width="1"/>
+<rect x="748.76" y="187.55" width="40.59" height="47.4" fill="#fff3d6" stroke="black" stroke-width="1"/>
+<rect x="789.35" y="187.55" width="40.59" height="47.4" fill="#fff3d6" stroke="black" stroke-width="1"/>
+<rect x="939.53" y="92.75" width="40.59" height="47.4" fill="#eaf7e6" stroke="black" stroke-width="1"/>
+<rect x="980.12" y="92.75" width="40.59" height="47.4" fill="#258d47" stroke="black" stroke-width="1"/>
+<rect x="1020.71" y="92.75" width="40.59" height="47.4" fill="#eaf7e6" stroke="black" stroke-width="1"/>
+<rect x="1061.29" y="92.75" width="40.59" height="47.4" fill="#dff3da" stroke="black" stroke-width="1"/>
+<rect x="939.53" y="140.15" width="40.59" height="47.4" fill="#eaf7e5" stroke="black" stroke-width="1"/>
+<rect x="980.12" y="140.15" width="40.59" height="47.4" fill="#e7f6e2" stroke="black" stroke-width="1"/>
+<rect x="1020.71" y="140.15" width="40.59" height="47.4" fill="#1e8742" stroke="black" stroke-width="1"/>
+<rect x="1061.29" y="140.15" width="40.59" height="47.4" fill="#e9f7e5" stroke="black" stroke-width="1"/>
+<rect x="939.53" y="187.55" width="40.59" height="47.4" fill="#eaf7e6" stroke="black" stroke-width="1"/>
+<rect x="980.12" y="187.55" width="40.59" height="47.4" fill="#dff3da" stroke="black" stroke-width="1"/>
+<rect x="1020.71" y="187.55" width="40.59" height="47.4" fill="#eaf7e6" stroke="black" stroke-width="1"/>
+<rect x="1061.29" y="187.55" width="40.59" height="47.4" fill="#258d47" stroke="black" stroke-width="1"/>
+<rect x="79.06" y="377.13" width="40.59" height="47.4" fill="#eaf7e6" stroke="black" stroke-width="1"/>
+<rect x="119.65" y="377.13" width="40.59" height="47.4" fill="#258d47" stroke="black" stroke-width="1"/>
+<rect x="160.24" y="377.13" width="40.59" height="47.4" fill="#eaf7e6" stroke="black" stroke-width="1"/>
+<rect x="200.82" y="377.13" width="40.59" height="47.4" fill="#dff3da" stroke="black" stroke-width="1"/>
+<rect x="79.06" y="424.52" width="40.59" height="47.4" fill="#eaf7e5" stroke="black" stroke-width="1"/>
+<rect x="119.65" y="424.52" width="40.59" height="47.4" fill="#e7f6e2" stroke="black" stroke-width="1"/>
+<rect x="160.24" y="424.52" width="40.59" height="47.4" fill="#1e8742" stroke="black" stroke-width="1"/>
+<rect x="200.82" y="424.52" width="40.59" height="47.4" fill="#e9f7e5" stroke="black" stroke-width="1"/>
+<rect x="79.06" y="471.92" width="40.59" height="47.4" fill="#eaf7e6" stroke="black" stroke-width="1"/>
+<rect x="119.65" y="471.92" width="40.59" height="47.4" fill="#dff3da" stroke="black" stroke-width="1"/>
+<rect x="160.24" y="471.92" width="40.59" height="47.4" fill="#eaf7e6" stroke="black" stroke-width="1"/>
+<rect x="200.82" y="471.92" width="40.59" height="47.4" fill="#258d47" stroke="black" stroke-width="1"/>
+<rect x="338.82" y="377.13" width="40.59" height="47.4" fill="#ece2f4" stroke="black" stroke-width="1"/>
+<rect x="379.41" y="377.13" width="40.59" height="47.4" fill="#ece2f4" stroke="black" stroke-width="1"/>
+<rect x="420" y="377.13" width="40.59" height="47.4" fill="#ece2f4" stroke="black" stroke-width="1"/>
+<rect x="460.59" y="377.13" width="40.59" height="47.4" fill="#ece2f4" stroke="black" stroke-width="1"/>
+<rect x="338.82" y="424.52" width="40.59" height="47.4" fill="#ece2f4" stroke="black" stroke-width="1"/>
+<rect x="379.41" y="424.52" width="40.59" height="47.4" fill="#ece2f4" stroke="black" stroke-width="1"/>
+<rect x="420" y="424.52" width="40.59" height="47.4" fill="#ece2f4" stroke="black" stroke-width="1"/>
+<rect x="460.59" y="424.52" width="40.59" height="47.4" fill="#ece2f4" stroke="black" stroke-width="1"/>
+<rect x="338.82" y="471.92" width="40.59" height="47.4" fill="#ece2f4" stroke="black" stroke-width="1"/>
+<rect x="379.41" y="471.92" width="40.59" height="47.4" fill="#ece2f4" stroke="black" stroke-width="1"/>
+<rect x="420" y="471.92" width="40.59" height="47.4" fill="#ece2f4" stroke="black" stroke-width="1"/>
+<rect x="460.59" y="471.92" width="40.59" height="47.4" fill="#ece2f4" stroke="black" stroke-width="1"/>
+<rect x="338.82" y="519.32" width="40.59" height="47.4" fill="#ece2f4" stroke="black" stroke-width="1"/>
+<rect x="379.41" y="519.32" width="40.59" height="47.4" fill="#ece2f4" stroke="black" stroke-width="1"/>
+<rect x="420" y="519.32" width="40.59" height="47.4" fill="#ece2f4" stroke="black" stroke-width="1"/>
+<rect x="460.59" y="519.32" width="40.59" height="47.4" fill="#ece2f4" stroke="black" stroke-width="1"/>
+<rect x="614.82" y="377.13" width="40.59" height="47.4" fill="#e3f4e1" stroke="black" stroke-width="1"/>
+<rect x="655.41" y="377.13" width="40.59" height="47.4" fill="#e3f4e1" stroke="black" stroke-width="1"/>
+<rect x="696" y="377.13" width="40.59" height="47.4" fill="#e3f4e1" stroke="black" stroke-width="1"/>
+<rect x="736.59" y="377.13" width="40.59" height="47.4" fill="#e3f4e1" stroke="black" stroke-width="1"/>
+<rect x="614.82" y="424.52" width="40.59" height="47.4" fill="#e3f4e1" stroke="black" stroke-width="1"/>
+<rect x="655.41" y="424.52" width="40.59" height="47.4" fill="#e3f4e1" stroke="black" stroke-width="1"/>
+<rect x="696" y="424.52" width="40.59" height="47.4" fill="#e3f4e1" stroke="black" stroke-width="1"/>
+<rect x="736.59" y="424.52" width="40.59" height="47.4" fill="#e3f4e1" stroke="black" stroke-width="1"/>
+<rect x="614.82" y="471.92" width="40.59" height="47.4" fill="#e3f4e1" stroke="black" stroke-width="1"/>
+<rect x="655.41" y="471.92" width="40.59" height="47.4" fill="#e3f4e1" stroke="black" stroke-width="1"/>
+<rect x="696" y="471.92" width="40.59" height="47.4" fill="#e3f4e1" stroke="black" stroke-width="1"/>
+<rect x="736.59" y="471.92" width="40.59" height="47.4" fill="#e3f4e1" stroke="black" stroke-width="1"/>
+<path d="M840.06 163.85L920.23 163.85" fill="none" stroke="black" stroke-width="2.2"/>
+<path d="M925.35 163.85L918.95 167.05 918.95 160.65Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<text x="99.35" y="119.69" font-size="12" fill="black" text-anchor="middle">0</text>
+<text x="139.94" y="119.69" font-size="12" fill="black" text-anchor="middle">4</text>
+<text x="180.53" y="119.69" font-size="12" fill="black" text-anchor="middle">0</text>
+<text x="221.12" y="119.69" font-size="12" fill="black" text-anchor="middle">1</text>
+<text x="99.35" y="167.09" font-size="12" fill="black" text-anchor="middle">0</text>
+<text x="139.94" y="167.09" font-size="12" fill="black" text-anchor="middle">1</text>
+<text x="180.53" y="167.09" font-size="12" fill="black" text-anchor="middle">4</text>
+<text x="221.12" y="167.09" font-size="12" fill="black" text-anchor="middle">0</text>
+<text x="99.35" y="214.48" font-size="12" fill="black" text-anchor="middle">0</text>
+<text x="139.94" y="214.48" font-size="12" fill="black" text-anchor="middle">1</text>
+<text x="180.53" y="214.48" font-size="12" fill="black" text-anchor="middle">0</text>
+<text x="221.12" y="214.48" font-size="12" fill="black" text-anchor="middle">4</text>
+<text x="72.97" y="119.42" font-size="11" fill="#1a1a1a" text-anchor="end">DAY?</text>
+<text x="72.97" y="166.82" font-size="11" fill="#1a1a1a" text-anchor="end">MONTH?</text>
+<text x="72.97" y="214.21" font-size="11" fill="#1a1a1a" text-anchor="end">YEAR?</text>
+<text x="99.35" y="84.86" font-size="10.5" fill="#1a1a1a" text-anchor="middle">weekday</text>
+<text x="139.94" y="84.86" font-size="10.5" fill="#1a1a1a" text-anchor="middle">day</text>
+<text x="180.53" y="84.86" font-size="10.5" fill="#1a1a1a" text-anchor="middle">month</text>
+<text x="221.12" y="84.86" font-size="10.5" fill="#1a1a1a" text-anchor="middle">year</text>
+<text x="160.24" y="60.53" font-size="13.5" fill="#1f77b4" text-anchor="middle" font-weight="bold" xml:space="preserve">Q  (queries)</text>
+<text x="160.24" y="250.3" font-size="11" fill="#666666" text-anchor="middle">shape (3, 4)</text>
+<text x="257.65" y="173.03" font-size="34" fill="#1a1a1a" text-anchor="middle">·</text>
+<text x="359.12" y="119.69" font-size="12" fill="black" text-anchor="middle">2</text>
+<text x="399.71" y="119.69" font-size="12" fill="black" text-anchor="middle">0</text>
+<text x="440.29" y="119.69" font-size="12" fill="black" text-anchor="middle">0</text>
+<text x="480.88" y="119.69" font-size="12" fill="black" text-anchor="middle">0</text>
+<text x="359.12" y="167.09" font-size="12" fill="black" text-anchor="middle">0</text>
+<text x="399.71" y="167.09" font-size="12" fill="black" text-anchor="middle">2</text>
+<text x="440.29" y="167.09" font-size="12" fill="black" text-anchor="middle">0</text>
+<text x="480.88" y="167.09" font-size="12" fill="black" text-anchor="middle">0.5</text>
+<text x="359.12" y="214.48" font-size="12" fill="black" text-anchor="middle">0</text>
+<text x="399.71" y="214.48" font-size="12" fill="black" text-anchor="middle">0</text>
+<text x="440.29" y="214.48" font-size="12" fill="black" text-anchor="middle">2</text>
+<text x="480.88" y="214.48" font-size="12" fill="black" text-anchor="middle">0</text>
+<text x="359.12" y="261.88" font-size="12" fill="black" text-anchor="middle">0</text>
+<text x="399.71" y="261.88" font-size="12" fill="black" text-anchor="middle">0.5</text>
+<text x="440.29" y="261.88" font-size="12" fill="black" text-anchor="middle">0</text>
+<text x="480.88" y="261.88" font-size="12" fill="black" text-anchor="middle">2</text>
+<text x="332.74" y="119.42" font-size="11" fill="#1a1a1a" text-anchor="end">weekday</text>
+<text x="332.74" y="166.82" font-size="11" fill="#1a1a1a" text-anchor="end">day</text>
+<text x="332.74" y="214.21" font-size="11" fill="#1a1a1a" text-anchor="end">month</text>
+<text x="332.74" y="261.61" font-size="11" fill="#1a1a1a" text-anchor="end">year</text>
+<text x="359.12" y="84.86" font-size="10.5" fill="#1a1a1a" text-anchor="middle">wed</text>
+<text x="399.71" y="84.86" font-size="10.5" fill="#1a1a1a" text-anchor="middle">3</text>
+<text x="440.29" y="84.86" font-size="10.5" fill="#1a1a1a" text-anchor="middle">march</text>
+<text x="480.88" y="84.86" font-size="10.5" fill="#1a1a1a" text-anchor="middle">2021</text>
+<text x="420" y="60.53" font-size="13.5" fill="#b85c00" text-anchor="middle" font-weight="bold" xml:space="preserve">Kᵀ  (keys, transposed)</text>
+<text x="420" y="297.7" font-size="11" fill="#666666" text-anchor="middle">shape (4, 4)</text>
+<text x="545.82" y="168.98" font-size="19" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">÷ √4  =</text>
+<text x="687.88" y="119.69" font-size="12" fill="black" text-anchor="middle">0.00</text>
+<text x="728.47" y="119.69" font-size="12" fill="black" text-anchor="middle">4.25</text>
+<text x="769.06" y="119.69" font-size="12" fill="black" text-anchor="middle">0.00</text>
+<text x="809.65" y="119.69" font-size="12" fill="black" text-anchor="middle">2.00</text>
+<text x="687.88" y="167.09" font-size="12" fill="black" text-anchor="middle">0.00</text>
+<text x="728.47" y="167.09" font-size="12" fill="black" text-anchor="middle">1.00</text>
+<text x="769.06" y="167.09" font-size="12" fill="black" text-anchor="middle">4.00</text>
+<text x="809.65" y="167.09" font-size="12" fill="black" text-anchor="middle">0.25</text>
+<text x="687.88" y="214.48" font-size="12" fill="black" text-anchor="middle">0.00</text>
+<text x="728.47" y="214.48" font-size="12" fill="black" text-anchor="middle">2.00</text>
+<text x="769.06" y="214.48" font-size="12" fill="black" text-anchor="middle">0.00</text>
+<text x="809.65" y="214.48" font-size="12" fill="black" text-anchor="middle">4.25</text>
+<text x="661.5" y="119.42" font-size="11" fill="#1a1a1a" text-anchor="end">DAY?</text>
+<text x="661.5" y="166.82" font-size="11" fill="#1a1a1a" text-anchor="end">MONTH?</text>
+<text x="661.5" y="214.21" font-size="11" fill="#1a1a1a" text-anchor="end">YEAR?</text>
+<text x="687.88" y="84.86" font-size="10.5" fill="#1a1a1a" text-anchor="middle">wed</text>
+<text x="728.47" y="84.86" font-size="10.5" fill="#1a1a1a" text-anchor="middle">3</text>
+<text x="769.06" y="84.86" font-size="10.5" fill="#1a1a1a" text-anchor="middle">march</text>
+<text x="809.65" y="84.86" font-size="10.5" fill="#1a1a1a" text-anchor="middle">2021</text>
+<text x="748.76" y="60.53" font-size="13.5" fill="black" text-anchor="middle" font-weight="bold" xml:space="preserve">S = Q Kᵀ / √d  (scores)</text>
+<text x="748.76" y="250.3" font-size="11" fill="#666666" text-anchor="middle">shape (3, 4)</text>
+<text x="882.71" y="137.45" font-size="12" fill="#1a1a1a" text-anchor="middle">softmax</text>
+<text x="882.71" y="151.85" font-size="12" fill="#1a1a1a" text-anchor="middle">each row</text>
+<text x="959.82" y="119.69" font-size="12" fill="black" text-anchor="middle">0.01</text>
+<text x="1000.41" y="119.69" font-size="12" fill="white" text-anchor="middle">0.88</text>
+<text x="1041" y="119.69" font-size="12" fill="black" text-anchor="middle">0.01</text>
+<text x="1081.59" y="119.69" font-size="12" fill="black" text-anchor="middle">0.09</text>
+<text x="959.82" y="167.09" font-size="12" fill="black" text-anchor="middle">0.02</text>
+<text x="1000.41" y="167.09" font-size="12" fill="black" text-anchor="middle">0.05</text>
+<text x="1041" y="167.09" font-size="12" fill="white" text-anchor="middle">0.92</text>
+<text x="1081.59" y="167.09" font-size="12" fill="black" text-anchor="middle">0.02</text>
+<text x="959.82" y="214.48" font-size="12" fill="black" text-anchor="middle">0.01</text>
+<text x="1000.41" y="214.48" font-size="12" fill="black" text-anchor="middle">0.09</text>
+<text x="1041" y="214.48" font-size="12" fill="black" text-anchor="middle">0.01</text>
+<text x="1081.59" y="214.48" font-size="12" fill="white" text-anchor="middle">0.88</text>
+<text x="959.82" y="84.86" font-size="10.5" fill="#1a1a1a" text-anchor="middle">wed</text>
+<text x="1000.41" y="84.86" font-size="10.5" fill="#1a1a1a" text-anchor="middle">3</text>
+<text x="1041" y="84.86" font-size="10.5" fill="#1a1a1a" text-anchor="middle">march</text>
+<text x="1081.59" y="84.86" font-size="10.5" fill="#1a1a1a" text-anchor="middle">2021</text>
+<text x="1020.71" y="60.53" font-size="13.5" fill="#1e7b1e" text-anchor="middle" font-weight="bold" xml:space="preserve">A  (weights)</text>
+<text x="1020.71" y="250.3" font-size="11" fill="#666666" text-anchor="middle">shape (3, 4)</text>
+<text x="1020.71" y="276.37" font-size="11" fill="#666666" text-anchor="middle">same rows as S;</text>
+<text x="1020.71" y="289.57" font-size="11" fill="#666666" text-anchor="middle">each row sums to 1</text>
+<text x="99.35" y="404.07" font-size="12" fill="black" text-anchor="middle">0.01</text>
+<text x="139.94" y="404.07" font-size="12" fill="white" text-anchor="middle">0.88</text>
+<text x="180.53" y="404.07" font-size="12" fill="black" text-anchor="middle">0.01</text>
+<text x="221.12" y="404.07" font-size="12" fill="black" text-anchor="middle">0.09</text>
+<text x="99.35" y="451.46" font-size="12" fill="black" text-anchor="middle">0.02</text>
+<text x="139.94" y="451.46" font-size="12" fill="black" text-anchor="middle">0.05</text>
+<text x="180.53" y="451.46" font-size="12" fill="white" text-anchor="middle">0.92</text>
+<text x="221.12" y="451.46" font-size="12" fill="black" text-anchor="middle">0.02</text>
+<text x="99.35" y="498.86" font-size="12" fill="black" text-anchor="middle">0.01</text>
+<text x="139.94" y="498.86" font-size="12" fill="black" text-anchor="middle">0.09</text>
+<text x="180.53" y="498.86" font-size="12" fill="black" text-anchor="middle">0.01</text>
+<text x="221.12" y="498.86" font-size="12" fill="white" text-anchor="middle">0.88</text>
+<text x="72.97" y="403.8" font-size="11" fill="#1a1a1a" text-anchor="end">DAY?</text>
+<text x="72.97" y="451.19" font-size="11" fill="#1a1a1a" text-anchor="end">MONTH?</text>
+<text x="72.97" y="498.59" font-size="11" fill="#1a1a1a" text-anchor="end">YEAR?</text>
+<text x="99.35" y="369.24" font-size="10.5" fill="#1a1a1a" text-anchor="middle">wed</text>
+<text x="139.94" y="369.24" font-size="10.5" fill="#1a1a1a" text-anchor="middle">3</text>
+<text x="180.53" y="369.24" font-size="10.5" fill="#1a1a1a" text-anchor="middle">march</text>
+<text x="221.12" y="369.24" font-size="10.5" fill="#1a1a1a" text-anchor="middle">2021</text>
+<text x="160.24" y="344.91" font-size="13.5" fill="#1e7b1e" text-anchor="middle" font-weight="bold" xml:space="preserve">A  (weights)</text>
+<text x="160.24" y="534.67" font-size="11" fill="#666666" text-anchor="middle">shape (3, 4)</text>
+<text x="257.65" y="457.4" font-size="34" fill="#1a1a1a" text-anchor="middle">·</text>
+<text x="359.12" y="404.07" font-size="12" fill="black" text-anchor="middle">0</text>
+<text x="399.71" y="404.07" font-size="12" fill="black" text-anchor="middle">0</text>
+<text x="440.29" y="404.07" font-size="12" fill="black" text-anchor="middle">0</text>
+<text x="480.88" y="404.07" font-size="12" fill="black" text-anchor="middle">3</text>
+<text x="359.12" y="451.46" font-size="12" fill="black" text-anchor="middle">3</text>
+<text x="399.71" y="451.46" font-size="12" fill="black" text-anchor="middle">0</text>
+<text x="440.29" y="451.46" font-size="12" fill="black" text-anchor="middle">0</text>
+<text x="480.88" y="451.46" font-size="12" fill="black" text-anchor="middle">0</text>
+<text x="359.12" y="498.86" font-size="12" fill="black" text-anchor="middle">0</text>
+<text x="399.71" y="498.86" font-size="12" fill="black" text-anchor="middle">3</text>
+<text x="440.29" y="498.86" font-size="12" fill="black" text-anchor="middle">0</text>
+<text x="480.88" y="498.86" font-size="12" fill="black" text-anchor="middle">0</text>
+<text x="359.12" y="546.25" font-size="12" fill="black" text-anchor="middle">0</text>
+<text x="399.71" y="546.25" font-size="12" fill="black" text-anchor="middle">0</text>
+<text x="440.29" y="546.25" font-size="12" fill="black" text-anchor="middle">21</text>
+<text x="480.88" y="546.25" font-size="12" fill="black" text-anchor="middle">0</text>
+<text x="332.74" y="403.8" font-size="11" fill="#1a1a1a" text-anchor="end">wed</text>
+<text x="332.74" y="451.19" font-size="11" fill="#1a1a1a" text-anchor="end">3</text>
+<text x="332.74" y="498.59" font-size="11" fill="#1a1a1a" text-anchor="end">march</text>
+<text x="332.74" y="545.98" font-size="11" fill="#1a1a1a" text-anchor="end">2021</text>
+<text x="359.12" y="369.24" font-size="10.5" fill="#1a1a1a" text-anchor="middle">day</text>
+<text x="399.71" y="369.24" font-size="10.5" fill="#1a1a1a" text-anchor="middle">month</text>
+<text x="440.29" y="369.24" font-size="10.5" fill="#1a1a1a" text-anchor="middle">year</text>
+<text x="480.88" y="369.24" font-size="10.5" fill="#1a1a1a" text-anchor="middle">weekday</text>
+<text x="420" y="344.91" font-size="13.5" fill="#7d4fa8" text-anchor="middle" font-weight="bold" xml:space="preserve">V  (values)</text>
+<text x="420" y="582.07" font-size="11" fill="#666666" text-anchor="middle">shape (4, 4)</text>
+<text x="525.53" y="455.78" font-size="28" fill="#1a1a1a" text-anchor="middle">=</text>
+<text x="635.12" y="404.07" font-size="12" fill="black" text-anchor="middle">2.65</text>
+<text x="675.71" y="404.07" font-size="12" fill="black" text-anchor="middle">0.04</text>
+<text x="716.29" y="404.07" font-size="12" fill="black" text-anchor="middle">1.95</text>
+<text x="756.88" y="404.07" font-size="12" fill="black" text-anchor="middle">0.04</text>
+<text x="635.12" y="451.46" font-size="12" fill="black" text-anchor="middle">0.14</text>
+<text x="675.71" y="451.46" font-size="12" fill="black" text-anchor="middle">2.75</text>
+<text x="716.29" y="451.46" font-size="12" fill="black" text-anchor="middle">0.45</text>
+<text x="756.88" y="451.46" font-size="12" fill="black" text-anchor="middle">0.05</text>
+<text x="635.12" y="498.86" font-size="12" fill="black" text-anchor="middle">0.28</text>
+<text x="675.71" y="498.86" font-size="12" fill="black" text-anchor="middle">0.04</text>
+<text x="716.29" y="498.86" font-size="12" fill="black" text-anchor="middle">18.52</text>
+<text x="756.88" y="498.86" font-size="12" fill="black" text-anchor="middle">0.04</text>
+<text x="608.74" y="403.8" font-size="11" fill="#1a1a1a" text-anchor="end">DAY?</text>
+<text x="608.74" y="451.19" font-size="11" fill="#1a1a1a" text-anchor="end">MONTH?</text>
+<text x="608.74" y="498.59" font-size="11" fill="#1a1a1a" text-anchor="end">YEAR?</text>
+<text x="635.12" y="369.24" font-size="10.5" fill="#1a1a1a" text-anchor="middle">day</text>
+<text x="675.71" y="369.24" font-size="10.5" fill="#1a1a1a" text-anchor="middle">month</text>
+<text x="716.29" y="369.24" font-size="10.5" fill="#1a1a1a" text-anchor="middle">year</text>
+<text x="756.88" y="369.24" font-size="10.5" fill="#1a1a1a" text-anchor="middle">weekday</text>
+<text x="696" y="344.91" font-size="13.5" fill="#1e7b1e" text-anchor="middle" font-weight="bold" xml:space="preserve">Out = A V  (one context per query)</text>
+<text x="696" y="534.67" font-size="11" fill="#666666" text-anchor="middle">shape (3, 4)</text>
+<text x="838.06" y="372.39" font-size="13" fill="#1a1a1a" font-weight="bold" xml:space="preserve">shapes  (n queries, m keys)</text>
+<text x="838.06" y="407.94" font-size="12" fill="#1a1a1a" class="m">Q</text>
+<text x="988.24" y="407.94" font-size="12" fill="#1a1a1a" class="m">(n, d_k)</text>
+<text x="1069.41" y="407.94" font-size="12" fill="#666666">(3, 4)</text>
+<text x="838.06" y="441.11" font-size="12" fill="#1a1a1a" class="m">K</text>
+<text x="988.24" y="441.11" font-size="12" fill="#1a1a1a" class="m">(m, d_k)</text>
+<text x="1069.41" y="441.11" font-size="12" fill="#666666">(4, 4)</text>
+<text x="838.06" y="474.29" font-size="12" fill="#1a1a1a" class="m">V</text>
+<text x="988.24" y="474.29" font-size="12" fill="#1a1a1a" class="m">(m, d_v)</text>
+<text x="1069.41" y="474.29" font-size="12" fill="#666666">(4, 4)</text>
+<text x="838.06" y="507.47" font-size="12" fill="#1a1a1a" class="m">S = Q Kᵀ / √d_k</text>
+<text x="988.24" y="507.47" font-size="12" fill="#1a1a1a" class="m">(n, m)</text>
+<text x="1069.41" y="507.47" font-size="12" fill="#666666">(3, 4)</text>
+<text x="838.06" y="540.64" font-size="12" fill="#1a1a1a" class="m">A = softmax(S)</text>
+<text x="988.24" y="540.64" font-size="12" fill="#1a1a1a" class="m">(n, m)</text>
+<text x="1069.41" y="540.64" font-size="12" fill="#666666">(3, 4)</text>
+<text x="838.06" y="573.82" font-size="12" fill="#1a1a1a" class="m">Out = A V</text>
+<text x="988.24" y="573.82" font-size="12" fill="#1a1a1a" class="m">(n, d_v)</text>
+<text x="1069.41" y="573.82" font-size="12" fill="#666666">(3, 4)</text>
+<rect x="159.52" y="638.97" width="796.96" height="40.32" fill="#f5f5f5" rx="7.2" ry="7.2" stroke="#bbbbbb" stroke-width="0.8"/>
+<text x="558" y="655.17" font-size="12" fill="#1a1a1a" text-anchor="middle">Row i of S compares query i with every key. Softmax turns each row into weights. Row i of Out is query i's blend of the value rows.</text>
+<text x="558" y="669.57" font-size="12" fill="#1a1a1a" text-anchor="middle">The inner sizes must match: Q and K share <tspan font-style="italic">d</tspan><tspan dy="2.4" font-size="8.64" font-style="italic">k</tspan><tspan dy="-2.4"> (to dot them), A's m columns match V's m rows (one weight per value). Batches just add a leading B.</tspan></text>
+<text x="558" y="17.25" font-size="15" fill="#1a1a1a" text-anchor="middle" font-weight="bold" xml:space="preserve">Attention(Q, K, V) = softmax(Q Kᵀ / √<tspan font-style="italic">d</tspan><tspan dy="3" font-size="10.8" font-style="italic">k</tspan><tspan dy="-3">) V  as matrices, with the same hand-made numbers</tspan></text>
+</svg>

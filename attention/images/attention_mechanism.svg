@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 1046 549.2" width="1394.67" height="732.27" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="5" y="24.92" width="1034" height="517.28"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="1046" height="549.2" fill="#ffffff"/>
+<rect x="441.52" y="201.12" width="151.49" height="31.52" fill="white" stroke="#bbbbbb" stroke-width="1"/>
+<rect x="441.52" y="201.12" width="2.54" height="31.52" fill="#2ca02c"/>
+<rect x="441.52" y="267.8" width="151.49" height="31.52" fill="white" stroke="#bbbbbb" stroke-width="1"/>
+<rect x="441.52" y="267.8" width="6.91" height="31.52" fill="#2ca02c"/>
+<rect x="441.52" y="334.48" width="151.49" height="31.52" fill="white" stroke="#bbbbbb" stroke-width="1"/>
+<rect x="441.52" y="334.48" width="138.77" height="31.52" fill="#2ca02c"/>
+<rect x="441.52" y="401.17" width="151.49" height="31.52" fill="white" stroke="#bbbbbb" stroke-width="1"/>
+<rect x="441.52" y="401.17" width="3.26" height="31.52" fill="#2ca02c"/>
+<rect x="43.87" y="30.47" width="255.63" height="69.71" fill="#dbe9f6" rx="8.17" ry="8.17" stroke="#1f77b4" stroke-width="2.2"/>
+<rect x="81.74" y="195.05" width="189.36" height="43.65" fill="#ffe8cc" rx="5.11" ry="5.11" stroke="#b85c00" stroke-width="1.6"/>
+<rect x="673.49" y="195.05" width="160.95" height="43.65" fill="#ece2f4" rx="5.11" ry="5.11" stroke="#7d4fa8" stroke-width="1.6"/>
+<rect x="81.74" y="261.74" width="189.36" height="43.65" fill="#ffe8cc" rx="5.11" ry="5.11" stroke="#b85c00" stroke-width="1.6"/>
+<rect x="673.49" y="261.74" width="160.95" height="43.65" fill="#ece2f4" rx="5.11" ry="5.11" stroke="#7d4fa8" stroke-width="1.6"/>
+<rect x="81.74" y="328.42" width="189.36" height="43.65" fill="#ffe8cc" rx="5.11" ry="5.11" stroke="#b85c00" stroke-width="1.6"/>
+<rect x="673.49" y="328.42" width="160.95" height="43.65" fill="#ece2f4" rx="5.11" ry="5.11" stroke="#7d4fa8" stroke-width="1.6"/>
+<rect x="81.74" y="395.1" width="189.36" height="43.65" fill="#ffe8cc" rx="5.11" ry="5.11" stroke="#b85c00" stroke-width="1.6"/>
+<rect x="673.49" y="395.1" width="160.95" height="43.65" fill="#ece2f4" rx="5.11" ry="5.11" stroke="#7d4fa8" stroke-width="1.6"/>
+<path d="M839.17 453.3L1028.53 453.3" fill="none" stroke="black" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="839.17" y="468.45" width="189.36" height="66.68" fill="#e3f4e1" rx="7.81" ry="7.81" stroke="#1e7b1e" stroke-width="2.2"/>
+<text x="171.69" y="61.03" font-size="13" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">query  q = [0  1  4  0]</text>
+<text x="171.69" y="76.63" font-size="13" fill="#1a1a1a" text-anchor="middle">&quot;I need a MONTH&quot;</text>
+<text x="176.42" y="220.25" font-size="12.5" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">[2  0  0  0]</text>
+<text x="753.96" y="220.25" font-size="12.5" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">[0  0  0  3]</text>
+<text x="176.42" y="286.93" font-size="12.5" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">[0  2  0  0.5]</text>
+<text x="753.96" y="286.93" font-size="12.5" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">[3  0  0  0]</text>
+<text x="176.42" y="353.62" font-size="12.5" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">[0  0  2  0]</text>
+<text x="753.96" y="353.62" font-size="12.5" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">[0  3  0  0]</text>
+<text x="176.42" y="420.3" font-size="12.5" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">[0  0.5  0  2]</text>
+<text x="753.96" y="420.3" font-size="12.5" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">[0  0  21  0]</text>
+<text x="933.85" y="497.51" font-size="13" fill="#1a1a1a" text-anchor="middle">context</text>
+<text x="933.85" y="513.11" font-size="13" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">[0.14  2.75  0.45  0.05]</text>
+<text x="664.02" y="69.37" font-size="15" fill="#1a1a1a" text-anchor="middle" xml:space="preserve"><tspan font-style="italic">score</tspan><tspan dy="3" font-size="10.8" font-style="italic">j</tspan><tspan dy="-3"> = q · </tspan><tspan font-style="italic">k</tspan><tspan dy="3" font-size="10.8" font-style="italic">j</tspan><tspan dy="-3">   →   ÷ √</tspan><tspan font-style="italic">d</tspan><tspan dy="3" font-size="10.8" font-style="italic">k</tspan><tspan dy="-3">   →   softmax   →   context = </tspan>Σ<tspan dy="3" font-size="10.8" font-style="italic">j</tspan><tspan dy="-3"> </tspan>α<tspan dy="3" font-size="10.8" font-style="italic">j</tspan><tspan dy="-3"> </tspan><tspan font-style="italic">v</tspan><tspan dy="3" font-size="10.8" font-style="italic">j</tspan></text>
+<text x="43.87" y="162.32" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">token</text>
+<text x="176.42" y="162.32" font-size="12" fill="#b85c00" text-anchor="middle" font-weight="bold">key <tspan font-style="italic">k</tspan><tspan dy="2.4" font-size="8.64" font-style="italic">j</tspan></text>
+<text x="176.42" y="180.5" font-size="10" fill="#666666" text-anchor="middle" xml:space="preserve">(weekday?  day?  month?  year?)</text>
+<text x="318.44" y="162.32" font-size="12" fill="#b85c00" text-anchor="middle" font-weight="bold">q · <tspan font-style="italic">k</tspan><tspan dy="2.4" font-size="8.64" font-style="italic">j</tspan></text>
+<text x="389.45" y="162.32" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">÷ √4</text>
+<text x="517.27" y="162.32" font-size="12" fill="#1e7b1e" text-anchor="middle" font-weight="bold">weight α<tspan dy="2.4" font-size="8.64" font-style="italic">j</tspan><tspan dy="-2.4"> = softmax</tspan></text>
+<text x="753.96" y="162.32" font-size="12" fill="#7d4fa8" text-anchor="middle" font-weight="bold">value <tspan font-style="italic">v</tspan><tspan dy="2.4" font-size="8.64" font-style="italic">j</tspan></text>
+<text x="753.96" y="180.5" font-size="10" fill="#666666" text-anchor="middle" xml:space="preserve">(day  month  year  weekday)</text>
+<text x="933.85" y="162.32" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">α<tspan dy="2.4" font-size="8.64" font-style="italic">j</tspan><tspan dy="-2.4"> · </tspan><tspan font-style="italic">v</tspan><tspan dy="2.4" font-size="8.64" font-style="italic">j</tspan></text>
+<text x="43.87" y="220.66" font-size="14" fill="#1a1a1a" text-anchor="middle">wed</text>
+<text x="318.44" y="220.66" font-size="14" fill="#b85c00" text-anchor="middle">0</text>
+<text x="389.45" y="220.66" font-size="14" fill="#1a1a1a" text-anchor="middle">0</text>
+<text x="623.78" y="220.66" font-size="14" fill="#1e7b1e" text-anchor="middle">0.017</text>
+<text x="933.85" y="220.12" font-size="12" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">[0.00  0.00  0.00  0.05]</text>
+<text x="43.87" y="287.34" font-size="14" fill="#1a1a1a" text-anchor="middle">3</text>
+<text x="318.44" y="287.34" font-size="14" fill="#b85c00" text-anchor="middle">2</text>
+<text x="389.45" y="287.34" font-size="14" fill="#1a1a1a" text-anchor="middle">1</text>
+<text x="623.78" y="287.34" font-size="14" fill="#1e7b1e" text-anchor="middle">0.046</text>
+<text x="933.85" y="286.8" font-size="12" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">[0.14  0.00  0.00  0.00]</text>
+<text x="43.87" y="354.02" font-size="14" fill="#1a1a1a" text-anchor="middle" font-weight="bold">march</text>
+<text x="318.44" y="354.02" font-size="14" fill="#b85c00" text-anchor="middle" font-weight="bold">8</text>
+<text x="389.45" y="354.02" font-size="14" fill="#1a1a1a" text-anchor="middle" font-weight="bold">4</text>
+<text x="623.78" y="354.02" font-size="14" fill="#1e7b1e" text-anchor="middle" font-weight="bold">0.916</text>
+<text x="933.85" y="353.48" font-size="12" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">[0.00  2.75  0.00  0.00]</text>
+<text x="43.87" y="420.71" font-size="14" fill="#1a1a1a" text-anchor="middle">2021</text>
+<text x="318.44" y="420.71" font-size="14" fill="#b85c00" text-anchor="middle">0.5</text>
+<text x="389.45" y="420.71" font-size="14" fill="#1a1a1a" text-anchor="middle">0.25</text>
+<text x="623.78" y="420.71" font-size="14" fill="#1e7b1e" text-anchor="middle">0.022</text>
+<text x="933.85" y="420.17" font-size="12" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">[0.00  0.00  0.45  0.00]</text>
+<text x="822.61" y="500.59" font-size="18" fill="#1a1a1a" text-anchor="middle">Σ</text>
+<rect x="13" y="480.5" width="452.58" height="54.72" fill="#fffbe6" rx="7.2" ry="7.2" stroke="#d4b106" stroke-width="0.8"/>
+<text x="20.2" y="496.7" font-size="12" fill="#1a1a1a" xml:space="preserve">exp, then divide by the total: <tspan font-style="italic">e</tspan><tspan dy="-4.56" font-size="8.64">4</tspan><tspan dy="4.56"> = 54.6 of 59.6   →   α = 0.916</tspan></text>
+<text x="20.2" y="511.1" font-size="12" fill="#1a1a1a" xml:space="preserve">The context is MOSTLY march's value [0  3  0  0]: a soft dictionary lookup.</text>
+<text x="20.2" y="525.5" font-size="12" fill="#1a1a1a">Every key gets SOME weight (never exactly 0), so the whole thing is differentiable.</text>
+<text x="522" y="16.88" font-size="14.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Attention with real numbers: one query, four keys and values (<tspan font-style="italic">d</tspan><tspan dy="2.9" font-size="10.44" font-style="italic">k</tspan><tspan dy="-2.9"> = 4, hand-made readable features)</tspan></text>
+</svg>

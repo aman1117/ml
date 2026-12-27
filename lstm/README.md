@@ -3,9 +3,9 @@
 A hands-on guide to the two gated RNNs that made sequence learning work in
 practice: the **LSTM** (Long Short-Term Memory) and the **GRU** (Gated
 Recurrent Unit). The intuition, every equation and its shape, hand-written
-backprop through time, a from-scratch NumPy implementation checked against
-numerical gradients and PyTorch, and an experiment where a vanilla RNN fails
-and the gated models succeed.
+backprop through time, a from-scratch C++ implementation checked against
+numerical gradients and our [autograd engine](../autograd/), and an experiment
+where a vanilla RNN fails and the gated models succeed.
 
 > **Prerequisite:** [`../rnn/`](../rnn/), especially section 5 (vanishing and
 > exploding gradients). This folder is the direct sequel: same notation (column
@@ -19,40 +19,37 @@ and the gated models succeed.
 
 | File | What it teaches |
 |------|-----------------|
-| `lstm_numpy.py` | LSTM **and** GRU in NumPy: forward, full hand-written BPTT, Adagrad, truncated BPTT that carries $(h, c)$ across chunks, clipping, sampling. Trains a char-level LM on `../rnn/input.txt` and saves `model.npz` (or `model_gru.npz` with `--cell gru`). |
-| `generate.py` | Loads the trained LSTM (or GRU with `--cell gru`). You type the start of some text and it continues it. |
-| `lstm_step_visual.py` | Step-by-step terminal walkthrough: watch the trained LSTM read a prompt one character at a time (the four gates, the cell update split into "kept" and "written", $h_t$, top-5 next-char guesses). |
-| `gradient_check.py` | Verifies every LSTM and GRU gradient (and the initial $h_0$, $c_0$) against numerical gradients. |
-| `long_memory.py` | **The key insight.** "Remember the first token" across $D$ random distractors: RNN vs LSTM vs GRU for $D = 5 \dots 80$, plus how much gradient reaches far-back steps. (~45 s) |
-| `lstm_pytorch.py` | Proves `nn.LSTMCell`, `nn.LSTM` and `nn.GRU` compute exactly our equations, and that autograd gives exactly our NumPy gradients. Then trains a CharLSTM (or `--cell gru`) the PyTorch way. |
-| `make_figures.py` | Draws every picture in this README into `images/` from the real trained models. |
-| `images/` | The figures (PNG) shown below. |
+| `lstm.hpp`, `lstm.cpp` | LSTM **and** GRU from scratch: forward, full hand-written BPTT, Adagrad, truncated BPTT that carries $(h, c)$ across chunks, clipping, sampling. Trains a char-level LM on `../rnn/input.txt` and saves `model.bin` (or `model_gru.bin` with `--cell gru`). |
+| `generate.cpp` | Loads the trained LSTM (or GRU with `--cell gru`). You type the start of some text and it continues it. |
+| `lstm_step_visual.cpp` | Step-by-step terminal walkthrough: watch the trained LSTM read a prompt one character at a time (the four gates, the cell update split into "kept" and "written", $h_t$, top-5 next-char guesses). |
+| `gradient_check.cpp` | Verifies every LSTM and GRU gradient (and the initial $h_0$, $c_0$) against numerical gradients. |
+| `long_memory.hpp`, `long_memory.cpp` | **The key insight.** "Remember the first token" across $D$ random distractors: RNN vs LSTM vs GRU for $D = 5 \dots 80$, plus how much gradient reaches far-back steps. (~15 s) |
+| `lstm_autograd.cpp` | Proves that the LSTM and GRU layers of our [autograd engine](../autograd/) compute exactly our equations (the same as PyTorch's `nn.LSTM` and `nn.GRU`), and that autograd gives exactly our hand-written gradients. Then trains a CharLSTM (or `--cell gru`) with the engine. |
+| `make_figures.cpp` | Draws every picture in this README into `images/` from the real trained models. |
+| `images/` | The figures (SVG) shown below. |
 
 ### Suggested order
 
 1. Read sections 1–2 (the problem, and the one idea that fixes it).
 2. Read section 3 and look closely at the pictures. Then run
-   `python lstm/lstm_step_visual.py` and press Enter to watch the LSTM read `keep`.
-   Try `python lstm/lstm_step_visual.py --prompt "said the keep"`.
-3. Read section 4 (backprop), then read `LSTM.backward` in `lstm_numpy.py` and run
-   `python lstm/gradient_check.py`.
-4. Train: `python lstm/lstm_numpy.py` (~25 s) and `python lstm/lstm_numpy.py --cell gru` (~22 s).
-   Then `python lstm/generate.py` and type a prompt like `The keeper`. Read section 5.
-5. Read section 6, then run `python lstm/long_memory.py` (~45 s). This is the heart of the folder.
-6. Read section 7 (GRU), then run `python lstm/lstm_pytorch.py`.
+   `./run lstm/lstm_step_visual` and press Enter to watch the LSTM read `keep`.
+   Try `./run lstm/lstm_step_visual --prompt "said the keep"`.
+3. Read section 4 (backprop), then read `LSTM::backward` in `lstm.hpp` and run
+   `./run lstm/gradient_check`.
+4. Train: `./run lstm/lstm` (~8 s) and `./run lstm/lstm --cell gru` (~6 s).
+   Then `./run lstm/generate` and type a prompt like `The keeper`. Read section 5.
+5. Read section 6, then run `./run lstm/long_memory` (~15 s). This is the heart of the folder.
+6. Read section 7 (GRU), then run `./run lstm/lstm_autograd`.
 7. Read sections 8–11 (practice, variants, limits, the road to LLMs).
 8. Answer the interview questions out loud, then do the exercises.
 
-To redraw the pictures: `python lstm/make_figures.py`. It reuses `model.npz`,
-`model_gru.npz` and `long_memory.npz` if you already made them with the default
+To redraw the pictures: `./run lstm/make_figures`. It reuses `model.bin`,
+`model_gru.bin` and `long_memory.bin` if you already made them with the default
 settings, and caches the two vanilla-RNN baselines it trains for comparison
-(`rnn_baseline_h*.npz`). From scratch it takes 2–3 minutes, about 45 s if you
-already ran the scripts in the suggested order, and a few seconds after that.
+(`rnn_baseline_h*.bin`). From scratch it takes ~40 s, ~10 s if you already ran
+the programs in the suggested order, and about a second after that.
 
-Run the scripts from the repo root with the venv active (see the root `README.md`).
-On Macs, NumPy 2.0 with Apple Accelerate emits spurious
-`RuntimeWarning: ... encountered in matmul` messages even when results are correct.
-The scripts filter out just those warnings.
+Run everything from the repo root. `./run` builds the program first if needed.
 
 ---
 
@@ -64,21 +61,23 @@ Recall the vanilla RNN from [`../rnn/`](../rnn/):
 h_t = \tanh(W_{xh} \cdot x_t + W_{hh} \cdot h_{t-1} + b_h)
 ```
 
-In `../rnn/README.md`, section 5, we saw what this means for learning. How much the
-loss at step $t$ depends on the memory at an earlier step $k$ is
+In `../rnn/README.md`, section 5, we saw what this means for learning. The loss at
+step $t$ depends on the memory at an earlier step $k$ through
 
 ```math
 \frac{\partial h_t}{\partial h_k} = \prod_{i=k+1}^{t} \operatorname{diag}(1 - h_i^2) \cdot W_{hh}
 ```
 
-**a product of $t - k$ Jacobians**. Each factor contains $W_{hh}$ and the tanh
+**a product of $t - k$ Jacobians**. (A Jacobian is a table of slopes: one row per
+output, one column per input.) Each factor contains $W_{hh}$ and the tanh
 slope ($\le 1$). If they shrink the signal a little each step, then after many steps
 the product is essentially zero: the **vanishing gradient**. The model cannot
 learn that something it saw 40 characters ago matters now.
 
-You can measure it. In `long_memory.py` (section 6) a freshly initialized RNN
-shrinks the gradient by about **$\times 0.54$ per step**, so after 80 steps only
-$3.5 \times 10^{-22}$ of it is left. That is not "small", it is nothing.
+You can measure it. In `long_memory.cpp` (section 6) a freshly initialized RNN
+shrinks the gradient by about **$\times 0.54$ per step** on average (the 81st root of
+what is left after 81 steps), so after 80 steps only $3.9 \times 10^{-22}$ of it is
+left. That is not "small", it is nothing.
 
 The fix is not a better optimizer. It is a better **path** for information
 (and gradient) to travel through time.
@@ -97,7 +96,13 @@ or a squashing function:
 c_t = \underbrace{f_t \odot c_{t-1}}_{\text{keep}} + \underbrace{i_t \odot g_t}_{\text{write}}
 ```
 
-($\odot$ = element-wise product.) Now look at the gradient along the belt
+($\odot$ = element-wise product.) One unit in numbers: with $f = 0.9$, $i = 0.5$,
+$g = 0.4$ and the old memory $c_{t-1} = 2$, the new memory is
+$0.9 \cdot 2 + 0.5 \cdot 0.4 = 2.0$. Had the old memory been $0.1$ larger, the new one
+would be $0.9 \cdot 0.1 = 0.09$ larger. So with the gates held fixed, the slope is
+exactly $f$.
+
+Now look at the gradient along the belt, for all units at once
 ($dX$ is short for $\partial L / \partial X$):
 
 ```math
@@ -107,6 +112,9 @@ c_t = \underbrace{f_t \odot c_{t-1}}_{\text{keep}} + \underbrace{i_t \odot g_t}_
 \text{LSTM:} \quad dc_{t-1} &= f_t \odot dc_t + \dots && \leftarrow \text{just an element-wise gate}
 \end{aligned}
 ```
+
+The dots stand for a second path: the gates at step $t$ read $h_{t-1}$, and $h_{t-1}$ was
+made from $c_{t-1}$, so they depend on the old cell state too.
 
 If the forget gate $f \approx 1$, the gradient passes back **unchanged**, step after
 step. Hochreiter & Schmidhuber (1997) called this the **constant error
@@ -138,11 +146,12 @@ y_t &= W_{hy} \cdot h_t + b_y, \quad p_t = \operatorname{softmax}(y_t) && \text{
 \end{aligned}
 ```
 
-**Which form does the code use?** `lstm_numpy.py` keeps the RNN's names and
+**Which form does the code use?** `lstm.hpp` keeps the RNN's names and
 stacks the four gates: $W_{xh}$ is $(4H, V)$, $W_{hh}$ is $(4H, H)$, $b_h$ is
 $(4H, 1)$, with the blocks in the order **i, f, g, o**. That is exactly PyTorch's
-layout (`weight_ih_l0`, `weight_hh_l0`), which makes the comparison in
-`lstm_pytorch.py` a plain copy. Many papers and blogs (e.g. Olah) instead write
+layout (`weight_ih_l0`, `weight_hh_l0`). Our autograd engine uses the same order, but
+its examples are rows, so `lstm_autograd.cpp` transposes every matrix before it
+compares. Many papers and blogs (e.g. Olah) instead write
 one matrix per gate acting on the concatenation $[h_{t-1}; x_t]$:
 
 ```math
@@ -152,11 +161,12 @@ f_t = \sigma(W_f \cdot [h_{t-1}; x_t] + b_f) \qquad W_f: (H, H+V)
 Same thing: $W_f = [W_{hh,f} \quad W_{xh,f}]$ side by side. Stack the four $W_\bullet$ and you
 get our $[W_{hh} \quad W_{xh}]$, shape $(4H, H+V)$.
 
-Shapes (column vectors, as in `lstm_numpy.py`), with $V$ = vocab size and $H$ = hidden size:
+Shapes (column vectors), with $V$ = vocab size and $H$ = hidden size. In `lstm.hpp` a
+column of $H$ numbers is a 1-D array, so the programs print its shape as `(H,)`:
 
 | Symbol | Shape | Meaning |
 |--------|-------|---------|
-| $x_t$ | $(V, 1)$ | input at step $t$ (one-hot character) |
+| $x_t$ | $(V, 1)$ | input at step $t$ (one-hot character, so $W_{xh} x_t$ is simply one column of $W_{xh}$) |
 | $h_t$ | $(H, 1)$ | hidden state: what the cell shows, in $(-1, 1)$ |
 | $c_t$ | $(H, 1)$ | cell state: the long-term memory, unbounded |
 | $W_{xh}$ | $(4H, V)$ | input → the four gates (blocks i, f, g, o) |
@@ -165,19 +175,21 @@ Shapes (column vectors, as in `lstm_numpy.py`), with $V$ = vocab size and $H$ = 
 | $a_t$ | $(4H, 1)$ | gate pre-activations, split into 4 blocks of $H$ |
 | $i_t, f_t, g_t, o_t$ | $(H, 1)$ each | the gates and the candidate |
 | $W_{hy}$, $b_y$ | $(V, H)$, $(V, 1)$ | output layer, identical to the RNN |
+| $\sigma$ | function | the sigmoid $\sigma(z) = 1 / (1 + e^{-z})$, applied to every number |
 
 $h_{-1}$ and $c_{-1}$ are zeros. With $V = 44$ and $H = 100$ the LSTM has 62,444
 parameters, the vanilla RNN 18,944 (section 7).
 
-![One LSTM time step](images/lstm_cell.png)
+![One LSTM time step](images/lstm_cell.svg)
 
 **What to look at:** the red-tinted belt on top is the cell state. Along it
 there are only two operations: $\times f$ (erase) and $+ i \odot g$ (write). No matrix, no
 squashing, which is why gradient survives along it. All four gates read the same
 $[h_{t-1}; x_t]$ from the bus at the bottom. The numbers are real: after reading
-"said the " the trained LSTM reads 'k'. The gates average $f = 0.62$, $i = 0.72$,
-$o = 0.65$; the memory it kept ($\Vert f \odot c \Vert = 16.1$) is much bigger than what it wrote
-($\Vert i \odot g \Vert = 5.8$), and it predicts 'e' with 100%.
+"said the " the trained LSTM reads 'k'. The gates average $f = 0.61$, $i = 0.73$,
+$o = 0.66$; the memory it kept ($\Vert f \odot c \Vert = 16.3$) is much bigger than what it wrote
+($\Vert i \odot g \Vert = 5.7$), and it predicts 'e' with 100%. (The double bars are the length of
+a vector: $\Vert v \Vert = \sqrt{v_1^2 + v_2^2 + \dots}$.)
 
 ### What each gate does
 
@@ -210,10 +222,10 @@ bias 0, $f \approx 0.5$: each step the cell **halves** its memory, and the gradi
 along the belt halves too ($0.5^{20} \approx 10^{-6}$). That is a vanishing gradient again!
 Setting the forget bias to **1** (Gers et al. 2000; Jozefowicz et al. 2015 found
 it closes most of the gap between LSTM and GRU) starts $f$ at $\sigma(1) = 0.73$: the
-cell remembers by default until it learns what to forget. `lstm_numpy.py` does
-this in one line: `b_h[H:2 * H] = 1.0`.
+cell remembers by default until it learns what to forget. `lstm.hpp` does
+this in one line: `w.b_h.set_slice(H, ones({H}));`.
 
-![Sigmoid gates, tanh content, and how f decays memory](images/forget_decay.png)
+![Sigmoid gates, tanh content, and how f decays memory](images/forget_decay.svg)
 
 **What to look at:** left, the gate ($\sigma$) lives in $(0, 1)$ and the content ($\tanh$)
 in $(-1, 1)$; the dot is where the forget bias of 1 puts $f$ at the start. Right,
@@ -221,43 +233,45 @@ how much of $c_0$ (and of its gradient) is left after $k$ steps of a constant
 forget gate. $f = 0.5$ leaves $8 \times 10^{-31}$ after 100 steps, our init $f = 0.73$ leaves
 $2 \times 10^{-14}$, $f = 0.99$ still leaves 37%, $f = 1$ everything. The dashed line is a
 real vanilla RNN at initialization ($\times 0.54$ per step, measured in
-`long_memory.py`): it is as bad as $f = 0.5$. So even an LSTM needs some units
+`long_memory.cpp`): it is as bad as $f = 0.5$. So even an LSTM needs some units
 with $f$ very close to 1 to remember for 100 steps. Section 6 shows that this
 matters in practice.
 
 ### Looking inside: what the gates do in the trained model
 
-![Gate activations heatmap](images/gate_heatmap.png)
+![Gate activations heatmap](images/gate_heatmap.svg)
 
 **What to look at:** each column is one time step, each row one unit, sorted by
 how much that unit remembers on average (its mean $f$ over the whole story,
-from 0.98 at the top down to 0.20 at the bottom). The top rows of the red panel
+from 0.99 at the top down to 0.23 at the bottom). The top rows of the red panel
 are dark almost everywhere: those are the **long-term** units that keep their
 memory through the whole sentence. The bottom rows flicker: **short-term**
 units that are rewritten nearly every character. The gates are often saturated
-(over the whole story 32% of $f$ values are above 0.9 and 16% below 0.1): they
+(over the whole story 33% of $f$ values are above 0.9 and 16% below 0.1): they
 act like soft switches. Now compare the green panel: the long-term units mostly
-have $o \approx 0$. Across all 100 units the correlation between "how much a unit
-remembers" (mean $f$) and "how much it shows" (mean $o$) is **-0.77**: the
+have a small $o$. Across all 100 units the correlation between "how much a unit
+remembers" (mean $f$) and "how much it shows" (mean $o$) is **-0.78**: the
 model keeps its long-term memories hidden and shows its short-term ones.
+(A correlation of +1 means that both rise together, -1 that one rises when the
+other falls, 0 that there is no straight-line link.)
 
 ### Cell state vs hidden state
 
-![Cell state vs hidden state for one unit](images/cell_vs_hidden.png)
+![Cell state vs hidden state for one unit](images/cell_vs_hidden.svg)
 
-**What to look at:** top, the cell state of unit 74 over a real passage. It is a
+**What to look at:** top, the cell state of unit 90 over a real passage. It is a
 rough **sentence clock**: it drifts down while a sentence goes on and jumps back
-up after each `.` (correlation -0.56 with "characters since the last `. ! ?`").
-Its values are around -4 to -16: the cell state is **not squashed** (the largest
-$\lvert c \rvert$ of any unit in the story is 66.5; 42 of the 100 units go beyond $\pm 5$).
-Bottom, the same unit's hidden state stays in $(-1, 1)$ and is almost always 0,
-because its output gate is mostly closed (average $o = 0.08$). Since $c \ll 0$,
-$\tanh(c) \approx -1$ and $h \approx -o$: the unit only "speaks" at the few characters
+up after each `.` (correlation -0.50 with "characters since the last `. ! ?`").
+Its values run from about 0 down to -8: the cell state is **not squashed** (the largest
+$\lvert c \rvert$ of any unit in the story is 79.9; 40 of the 100 units go beyond $\pm 5$).
+Bottom, the same unit's hidden state stays in $(-1, 1)$ and is often close to 0,
+because its output gate is often closed (average $o = 0.28$). Where $c$ is far below 0,
+$\tanh(c) \approx -1$ and $h \approx -o$: the unit only "speaks" at the characters
 where the output gate opens. That is the division of labour: $c$ stores, $o$
 decides when the stored value is relevant.
 
 To see all of this with real numbers in your terminal, run
-`python lstm/lstm_step_visual.py`.
+`./run lstm/lstm_step_visual`.
 
 ## 4. Backward pass: BPTT through an LSTM
 
@@ -272,7 +286,7 @@ gradients over all steps. The difference is that the state is now two vectors,
 so **two** gradients flow back from the future: $dh_{\text{next}}$ and $dc_{\text{next}}$.
 
 Going backwards from the last step, with $dh_{\text{next}} = dc_{\text{next}} = 0$ (this is
-`LSTM.backward` in `lstm_numpy.py`, line by line):
+`LSTM::backward` in `lstm.hpp`, line by line):
 
 ```math
 \begin{aligned}
@@ -300,65 +314,77 @@ Two lines deserve a second look:
 - $dc_{\text{next}} = dc_t \odot f_t$: going one step back along the belt multiplies the
   gradient by $f$, and by nothing else. No $W_{hh}$, no tanh slope. With $f \approx 1$
   that is the **constant error carousel**: the error signal rides the belt back
-  in time. (The gradient also leaks into $h_{t-1}$ through $W_{hh}^\top \cdot da_t$;
-  that path behaves like a vanilla RNN and does vanish.)
+  in time. (The gradient also leaks into $h_{t-1}$ through $W_{hh}^\top \cdot da_t$.
+  That path behaves like a vanilla RNN and vanishes too, but when $f$ is not close
+  to 1 it can carry more than the belt: section 6 measures both.)
 
-`gradient_check.py` compares every one of these gradients (and $\partial L / \partial h_0$,
+`gradient_check.cpp` compares every one of these gradients (and $\partial L / \partial h_0$,
 $\partial L / \partial c_0$) with central differences. The relative error of each whole tensor,
 $\Vert a - b \Vert / (\Vert a \Vert + \Vert b \Vert)$, is below $3 \times 10^{-9}$:
 
 ```
 LSTM (V=6, H=5, T=8 steps)
-  W_xh  shape=(20, 6)  relative error = 1.43e-09  OK
+  W_xh  shape=(20, 6)  relative error = 1.31e-09  OK
   ...
-  c0    shape=(5, 1)   relative error = 4.70e-10  OK
+  c0    shape=(5,)     relative error = 2.67e-10  OK
 Gradient check PASSED
 ```
 
-![Gradient flow vs distance back: RNN vs LSTM](images/gradient_flow.png)
+![Gradient flow vs distance back: RNN vs LSTM](images/gradient_flow.svg)
 
 **What to look at:** how much gradient reaches a step $d$ steps back, relative to
 the last step (log scale). Left, the long-memory task of section 6 with $D = 80$:
 the vanilla RNN's line is straight on a log scale (a constant shrink factor per
-step) and has $2.1 \times 10^{-16}$ left at the first token, 81 steps back; the LSTM with
-chrono init still has $0.63$ of its gradient along $c$ there. Right, our two char
+step). After training (solid lines) it has $2.2 \times 10^{-16}$ left at the first token,
+81 steps back; section 1 quoted the RNN before training (dashed), which is even
+worse. The trained LSTM with chrono init still has $0.47$ of its gradient along $c$
+there. (The dotted line belongs to section 6.) Right, our two char
 models trained on `input.txt`, sending the last character's loss back over a
-real 100-character chunk: 25 steps back the RNN has $1.5 \times 10^{-2}$ left and the LSTM
-$3.6 \times 10^{-1}$; 99 steps back, $2.5 \times 10^{-6}$ vs $8.0 \times 10^{-4}$. Note that the char LSTM's
+real 100-character chunk: 25 steps back the RNN has $1.9 \times 10^{-2}$ left and the LSTM
+$4.7 \times 10^{-1}$; 99 steps back, $4.4 \times 10^{-6}$ vs $1.3 \times 10^{-3}$. Note that the char LSTM's
 gradient still decays: it learned many short-term units ($f$ well below 1)
 because this text rewards local patterns. The cell path makes long memory
 *possible*, it does not force it.
 
 ## 5. Training on the same text as the RNN
 
-`lstm_numpy.py` uses exactly the recipe of `../rnn/rnn_numpy.py`: 25-character
+`lstm.cpp` uses exactly the recipe of `../rnn/rnn.cpp`: 25-character
 chunks, Adagrad with lr 0.1, element-wise clipping at $\pm 5$, 10,000 iterations,
 seed 0, $H = 100$. Truncated BPTT now carries **both** $h$ and $c$ from one
 chunk to the next (forward only; gradients stop at the chunk boundary).
 
 ```
-python lstm/lstm_numpy.py              # ~25 s, saves lstm/model.npz
-python lstm/lstm_numpy.py --cell gru   # ~22 s, saves lstm/model_gru.npz
+./run lstm/lstm              # ~8 s, saves lstm/model.bin
+./run lstm/lstm --cell gru   # ~6 s, saves lstm/model_gru.bin
 ```
 
 | Model | Params | Smoothed loss printed at iter 10,000 (sum over 25 chars) | Avg loss per char, last 200 chunks |
 |-------|-------:|------:|------:|
-| vanilla RNN (`../rnn/rnn_numpy.py`) | 18,944 | 26.837 | 1.043 |
-| vanilla RNN, $H = 210$ (same params as the LSTM, lr 0.05) | 62,834 | — | 0.688 |
-| **GRU** (`--cell gru`) | 48,244 | 1.657 | **0.030** |
-| **LSTM** | 62,444 | 2.027 | **0.049** |
+| vanilla RNN (`../rnn/rnn.cpp`) | 18,944 | 26.667 | 1.021 |
+| vanilla RNN, $H = 210$ (same params as the LSTM, lr 0.05) | 62,834 | — | 0.670 |
+| **GRU** (`--cell gru`) | 48,244 | 1.458 | **0.028** |
+| **LSTM** | 62,444 | 1.504 | **0.042** |
 
-![Training curves: RNN vs LSTM vs GRU](images/training_curves.png)
+- The two loss columns do not convert into each other ($1.458 / 25 = 0.058$, not 0.028).
+  The first is a slow running average (99.9% old value + 0.1% new chunk), so it still
+  remembers about 1,000 older chunks. The second is the plain average of the last 200.
+- Why $H = 210$? A vanilla RNN has $H^2 + 89H + 44$ parameters here: $W_{hh}$, then
+  $2 \cdot 44 + 1 = 89$ numbers per unit ($W_{xh}$, $W_{hy}$, $b_h$), then $b_y$. Setting this equal
+  to 62,444 gives $H \approx 209$.
+- Long training amplifies tiny rounding differences, so another computer or compiler can
+  print slightly different final losses.
+
+![Training curves: RNN vs LSTM vs GRU](images/training_curves.svg)
 
 **What to look at:** same text, same loop, same number of updates (log scale).
-Both gated models drop far faster: after 2,000 iterations the RNN is at 1.92
+Both gated models drop far faster: after 2,000 iterations the RNN is at 1.88
 nats per char, the LSTM at 0.62 and the GRU at 0.39. By the end the gated models
-are around 0.03–0.05, the RNN around 1.04. The dashed line answers "isn't it just
+are around 0.03–0.04, the RNN around 1.02. The dashed line answers "isn't it just
 $3\times$ more parameters?": an RNN with the **same** parameter count ($H = 210$, with
-lr 0.05, which worked better than 0.1 for this bigger RNN) only reaches 0.69, and
-spikes near iteration 9,400.
+lr 0.05, which worked better than 0.1 for this bigger RNN) only reaches 0.67, and
+spikes near iteration 4,800.
 
-An honest caveat: `input.txt` is only 3,898 characters, so a loss of 0.03–0.05
+An honest caveat: `input.txt` is only 3,898 characters, so a loss of 0.03–0.04
 means the gated models have **memorized** the story (their samples quote it
 almost verbatim). That shows how much better they are at fitting long
 character patterns, not that they generalize better. To measure
@@ -367,15 +393,16 @@ generalization, hold out a validation split (exercise 8).
 Then talk to it:
 
 ```
-$ python lstm/generate.py --prompt "The keeper" --seed 0 --length 200
-The keeper in the lun, a keeper when the light?"
+$ ./run lstm/generate --prompt "The keeper" --seed 2 --length 200
+(loaded an LSTM with H = 100 from lstm/model.bin)
+The keeper in the boat were cold and afraid. Then they saw the light. They knew where the rocks are, and the light?"
 
-The girl smiled and followed him up the stairs. One step, two steps, ten steps, fifty steps, ...
+The girl stw le nery steps, ten steps, fifty steps, one hundred steps. At the top the lamp w
 ```
 
 ## 6. The key experiment: remembering across a long gap
 
-`long_memory.py` builds a task where the answer depends **only** on something
+`long_memory.cpp` builds a task where the answer depends **only** on something
 far back:
 
 ```
@@ -392,49 +419,66 @@ trained for every delay $D$ with 3 seeds. Four models:
 - **LSTM ($b_f = 1$)**: the standard forget bias of 1 ($f$ starts at 0.73).
 - **LSTM (chrono)**: "chrono" initialization (Tallec & Ollivier, 2018): per unit
   $b_f = \log(U(1, T))$ and $b_i = -b_f$, so the units start with a spread of
-  memory lengths up to about $T$ steps, and write little.
+  memory lengths up to about $T$ steps, and write little. Here $U(1, T)$ is a random
+  number $u$ between 1 and $T$, one per unit, and $T = D + 1$ is the number of steps to
+  bridge. Why the logarithm? For $u = 9$ it gives $f = \sigma(\ln 9) = 0.9$, and
+  $0.9^{10} = 0.35$: about a third of the memory is left after 10 steps. In general
+  $f = \sigma(\ln u) = \frac{u}{u + 1}$, and such a unit remembers for about
+  $\frac{1}{1 - f} = u + 1$ steps.
 - **GRU (chrono)**: the same idea for the GRU's keep gate: $b_z = \log(U(1, T))$.
 
-Test accuracy on 2,000 new sequences (`python lstm/long_memory.py`, one number per seed):
+Test accuracy on 2,000 new sequences (`./run lstm/long_memory`, one number per seed):
 
 ```
  delay D |           RNN |  LSTM (b_f=1) | LSTM (chrono) |  GRU (chrono)
 ------------------------------------------------------------------------
        5 | 100% 100% 100% | 100% 100% 100% | 100% 100% 100% | 100% 100% 100%
-      10 | 100% 100%  50% | 100% 100% 100% | 100% 100% 100% | 100% 100% 100%
-      20 | 100%  24%  69% |  49%  74%  49% | 100% 100% 100% | 100% 100% 100%
+      10 | 100% 100%  75% | 100% 100% 100% | 100% 100% 100% | 100% 100% 100%
+      20 | 100%  24%  87% |  49%  74%  50% | 100% 100% 100% | 100% 100% 100%
       40 |  24%  49%  25% |  25%  26%  26% | 100% 100% 100% | 100% 100% 100%
-      80 |  25%  24%  50% |  25%  25%  25% | 100% 100% 100% | 100% 100% 100%
+      80 |  25%  49%  50% |  25%  25%  25% | 100% 100% 100% | 100% 100% 100%
 ```
 
-![Long-memory task: accuracy vs delay](images/long_memory.png)
+Many scores sit near 25, 50 or 75%. A model that has learned to tell only 2 groups
+of signals apart can name one signal per group, so it gets 2 of 4 right; with 3
+groups, 3 of 4.
+
+![Long-memory task: accuracy vs delay](images/long_memory.svg)
 
 **What to look at:** the vanilla RNN (grey) solves short gaps and drops towards
 chance (25%) as $D$ grows. The chrono-initialized LSTM (red) and GRU (blue) solve
-**every** delay with every seed, and fast: the LSTM needed 180 steps at $D = 80$,
+**every** delay with every seed, and fast: the LSTM needed 131 steps at $D = 80$,
 the GRU 104. The surprise is the pink dashed line: an LSTM with the standard
 $b_f = 1$ does no better than the RNN.
 
 **Why the surprise?** Section 4 says the cell path multiplies the gradient by
 $f$. With $b_f = 1$, $f \approx 0.73$ at the start, and $0.73^{80} \approx 1.3 \times 10^{-11}$. The
-measured gradient that reaches the first token (`long_memory.py` prints these):
+measured gradient that reaches the first token (`long_memory.cpp` prints these):
 
 ```
                             d=1       d=10      d=40      d=80
-  RNN, init                 5.6e-01   1.4e-03   1.5e-11   3.5e-22
+  RNN, init                 5.6e-01   1.4e-03   1.5e-11   3.9e-22
   LSTM (b_f=1), init        7.4e-01   8.6e-02   2.9e-04   1.7e-07
+    the same, along c only  7.4e-01   4.5e-02   7.7e-06   9.1e-11
   LSTM (chrono), init       9.7e-01   7.6e-01   4.0e-01   2.0e-01
-  LSTM (chrono), trained    9.1e-01   7.3e-01   5.7e-01   6.2e-01
+  LSTM (chrono), trained    8.8e-01   5.8e-01   4.3e-01   4.6e-01
 ```
+
+$0.73^{80}$ is an estimate for the belt alone, and the row "along c only" confirms it:
+with the path through $h$ cut, about $10^{-10}$ is left (a little more than the estimate,
+because units whose $f$ starts above 0.73 keep more). The $1.7 \times 10^{-7}$ that really
+arrives comes almost completely through $h$ and the gates. Before training this side
+path fades more slowly than the belt, by a factor of about
+$(1.7 \times 10^{-7})^{1/80} = 0.82$ per step instead of 0.73. But it fades too.
 
 The $b_f = 1$ LSTM gets far more gradient than the RNN, but $10^{-7}$ of a noisy
 signal is still not enough for gradient descent to discover "store the first
 token, ignore the rest". It is a chicken-and-egg problem: the gate only learns
 to stay open if remembering helps, and remembering only helps if the gate is
 already open. Training longer does not fix it:
-`python lstm/long_memory.py --delays 20 40 --steps 4000` (~95 s) leaves the
+`./run lstm/long_memory --delays 20 40 --steps 4000` (~30 s) leaves the
 $b_f = 1$ LSTM at 25% / 26% / 25% for $D = 40$, while the RNN creeps up to
-75% / 50% / 41%. Chrono init starts some units with $f$ close to 1
+50% / 48% / 50%. Chrono init starts some units with $f$ close to 1
 (for $D = 80$, $b_f = \log(U(1, 81))$ gives $f = \sigma(b_f)$ up to $81/82 \approx 0.99$), the gradient arrives, and
 the task is learned in under 200 steps.
 
@@ -446,7 +490,7 @@ long-range tasks consider a larger forget bias or chrono init.
 
 The GRU (Cho et al., 2014) merges the cell and hidden state into one vector $h$
 and uses two gates. PyTorch's equations (this is what `GRU` in
-`lstm_numpy.py` implements, gate order **r, z, n**):
+`lstm.hpp` implements, gate order **r, z, n**):
 
 ```math
 \begin{aligned}
@@ -472,18 +516,18 @@ h_t &= (1 - z_t) \odot n_t + z_t \odot h_{t-1}
 reset gate **before** the matrix, $W_{hn} (r \odot h_{t-1})$, while PyTorch and cuDNN
 apply it **after**, $r \odot (W_{hn} h_{t-1} + b_{hn})$ (cheaper: $W_{hh} \cdot h$ for all three
 gates is one matmul). That is why the GRU needs **two** bias vectors: $b_{hn}$ sits
-inside the $r \odot (\dots)$. `lstm_pytorch.py` verifies the PyTorch version
-explicitly.
+inside the $r \odot (\dots)$. `lstm_autograd.cpp` checks this version against an
+explicit loop.
 
-![One GRU time step](images/gru_cell.png)
+![One GRU time step](images/gru_cell.svg)
 
 **What to look at:** the belt on top is $h$ itself: $\times z$ keeps part of the old
 memory, $+ (1 - z) \odot n$ blends in the new candidate. The reset gate (red) only
 reaches into the candidate. Real values from the trained GRU reading 'k' after
-"said the ": mean $r = 0.33$, mean $z = 0.29$ (so this step mostly rewrites),
+"said the ": mean $r = 0.36$, mean $z = 0.27$ (so this step mostly rewrites),
 and it predicts 'e' with 99.9%.
 
-The backward pass follows the same pattern as the LSTM (see `GRU.backward`):
+The backward pass follows the same pattern as the LSTM (see `GRU::backward`):
 
 ```math
 \begin{aligned}
@@ -508,8 +552,8 @@ dh_{\text{prev}} \mathrel{+}= W_{hh}^\top \cdot \big[\, dr \odot r(1-r) \;;\; dz
 | Memory exposed | filtered by $o$ | always all of it |
 | Params, PyTorch, input $I$ | $4(H \cdot I + H \cdot H + 2H)$ | $3(H \cdot I + H \cdot H + 2H)$ |
 | Params, our char model ($V = 44$, $H = 100$) | 62,444 | 48,244 |
-| NumPy training time here (10k iters) | ~25 s | ~22 s |
-| Char-LM loss here (last 200 chunks) | 0.049 | 0.030 |
+| Training time here (10k iterations) | ~8 s | ~6 s |
+| Char-LM loss here (last 200 chunks) | 0.042 | 0.028 |
 | Long-memory task, chrono init | 100% up to $D = 80$ | 100% up to $D = 80$ |
 
 Large studies (Chung et al. 2014; Jozefowicz et al. 2015; Greff et al. 2017)
@@ -518,7 +562,7 @@ are sometimes better on very long or counting-like dependencies (the separate,
 unbounded $c$ can count, see the sentence clock in section 3). A reasonable
 default: try both, tune the forget/update bias.
 
-![Parameter counts](images/param_counts.png)
+![Parameter counts](images/param_counts.svg)
 
 **What to look at:** the output layer (green, 4,444) is the same for all three.
 The recurrent part grows with the number of gate blocks: 1 for the RNN, 3 for
@@ -528,34 +572,37 @@ dominates. Totals 18,944 / 48,244 / 62,444.
 ## 8. Practical tips
 
 - **Gradient clipping is still useful.** The cell path fixes *vanishing*, but
-  the $W_{hh}$ path can still *explode*. Clip by global norm in PyTorch
-  (`clip_grad_norm_(params, 1.0)`) or element-wise like `lstm_numpy.py`.
-- **Initialization.** Forget bias 1 (PyTorch's default is a small *random* bias:
-  set it yourself, see `CharModel` in `lstm_pytorch.py`). For long gaps, a larger
+  the $W_{hh}$ path can still *explode*. Clip by global norm (`clip_grad_norm_(params, 1.0)`
+  in PyTorch, `clip_grad_norm` in our engine) or element-wise like `lstm.hpp`.
+- **Initialization.** Forget bias 1 (PyTorch's default is a small *random* bias, and
+  our engine copies it: set it yourself, see `CharModel` in `lstm_autograd.cpp`). For long gaps, a larger
   forget bias or chrono init (section 6). Orthogonal $W_{hh}$ blocks also help.
 - **PyTorch gate order is i, f, g, o** for `nn.LSTM` and **r, z, n** for `nn.GRU`.
   `weight_ih_l0` is $(4H, I)$ ($(3H, I)$ for GRU), `weight_hh_l0` is $(4H, H)$.
   There are two biases, `bias_ih` and `bias_hh`, which are simply **added**. So the
   forget bias lives in `bias_ih_l0[H:2H] + bias_hh_l0[H:2H]`.
-- **Shapes.** With `batch_first=True` the output is $(B, T, H)$, but `h_n` **and**
+- **Shapes.** In PyTorch, with `batch_first=True` the output is $(B, T, H)$, but `h_n` **and**
   `c_n` are always `(num_layers × num_directions, B, H)`. The LSTM's state is a
   **tuple** `(h, c)`: pass it in and get it back as a tuple.
-- **Truncated BPTT: detach both.** `state = tuple(s.detach() for s in state)`.
+- **Truncated BPTT: detach both.** `state.h = state.h.detach()` and
+  `state.c = state.c.detach()` in `lstm_autograd.cpp`.
   If you forget `c`, the next `backward()` tries to go through the previous
-  chunk's graph, which was already freed: "Trying to backward through the graph a
-  second time". (With `retain_graph=True` it would instead backprop through the
-  whole history, slower every chunk.)
-- **Variable-length sequences**: pad them, then
+  chunk's graph, which was already freed. PyTorch then stops with "Trying to backward
+  through the graph a second time", our engine with "the graph behind this '+' was
+  released by an earlier backward()". (With PyTorch's `retain_graph=True` it would instead
+  backprop through the whole history, slower every chunk.)
+- **Variable-length sequences**: pad them, then in PyTorch call
   `nn.utils.rnn.pack_padded_sequence(x, lengths, batch_first=True, enforce_sorted=False)`.
   The LSTM then skips the padding, and `h_n` holds each sequence's **last real**
-  step (with plain padding it would be the state after the pads).
+  step (with plain padding it would be the state after the pads). The layers of our
+  engine take a list of `lengths` for the same purpose.
 - **Dropout between layers**: `nn.LSTM(..., num_layers=2, dropout=0.3)` applies
   dropout to the outputs of every layer except the last. Do not put standard
   dropout on the recurrent connection $h_{t-1} \to h_t$; use variational / weight
   dropout if you need it there (AWD-LSTM).
-- **Our runs.** `lstm_pytorch.py` (CharLSTM, Embedding 32 → LSTM 128 → Linear,
-  90,028 params, Adam 3e-3, 32 streams × 50 chars) reaches 0.027 nats/char after
-  1,500 steps in ~15 s; `--cell gru` reaches 0.016 in ~19 s. Like the RNN folder,
+- **Our runs.** `lstm_autograd.cpp` (CharLSTM, Embedding 32 → LSTM 128 → Linear,
+  90,028 params, Adam 3e-3, 32 streams × 50 chars) reaches 0.017 nats/char after
+  1,500 steps in ~25 s; `--cell gru` reaches 0.021 in ~19 s. Like the RNN folder,
   that is memorization of a 4 KB text.
 - **Debugging.** Start loss $\approx \ln V$ per char (3.78 here). Gradient-check new
   cells. If a model "won't remember", look at the forget gate values first.
@@ -615,6 +662,8 @@ dominates. Totals 18,944 / 48,244 / 62,444.
   - **Mamba** (Gu & Dao 2023) is a state-space model with **selective** (input-
     dependent) parameters: roughly $h_t = \exp(\Delta_t A) \odot h_{t-1} + \Delta_t B_t x_t$, where
     the input-dependent step size $\Delta_t$ acts like a forget/input gate pair.
+    For one unit: $h_t = e^{-a \Delta_t} h_{t-1} + \dots$ with $a > 0$. The factor $e^{-a \Delta_t}$ is
+    between 0 and 1, so it is a decay whose speed depends on the input.
   - **RWKV** (Peng et al. 2023) uses learned per-channel decays (a forget gate
     that does not depend on $h$) and a sigmoid "receptance" gate, so it can be
     trained in parallel like a Transformer and run like an RNN.
@@ -646,31 +695,32 @@ Answer each one out loud in under a minute:
 ## 13. Exercises
 
 1. Derive the LSTM BPTT equations of section 4 on paper. Then delete `+ dc_next`
-   in `LSTM.backward()` and confirm that `gradient_check.py` catches it. Which
+   in `LSTM::backward` and confirm that `gradient_check.cpp` catches it. Which
    parameters fail?
-2. Set the forget bias to 0 in `LSTM.__init__` and retrain. Compare the loss at
+2. Set the forget bias to 0 in the constructor of `LSTM` and retrain. Compare the loss at
    iteration 2,000 and 10,000.
 3. Make the original 1997 LSTM: no forget gate ($f = 1$ always). Gradient-check it,
-   train it, and watch $\lvert c \rvert$ with `lstm_step_visual.py`. What happens to the cell
+   train it, and watch $\lvert c \rvert$ with `lstm_step_visual.cpp`. What happens to the cell
    state over a long text?
 4. Implement a coupled input-forget gate ($i = 1 - f$) and compare it with the
    full LSTM and the GRU on `input.txt`.
-5. In `long_memory.py`, give the GRU a plain init (no chrono bias). Does it still
+5. In `long_memory.hpp`, give the GRU a plain init (no chrono bias). Does it still
    solve $D = 80$? Then try forget bias 3 for the LSTM instead of chrono.
-6. Give the RNN in `long_memory.py` a fair chance: identity-initialized $W_{hh}$ with
+6. Give the RNN in `long_memory.hpp` a fair chance: identity-initialized $W_{hh}$ with
    ReLU (the IRNN of Le et al. 2015). How far does it get?
-7. Push the gap: `python lstm/long_memory.py --delays 80 160 320 --seeds 0`. Where
+7. Push the gap: `./run lstm/long_memory --delays 80 160 320 --seeds 0`. Where
    does the chrono LSTM break? Does increasing $H$ help?
 8. Hold out the last 10% of `input.txt` as validation data and report the
    validation perplexity of RNN, GRU and LSTM. Which overfits first?
-9. Add peephole connections to `LSTM` and extend `gradient_check.py` to cover them.
-10. Stack two LSTM layers in NumPy (the $h_t$ of layer 1 is the input of layer 2),
-    or in PyTorch with `num_layers=2, dropout=0.2`.
-11. Write a many-to-one classifier for variable-length sequences in PyTorch using
-    `pack_padded_sequence`, and check that `h_n` equals the output at each
-    sequence's last real step.
+9. Add peephole connections to `LSTM` and extend `gradient_check.cpp` to cover them.
+10. Stack two LSTM layers in `lstm.hpp` (the $h_t$ of layer 1 is the input of layer 2),
+    or in `lstm_autograd.cpp`: feed the output `all` of one layer into a second one, with
+    dropout 0.2 in between.
+11. Write a many-to-one classifier for variable-length sequences with the `lengths` of
+    our engine's LSTM layer (or in PyTorch with `pack_padded_sequence`), and check that the
+    last `h` equals the output at each sequence's last real step.
 12. Find an interpretable unit in the trained GRU (adapt `fig_cell_vs_hidden` in
-    `make_figures.py`), e.g. a quote, space or sentence-position detector.
+    `make_figures.cpp`), e.g. a quote, space or sentence-position detector.
 
 ## 14. Resources
 

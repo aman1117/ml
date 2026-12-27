@@ -17,7 +17,7 @@ name=${1%.cpp}
 shift
 build() {
   log=$dir/last_build.log
-  cmake --build "$dir" --parallel --target "$@" > "$log" 2>&1 || { cat "$log"; exit 1; }
+  cmake --build "$dir" --parallel "$(getconf _NPROCESSORS_ONLN)" --target "$@" > "$log" 2>&1 || { cat "$log"; exit 1; }
 }
 if [ "$name" = checks ]; then
   targets=tools.run_checks

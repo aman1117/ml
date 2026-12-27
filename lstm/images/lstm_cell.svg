@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 1046 693.2" width="1394.67" height="924.27" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="5" y="25.4" width="1034" height="660.8"/></clipPath>
+<clipPath id="c1"><rect x="825.44" y="575.5" width="156.8" height="90.94"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="1046" height="693.2" fill="#ffffff"/>
+<rect x="150.94" y="121.68" width="602.97" height="438.29" fill="#f7f7f7" rx="17.39" ry="17.39" stroke="grey" stroke-width="1.5" stroke-dasharray="5.55 2.4"/>
+<path d="M133.55 189.74L829.28 189.74" fill="none" stroke="#b2182b" stroke-width="7" stroke-linejoin="round" stroke-opacity="0.35"/>
+<path d="M133.55 500.08L585.78 500.08" fill="none" stroke="black" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M133.55 189.74L228.99 189.74" fill="none" stroke="black" stroke-width="3"/>
+<path d="M234.43 189.74L227.63 193.14 227.63 186.34Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M276.18 189.74L408.72 189.74" fill="none" stroke="black" stroke-width="3"/>
+<path d="M414.16 189.74L407.36 193.14 407.36 186.34Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M455.91 189.74L823.84 189.74" fill="none" stroke="black" stroke-width="3"/>
+<path d="M829.28 189.74L822.48 193.14 822.48 186.34Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="17.6" y="148.9" width="115.96" height="81.67" fill="#fde0dd" rx="13.04" ry="13.04" stroke="#222222" stroke-width="1.8"/>
+<rect x="829.28" y="148.9" width="162.34" height="81.67" fill="#fde0dd" rx="13.04" ry="13.04" stroke="#222222" stroke-width="1.8"/>
+<rect x="17.6" y="459.25" width="115.96" height="81.67" fill="#fdf1c7" rx="13.04" ry="13.04" stroke="#222222" stroke-width="1.8"/>
+<rect x="81.37" y="596.72" width="237.71" height="40.83" fill="#dbe9f6" rx="6.52" ry="6.52" stroke="#222222" stroke-width="1.8"/>
+<path d="M200.22 596.45L200.22 507.16" fill="none" stroke="black" stroke-width="2.2"/>
+<path d="M200.22 501.72L203.62 508.52 196.82 508.52Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="205.44" y="344.91" width="99.72" height="81.67" fill="#ffffff" rx="13.04" ry="13.04" stroke="#d62728" stroke-width="3"/>
+<path d="M255.3 500.08L255.3 433.11" fill="none" stroke="#d62728" stroke-width="2"/>
+<path d="M255.3 427.67L258.7 434.47 251.9 434.47Z" fill="#d62728" stroke="#d62728" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="315.6" y="344.91" width="99.72" height="81.67" fill="#ffffff" rx="13.04" ry="13.04" stroke="#1f77b4" stroke-width="3"/>
+<path d="M365.46 500.08L365.46 433.11" fill="none" stroke="#1f77b4" stroke-width="2"/>
+<path d="M365.46 427.67L368.86 434.47 362.06 434.47Z" fill="#1f77b4" stroke="#1f77b4" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="425.76" y="344.91" width="99.72" height="81.67" fill="#ffffff" rx="13.04" ry="13.04" stroke="#9467bd" stroke-width="3"/>
+<path d="M475.62 500.08L475.62 433.11" fill="none" stroke="#9467bd" stroke-width="2"/>
+<path d="M475.62 427.67L479.02 434.47 472.22 434.47Z" fill="#9467bd" stroke="#9467bd" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="535.91" y="344.91" width="99.72" height="81.67" fill="#ffffff" rx="13.04" ry="13.04" stroke="#2ca02c" stroke-width="3"/>
+<path d="M585.78 500.08L585.78 433.11" fill="none" stroke="#2ca02c" stroke-width="2"/>
+<path d="M585.78 427.67L589.18 434.47 582.38 434.47Z" fill="#2ca02c" stroke="#2ca02c" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M255.3 343.82L255.3 215.87" fill="none" stroke="#d62728" stroke-width="2"/>
+<path d="M255.3 210.43L258.7 217.23 251.9 217.23Z" fill="#d62728" stroke="#d62728" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M365.46 343.82L414.13 301.13" fill="none" stroke="#1f77b4" stroke-width="2"/>
+<path d="M418.22 297.54L415.35 304.58 410.87 299.47Z" fill="#1f77b4" stroke="#1f77b4" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M475.62 343.82L449.75 306.9" fill="none" stroke="#9467bd" stroke-width="2"/>
+<path d="M446.63 302.44L453.32 306.06 447.75 309.96Z" fill="#9467bd" stroke="#9467bd" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M435.03 265.42L435.03 215.87" fill="none" stroke="black" stroke-width="2"/>
+<path d="M435.03 210.43L438.43 217.23 431.63 217.23Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="661.15" y="261.88" width="69.57" height="35.39" fill="#ffffff" rx="5.65" ry="5.65" stroke="#222222" stroke-width="1.8"/>
+<path d="M695.93 189.74L695.93 255.62" fill="none" stroke="black" stroke-width="2"/>
+<path d="M695.93 261.06L692.53 254.26 699.33 254.26Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M695.93 297.54L695.93 359.62" fill="none" stroke="black" stroke-width="2"/>
+<path d="M695.93 365.06L692.53 358.26 699.33 358.26Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M636.22 385.75L668.46 385.75" fill="none" stroke="#2ca02c" stroke-width="2"/>
+<path d="M673.9 385.75L667.1 389.15 667.1 382.35Z" fill="#2ca02c" stroke="#2ca02c" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M717.38 385.75L797.75 385.75" fill="none" stroke="black" stroke-width="2.6"/>
+<path d="M803.19 385.75L796.39 389.15 796.39 382.35Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="804.64" y="344.91" width="211.62" height="81.67" fill="#fdf1c7" rx="13.04" ry="13.04" stroke="#222222" stroke-width="1.8"/>
+<path d="M910.45 427.67L910.45 450" fill="none" stroke="#2ca02c" stroke-width="2"/>
+<path d="M910.45 455.44L907.05 448.64 913.85 448.64Z" fill="#2ca02c" stroke="#2ca02c" stroke-width="0.6" stroke-linejoin="round"/>
+<circle cx="255.3" cy="189.74" r="20.87" fill="white" stroke="black" stroke-width="1.8"/>
+<circle cx="435.03" cy="189.74" r="20.87" fill="white" stroke="black" stroke-width="1.8"/>
+<circle cx="435.03" cy="285.02" r="20.87" fill="white" stroke="black" stroke-width="1.8"/>
+<circle cx="695.93" cy="385.75" r="20.87" fill="white" stroke="black" stroke-width="1.8"/>
+<text x="75.57" y="178.11" font-size="12.5" fill="#1a1a1a" text-anchor="middle"><tspan font-style="italic">c</tspan><tspan dy="2.5" font-size="9" font-style="italic">t</tspan><tspan font-size="9">−1</tspan></text>
+<text x="75.57" y="193.11" font-size="12.5" fill="#1a1a1a" text-anchor="middle">cell state</text>
+<text x="75.57" y="208.11" font-size="12.5" fill="#1a1a1a" text-anchor="middle">(H, 1)</text>
+<text x="910.45" y="178.11" font-size="12.5" fill="#1a1a1a" text-anchor="middle"><tspan font-style="italic">c</tspan><tspan dy="2.5" font-size="9" font-style="italic">t</tspan></text>
+<text x="910.45" y="193.11" font-size="12.5" fill="#1a1a1a" text-anchor="middle">new cell state</text>
+<text x="910.45" y="208.11" font-size="12.5" fill="#1a1a1a" text-anchor="middle">(H, 1)</text>
+<text x="75.57" y="488.46" font-size="12.5" fill="#1a1a1a" text-anchor="middle"><tspan font-style="italic">h</tspan><tspan dy="2.5" font-size="9" font-style="italic">t</tspan><tspan font-size="9">−1</tspan></text>
+<text x="75.57" y="503.46" font-size="12.5" fill="#1a1a1a" text-anchor="middle">hidden state</text>
+<text x="75.57" y="518.46" font-size="12.5" fill="#1a1a1a" text-anchor="middle">(H, 1)</text>
+<text x="200.22" y="620.52" font-size="12.5" fill="#1a1a1a" text-anchor="middle" xml:space="preserve"><tspan font-style="italic">x</tspan><tspan dy="2.5" font-size="9" font-style="italic">t</tspan><tspan dy="-2.5"> = one-hot of 'k'  (V, 1)</tspan></text>
+<text x="255.3" y="375.05" font-size="11.5" fill="#1a1a1a" text-anchor="middle"><tspan font-style="italic">f</tspan><tspan dy="2.3" font-size="8.28" font-style="italic">t</tspan></text>
+<text x="255.3" y="388.85" font-size="11.5" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">σ  forget</text>
+<text x="255.3" y="402.65" font-size="11.5" fill="#1a1a1a" text-anchor="middle">mean 0.61</text>
+<text x="365.46" y="375.05" font-size="11.5" fill="#1a1a1a" text-anchor="middle"><tspan font-style="italic">i</tspan><tspan dy="2.3" font-size="8.28" font-style="italic">t</tspan></text>
+<text x="365.46" y="388.85" font-size="11.5" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">σ  input</text>
+<text x="365.46" y="402.65" font-size="11.5" fill="#1a1a1a" text-anchor="middle">mean 0.73</text>
+<text x="475.62" y="375.05" font-size="11.5" fill="#1a1a1a" text-anchor="middle"><tspan font-style="italic">g</tspan><tspan dy="2.3" font-size="8.28" font-style="italic">t</tspan></text>
+<text x="475.62" y="388.85" font-size="11.5" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">tanh  cand.</text>
+<text x="475.62" y="402.65" font-size="11.5" fill="#1a1a1a" text-anchor="middle">mean |g| 0.67</text>
+<text x="585.78" y="375.05" font-size="11.5" fill="#1a1a1a" text-anchor="middle"><tspan font-style="italic">o</tspan><tspan dy="2.3" font-size="8.28" font-style="italic">t</tspan></text>
+<text x="585.78" y="388.85" font-size="11.5" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">σ  output</text>
+<text x="585.78" y="402.65" font-size="11.5" fill="#1a1a1a" text-anchor="middle">mean 0.66</text>
+<text x="695.93" y="282.95" font-size="12.5" fill="#1a1a1a" text-anchor="middle">tanh</text>
+<text x="910.45" y="374.59" font-size="12" fill="#1a1a1a" text-anchor="middle"><tspan font-style="italic">h</tspan><tspan dy="2.4" font-size="8.64" font-style="italic">t</tspan><tspan dy="-2.4"> = </tspan><tspan font-style="italic">o</tspan><tspan dy="2.4" font-size="8.64" font-style="italic">t</tspan><tspan dy="-2.4"> ⊙ tanh(</tspan><tspan font-style="italic">c</tspan><tspan dy="2.4" font-size="8.64" font-style="italic">t</tspan><tspan dy="-2.4">)</tspan></text>
+<text x="910.45" y="388.99" font-size="12" fill="#1a1a1a" text-anchor="middle">new hidden state (H, 1)</text>
+<text x="910.45" y="403.39" font-size="12" fill="#1a1a1a" text-anchor="middle">in (−1, 1): max |h| = 0.96</text>
+<text x="745.21" y="549.08" font-size="12" fill="grey" text-anchor="end" font-style="italic">the LSTM cell (one time step)</text>
+<text x="452.43" y="143.98" font-size="12" fill="#b2182b" text-anchor="middle">the cell-state &quot;conveyor belt&quot;: only × f and + i⊙g, no matrix, no squashing</text>
+<text x="255.3" y="195.14" font-size="20" fill="#1a1a1a" text-anchor="middle">×</text>
+<text x="435.03" y="195.14" font-size="20" fill="#1a1a1a" text-anchor="middle">+</text>
+<text x="255.3" y="164.69" font-size="12" fill="#d62728" text-anchor="middle" font-weight="bold">erase</text>
+<text x="435.03" y="164.69" font-size="12" fill="#1f77b4" text-anchor="middle" font-weight="bold">write</text>
+<text x="345.17" y="219.87" font-size="11" fill="#555555" text-anchor="middle">kept</text>
+<text x="345.17" y="233.07" font-size="11" fill="#555555" text-anchor="middle">‖f⊙c‖ = 16.3</text>
+<text x="530.7" y="219.87" font-size="11" fill="#555555" text-anchor="middle">written</text>
+<text x="530.7" y="233.07" font-size="11" fill="#555555" text-anchor="middle">‖i⊙g‖ = 5.7</text>
+<text x="411.84" y="670.07" font-size="12.5" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">every gate reads the same input:  <tspan font-style="italic">a</tspan> = <tspan font-style="italic">W</tspan><tspan dy="2.5" font-size="9" font-style="italic">xh</tspan><tspan dy="-2.5" font-style="italic">x</tspan><tspan dy="2.5" font-size="9" font-style="italic">t</tspan><tspan dy="-2.5"> + </tspan><tspan font-style="italic">W</tspan><tspan dy="2.5" font-size="9" font-style="italic">hh</tspan><tspan dy="-2.5" font-style="italic">h</tspan><tspan dy="2.5" font-size="9" font-style="italic">t</tspan><tspan font-size="9">−1</tspan><tspan dy="-2.5"> + </tspan><tspan font-style="italic">b</tspan><tspan dy="2.5" font-size="9" font-style="italic">h</tspan><tspan dy="-2.5">   (4H, 1), split into 4 blocks of H</tspan></text>
+<text x="435.03" y="290.42" font-size="20" fill="#1a1a1a" text-anchor="middle">×</text>
+<text x="695.93" y="391.15" font-size="20" fill="#1a1a1a" text-anchor="middle">×</text>
+<text x="707.53" y="334.02" font-size="12" fill="#2ca02c" font-weight="bold">read</text>
+<text x="910.45" y="470.6" font-size="11.5" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">prediction  <tspan font-style="italic">p</tspan><tspan dy="2.3" font-size="8.28" font-style="italic">t</tspan><tspan dy="-2.3"> = softmax(</tspan><tspan font-style="italic">W</tspan><tspan dy="2.3" font-size="8.28" font-style="italic">hy</tspan><tspan dy="-2.3" font-style="italic">h</tspan><tspan dy="2.3" font-size="8.28" font-style="italic">t</tspan><tspan dy="-2.3"> + </tspan><tspan font-style="italic">b</tspan><tspan dy="2.3" font-size="8.28" font-style="italic">y</tspan><tspan dy="-2.3">)</tspan></text>
+<text x="910.45" y="484.4" font-size="11.5" fill="#1a1a1a" text-anchor="middle">and the next step's <tspan font-style="italic">h</tspan><tspan dy="2.3" font-size="8.28" font-style="italic">t</tspan><tspan font-size="8.28">−1</tspan></text>
+<text x="910.45" y="250.09" font-size="11.5" fill="#555555" text-anchor="middle">max |c| = 5.21: not squashed</text>
+<text x="452.43" y="61.79" font-size="17" fill="#1a1a1a" text-anchor="middle" xml:space="preserve"><tspan font-style="italic">c</tspan><tspan dy="3.4" font-size="12.24" font-style="italic">t</tspan><tspan dy="-3.4"> = </tspan><tspan font-style="italic">f</tspan><tspan dy="3.4" font-size="12.24" font-style="italic">t</tspan><tspan dy="-3.4"> ⊙ </tspan><tspan font-style="italic">c</tspan><tspan dy="3.4" font-size="12.24" font-style="italic">t</tspan><tspan font-size="12.24">−1</tspan><tspan dy="-3.4"> + </tspan><tspan font-style="italic">i</tspan><tspan dy="3.4" font-size="12.24" font-style="italic">t</tspan><tspan dy="-3.4"> ⊙ </tspan><tspan font-style="italic">g</tspan><tspan dy="3.4" font-size="12.24" font-style="italic">t</tspan><tspan dy="-3.4">          </tspan><tspan font-style="italic">h</tspan><tspan dy="3.4" font-size="12.24" font-style="italic">t</tspan><tspan dy="-3.4"> = </tspan><tspan font-style="italic">o</tspan><tspan dy="3.4" font-size="12.24" font-style="italic">t</tspan><tspan dy="-3.4"> ⊙ tanh(</tspan><tspan font-style="italic">c</tspan><tspan dy="3.4" font-size="12.24" font-style="italic">t</tspan><tspan dy="-3.4">)</tspan></text>
+<text x="452.43" y="97.18" font-size="12.5" fill="#444444" text-anchor="middle" xml:space="preserve">new memory = (keep some old memory) + (write some new content);  then show part of it</text>
+<text x="522" y="17.25" font-size="15" fill="#1a1a1a" text-anchor="middle" font-weight="bold">ONE time step of an LSTM: four gates decide what to erase, write and show (real values for reading 'k')</text>
+<g clip-path="url(#c1)">
+<rect x="826.44" y="580.54" width="154.8" height="16.17" fill="#2ca02c"/>
+<rect x="826.44" y="602.1" width="0" height="16.17" fill="#2ca02c"/>
+<rect x="826.44" y="623.66" width="0" height="16.17" fill="#2ca02c"/>
+<rect x="826.44" y="645.22" width="0" height="16.17" fill="#2ca02c"/>
+</g>
+<path d="M826.44 576.5L826.44 665.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M826.44 665.44L981.24 665.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M826.44 665.44L826.44 668.94" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="826.44" y="680.19" font-size="11" fill="#1a1a1a" text-anchor="middle">0</text>
+<path d="M903.84 665.44L903.84 668.94" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="903.84" y="680.19" font-size="11" fill="#1a1a1a" text-anchor="middle">0.5</text>
+<path d="M981.24 665.44L981.24 668.94" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="981.24" y="680.19" font-size="11" fill="#1a1a1a" text-anchor="middle">1</text>
+<path d="M826.44 588.63L822.94 588.63" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="819.94" y="591.73" font-size="11.5" fill="#1a1a1a" text-anchor="end">'e'</text>
+<path d="M826.44 610.19L822.94 610.19" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="819.94" y="613.29" font-size="11.5" fill="#1a1a1a" text-anchor="end">'o'</text>
+<path d="M826.44 631.75L822.94 631.75" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="819.94" y="634.85" font-size="11.5" fill="#1a1a1a" text-anchor="end">'n'</text>
+<path d="M826.44 653.31L822.94 653.31" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="819.94" y="656.41" font-size="11.5" fill="#1a1a1a" text-anchor="end">'i'</text>
+<text x="987.43" y="591.46" font-size="10.5" fill="#1a1a1a">100%</text>
+<text x="832.63" y="613.02" font-size="10.5" fill="#1a1a1a">0%</text>
+<text x="832.63" y="634.58" font-size="10.5" fill="#1a1a1a">0%</text>
+<text x="832.63" y="656.14" font-size="10.5" fill="#1a1a1a">0%</text>
+<text x="903.84" y="568.19" font-size="11" fill="#1a1a1a" text-anchor="middle">real model, after &quot;said the k&quot;</text>
+</svg>

@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 1046 693.2" width="1394.67" height="924.27" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="5" y="25.4" width="1034" height="660.8"/></clipPath>
+<clipPath id="c1"><rect x="825.44" y="575.5" width="156.8" height="90.94"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="1046" height="693.2" fill="#ffffff"/>
+<rect x="150.94" y="121.68" width="602.97" height="438.29" fill="#f7f7f7" rx="17.39" ry="17.39" stroke="grey" stroke-width="1.5" stroke-dasharray="5.55 2.4"/>
+<path d="M133.55 189.74L829.28 189.74" fill="none" stroke="#b2182b" stroke-width="7" stroke-linejoin="round" stroke-opacity="0.35"/>
+<path d="M168.34 189.74L168.34 500.08 550.99 500.08" fill="none" stroke="black" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M133.55 189.74L292.77 189.74" fill="none" stroke="black" stroke-width="3"/>
+<path d="M298.21 189.74L291.41 193.14 291.41 186.34Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M339.95 189.74L524.68 189.74" fill="none" stroke="black" stroke-width="3"/>
+<path d="M530.12 189.74L523.32 193.14 523.32 186.34Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M571.86 189.74L823.84 189.74" fill="none" stroke="black" stroke-width="3"/>
+<path d="M829.28 189.74L822.48 193.14 822.48 186.34Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="17.6" y="148.9" width="115.96" height="81.67" fill="#fdf1c7" rx="13.04" ry="13.04" stroke="#222222" stroke-width="1.8"/>
+<rect x="829.28" y="148.9" width="162.34" height="81.67" fill="#fdf1c7" rx="13.04" ry="13.04" stroke="#222222" stroke-width="1.8"/>
+<rect x="177.03" y="596.72" width="237.71" height="40.83" fill="#dbe9f6" rx="6.52" ry="6.52" stroke="#222222" stroke-width="1.8"/>
+<path d="M295.89 596.45L295.89 507.16" fill="none" stroke="black" stroke-width="2.2"/>
+<path d="M295.89 501.72L299.29 508.52 292.49 508.52Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="185.73" y="344.91" width="98.56" height="81.67" fill="#ffffff" rx="13.04" ry="13.04" stroke="#d62728" stroke-width="3"/>
+<rect x="304.58" y="344.91" width="98.56" height="81.67" fill="#ffffff" rx="13.04" ry="13.04" stroke="#1f77b4" stroke-width="3"/>
+<rect x="446.63" y="334.02" width="208.72" height="103.45" fill="#ffffff" rx="16.52" ry="16.52" stroke="#9467bd" stroke-width="3"/>
+<path d="M235.01 500.08L235.01 433.11" fill="none" stroke="#d62728" stroke-width="2"/>
+<path d="M235.01 427.67L238.41 434.47 231.61 434.47Z" fill="#d62728" stroke="#d62728" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M353.87 500.08L353.87 433.11" fill="none" stroke="#1f77b4" stroke-width="2"/>
+<path d="M353.87 427.67L357.27 434.47 350.47 434.47Z" fill="#1f77b4" stroke="#1f77b4" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M550.99 500.08L550.99 444" fill="none" stroke="#9467bd" stroke-width="2"/>
+<path d="M550.99 438.56L554.39 445.36 547.59 445.36Z" fill="#9467bd" stroke="#9467bd" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M258.2 427.67Q360.17 479.03 462.13 440.37" fill="none" stroke="#d62728" stroke-width="2"/>
+<path d="M466.92 438.56L462.07 443.82 459.8 437.83Z" fill="#d62728" stroke="#d62728" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M345.17 343.82L320.12 215.77" fill="none" stroke="#1f77b4" stroke-width="2"/>
+<path d="M319.08 210.43L323.72 216.45 317.05 217.75Z" fill="#1f77b4" stroke="#1f77b4" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="406.04" y="262.7" width="63.78" height="33.76" fill="#ffffff" rx="5.39" ry="5.39" stroke="#1f77b4" stroke-width="1.8"/>
+<path d="M374.16 343.82L411.15 301.63" fill="none" stroke="#1f77b4" stroke-width="2"/>
+<path d="M414.74 297.54L412.81 304.9 407.7 300.41Z" fill="#1f77b4" stroke="#1f77b4" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M470.4 279.58L523.52 279.58" fill="none" stroke="#1f77b4" stroke-width="2"/>
+<path d="M528.96 279.58L522.16 282.98 522.16 276.18Z" fill="#1f77b4" stroke="#1f77b4" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M550.99 332.93L550.99 305.7" fill="none" stroke="#9467bd" stroke-width="2"/>
+<path d="M550.99 300.26L554.39 307.06 547.59 307.06Z" fill="#9467bd" stroke="#9467bd" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M550.99 259.97L550.99 215.87" fill="none" stroke="black" stroke-width="2"/>
+<path d="M550.99 210.43L554.39 217.23 547.59 217.23Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M910.45 231.66L910.45 306.8" fill="none" stroke="#2ca02c" stroke-width="2"/>
+<path d="M910.45 312.24L907.05 305.44 913.85 305.44Z" fill="#2ca02c" stroke="#2ca02c" stroke-width="0.6" stroke-linejoin="round"/>
+<circle cx="319.08" cy="189.74" r="20.87" fill="white" stroke="black" stroke-width="1.8"/>
+<circle cx="550.99" cy="189.74" r="20.87" fill="white" stroke="black" stroke-width="1.8"/>
+<circle cx="550.99" cy="279.58" r="20.87" fill="white" stroke="black" stroke-width="1.8"/>
+<text x="75.57" y="178.11" font-size="12.5" fill="#1a1a1a" text-anchor="middle"><tspan font-style="italic">h</tspan><tspan dy="2.5" font-size="9" font-style="italic">t</tspan><tspan font-size="9">−1</tspan></text>
+<text x="75.57" y="193.11" font-size="12.5" fill="#1a1a1a" text-anchor="middle">hidden state</text>
+<text x="75.57" y="208.11" font-size="12.5" fill="#1a1a1a" text-anchor="middle">(H, 1)</text>
+<text x="910.45" y="178.11" font-size="12.5" fill="#1a1a1a" text-anchor="middle"><tspan font-style="italic">h</tspan><tspan dy="2.5" font-size="9" font-style="italic">t</tspan></text>
+<text x="910.45" y="193.11" font-size="12.5" fill="#1a1a1a" text-anchor="middle">new hidden state</text>
+<text x="910.45" y="208.11" font-size="12.5" fill="#1a1a1a" text-anchor="middle">(H, 1)</text>
+<text x="295.89" y="620.52" font-size="12.5" fill="#1a1a1a" text-anchor="middle" xml:space="preserve"><tspan font-style="italic">x</tspan><tspan dy="2.5" font-size="9" font-style="italic">t</tspan><tspan dy="-2.5"> = one-hot of 'k'  (V, 1)</tspan></text>
+<text x="235.01" y="375.05" font-size="11.5" fill="#1a1a1a" text-anchor="middle"><tspan font-style="italic">r</tspan><tspan dy="2.3" font-size="8.28" font-style="italic">t</tspan></text>
+<text x="235.01" y="388.85" font-size="11.5" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">σ  reset</text>
+<text x="235.01" y="402.65" font-size="11.5" fill="#1a1a1a" text-anchor="middle">mean 0.36</text>
+<text x="353.87" y="375.05" font-size="11.5" fill="#1a1a1a" text-anchor="middle"><tspan font-style="italic">z</tspan><tspan dy="2.3" font-size="8.28" font-style="italic">t</tspan></text>
+<text x="353.87" y="388.85" font-size="11.5" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">σ  update</text>
+<text x="353.87" y="402.65" font-size="11.5" fill="#1a1a1a" text-anchor="middle">mean 0.27</text>
+<text x="550.99" y="368.15" font-size="11.5" fill="#1a1a1a" text-anchor="middle" xml:space="preserve"><tspan font-style="italic">n</tspan><tspan dy="2.3" font-size="8.28" font-style="italic">t</tspan><tspan dy="-2.3">   candidate</tspan></text>
+<text x="550.99" y="381.95" font-size="11.5" fill="#1a1a1a" text-anchor="middle">tanh(<tspan font-style="italic">W</tspan><tspan dy="2.3" font-size="8.28" font-style="italic">xn</tspan><tspan dy="-2.3" font-style="italic">x</tspan><tspan dy="2.3" font-size="8.28" font-style="italic">t</tspan><tspan dy="-2.3"> + </tspan><tspan font-style="italic">b</tspan><tspan dy="2.3" font-size="8.28" font-style="italic">xn</tspan></text>
+<text x="550.99" y="395.75" font-size="11.5" fill="#1a1a1a" text-anchor="middle">+ <tspan font-style="italic">r</tspan><tspan dy="2.3" font-size="8.28" font-style="italic">t</tspan><tspan dy="-2.3"> ⊙ (</tspan><tspan font-style="italic">W</tspan><tspan dy="2.3" font-size="8.28" font-style="italic">hn</tspan><tspan dy="-2.3" font-style="italic">h</tspan><tspan dy="2.3" font-size="8.28" font-style="italic">t</tspan><tspan font-size="8.28">−1</tspan><tspan dy="-2.3"> + </tspan><tspan font-style="italic">b</tspan><tspan dy="2.3" font-size="8.28" font-style="italic">hn</tspan><tspan dy="-2.3">))</tspan></text>
+<text x="550.99" y="409.55" font-size="11.5" fill="#1a1a1a" text-anchor="middle">mean |n| 0.66</text>
+<text x="437.93" y="282.82" font-size="12" fill="#1a1a1a" text-anchor="middle">1 − z</text>
+<text x="745.21" y="549.08" font-size="12" fill="grey" text-anchor="end" font-style="italic">the GRU cell (one time step)</text>
+<text x="452.43" y="143.98" font-size="12" fill="#b2182b" text-anchor="middle">the highway is h itself: keep z of the old h, fill the rest (1 − z) with new content</text>
+<text x="319.08" y="195.14" font-size="20" fill="#1a1a1a" text-anchor="middle">×</text>
+<text x="550.99" y="195.14" font-size="20" fill="#1a1a1a" text-anchor="middle">+</text>
+<text x="319.08" y="164.69" font-size="12" fill="#1f77b4" text-anchor="middle" font-weight="bold">keep</text>
+<text x="550.99" y="164.69" font-size="12" fill="#9467bd" text-anchor="middle" font-weight="bold">blend in</text>
+<text x="411.84" y="670.07" font-size="12.5" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">the gates read <tspan font-style="italic">x</tspan><tspan dy="2.5" font-size="9" font-style="italic">t</tspan><tspan dy="-2.5"> and </tspan><tspan font-style="italic">h</tspan><tspan dy="2.5" font-size="9" font-style="italic">t</tspan><tspan font-size="9">−1</tspan><tspan dy="-2.5">:   </tspan><tspan font-style="italic">W</tspan><tspan dy="2.5" font-size="9" font-style="italic">xh</tspan><tspan dy="-2.5" font-style="italic">x</tspan><tspan dy="2.5" font-size="9" font-style="italic">t</tspan><tspan dy="-2.5"> + </tspan><tspan font-style="italic">b</tspan><tspan dy="2.5" font-size="9" font-style="italic">xh</tspan><tspan dy="-2.5">  and  </tspan><tspan font-style="italic">W</tspan><tspan dy="2.5" font-size="9" font-style="italic">hh</tspan><tspan dy="-2.5" font-style="italic">h</tspan><tspan dy="2.5" font-size="9" font-style="italic">t</tspan><tspan font-size="9">−1</tspan><tspan dy="-2.5"> + </tspan><tspan font-style="italic">b</tspan><tspan dy="2.5" font-size="9" font-style="italic">hh</tspan><tspan dy="-2.5">   (3H, 1) each, split into 3 blocks: r, z, n</tspan></text>
+<text x="452.43" y="473.75" font-size="10.5" fill="#d62728" text-anchor="middle">r: how much of the old memory</text>
+<text x="452.43" y="486.35" font-size="10.5" fill="#d62728" text-anchor="middle">the candidate may look at</text>
+<text x="550.99" y="284.98" font-size="20" fill="#1a1a1a" text-anchor="middle">×</text>
+<text x="910.45" y="329.03" font-size="11.5" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">prediction  <tspan font-style="italic">p</tspan><tspan dy="2.3" font-size="8.28" font-style="italic">t</tspan><tspan dy="-2.3"> = softmax(</tspan><tspan font-style="italic">W</tspan><tspan dy="2.3" font-size="8.28" font-style="italic">hy</tspan><tspan dy="-2.3" font-style="italic">h</tspan><tspan dy="2.3" font-size="8.28" font-style="italic">t</tspan><tspan dy="-2.3"> + </tspan><tspan font-style="italic">b</tspan><tspan dy="2.3" font-size="8.28" font-style="italic">y</tspan><tspan dy="-2.3">)</tspan></text>
+<text x="910.45" y="342.83" font-size="11.5" fill="#1a1a1a" text-anchor="middle">and the next step's <tspan font-style="italic">h</tspan><tspan dy="2.3" font-size="8.28" font-style="italic">t</tspan><tspan font-size="8.28">−1</tspan></text>
+<text x="910.45" y="370.43" font-size="11.5" fill="#1a1a1a" text-anchor="middle">no separate cell state c,</text>
+<text x="910.45" y="384.23" font-size="11.5" fill="#1a1a1a" text-anchor="middle">no output gate: h IS the memory</text>
+<text x="452.43" y="61.79" font-size="17" fill="#1a1a1a" text-anchor="middle"><tspan font-style="italic">h</tspan><tspan dy="3.4" font-size="12.24" font-style="italic">t</tspan><tspan dy="-3.4"> = (1 − </tspan><tspan font-style="italic">z</tspan><tspan dy="3.4" font-size="12.24" font-style="italic">t</tspan><tspan dy="-3.4">) ⊙ </tspan><tspan font-style="italic">n</tspan><tspan dy="3.4" font-size="12.24" font-style="italic">t</tspan><tspan dy="-3.4"> + </tspan><tspan font-style="italic">z</tspan><tspan dy="3.4" font-size="12.24" font-style="italic">t</tspan><tspan dy="-3.4"> ⊙ </tspan><tspan font-style="italic">h</tspan><tspan dy="3.4" font-size="12.24" font-style="italic">t</tspan><tspan font-size="12.24">−1</tspan></text>
+<text x="452.43" y="97.18" font-size="12.5" fill="#444444" text-anchor="middle">new memory = blend of (new candidate) and (old memory); z decides the mix per unit</text>
+<text x="522" y="17.25" font-size="15" fill="#1a1a1a" text-anchor="middle" font-weight="bold">ONE time step of a GRU: two gates (reset r, update z), one state h (real values for reading 'k')</text>
+<g clip-path="url(#c1)">
+<rect x="826.44" y="580.54" width="154.66" height="16.17" fill="#2ca02c"/>
+<rect x="826.44" y="602.1" width="0.05" height="16.17" fill="#2ca02c"/>
+<rect x="826.44" y="623.66" width="0.04" height="16.17" fill="#2ca02c"/>
+<rect x="826.44" y="645.22" width="0.02" height="16.17" fill="#2ca02c"/>
+</g>
+<path d="M826.44 576.5L826.44 665.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M826.44 665.44L981.24 665.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M826.44 665.44L826.44 668.94" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="826.44" y="680.19" font-size="11" fill="#1a1a1a" text-anchor="middle">0</text>
+<path d="M903.84 665.44L903.84 668.94" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="903.84" y="680.19" font-size="11" fill="#1a1a1a" text-anchor="middle">0.5</text>
+<path d="M981.24 665.44L981.24 668.94" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="981.24" y="680.19" font-size="11" fill="#1a1a1a" text-anchor="middle">1</text>
+<path d="M826.44 588.63L822.94 588.63" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="819.94" y="591.73" font-size="11.5" fill="#1a1a1a" text-anchor="end">'e'</text>
+<path d="M826.44 610.19L822.94 610.19" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="819.94" y="613.29" font-size="11.5" fill="#1a1a1a" text-anchor="end">'o'</text>
+<path d="M826.44 631.75L822.94 631.75" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="819.94" y="634.85" font-size="11.5" fill="#1a1a1a" text-anchor="end">'n'</text>
+<path d="M826.44 653.31L822.94 653.31" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="819.94" y="656.41" font-size="11.5" fill="#1a1a1a" text-anchor="end">'i'</text>
+<text x="987.29" y="591.46" font-size="10.5" fill="#1a1a1a">100%</text>
+<text x="832.68" y="613.02" font-size="10.5" fill="#1a1a1a">0%</text>
+<text x="832.67" y="634.58" font-size="10.5" fill="#1a1a1a">0%</text>
+<text x="832.65" y="656.14" font-size="10.5" fill="#1a1a1a">0%</text>
+<text x="903.84" y="568.19" font-size="11" fill="#1a1a1a" text-anchor="middle">real GRU, after &quot;said the k&quot;</text>
+</svg>
