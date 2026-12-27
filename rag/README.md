@@ -466,16 +466,18 @@ Backward, row-vector convention, $dX = \partial L / \partial X$:
 
 ```math
 \begin{aligned}
-dS &= \big(\mathrm{softmax}(S) - I_{N \times M}\big) / N && && \text{softmax-CE, exactly as in ../mlp/} \\
-de_Q &= dS \, e_P / \tau && (N, D) \\
-de_P &= dS^\top e_Q / \tau && (M, D) && \text{both sides get a gradient: concatenate, one backward} \\
-dz &= \big(de - e \odot \mathrm{rowsum}(de \odot e)\big) / \lVert z \rVert && && \text{L2 normalisation} \\
-dW_2 &= h^\top dz, \quad dh = dz \, W_2^\top, \quad du = dh \odot (1 - h^2) && && \text{tanh} \\
+dS &= \big(\mathrm{softmax}(S) - I_{N \times M}\big) / N && \text{softmax-CE, exactly as in ../mlp/} \\
+de_Q &= dS \, e_P / \tau && \text{shape } (N, D) \\
+de_P &= dS^\top e_Q / \tau && \text{shape } (M, D) \text{: both sides get a gradient} \\
+dz &= \big(de - e \odot \mathrm{rowsum}(de \odot e)\big) / \lVert z \rVert && \text{L2 normalisation} \\
+dW_2 &= h^\top dz, \quad dh = dz \, W_2^\top, \quad du = dh \odot (1 - h^2) && \text{tanh} \\
 dW_1 &= x^\top du, \quad db_1 = \textstyle\sum_{\text{rows}} du \\
-dx &= dz + du \, W_1^\top && && \text{residual: the gradient also skips the MLP} \\
-dE[\text{id}_{ij}] &\mathrel{+}= w_{ij} \cdot dx_i && && \text{embedding bag: a scatter-add}
+dx &= dz + du \, W_1^\top && \text{residual: the gradient also skips the MLP} \\
+dE[\text{id}_{ij}] &\mathrel{+}= w_{ij} \cdot dx_i && \text{embedding bag: a scatter-add}
 \end{aligned}
 ```
+
+From $dz$ on, $de$ is $de_Q$ and $de_P$ in one matrix, so the rest of the backward pass runs only once.
 
 Two lines deserve a second look:
 
