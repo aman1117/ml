@@ -459,8 +459,9 @@ chance of at least one false win is $1 - 0.95^{20} = 0.64$ (if the tests are ind
 Control this family-wise error: **Bonferroni** rejects $p_i < \alpha / m$. It works because the
 chance that at least one of $m$ things happens is at most the sum of their chances,
 $m \cdot \alpha / m = \alpha$. **Holm** (1979) sorts the p-values and compares the $i$-th smallest with
-$\alpha / (m - i + 1)$, stopping at the first failure. It gives the same guarantee (a theorem
-that is not obvious) and is never less powerful. For $p = [0.01, 0.015, 0.03, 0.2]$,
+$\alpha / (m - i + 1)$, stopping at the first failure. It gives the same guarantee
+([proof](https://github.com/aman1117/math/blob/main/inference/README.md#many-tests-at-once)) and is
+never less powerful. For $p = [0.01, 0.015, 0.03, 0.2]$,
 Bonferroni rejects one, Holm two (`./run evals/eval_stats`). Better still: decide the one primary
 metric before running, and treat the rest as exploratory.
 

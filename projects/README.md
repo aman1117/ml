@@ -40,8 +40,9 @@ logs and how I fixed it."
   or the monitoring.
 - **Eval first.** At least 100 labeled examples (see `../evals/` section on how many you
   need for the effect size you care about) before the first real model run, with a
-  frozen held-out split you never tune on. 100 examples are enough to see a 10-point improvement.
-  For 3 points plan for about 900
+  frozen held-out split you never tune on. Let both versions answer the same questions. If they
+  disagree on 10–20% of them, 70–150 examples show a 10-point improvement; for 3 points plan for
+  900–1,700
   ([why](https://github.com/aman1117/math/blob/main/inference/README.md#errors-power-and-sample-size)).
 - **Baseline first.** Keyword search before dense retrieval, a prompt before a
   fine-tune, a single call before an agent. Every fancier component must beat the

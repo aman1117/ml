@@ -59,8 +59,8 @@ template <class T> class Array {
     static Array of(std::initializer_list<std::initializer_list<T>> rows) {
         std::vector<T> v;
         for (const auto& r : rows) v.insert(v.end(), r.begin(), r.end());
-        const i64 n = static_cast<i64>(rows.size());
-        return Array({n, n ? static_cast<i64>(v.size()) / n : 0}, std::move(v));
+        const i64 n = static_cast<i64>(rows.size()), width = n ? static_cast<i64>(v.size()) / n : 0;  // before v is moved away
+        return Array({n, width}, std::move(v));
     }
     template <class U> static Array from(const std::vector<U>& v) {
         return Array({static_cast<i64>(v.size())}, std::vector<T>(v.begin(), v.end()));
