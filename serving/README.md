@@ -124,11 +124,16 @@ $2 \times 107{,}776 \approx 0.22$ MFLOP per token. A 7B model: 14 GFLOP per toke
 tokens in every layer, so the server keeps them:
 
 ```math
+\text{KV bytes} = 2\;(\text{K and V}) \cdot n_{\text{layer}} \cdot n_{\text{kv-heads}} \cdot d_{\text{head}} \cdot \text{tokens} \cdot \text{bytes per number}
+```
+
+For one token that is
+
+```math
 \begin{aligned}
-\text{KV bytes} &= 2\;(\text{K and V}) \cdot n_{\text{layer}} \cdot n_{\text{kv-heads}} \cdot d_{\text{head}} \cdot \text{tokens} \cdot \text{bytes per number} \\[4pt]
-\text{ours (fp32):} \quad 2 \cdot 2 \cdot 4 \cdot 16 \cdot 4\text{ B} &= 1{,}024\text{ B per token} && \text{(32 KB for a full window)} \\
-\text{LLaMA-2-7B (fp16):} \quad 2 \cdot 32 \cdot 32 \cdot 128 \cdot 2\text{ B} &= 0.5\text{ MiB per token} && \text{(2 GiB for 4,096 tokens)} \\
-\text{LLaMA-2-70B, GQA:} \quad 2 \cdot 80 \cdot 8 \cdot 128 \cdot 2\text{ B} &= 0.31\text{ MiB per token} && \text{(MHA would be 2.5 MiB)}
+\text{ours (fp32):} \quad 2 \cdot 2 \cdot 4 \cdot 16 \cdot 4\text{ B} &= 1{,}024\text{ B} && \text{(32 KB for a full window)} \\
+\text{LLaMA-2-7B (fp16):} \quad 2 \cdot 32 \cdot 32 \cdot 128 \cdot 2\text{ B} &= 0.5\text{ MiB} && \text{(2 GiB for 4,096 tokens)} \\
+\text{LLaMA-2-70B, GQA:} \quad 2 \cdot 80 \cdot 8 \cdot 128 \cdot 2\text{ B} &= 0.31\text{ MiB} && \text{(MHA would be 2.5 MiB)}
 \end{aligned}
 ```
 

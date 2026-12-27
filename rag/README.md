@@ -267,12 +267,13 @@ rank by the odds that a chunk is relevant given the terms it contains. Three ste
    the average length with $b = 0.75$ gets $0.25 + 0.75 \cdot 2 = 1.75$ in the brackets.
 
 ```math
-\begin{aligned}
-\mathrm{BM25}(q, d) &= \sum_{t \in q} \mathrm{idf}(t) \cdot \frac{\mathrm{tf}(t,d) \cdot (k_1 + 1)}{\mathrm{tf}(t,d) + k_1 \cdot \left(1 - b + b \cdot \dfrac{|d|}{\text{avgdl}}\right)} \\[6pt]
-k_1 &= 1.2 && \text{saturation speed (0: present-or-not, } \infty \text{: raw tf)} && \mathrm{tf}(t,d)\text{: count of } t \text{ in chunk } d \\
-b &= 0.75 && \text{length normalisation (0: none, 1: full)} && |d|, \text{avgdl: chunk length, average}
-\end{aligned}
+\mathrm{BM25}(q, d) = \sum_{t \in q} \mathrm{idf}(t) \cdot \frac{\mathrm{tf}(t,d) \cdot (k_1 + 1)}{\mathrm{tf}(t,d) + k_1 \cdot \left(1 - b + b \cdot \dfrac{|d|}{\text{avgdl}}\right)}
 ```
+
+- $\mathrm{tf}(t, d)$ counts how often the term $t$ occurs in the chunk $d$. $\lvert d \rvert$ is the length of the
+  chunk, avgdl the average length of all chunks.
+- $k_1 = 1.2$ is the saturation speed (0: only present or not, $\infty$: the raw count).
+- $b = 0.75$ is the length normalisation (0: none, 1: full).
 
 The factor $k_1 + 1$ only rescales: one hit in a chunk of average length then counts exactly
 1. It doesn't change the ranking.

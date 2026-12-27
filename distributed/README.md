@@ -787,14 +787,17 @@ tokens of width $C$ in $X$:
 
 ```math
 \begin{aligned}
-&\text{column-parallel } W_1: && W_1 = \begin{bmatrix} W_{1,0} & W_{1,1} & \cdots \end{bmatrix} && \text{rank } i: \; H_i = \mathrm{GELU}(X W_{1,i}) \quad (n, 4C/t) \\
-& && X \text{ is replicated; GELU is element-wise, so no communication} \\
-&\text{row-parallel } W_2: && W_2 = \begin{bmatrix} W_{2,0} \\ W_{2,1} \\ \vdots \end{bmatrix} && \text{rank } i: \; Y_i = H_i W_{2,i} \quad (n, C) \text{, a PARTIAL sum} \\
-& && Y = \text{all-reduce}\Big(\sum_i Y_i\Big) + b_2 && \leftarrow 1 \text{ all-reduce forward} \\
-&\text{backward:} && dY \text{ is replicated; each rank computes its } dW_{2,i}, dW_{1,i} \text{ locally;} \\
-& && dX = \text{all-reduce}\Big(\sum_i dX_i\Big) && \leftarrow 1 \text{ all-reduce backward}
+&\text{column-parallel } W_1 = \begin{bmatrix} W_{1,0} & W_{1,1} & \cdots \end{bmatrix} && X \text{ is on every GPU} \\
+&\quad \text{rank } i: \; H_i = \mathrm{GELU}(X W_{1,i}) && (n, 4C/t) \text{, no communication} \\[6pt]
+&\text{row-parallel } W_2 = \begin{bmatrix} W_{2,0} \\ W_{2,1} \\ \vdots \end{bmatrix} \\
+&\quad \text{rank } i: \; Y_i = H_i W_{2,i} && (n, C) \text{, a PARTIAL sum} \\
+&\quad Y = \text{all-reduce}\Big(\sum_i Y_i\Big) + b_2 && \leftarrow 1 \text{ all-reduce forward} \\[6pt]
+&\text{backward: } dY \text{ is on every GPU, each computes its } dW_{2,i}, dW_{1,i} \\
+&\quad dX = \text{all-reduce}\Big(\sum_i dX_i\Big) && \leftarrow 1 \text{ all-reduce backward}
 \end{aligned}
 ```
+
+(The GELU needs no communication because it works on each number alone.)
 
 Megatron calls the two conjugate operators $f$ (identity forward, all-reduce backward)
 and $g$ (all-reduce forward, identity backward). Why does a copy in the forward pass become a sum in

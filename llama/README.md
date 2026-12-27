@@ -333,10 +333,12 @@ share K and V:
 \begin{aligned}
 q &= x W_q && (B, T, n_h \cdot \text{hs}) \to (B, n_h, T, \text{hs}) && W_q: (C, n_h \cdot \text{hs}) \\
 k &= x W_k && (B, T, n_{\text{kv}} \cdot \text{hs}) \to (B, n_{\text{kv}}, T, \text{hs}) && W_k, W_v: (C, n_{\text{kv}} \cdot \text{hs}) \quad \leftarrow \text{smaller} \\
-v &= x W_v && (B, T, n_{\text{kv}} \cdot \text{hs}) \to (B, n_{\text{kv}}, T, \text{hs}) \\
-& \text{query head } h \text{ uses K/V head } \lfloor h / g \rfloor && (h / g \text{ rounded down: with } g = 2 \text{, heads 2 and 3 use K/V head 1})
+v &= x W_v && (B, T, n_{\text{kv}} \cdot \text{hs}) \to (B, n_{\text{kv}}, T, \text{hs})
 \end{aligned}
 ```
+
+Query head $h$ uses the K/V head $\lfloor h / g \rfloor$, which is $h / g$ rounded down: with $g = 2$, the heads 2 and 3
+use K/V head 1.
 
 `llama.hpp` never repeats K and V: it views q as $(B, n_{\text{kv}}, g, T, \text{hs})$ and k as
 $(B, n_{\text{kv}}, 1, T, \text{hs})$, and one broadcast matmul gives scores $(B, n_{\text{kv}}, g, T, T)$.
@@ -632,8 +634,9 @@ al. 2021; Mixtral, Jiang et al. 2024):
 
 ```math
 \begin{aligned}
-\text{logits} &= x W_{\text{router}} && x: (N, C) \text{ all tokens flattened} \quad W_{\text{router}}: (C, E) \\
-\text{top-}k\text{:}\quad e_1, \dots, e_k &= \text{indices of the } k \text{ largest logits}; \quad g = \mathrm{softmax}(\text{those } k \text{ logits}) && \text{(Mixtral)} \\
+\text{logits} &= x W_{\text{router}} && x: (N, C) \text{, all tokens flattened}, \quad W_{\text{router}}: (C, E) \\
+e_1, \dots, e_k &= \text{indices of the } k \text{ largest logits} && \text{(top-}k\text{)} \\
+g &= \mathrm{softmax}(\text{those } k \text{ logits}) && \text{(as in Mixtral)} \\
 y &= \sum_j g_j \cdot \mathrm{Expert}_{e_j}(x) && \mathrm{Expert} = \text{a SwiGLU feed-forward}
 \end{aligned}
 ```
@@ -712,11 +715,16 @@ With $d = d_{\text{model}}$, $\text{hs} = d / n_{\text{head}}$, $H$ = SwiGLU hid
 ```math
 \begin{aligned}
 \text{attention:} &\quad W_q\,(d, d) + W_k\,(d, n_{\text{kv}} \cdot \text{hs}) + W_v\,(d, n_{\text{kv}} \cdot \text{hs}) + W_o\,(d, d) &&= 2d^2 + 2 \cdot d \cdot n_{\text{kv}} \cdot \text{hs} \\
-\text{SwiGLU:} &\quad w_1, w_3\,(d, H) + w_2\,(H, d) &&= 3 \cdot d \cdot H \quad (\approx 8d^2 \text{ with } H = 8d/3) \\
-\text{2 RMSNorms:} &\quad \gamma &&= 2d \\
-\text{layer total (MHA, } H = 8d/3 \text{)} & &&\approx 12d^2 \quad \text{(same as GPT)} \\
-\text{model} &= L \cdot \text{layer} + V \cdot d \text{ (embedding)} + d \text{ (final norm)} + V \cdot d \text{ (output, 0 if tied)}
+\text{SwiGLU:} &\quad w_1, w_3\,(d, H) + w_2\,(H, d) &&= 3 \cdot d \cdot H \\
+\text{2 RMSNorms:} &\quad \gamma &&= 2d
 \end{aligned}
+```
+
+With MHA ($n_{\text{kv}} \cdot \text{hs} = d$) and $H = 8d/3$ one layer has about $4d^2 + 8d^2 = 12d^2$ parameters, as many as
+in GPT. The whole model with $L$ layers:
+
+```math
+L \cdot \text{layer} + V \cdot d \text{ (embedding)} + d \text{ (final norm)} + V \cdot d \text{ (output, 0 if tied)}
 ```
 
 Ours: $2 \cdot 64^2 + 2 \cdot 64 \cdot 32 + 3 \cdot 64 \cdot 176 + 2 \cdot 64 = 46{,}208$ per layer,
