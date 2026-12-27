@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="55.56 -1 824.89 434" width="1099.85" height="578.67" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="61.56" y="24.44" width="812.89" height="402.56"/></clipPath>
+</defs>
+<rect x="55.56" y="-1" width="824.89" height="434" fill="#ffffff"/>
+<rect x="130.94" y="152.45" width="48.85" height="48.85" fill="#bfe3ff" stroke="black" stroke-width="1.2"/>
+<rect x="179.79" y="152.45" width="48.85" height="48.85" fill="#bfe3ff" stroke="black" stroke-width="1.2"/>
+<rect x="228.64" y="152.45" width="48.85" height="48.85" fill="#bfe3ff" stroke="black" stroke-width="1.2"/>
+<rect x="130.94" y="201.3" width="48.85" height="48.85" fill="white" stroke="black" stroke-width="1.2"/>
+<rect x="179.79" y="201.3" width="48.85" height="48.85" fill="white" stroke="black" stroke-width="1.2"/>
+<rect x="228.64" y="201.3" width="48.85" height="48.85" fill="white" stroke="black" stroke-width="1.2"/>
+<rect x="394.73" y="128.02" width="48.85" height="48.85" fill="white" stroke="black" stroke-width="1.2"/>
+<rect x="443.58" y="128.02" width="48.85" height="48.85" fill="#ffd59e" stroke="black" stroke-width="1.2"/>
+<rect x="394.73" y="176.87" width="48.85" height="48.85" fill="white" stroke="black" stroke-width="1.2"/>
+<rect x="443.58" y="176.87" width="48.85" height="48.85" fill="#ffd59e" stroke="black" stroke-width="1.2"/>
+<rect x="394.73" y="225.72" width="48.85" height="48.85" fill="white" stroke="black" stroke-width="1.2"/>
+<rect x="443.58" y="225.72" width="48.85" height="48.85" fill="#ffd59e" stroke="black" stroke-width="1.2"/>
+<rect x="555.93" y="176.87" width="48.85" height="48.85" fill="white" stroke="black" stroke-width="1.2"/>
+<rect x="604.78" y="176.87" width="48.85" height="48.85" fill="#ffd59e" stroke="black" stroke-width="1.2"/>
+<rect x="751.32" y="152.45" width="48.85" height="48.85" fill="white" stroke="black" stroke-width="1.2"/>
+<rect x="800.17" y="152.45" width="48.85" height="48.85" fill="#9be29b" stroke="black" stroke-width="1.2"/>
+<rect x="751.32" y="201.3" width="48.85" height="48.85" fill="white" stroke="black" stroke-width="1.2"/>
+<rect x="800.17" y="201.3" width="48.85" height="48.85" fill="white" stroke="black" stroke-width="1.2"/>
+<text x="155.37" y="180.38" font-size="13" fill="#1a1a1a" text-anchor="middle">1</text>
+<text x="204.22" y="180.38" font-size="13" fill="#1a1a1a" text-anchor="middle">2</text>
+<text x="253.07" y="180.38" font-size="13" fill="#1a1a1a" text-anchor="middle">3</text>
+<text x="155.37" y="229.23" font-size="13" fill="#1a1a1a" text-anchor="middle">4</text>
+<text x="204.22" y="229.23" font-size="13" fill="#1a1a1a" text-anchor="middle">5</text>
+<text x="253.07" y="229.23" font-size="13" fill="#1a1a1a" text-anchor="middle">6</text>
+<text x="125.08" y="179.84" font-size="11" fill="#1a1a1a" text-anchor="end">Riya</text>
+<text x="125.08" y="228.69" font-size="11" fill="#1a1a1a" text-anchor="end">Arjun</text>
+<text x="155.37" y="144.48" font-size="10" fill="#1a1a1a" text-anchor="middle">sing</text>
+<text x="204.22" y="144.48" font-size="10" fill="#1a1a1a" text-anchor="middle">dance</text>
+<text x="253.07" y="144.48" font-size="10" fill="#1a1a1a" text-anchor="middle">act</text>
+<text x="204.22" y="85.97" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold" xml:space="preserve">X  (inputs)</text>
+<text x="204.22" y="100.97" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">one ROW per example</text>
+<text x="204.22" y="268.16" font-size="11" fill="#555555" text-anchor="middle">shape (2, 3)</text>
+<text x="314.13" y="207.78" font-size="24" fill="#1a1a1a" text-anchor="middle">@</text>
+<text x="419.15" y="155.96" font-size="13" fill="#1a1a1a" text-anchor="middle">1</text>
+<text x="468" y="155.96" font-size="13" fill="#1a1a1a" text-anchor="middle">0.5</text>
+<text x="419.15" y="204.81" font-size="13" fill="#1a1a1a" text-anchor="middle">0</text>
+<text x="468" y="204.81" font-size="13" fill="#1a1a1a" text-anchor="middle">0.5</text>
+<text x="419.15" y="253.65" font-size="13" fill="#1a1a1a" text-anchor="middle">-1</text>
+<text x="468" y="253.65" font-size="13" fill="#1a1a1a" text-anchor="middle">0.5</text>
+<text x="388.86" y="155.42" font-size="11" fill="#1a1a1a" text-anchor="end">sing</text>
+<text x="388.86" y="204.27" font-size="11" fill="#1a1a1a" text-anchor="end">dance</text>
+<text x="388.86" y="253.11" font-size="11" fill="#1a1a1a" text-anchor="end">act</text>
+<text x="419.15" y="108.06" font-size="10" fill="#1a1a1a" text-anchor="middle">Judge</text>
+<text x="419.15" y="120.06" font-size="10" fill="#1a1a1a" text-anchor="middle">A</text>
+<text x="468" y="108.06" font-size="10" fill="#1a1a1a" text-anchor="middle">Judge</text>
+<text x="468" y="120.06" font-size="10" fill="#1a1a1a" text-anchor="middle">B</text>
+<text x="443.58" y="61.55" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold" xml:space="preserve">W  (weights)</text>
+<text x="443.58" y="76.55" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">one COLUMN per neuron</text>
+<text x="443.58" y="292.59" font-size="11" fill="#555555" text-anchor="middle">shape (3, 2)</text>
+<text x="521.73" y="207.78" font-size="24" fill="#1a1a1a" text-anchor="middle">+</text>
+<text x="580.35" y="204.81" font-size="13" fill="#1a1a1a" text-anchor="middle">0</text>
+<text x="629.2" y="204.81" font-size="13" fill="#1a1a1a" text-anchor="middle">1</text>
+<text x="580.35" y="168.91" font-size="10" fill="#1a1a1a" text-anchor="middle">A</text>
+<text x="629.2" y="168.91" font-size="10" fill="#1a1a1a" text-anchor="middle">B</text>
+<text x="604.78" y="125.4" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">b (bias)</text>
+<text x="604.78" y="243.74" font-size="11" fill="#555555" text-anchor="middle">shape (1, 2)</text>
+<text x="678.05" y="207.78" font-size="24" fill="#1a1a1a" text-anchor="middle">=</text>
+<text x="775.75" y="180.38" font-size="13" fill="#1a1a1a" text-anchor="middle">-2</text>
+<text x="824.6" y="180.38" font-size="13" fill="#1a1a1a" text-anchor="middle">4</text>
+<text x="775.75" y="229.23" font-size="13" fill="#1a1a1a" text-anchor="middle">-2</text>
+<text x="824.6" y="229.23" font-size="13" fill="#1a1a1a" text-anchor="middle">8.5</text>
+<text x="745.46" y="179.84" font-size="11" fill="#1a1a1a" text-anchor="end">Riya</text>
+<text x="745.46" y="228.69" font-size="11" fill="#1a1a1a" text-anchor="end">Arjun</text>
+<text x="775.75" y="132.48" font-size="10" fill="#1a1a1a" text-anchor="middle">Judge</text>
+<text x="775.75" y="144.48" font-size="10" fill="#1a1a1a" text-anchor="middle">A</text>
+<text x="824.6" y="132.48" font-size="10" fill="#1a1a1a" text-anchor="middle">Judge</text>
+<text x="824.6" y="144.48" font-size="10" fill="#1a1a1a" text-anchor="middle">B</text>
+<text x="800.17" y="85.97" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold" xml:space="preserve">Z  (outputs)</text>
+<text x="800.17" y="100.97" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">example × neuron</text>
+<text x="800.17" y="268.16" font-size="11" fill="#555555" text-anchor="middle">shape (2, 2)</text>
+<rect x="288.64" y="337.07" width="368.5" height="41.08" fill="#f4f4f4" rx="6.5" ry="6.5" stroke="#bbbbbb" stroke-width="0.8"/>
+<text x="472.88" y="353.32" font-size="13" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">Green cell = blue ROW of X  ·  orange COLUMN of W  +  bias</text>
+<text x="472.88" y="368.92" font-size="13" fill="#1a1a1a" text-anchor="middle">1·0.5 + 2·0.5 + 3·0.5 + 1 = 4</text>
+<text x="472.88" y="419.47" font-size="12" fill="#444444" text-anchor="middle" xml:space="preserve">(N, D_in) @ (D_in, D_out) → (N, D_out):   (2, 3) @ (3, 2) → (2, 2)   the inner sizes must match</text>
+<text x="468" y="16.5" font-size="14" fill="#1a1a1a" text-anchor="middle" font-weight="bold">A layer of neurons = one matrix multiplication (every example × every neuron at once)</text>
+</svg>

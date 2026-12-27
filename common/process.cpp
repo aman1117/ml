@@ -1,0 +1,176 @@
+#include "common/process.hpp"
+
+#include <chrono>
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
+#include <stdexcept>
+#include <thread>
+
+#include "common/text.hpp"
+
+#if defined(_WIN32)
+#define NOMINMAX
+#include <windows.h>
+#else
+#include <csignal>
+#include <fcntl.h>
+#include <poll.h>
+#include <sys/wait.h>
+#include <unistd.h>
+#if defined(__APPLE__)
+#include <mach-o/dyld.h>
+#endif
+#endif
+
+namespace lab {
+namespace {
+double seconds_since(std::chrono::steady_clock::time_point t0) {
+    return std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count();
+}
+}  // namespace
+
+#if defined(_WIN32)
+
+namespace {
+std::string command_line(const std::vector<std::string>& c) {
+    std::string s;
+    for (const std::string& a : c) s += (s.empty() ? "\"" : " \"") + replace_all(a, "\"", "\\\"") + "\"";
+    return s;
+}
+HANDLE launch(const std::vector<std::string>& c, const std::string& folder, const std::map<std::string, std::string>& env, HANDLE out) {
+    for (const auto& [k, v] : env) SetEnvironmentVariableA(k.c_str(), v.c_str());
+    STARTUPINFOA si{};
+    si.cb = sizeof si;
+    if (out) si.dwFlags = STARTF_USESTDHANDLES, si.hStdOutput = si.hStdError = out, si.hStdInput = GetStdHandle(STD_INPUT_HANDLE);
+    PROCESS_INFORMATION pi{};
+    std::string line = command_line(c);
+    if (!CreateProcessA(nullptr, line.data(), nullptr, nullptr, TRUE, 0, nullptr, folder.empty() ? nullptr : folder.c_str(), &si, &pi))
+        throw std::runtime_error("cannot start " + c[0]);
+    CloseHandle(pi.hThread);
+    return pi.hProcess;
+}
+}  // namespace
+
+RunResult run_program(const std::vector<std::string>& command, const std::string& folder, double timeout, const std::map<std::string, std::string>& env) {
+    const auto t0 = std::chrono::steady_clock::now();
+    SECURITY_ATTRIBUTES sa{sizeof sa, nullptr, TRUE};
+    HANDLE r, w;
+    CreatePipe(&r, &w, &sa, 0);
+    SetHandleInformation(r, HANDLE_FLAG_INHERIT, 0);
+    HANDLE p = launch(command, folder, env, w);
+    CloseHandle(w);
+    RunResult res;
+    std::thread reader([&] {
+        char buf[4096];
+        DWORD n;
+        while (ReadFile(r, buf, sizeof buf, &n, nullptr) && n) res.output.append(buf, n);
+    });
+    if (WaitForSingleObject(p, static_cast<DWORD>(timeout * 1000)) != WAIT_OBJECT_0) TerminateProcess(p, 124);
+    WaitForSingleObject(p, INFINITE);
+    reader.join();
+    DWORD code = 1;
+    GetExitCodeProcess(p, &code);
+    CloseHandle(p), CloseHandle(r);
+    res.exit_code = static_cast<int>(code), res.seconds = seconds_since(t0);
+    res.output = replace_all(res.output, "\r\n", "\n");
+    return res;
+}
+Child::Child(const std::vector<std::string>& command, const std::map<std::string, std::string>& env, bool) : handle_(reinterpret_cast<std::intptr_t>(launch(command, "", env, nullptr))) {}
+int Child::wait() {
+    HANDLE p = reinterpret_cast<HANDLE>(handle_);
+    WaitForSingleObject(p, INFINITE);
+    DWORD code = 1;
+    GetExitCodeProcess(p, &code);
+    CloseHandle(p);
+    handle_ = -1;
+    return static_cast<int>(code);
+}
+void Child::stop() {
+    if (handle_ != -1) TerminateProcess(reinterpret_cast<HANDLE>(handle_), 1), wait();
+}
+std::string self_path() {
+    char buf[4096];
+    GetModuleFileNameA(nullptr, buf, sizeof buf);
+    return buf;
+}
+
+#else
+
+namespace {
+pid_t launch(const std::vector<std::string>& c, const std::string& folder, const std::map<std::string, std::string>& env, int out) {
+    std::vector<char*> argv;
+    for (const std::string& a : c) argv.push_back(const_cast<char*>(a.c_str()));
+    argv.push_back(nullptr);
+    const pid_t p = fork();
+    if (p < 0) throw std::runtime_error("cannot start " + c[0]);
+    if (p == 0) {
+        if (out >= 0) dup2(out, 1), dup2(out, 2), ::close(out);
+        if (!folder.empty() && chdir(folder.c_str()) != 0) _exit(127);
+        for (const auto& [k, v] : env) setenv(k.c_str(), v.c_str(), 1);
+        execvp(argv[0], argv.data());
+        _exit(127);
+    }
+    return p;
+}
+int status_code(int st) { return WIFEXITED(st) ? WEXITSTATUS(st) : 128 + WTERMSIG(st); }
+}  // namespace
+
+RunResult run_program(const std::vector<std::string>& command, const std::string& folder, double timeout, const std::map<std::string, std::string>& env) {
+    const auto t0 = std::chrono::steady_clock::now();
+    int fd[2];
+    if (pipe(fd) != 0) throw std::runtime_error("pipe failed");
+    fcntl(fd[0], F_SETFD, FD_CLOEXEC);
+    std::fflush(nullptr);
+    const pid_t p = launch(command, folder, env, fd[1]);
+    ::close(fd[1]);
+    RunResult r;
+    bool stopped = false;
+    char buf[8192];
+    for (;;) {
+        const double left = timeout - seconds_since(t0);
+        if (left <= 0 && !stopped) kill(p, SIGKILL), stopped = true;
+        pollfd q{fd[0], POLLIN, 0};
+        if (poll(&q, 1, stopped ? 1000 : static_cast<int>(std::min(left, 1.0) * 1000) + 1) <= 0) continue;
+        const ssize_t n = read(fd[0], buf, sizeof buf);
+        if (n <= 0) break;
+        r.output.append(buf, static_cast<std::size_t>(n));
+    }
+    ::close(fd[0]);
+    int st = 0;
+    waitpid(p, &st, 0);
+    r.exit_code = stopped ? 124 : status_code(st), r.seconds = seconds_since(t0);
+    return r;
+}
+Child::Child(const std::vector<std::string>& command, const std::map<std::string, std::string>& env, bool quiet) {
+    std::fflush(nullptr);
+    const int null = quiet ? open("/dev/null", O_WRONLY) : -1;
+    handle_ = launch(command, "", env, null);
+    if (null >= 0) ::close(null);
+}
+int Child::wait() {
+    int st = 0;
+    waitpid(static_cast<pid_t>(handle_), &st, 0);
+    handle_ = -1;
+    return status_code(st);
+}
+void Child::stop() {
+    if (handle_ > 0) kill(static_cast<pid_t>(handle_), SIGTERM), wait();
+}
+std::string self_path() {
+#if defined(__APPLE__)
+    char buf[4096];
+    std::uint32_t n = sizeof buf;
+    return _NSGetExecutablePath(buf, &n) == 0 ? buf : "";
+#else
+    char buf[4096];
+    const ssize_t n = readlink("/proc/self/exe", buf, sizeof buf);
+    return n > 0 ? std::string(buf, static_cast<std::size_t>(n)) : "";
+#endif
+}
+
+#endif
+
+Child::~Child() { stop(); }
+
+}  // namespace lab

@@ -1,0 +1,204 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 1154 1370" width="1538.67" height="1826.67" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<style>.m{font-family:Menlo,Consolas,'DejaVu Sans Mono','Liberation Mono',monospace}</style>
+<defs>
+<clipPath id="c0"><rect x="168.4" y="54.6" width="815.21" height="492.9"/></clipPath>
+<clipPath id="c1"><rect x="5" y="578.94" width="1142" height="443.81"/></clipPath>
+<clipPath id="c2"><rect x="5" y="1054.19" width="1142" height="308.81"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="1154" height="1370" fill="#ffffff"/>
+<path d="M266.09 90.31L372.3 246.73" fill="none" stroke="black" stroke-width="1.5"/>
+<path d="M375.18 250.97L368.94 247.47 374.23 243.88Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M266.09 179.56L371.05 256.86" fill="none" stroke="black" stroke-width="1.5"/>
+<path d="M375.18 259.89L368.13 258.68 371.92 253.52Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M266.09 268.82L370.06 268.82" fill="none" stroke="black" stroke-width="1.5"/>
+<path d="M375.18 268.82L368.78 272.02 368.78 265.62Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M266.09 358.07L371.05 280.78" fill="none" stroke="black" stroke-width="1.5"/>
+<path d="M375.18 277.74L371.92 284.12 368.13 278.96Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M266.09 447.33L372.3 290.91" fill="none" stroke="black" stroke-width="1.5"/>
+<path d="M375.18 286.67L374.23 293.76 368.94 290.17Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="191.71" y="65.52" width="74.38" height="49.59" fill="#fff3d6" rx="3.97" ry="3.97" stroke="black" stroke-width="1.8"/>
+<rect x="191.71" y="154.77" width="74.38" height="49.59" fill="#d8ecff" rx="3.97" ry="3.97" stroke="black" stroke-width="1.8"/>
+<rect x="191.71" y="244.03" width="74.38" height="49.59" fill="#fff3d6" rx="3.97" ry="3.97" stroke="black" stroke-width="1.8"/>
+<rect x="191.71" y="333.28" width="74.38" height="49.59" fill="#d8ecff" rx="3.97" ry="3.97" stroke="black" stroke-width="1.8"/>
+<rect x="191.71" y="422.53" width="74.38" height="49.59" fill="#fff3d6" rx="3.97" ry="3.97" stroke="black" stroke-width="1.8"/>
+<path d="M523.93 268.82L560.96 268.82" fill="none" stroke="black" stroke-width="1.5"/>
+<path d="M566.08 268.82L559.68 272.02 559.68 265.62Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M675.17 268.82L717.16 268.82" fill="none" stroke="black" stroke-width="1.5"/>
+<path d="M722.28 268.82L715.88 272.02 715.88 265.62Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M657.82 149.81L736.28 240.16" fill="none" stroke="black" stroke-width="1.5"/>
+<path d="M739.63 244.03L733.02 241.29 737.85 237.1Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M657.82 397.74L736.47 297.64" fill="none" stroke="black" stroke-width="1.5"/>
+<path d="M739.63 293.61L738.2 300.62 733.16 296.67Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M836.33 268.82L865.92 268.82" fill="none" stroke="black" stroke-width="1.5"/>
+<path d="M871.04 268.82L864.64 272.02 864.64 265.62Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="375.18" y="244.03" width="148.76" height="49.59" fill="white" rx="3.97" ry="3.97" stroke="black" stroke-width="1.8"/>
+<rect x="566.08" y="244.03" width="109.09" height="49.59" fill="white" rx="3.97" ry="3.97" stroke="black" stroke-width="1.8"/>
+<rect x="583.44" y="125.02" width="74.38" height="49.59" fill="#fff3d6" rx="3.97" ry="3.97" stroke="black" stroke-width="1.8"/>
+<rect x="583.44" y="372.95" width="74.38" height="49.59" fill="#fff3d6" rx="3.97" ry="3.97" stroke="black" stroke-width="1.8"/>
+<rect x="722.28" y="244.03" width="114.05" height="49.59" fill="white" rx="3.97" ry="3.97" stroke="black" stroke-width="1.8"/>
+<rect x="871.04" y="244.03" width="104.13" height="49.59" fill="#ffd6d6" rx="3.97" ry="3.97" stroke="black" stroke-width="1.8"/>
+<text x="228.9" y="86.35" font-size="12" fill="#1a1a1a" text-anchor="middle">w1</text>
+<text x="228.9" y="100.75" font-size="12" fill="#1a1a1a" text-anchor="middle">= 0.3</text>
+<text x="228.9" y="175.6" font-size="12" fill="#1a1a1a" text-anchor="middle">x1</text>
+<text x="228.9" y="190" font-size="12" fill="#1a1a1a" text-anchor="middle">= 1</text>
+<text x="228.9" y="264.86" font-size="12" fill="#1a1a1a" text-anchor="middle">w2</text>
+<text x="228.9" y="279.26" font-size="12" fill="#1a1a1a" text-anchor="middle">= -0.1</text>
+<text x="228.9" y="354.11" font-size="12" fill="#1a1a1a" text-anchor="middle">x2</text>
+<text x="228.9" y="368.51" font-size="12" fill="#1a1a1a" text-anchor="middle">= -2</text>
+<text x="228.9" y="443.37" font-size="12" fill="#1a1a1a" text-anchor="middle">b1</text>
+<text x="228.9" y="457.77" font-size="12" fill="#1a1a1a" text-anchor="middle">= 0</text>
+<text x="449.56" y="264.86" font-size="12" fill="#1a1a1a" text-anchor="middle">z1 = w1·x1 + w2·x2 + b1</text>
+<text x="449.56" y="279.26" font-size="12" fill="#1a1a1a" text-anchor="middle">= 0.5</text>
+<text x="620.63" y="264.86" font-size="12" fill="#1a1a1a" text-anchor="middle">h = tanh(z1)</text>
+<text x="620.63" y="279.26" font-size="12" fill="#1a1a1a" text-anchor="middle">= 0.4621</text>
+<text x="620.63" y="145.85" font-size="12" fill="#1a1a1a" text-anchor="middle">w3</text>
+<text x="620.63" y="160.25" font-size="12" fill="#1a1a1a" text-anchor="middle">= 0.8</text>
+<text x="620.63" y="393.78" font-size="12" fill="#1a1a1a" text-anchor="middle">b2</text>
+<text x="620.63" y="408.18" font-size="12" fill="#1a1a1a" text-anchor="middle">= 0.1</text>
+<text x="779.3" y="264.86" font-size="12" fill="#1a1a1a" text-anchor="middle">ŷ = w3·h + b2</text>
+<text x="779.3" y="279.26" font-size="12" fill="#1a1a1a" text-anchor="middle">= 0.4697</text>
+<text x="923.1" y="264.86" font-size="12" fill="#1a1a1a" text-anchor="middle">L = ½(ŷ − y)²</text>
+<text x="923.1" y="279.26" font-size="12" fill="#1a1a1a" text-anchor="middle">= 0.0004592</text>
+<text x="228.9" y="129.3" font-size="11" fill="#c62828" text-anchor="middle" font-weight="bold">∂L/∂w1 = -0.0191</text>
+<text x="228.9" y="307.81" font-size="11" fill="#c62828" text-anchor="middle" font-weight="bold">∂L/∂w2 = 0.0381</text>
+<text x="228.9" y="486.32" font-size="11" fill="#c62828" text-anchor="middle" font-weight="bold">∂L/∂b1 = -0.0191</text>
+<text x="449.56" y="307.81" font-size="11" fill="#c62828" text-anchor="middle" font-weight="bold">∂L/∂z1 = -0.0191</text>
+<text x="620.63" y="307.81" font-size="11" fill="#c62828" text-anchor="middle" font-weight="bold">∂L/∂h = -0.0242</text>
+<text x="620.63" y="188.81" font-size="11" fill="#c62828" text-anchor="middle" font-weight="bold">∂L/∂w3 = -0.0140</text>
+<text x="620.63" y="436.73" font-size="11" fill="#c62828" text-anchor="middle" font-weight="bold">∂L/∂b2 = -0.0303</text>
+<text x="779.3" y="307.81" font-size="11" fill="#c62828" text-anchor="middle" font-weight="bold">∂L/∂ŷ = -0.0303</text>
+<text x="923.1" y="309.3" font-size="11" fill="#1a1a1a" text-anchor="middle">target y = 0.5</text>
+<rect x="317.22" y="502.75" width="517.56" height="37.92" fill="#f4f4f4" rx="6" ry="6" stroke="#bbbbbb" stroke-width="0.8"/>
+<text x="576" y="517.75" font-size="12" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">Black: forward calculations.  Red: dL/d(value), the sensitivity of the loss to that value.</text>
+<text x="576" y="532.15" font-size="12" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">Blue boxes: fixed inputs.  Yellow boxes: learnable parameters.  White boxes: calculated values.</text>
+<text x="576" y="46.66" font-size="14" fill="#1565c0" text-anchor="middle" font-weight="bold">1. FORWARD: compute left to right, using the current weights and biases</text>
+<rect x="23.67" y="641.79" width="266.76" height="349.03" fill="#fff8f8" rx="6.84" ry="6.84" stroke="#c62828" stroke-width="1.5"/>
+<rect x="302.97" y="641.79" width="266.76" height="349.03" fill="#fff8f8" rx="6.84" ry="6.84" stroke="#c62828" stroke-width="1.5"/>
+<rect x="582.27" y="641.79" width="266.76" height="349.03" fill="#fff8f8" rx="6.84" ry="6.84" stroke="#c62828" stroke-width="1.5"/>
+<rect x="861.57" y="641.79" width="266.76" height="349.03" fill="#fff8f8" rx="6.84" ry="6.84" stroke="#c62828" stroke-width="1.5"/>
+<path d="M371.65 590.98L227.51 590.98" fill="none" stroke="#c62828" stroke-width="2.5"/>
+<path d="M221.75 590.98L228.95 587.38 228.95 594.58Z" fill="#c62828" stroke="#c62828" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M650.95 590.98L506.81 590.98" fill="none" stroke="#c62828" stroke-width="2.5"/>
+<path d="M501.05 590.98L508.25 587.38 508.25 594.58Z" fill="#c62828" stroke="#c62828" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M930.25 590.98L786.11 590.98" fill="none" stroke="#c62828" stroke-width="2.5"/>
+<path d="M780.35 590.98L787.55 587.38 787.55 594.58Z" fill="#c62828" stroke="#c62828" stroke-width="0.6" stroke-linejoin="round"/>
+<text x="157.05" y="623.21" font-size="13" fill="#c62828" text-anchor="middle" font-weight="bold">D. Reach the input weights</text>
+<text x="38.49" y="663.67" font-size="11.5" fill="#1a1a1a" class="m">z1 = w1*x1 + w2*x2 + b1</text>
+<text x="38.49" y="700.93" font-size="11.5" fill="#1a1a1a" class="m">Local derivatives:</text>
+<text x="38.49" y="719.56" font-size="11.5" fill="#1a1a1a" class="m">dz1/dw1 = x1 = 1</text>
+<text x="38.49" y="738.19" font-size="11.5" fill="#1a1a1a" class="m">dz1/dw2 = x2 = -2</text>
+<text x="38.49" y="756.82" font-size="11.5" fill="#1a1a1a" class="m">dz1/db1 = 1</text>
+<text x="38.49" y="794.08" font-size="11.5" fill="#1a1a1a" class="m">Incoming gradient: dL/dz1</text>
+<text x="38.49" y="812.71" font-size="11.5" fill="#1a1a1a" class="m">= -0.019067</text>
+<text x="38.49" y="849.97" font-size="11.5" fill="#1a1a1a" class="m">dL/dw1 = dL/dz1 * 1</text>
+<text x="38.49" y="868.6" font-size="11.5" fill="#1a1a1a" class="m" xml:space="preserve">       = -0.019067</text>
+<text x="38.49" y="887.23" font-size="11.5" fill="#1a1a1a" class="m">dL/dw2 = dL/dz1 * (-2)</text>
+<text x="38.49" y="905.86" font-size="11.5" fill="#1a1a1a" class="m" xml:space="preserve">       = 0.038135</text>
+<text x="38.49" y="924.49" font-size="11.5" fill="#1a1a1a" class="m">dL/db1 = -0.019067</text>
+<text x="436.35" y="623.21" font-size="13" fill="#c62828" text-anchor="middle" font-weight="bold">C. Pass through tanh</text>
+<text x="317.79" y="663.67" font-size="11.5" fill="#1a1a1a" class="m">h = tanh(z1)</text>
+<text x="317.79" y="700.93" font-size="11.5" fill="#1a1a1a" class="m">Local derivative:</text>
+<text x="317.79" y="719.56" font-size="11.5" fill="#1a1a1a" class="m">dh/dz1 = 1 - h*h</text>
+<text x="317.79" y="738.19" font-size="11.5" fill="#1a1a1a" class="m" xml:space="preserve">       = 0.786448</text>
+<text x="317.79" y="775.45" font-size="11.5" fill="#1a1a1a" class="m">Incoming gradient: dL/dh</text>
+<text x="317.79" y="794.08" font-size="11.5" fill="#1a1a1a" class="m">= -0.024245</text>
+<text x="317.79" y="831.34" font-size="11.5" fill="#1a1a1a" class="m">dL/dz1 = dL/dh * dh/dz1</text>
+<text x="317.79" y="849.97" font-size="11.5" fill="#1a1a1a" class="m" xml:space="preserve">       = -0.024245</text>
+<text x="317.79" y="868.6" font-size="11.5" fill="#1a1a1a" class="m" xml:space="preserve">         * 0.786448</text>
+<text x="317.79" y="887.23" font-size="11.5" fill="#1a1a1a" class="m" xml:space="preserve">       = -0.019067</text>
+<text x="317.79" y="924.49" font-size="11.5" fill="#1a1a1a" class="m">Pass this to w1, w2, b1.</text>
+<text x="715.65" y="623.21" font-size="13" fill="#c62828" text-anchor="middle" font-weight="bold">B. Split at the output</text>
+<text x="597.09" y="663.67" font-size="11.5" fill="#1a1a1a" class="m">yhat = w3*h + b2</text>
+<text x="597.09" y="700.93" font-size="11.5" fill="#1a1a1a" class="m">Local derivatives:</text>
+<text x="597.09" y="719.56" font-size="11.5" fill="#1a1a1a" class="m">dyhat/dw3 = h = 0.462117</text>
+<text x="597.09" y="738.19" font-size="11.5" fill="#1a1a1a" class="m">dyhat/db2 = 1</text>
+<text x="597.09" y="756.82" font-size="11.5" fill="#1a1a1a" class="m" xml:space="preserve">dyhat/dh  = w3 = 0.8</text>
+<text x="597.09" y="794.08" font-size="11.5" fill="#1a1a1a" class="m">Incoming gradient: dL/dyhat</text>
+<text x="597.09" y="812.71" font-size="11.5" fill="#1a1a1a" class="m">= -0.030306</text>
+<text x="597.09" y="849.97" font-size="11.5" fill="#1a1a1a" class="m">dL/dw3 = dL/dyhat * h</text>
+<text x="597.09" y="868.6" font-size="11.5" fill="#1a1a1a" class="m" xml:space="preserve">       = -0.014005</text>
+<text x="597.09" y="887.23" font-size="11.5" fill="#1a1a1a" class="m">dL/db2 = -0.030306</text>
+<text x="597.09" y="905.86" font-size="11.5" fill="#1a1a1a" class="m" xml:space="preserve">dL/dh  = dL/dyhat * w3</text>
+<text x="597.09" y="924.49" font-size="11.5" fill="#1a1a1a" class="m" xml:space="preserve">       = -0.024245</text>
+<text x="994.95" y="623.21" font-size="13" fill="#c62828" text-anchor="middle" font-weight="bold">A. Start at the loss</text>
+<text x="876.39" y="663.67" font-size="11.5" fill="#1a1a1a" class="m">L = 0.5 * (yhat - y)^2</text>
+<text x="876.39" y="700.93" font-size="11.5" fill="#1a1a1a" class="m">Start with dL/dL = 1.</text>
+<text x="876.39" y="738.19" font-size="11.5" fill="#1a1a1a" class="m">Local derivative:</text>
+<text x="876.39" y="756.82" font-size="11.5" fill="#1a1a1a" class="m">dL/dyhat = yhat - y</text>
+<text x="876.39" y="775.45" font-size="11.5" fill="#1a1a1a" class="m" xml:space="preserve">         = 0.469694</text>
+<text x="876.39" y="794.08" font-size="11.5" fill="#1a1a1a" class="m" xml:space="preserve">           - 0.5</text>
+<text x="876.39" y="812.71" font-size="11.5" fill="#1a1a1a" class="m" xml:space="preserve">         = -0.030306</text>
+<text x="876.39" y="849.97" font-size="11.5" fill="#1a1a1a" class="m">Negative: raising yhat</text>
+<text x="876.39" y="868.6" font-size="11.5" fill="#1a1a1a" class="m">slightly lowers the loss.</text>
+<text x="876.39" y="905.86" font-size="11.5" fill="#1a1a1a" class="m">Send this gradient to</text>
+<text x="876.39" y="924.49" font-size="11.5" fill="#1a1a1a" class="m">the output calculation.</text>
+<text x="576" y="1025.12" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold" xml:space="preserve">CHAIN RULE: gradient arriving from the loss  ×  local derivative  =  gradient passed to an earlier value</text>
+<text x="576" y="571" font-size="14" fill="#c62828" text-anchor="middle" font-weight="bold">2. BACKWARD: start at the loss on the RIGHT, then follow the red arrows LEFT</text>
+<rect x="74.4" y="1088.94" width="200.64" height="26.6" fill="#e7f7e7" stroke="#cccccc" stroke-width="1"/>
+<rect x="275.04" y="1088.94" width="200.64" height="26.6" fill="#e7f7e7" stroke="#cccccc" stroke-width="1"/>
+<rect x="475.68" y="1088.94" width="200.64" height="26.6" fill="#e7f7e7" stroke="#cccccc" stroke-width="1"/>
+<rect x="676.32" y="1088.94" width="200.64" height="26.6" fill="#e7f7e7" stroke="#cccccc" stroke-width="1"/>
+<rect x="876.96" y="1088.94" width="200.64" height="26.6" fill="#e7f7e7" stroke="#cccccc" stroke-width="1"/>
+<rect x="74.4" y="1115.54" width="200.64" height="26.6" fill="#fafafa" stroke="#cccccc" stroke-width="1"/>
+<rect x="275.04" y="1115.54" width="200.64" height="26.6" fill="#fafafa" stroke="#cccccc" stroke-width="1"/>
+<rect x="475.68" y="1115.54" width="200.64" height="26.6" fill="#fafafa" stroke="#cccccc" stroke-width="1"/>
+<rect x="676.32" y="1115.54" width="200.64" height="26.6" fill="#fafafa" stroke="#cccccc" stroke-width="1"/>
+<rect x="876.96" y="1115.54" width="200.64" height="26.6" fill="#fafafa" stroke="#cccccc" stroke-width="1"/>
+<rect x="74.4" y="1142.14" width="200.64" height="26.6" fill="#fafafa" stroke="#cccccc" stroke-width="1"/>
+<rect x="275.04" y="1142.14" width="200.64" height="26.6" fill="#fafafa" stroke="#cccccc" stroke-width="1"/>
+<rect x="475.68" y="1142.14" width="200.64" height="26.6" fill="#fafafa" stroke="#cccccc" stroke-width="1"/>
+<rect x="676.32" y="1142.14" width="200.64" height="26.6" fill="#fafafa" stroke="#cccccc" stroke-width="1"/>
+<rect x="876.96" y="1142.14" width="200.64" height="26.6" fill="#fafafa" stroke="#cccccc" stroke-width="1"/>
+<rect x="74.4" y="1168.74" width="200.64" height="26.6" fill="#fafafa" stroke="#cccccc" stroke-width="1"/>
+<rect x="275.04" y="1168.74" width="200.64" height="26.6" fill="#fafafa" stroke="#cccccc" stroke-width="1"/>
+<rect x="475.68" y="1168.74" width="200.64" height="26.6" fill="#fafafa" stroke="#cccccc" stroke-width="1"/>
+<rect x="676.32" y="1168.74" width="200.64" height="26.6" fill="#fafafa" stroke="#cccccc" stroke-width="1"/>
+<rect x="876.96" y="1168.74" width="200.64" height="26.6" fill="#fafafa" stroke="#cccccc" stroke-width="1"/>
+<rect x="74.4" y="1195.34" width="200.64" height="26.6" fill="#fafafa" stroke="#cccccc" stroke-width="1"/>
+<rect x="275.04" y="1195.34" width="200.64" height="26.6" fill="#fafafa" stroke="#cccccc" stroke-width="1"/>
+<rect x="475.68" y="1195.34" width="200.64" height="26.6" fill="#fafafa" stroke="#cccccc" stroke-width="1"/>
+<rect x="676.32" y="1195.34" width="200.64" height="26.6" fill="#fafafa" stroke="#cccccc" stroke-width="1"/>
+<rect x="876.96" y="1195.34" width="200.64" height="26.6" fill="#fafafa" stroke="#cccccc" stroke-width="1"/>
+<rect x="74.4" y="1221.94" width="200.64" height="26.6" fill="#fafafa" stroke="#cccccc" stroke-width="1"/>
+<rect x="275.04" y="1221.94" width="200.64" height="26.6" fill="#fafafa" stroke="#cccccc" stroke-width="1"/>
+<rect x="475.68" y="1221.94" width="200.64" height="26.6" fill="#fafafa" stroke="#cccccc" stroke-width="1"/>
+<rect x="676.32" y="1221.94" width="200.64" height="26.6" fill="#fafafa" stroke="#cccccc" stroke-width="1"/>
+<rect x="876.96" y="1221.94" width="200.64" height="26.6" fill="#fafafa" stroke="#cccccc" stroke-width="1"/>
+<text x="576" y="1070.97" font-size="13" fill="#1a1a1a" text-anchor="middle" class="m">new parameter = old parameter - learning rate * gradient</text>
+<text x="174.72" y="1105.46" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Parameter</text>
+<text x="375.36" y="1105.46" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Old value</text>
+<text x="576" y="1105.46" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">dL/d(parameter)</text>
+<text x="776.64" y="1105.46" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">New value</text>
+<text x="977.28" y="1105.46" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Direction</text>
+<text x="174.72" y="1132.06" font-size="12" fill="#1a1a1a" text-anchor="middle">w1</text>
+<text x="375.36" y="1132.06" font-size="12" fill="#1a1a1a" text-anchor="middle">0.300000</text>
+<text x="576" y="1132.06" font-size="12" fill="#1a1a1a" text-anchor="middle">-0.019067</text>
+<text x="776.64" y="1132.06" font-size="12" fill="#1a1a1a" text-anchor="middle">0.309534</text>
+<text x="977.28" y="1132.06" font-size="12" fill="#1a1a1a" text-anchor="middle">increase</text>
+<text x="174.72" y="1158.66" font-size="12" fill="#1a1a1a" text-anchor="middle">w2</text>
+<text x="375.36" y="1158.66" font-size="12" fill="#1a1a1a" text-anchor="middle">-0.100000</text>
+<text x="576" y="1158.66" font-size="12" fill="#1a1a1a" text-anchor="middle">+0.038135</text>
+<text x="776.64" y="1158.66" font-size="12" fill="#1a1a1a" text-anchor="middle">-0.119067</text>
+<text x="977.28" y="1158.66" font-size="12" fill="#1a1a1a" text-anchor="middle">decrease</text>
+<text x="174.72" y="1185.26" font-size="12" fill="#1a1a1a" text-anchor="middle">b1</text>
+<text x="375.36" y="1185.26" font-size="12" fill="#1a1a1a" text-anchor="middle">0.000000</text>
+<text x="576" y="1185.26" font-size="12" fill="#1a1a1a" text-anchor="middle">-0.019067</text>
+<text x="776.64" y="1185.26" font-size="12" fill="#1a1a1a" text-anchor="middle">0.009534</text>
+<text x="977.28" y="1185.26" font-size="12" fill="#1a1a1a" text-anchor="middle">increase</text>
+<text x="174.72" y="1211.86" font-size="12" fill="#1a1a1a" text-anchor="middle">w3</text>
+<text x="375.36" y="1211.86" font-size="12" fill="#1a1a1a" text-anchor="middle">0.800000</text>
+<text x="576" y="1211.86" font-size="12" fill="#1a1a1a" text-anchor="middle">-0.014005</text>
+<text x="776.64" y="1211.86" font-size="12" fill="#1a1a1a" text-anchor="middle">0.807003</text>
+<text x="977.28" y="1211.86" font-size="12" fill="#1a1a1a" text-anchor="middle">increase</text>
+<text x="174.72" y="1238.47" font-size="12" fill="#1a1a1a" text-anchor="middle">b2</text>
+<text x="375.36" y="1238.47" font-size="12" fill="#1a1a1a" text-anchor="middle">0.100000</text>
+<text x="576" y="1238.47" font-size="12" fill="#1a1a1a" text-anchor="middle">-0.030306</text>
+<text x="776.64" y="1238.47" font-size="12" fill="#1a1a1a" text-anchor="middle">0.115153</text>
+<text x="977.28" y="1238.47" font-size="12" fill="#1a1a1a" text-anchor="middle">increase</text>
+<text x="576" y="1281.01" font-size="13" fill="#1a1a1a" text-anchor="middle">Do NOT update h or z1 directly: they are computed values, not learnable parameters.</text>
+<text x="576" y="1296.61" font-size="13" fill="#1a1a1a" text-anchor="middle">Their gradients carry the chain rule backward to the weights and biases that produced them.</text>
+<text x="576" y="1333.17" font-size="13" fill="#267326" text-anchor="middle" font-weight="bold">Next forward pass: prediction 0.469694 -&gt; 0.523415 (target 0.5)</text>
+<text x="576" y="1348.77" font-size="13" fill="#267326" text-anchor="middle" font-weight="bold">Loss 0.0004592 -&gt; 0.0002741: smaller is better.</text>
+<text x="576" y="1046.25" font-size="14" fill="#267326" text-anchor="middle" font-weight="bold">3. OPTIMIZER: only now update parameters, using learning rate 0.5</text>
+<text x="576" y="21.75" font-size="21" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Backpropagation by hand: follow the values, then the gradients</text>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 5.12 794 349.77" width="1058.67" height="466.36" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="5" y="29.6" width="782" height="319.29"/></clipPath>
+</defs>
+<rect x="-1" y="5.12" width="794" height="349.77" fill="#ffffff"/>
+<path d="M132.92 90.09L348.15 157.95" fill="none" stroke="black" stroke-width="1.6"/>
+<path d="M353.03 159.49L345.97 160.62 347.89 154.52Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M132.92 182.63L347.91 182.63" fill="none" stroke="black" stroke-width="1.6"/>
+<path d="M353.03 182.63L346.63 185.83 346.63 179.43Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M132.92 275.17L348.15 207.31" fill="none" stroke="black" stroke-width="1.6"/>
+<path d="M353.03 205.77L347.89 210.74 345.97 204.64Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M389.39 119.83L389.39 139.83" fill="none" stroke="black" stroke-width="1.6"/>
+<path d="M389.39 144.95L386.19 138.55 392.59 138.55Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M425.75 182.63L517.8 182.63" fill="none" stroke="black" stroke-width="1.6"/>
+<path d="M522.92 182.63L516.52 185.83 516.52 179.43Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="524.9" y="152.88" width="92.54" height="59.49" fill="#e7f7e7" rx="8.92" ry="8.92" stroke="#222222" stroke-width="1.8"/>
+<path d="M617.44 182.63L698.25 182.63" fill="none" stroke="black" stroke-width="1.6"/>
+<path d="M703.37 182.63L696.97 185.83 696.97 179.43Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<circle cx="111.76" cy="90.09" r="21.15" fill="#d8ecff" stroke="black" stroke-width="1.8"/>
+<circle cx="111.76" cy="182.63" r="21.15" fill="#d8ecff" stroke="black" stroke-width="1.8"/>
+<circle cx="111.76" cy="275.17" r="21.15" fill="#d8ecff" stroke="black" stroke-width="1.8"/>
+<circle cx="389.39" cy="182.63" r="36.36" fill="#fff3d6" stroke="black" stroke-width="1.8"/>
+<circle cx="726.51" cy="182.63" r="21.15" fill="#e7f7e7" stroke="black" stroke-width="1.8"/>
+<text x="571.17" y="178.67" font-size="12" fill="#1a1a1a" text-anchor="middle">ReLU</text>
+<text x="571.17" y="193.07" font-size="12" fill="#1a1a1a" text-anchor="middle">max(0, z)</text>
+<text x="78.71" y="93.06" font-size="11" fill="#1a1a1a" text-anchor="end">x (sing)</text>
+<rect x="219.82" y="117.4" width="48.29" height="13.86" fill="white" rx="1.65" ry="1.65"/>
+<text x="243.97" y="127.3" font-size="11" fill="#b35900" text-anchor="middle">× w = 0.5</text>
+<text x="78.71" y="185.6" font-size="11" fill="#1a1a1a" text-anchor="end">x (dance)</text>
+<rect x="219.82" y="175.7" width="48.29" height="13.86" fill="white" rx="1.65" ry="1.65"/>
+<text x="243.97" y="185.6" font-size="11" fill="#b35900" text-anchor="middle">× w = 0.5</text>
+<text x="78.71" y="278.14" font-size="11" fill="#1a1a1a" text-anchor="end">x (act)</text>
+<rect x="219.82" y="234" width="48.29" height="13.86" fill="white" rx="1.65" ry="1.65"/>
+<text x="243.97" y="243.9" font-size="11" fill="#b35900" text-anchor="middle">× w = 0.5</text>
+<text x="389.39" y="109.92" font-size="11" fill="#b35900" text-anchor="middle">bias b = 1</text>
+<text x="472.02" y="172.71" font-size="12" fill="#1a1a1a" text-anchor="middle">z = 4</text>
+<text x="726.51" y="225.6" font-size="11" fill="#1a1a1a" text-anchor="middle">output a</text>
+<rect x="262.92" y="313.05" width="292.61" height="23.52" fill="#f4f4f4" rx="6" ry="6" stroke="#bbbbbb" stroke-width="0.8"/>
+<text x="409.22" y="328.05" font-size="12" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">z = 1·0.5 + 2·0.5 + 3·0.5 + 1 = 4        a = ReLU(4) = 4</text>
+<text x="111.76" y="93.33" font-size="12" fill="#1a1a1a" text-anchor="middle">1</text>
+<text x="111.76" y="185.87" font-size="12" fill="#1a1a1a" text-anchor="middle">2</text>
+<text x="111.76" y="278.41" font-size="12" fill="#1a1a1a" text-anchor="middle">3</text>
+<text x="389.39" y="185.87" font-size="12" fill="#1a1a1a" text-anchor="middle">Σ + b</text>
+<text x="726.51" y="185.87" font-size="12" fill="#1a1a1a" text-anchor="middle">4</text>
+<text x="396" y="21.87" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">One neuron: multiply each input by its weight, add them up, add the bias, apply an activation</text>
+</svg>
