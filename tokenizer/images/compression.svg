@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 1010.45 354.8" width="1347.27" height="473.07" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="40.96" y="47.88" width="284.07" height="269.26"/></clipPath>
+<clipPath id="c1"><rect x="375.77" y="47.88" width="284.07" height="269.26"/></clipPath>
+<clipPath id="c2"><rect x="718.93" y="47.88" width="284.07" height="269.26"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="1010.45" height="354.8" fill="#ffffff"/>
+<g clip-path="url(#c0)">
+<path d="M101.26 296.34L140.57 240.84 179.89 203.1 219.21 167.72 258.52 136.87 295.13 115.58" fill="none" stroke="#1f77b4" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="101.26" cy="296.34" r="3" fill="#1f77b4" stroke="#1f77b4" stroke-width="1"/>
+<circle cx="140.57" cy="240.84" r="3" fill="#1f77b4" stroke="#1f77b4" stroke-width="1"/>
+<circle cx="179.89" cy="203.1" r="3" fill="#1f77b4" stroke="#1f77b4" stroke-width="1"/>
+<circle cx="219.21" cy="167.72" r="3" fill="#1f77b4" stroke="#1f77b4" stroke-width="1"/>
+<circle cx="258.52" cy="136.87" r="3" fill="#1f77b4" stroke="#1f77b4" stroke-width="1"/>
+<circle cx="295.13" cy="115.58" r="3" fill="#1f77b4" stroke="#1f77b4" stroke-width="1"/>
+<path d="M101.26 296.34L140.57 242.85 179.89 207.93 219.21 179.14 258.52 154.62 295.13 137.16" fill="none" stroke="#d62728" stroke-width="2" stroke-linejoin="round"/>
+<rect x="98.26" y="293.34" width="6" height="6" fill="#d62728" stroke="#d62728" stroke-width="1"/>
+<rect x="137.57" y="239.85" width="6" height="6" fill="#d62728" stroke="#d62728" stroke-width="1"/>
+<rect x="176.89" y="204.93" width="6" height="6" fill="#d62728" stroke="#d62728" stroke-width="1"/>
+<rect x="216.21" y="176.14" width="6" height="6" fill="#d62728" stroke="#d62728" stroke-width="1"/>
+<rect x="255.52" y="151.62" width="6" height="6" fill="#d62728" stroke="#d62728" stroke-width="1"/>
+<rect x="292.13" y="134.16" width="6" height="6" fill="#d62728" stroke="#d62728" stroke-width="1"/>
+</g>
+<path d="M41.96 48.88L41.96 316.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M41.96 316.14L324.03 316.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M61.94 316.14L61.94 319.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="61.94" y="330.14" font-size="10" fill="#1a1a1a" text-anchor="middle">128</text>
+<path d="M101.26 316.14L101.26 319.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="101.26" y="330.14" font-size="10" fill="#1a1a1a" text-anchor="middle">256</text>
+<path d="M140.57 316.14L140.57 319.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="140.57" y="330.14" font-size="10" fill="#1a1a1a" text-anchor="middle">512</text>
+<path d="M179.89 316.14L179.89 319.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="179.89" y="330.14" font-size="10" fill="#1a1a1a" text-anchor="middle">1,024</text>
+<path d="M219.21 316.14L219.21 319.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="219.21" y="330.14" font-size="10" fill="#1a1a1a" text-anchor="middle">2,048</text>
+<path d="M258.52 316.14L258.52 319.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="258.52" y="330.14" font-size="10" fill="#1a1a1a" text-anchor="middle">4,096</text>
+<path d="M297.84 316.14L297.84 319.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="297.84" y="330.14" font-size="10" fill="#1a1a1a" text-anchor="middle">8,192</text>
+<text x="183" y="344.49" font-size="11" fill="#1a1a1a" text-anchor="middle">vocabulary size V</text>
+<path d="M41.96 296.34L38.46 296.34" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="35.46" y="299.04" font-size="10" fill="#1a1a1a" text-anchor="end">1.0</text>
+<path d="M41.96 263.35L38.46 263.35" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="35.46" y="266.05" font-size="10" fill="#1a1a1a" text-anchor="end">1.5</text>
+<path d="M41.96 230.35L38.46 230.35" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="35.46" y="233.05" font-size="10" fill="#1a1a1a" text-anchor="end">2.0</text>
+<path d="M41.96 197.36L38.46 197.36" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="35.46" y="200.06" font-size="10" fill="#1a1a1a" text-anchor="end">2.5</text>
+<path d="M41.96 164.36L38.46 164.36" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="35.46" y="167.06" font-size="10" fill="#1a1a1a" text-anchor="end">3.0</text>
+<path d="M41.96 131.37L38.46 131.37" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="35.46" y="134.07" font-size="10" fill="#1a1a1a" text-anchor="end">3.5</text>
+<path d="M41.96 98.37L38.46 98.37" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="35.46" y="101.07" font-size="10" fill="#1a1a1a" text-anchor="end">4.0</text>
+<path d="M41.96 65.38L38.46 65.38" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="35.46" y="68.08" font-size="10" fill="#1a1a1a" text-anchor="end">4.5</text>
+<text x="11.28" y="185.48" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 11.28 182.51)">bytes per token (compression)</text>
+<g clip-path="url(#c0)">
+<path d="M258.52 95.86L260.51 101.76 266.73 101.82 261.73 105.53 263.59 111.47 258.52 107.86 253.45 111.47 255.31 105.53 250.32 101.82 256.54 101.76Z" fill="#9467bd"/>
+<path d="M58.28 291.43L63.08 296.23 58.28 301.03 53.48 296.23Z" fill="#7f7f7f"/>
+</g>
+<text x="107.26" y="309.34" font-size="10" fill="#d62728">1.00</text>
+<text x="146.57" y="255.85" font-size="10" fill="#d62728">1.81</text>
+<text x="185.89" y="220.93" font-size="10" fill="#d62728">2.34</text>
+<text x="225.21" y="192.14" font-size="10" fill="#d62728">2.78</text>
+<text x="264.52" y="167.62" font-size="10" fill="#d62728">3.15</text>
+<text x="301.13" y="150.16" font-size="10" fill="#d62728">3.41</text>
+<text x="183" y="40.15" font-size="13" fill="#1a1a1a" text-anchor="middle">Bigger V → fewer, longer tokens</text>
+<rect x="47.96" y="54.88" width="157.03" height="70.3" fill="#ffffff" rx="3" ry="3" stroke="#cccccc" stroke-width="0.8" opacity="0.88"/>
+<path d="M53.19 64.66L73.14 64.66" fill="none" stroke="#1f77b4" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="63.16" cy="64.66" r="3" fill="#1f77b4" stroke="#1f77b4" stroke-width="1"/>
+<text x="78.84" y="67.23" font-size="9.5" fill="#1a1a1a">BPE, training text</text>
+<path d="M53.19 77.78L73.14 77.78" fill="none" stroke="#d62728" stroke-width="2" stroke-linejoin="round"/>
+<rect x="60.16" y="74.78" width="6" height="6" fill="#d62728" stroke="#d62728" stroke-width="1"/>
+<text x="78.84" y="80.34" font-size="9.5" fill="#1a1a1a">BPE, held-out text</text>
+<path d="M63.16 91.99L64.22 95.13 67.53 95.16 64.87 97.14 65.86 100.31 63.16 98.39 60.46 100.31 61.45 97.14 58.79 95.16 62.1 95.13Z" fill="#9467bd" stroke="#9467bd" stroke-width="1" stroke-linejoin="round"/>
+<text x="78.84" y="93.45" font-size="9.5" fill="#1a1a1a">words: 3.91, but 19% of</text>
+<text x="78.84" y="104.85" font-size="9.5" fill="#1a1a1a">the held-out bytes are &lt;unk&gt;</text>
+<path d="M63.16 110.6L67.96 115.4 63.16 120.2 58.36 115.4Z" fill="#7f7f7f" stroke="#7f7f7f" stroke-width="1" stroke-linejoin="round"/>
+<text x="78.84" y="117.96" font-size="9.5" fill="#1a1a1a">characters (V = 120)</text>
+<g clip-path="url(#c1)">
+<path d="M389.59 279.95L413.76 252.7 437.93 214.38 462.1 170.35 486.27 130.1 510.44 100.31 534.61 81.53 582.95 65.14 597.86 63.09 621.95 61.15 646.03 60.16" fill="none" stroke="#2ca02c" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="389.59" cy="279.95" r="2.25" fill="#2ca02c" stroke="#2ca02c" stroke-width="1"/>
+<circle cx="413.76" cy="252.7" r="2.25" fill="#2ca02c" stroke="#2ca02c" stroke-width="1"/>
+<circle cx="437.93" cy="214.38" r="2.25" fill="#2ca02c" stroke="#2ca02c" stroke-width="1"/>
+<circle cx="462.1" cy="170.35" r="2.25" fill="#2ca02c" stroke="#2ca02c" stroke-width="1"/>
+<circle cx="486.27" cy="130.1" r="2.25" fill="#2ca02c" stroke="#2ca02c" stroke-width="1"/>
+<circle cx="510.44" cy="100.31" r="2.25" fill="#2ca02c" stroke="#2ca02c" stroke-width="1"/>
+<circle cx="534.61" cy="81.53" r="2.25" fill="#2ca02c" stroke="#2ca02c" stroke-width="1"/>
+<circle cx="582.95" cy="65.14" r="2.25" fill="#2ca02c" stroke="#2ca02c" stroke-width="1"/>
+<circle cx="597.86" cy="63.09" r="2.25" fill="#2ca02c" stroke="#2ca02c" stroke-width="1"/>
+<circle cx="621.95" cy="61.15" r="2.25" fill="#2ca02c" stroke="#2ca02c" stroke-width="1"/>
+<circle cx="646.03" cy="60.16" r="2.25" fill="#2ca02c" stroke="#2ca02c" stroke-width="1"/>
+<path d="M389.59 315.55L413.76 314.96 437.93 313.79 462.1 311.47 486.27 306.97 510.44 298.44 534.61 283.02 582.95 220.6 597.86 193.87 621.95 150.58 646.03 114.88" fill="none" stroke="#ff7f0e" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="389.59" cy="315.55" r="2.25" fill="#ff7f0e" stroke="#ff7f0e" stroke-width="1"/>
+<circle cx="413.76" cy="314.96" r="2.25" fill="#ff7f0e" stroke="#ff7f0e" stroke-width="1"/>
+<circle cx="437.93" cy="313.79" r="2.25" fill="#ff7f0e" stroke="#ff7f0e" stroke-width="1"/>
+<circle cx="462.1" cy="311.47" r="2.25" fill="#ff7f0e" stroke="#ff7f0e" stroke-width="1"/>
+<circle cx="486.27" cy="306.97" r="2.25" fill="#ff7f0e" stroke="#ff7f0e" stroke-width="1"/>
+<circle cx="510.44" cy="298.44" r="2.25" fill="#ff7f0e" stroke="#ff7f0e" stroke-width="1"/>
+<circle cx="534.61" cy="283.02" r="2.25" fill="#ff7f0e" stroke="#ff7f0e" stroke-width="1"/>
+<circle cx="582.95" cy="220.6" r="2.25" fill="#ff7f0e" stroke="#ff7f0e" stroke-width="1"/>
+<circle cx="597.86" cy="193.87" r="2.25" fill="#ff7f0e" stroke="#ff7f0e" stroke-width="1"/>
+<circle cx="621.95" cy="150.58" r="2.25" fill="#ff7f0e" stroke="#ff7f0e" stroke-width="1"/>
+<circle cx="646.03" cy="114.88" r="2.25" fill="#ff7f0e" stroke="#ff7f0e" stroke-width="1"/>
+<path d="M597.86 48.88L597.86 316.14" fill="none" stroke="#bbbbbb" stroke-width="1" stroke-linejoin="round" stroke-dasharray="1 1.65"/>
+<path d="M621.95 48.88L621.95 316.14" fill="none" stroke="#bbbbbb" stroke-width="1" stroke-linejoin="round" stroke-dasharray="1 1.65"/>
+<path d="M646.03 48.88L646.03 316.14" fill="none" stroke="#bbbbbb" stroke-width="1" stroke-linejoin="round" stroke-dasharray="1 1.65"/>
+</g>
+<path d="M376.77 48.88L376.77 316.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M376.77 316.14L658.85 316.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M389.59 316.14L389.59 319.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="389.59" y="330.14" font-size="10" fill="#1a1a1a" text-anchor="middle">128</text>
+<path d="M437.93 316.14L437.93 319.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="437.93" y="330.14" font-size="10" fill="#1a1a1a" text-anchor="middle">512</text>
+<path d="M486.27 316.14L486.27 319.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="486.27" y="330.14" font-size="10" fill="#1a1a1a" text-anchor="middle">2k</text>
+<path d="M534.61 316.14L534.61 319.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="534.61" y="330.14" font-size="10" fill="#1a1a1a" text-anchor="middle">8k</text>
+<path d="M582.95 316.14L582.95 319.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="582.95" y="330.14" font-size="10" fill="#1a1a1a" text-anchor="middle">33k</text>
+<path d="M631.29 316.14L631.29 319.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="631.29" y="330.14" font-size="10" fill="#1a1a1a" text-anchor="middle">131k</text>
+<text x="517.81" y="344.49" font-size="11" fill="#1a1a1a" text-anchor="middle">vocabulary size V</text>
+<path d="M376.77 316.14L373.27 316.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="370.27" y="318.84" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M376.77 264.74L373.27 264.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="370.27" y="267.44" font-size="10" fill="#1a1a1a" text-anchor="end">20</text>
+<path d="M376.77 213.35L373.27 213.35" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="370.27" y="216.05" font-size="10" fill="#1a1a1a" text-anchor="end">40</text>
+<path d="M376.77 161.95L373.27 161.95" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="370.27" y="164.65" font-size="10" fill="#1a1a1a" text-anchor="end">60</text>
+<path d="M376.77 110.56L373.27 110.56" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="370.27" y="113.26" font-size="10" fill="#1a1a1a" text-anchor="end">80</text>
+<path d="M376.77 59.16L373.27 59.16" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="370.27" y="61.86" font-size="10" fill="#1a1a1a" text-anchor="end">100</text>
+<text x="343.31" y="185.48" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 343.31 182.51)">% of parameters in wte + lm_head (2·V·d)</text>
+<text x="395.13" y="85.37" font-size="10.5" fill="#2ca02c">d = 64</text>
+<text x="395.13" y="97.97" font-size="10.5" fill="#2ca02c">(our mini-GPT,</text>
+<text x="395.13" y="110.57" font-size="10.5" fill="#2ca02c">2 blocks: 100k)</text>
+<text x="537.89" y="198.44" font-size="10.5" fill="#c25e00" text-anchor="end">d = 768</text>
+<text x="537.89" y="211.04" font-size="10.5" fill="#c25e00" text-anchor="end">(GPT-2 small,</text>
+<text x="537.89" y="223.64" font-size="10.5" fill="#c25e00" text-anchor="end">12 blocks: 85M)</text>
+<text x="607.79" y="296.41" font-size="10" fill="#777777" text-anchor="end" transform="rotate(-90 593.06 293.71)">GPT-2</text>
+<text x="631.88" y="296.41" font-size="10" fill="#777777" text-anchor="end" transform="rotate(-90 617.15 293.71)">GPT-4</text>
+<text x="658.73" y="293.63" font-size="10" fill="#777777" text-anchor="end" transform="rotate(-90 641.23 290.93)">GPT-4o</text>
+<text x="517.81" y="40.15" font-size="13" fill="#1a1a1a" text-anchor="middle">…but the embedding tables grow like V·d</text>
+<g clip-path="url(#c2)">
+<path d="M736.93 74.56L784.69 135.63 832.44 180.79 880.19 222.67 927.95 262.04 972.41 296.51" fill="none" stroke="#8c564b" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="736.93" cy="74.56" r="3" fill="#8c564b" stroke="#8c564b" stroke-width="1"/>
+<circle cx="784.69" cy="135.63" r="3" fill="#8c564b" stroke="#8c564b" stroke-width="1"/>
+<circle cx="832.44" cy="180.79" r="3" fill="#8c564b" stroke="#8c564b" stroke-width="1"/>
+<circle cx="880.19" cy="222.67" r="3" fill="#8c564b" stroke="#8c564b" stroke-width="1"/>
+<circle cx="927.95" cy="262.04" r="3" fill="#8c564b" stroke="#8c564b" stroke-width="1"/>
+<circle cx="972.41" cy="296.51" r="3" fill="#8c564b" stroke="#8c564b" stroke-width="1"/>
+</g>
+<path d="M719.93 48.88L719.93 316.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M719.93 316.14L1002 316.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M736.93 316.14L736.93 319.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="736.93" y="330.14" font-size="10" fill="#1a1a1a" text-anchor="middle">256</text>
+<path d="M784.69 316.14L784.69 319.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="784.69" y="330.14" font-size="10" fill="#1a1a1a" text-anchor="middle">512</text>
+<path d="M832.44 316.14L832.44 319.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="832.44" y="330.14" font-size="10" fill="#1a1a1a" text-anchor="middle">1,024</text>
+<path d="M880.19 316.14L880.19 319.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="880.19" y="330.14" font-size="10" fill="#1a1a1a" text-anchor="middle">2,048</text>
+<path d="M927.95 316.14L927.95 319.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="927.95" y="330.14" font-size="10" fill="#1a1a1a" text-anchor="middle">4,096</text>
+<path d="M975.7 316.14L975.7 319.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="975.7" y="330.14" font-size="10" fill="#1a1a1a" text-anchor="middle">8,192</text>
+<text x="860.96" y="344.49" font-size="11" fill="#1a1a1a" text-anchor="middle">vocabulary size V</text>
+<path d="M719.93 273.21L716.43 273.21" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="713.43" y="275.91" font-size="10" fill="#1a1a1a" text-anchor="end">10</text>
+<path d="M719.93 165.31L716.43 165.31" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="713.43" y="168.01" font-size="10" fill="#1a1a1a" text-anchor="end">100</text>
+<path d="M719.93 57.42L716.43 57.42" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="713.43" y="60.12" font-size="10" fill="#1a1a1a" text-anchor="end">1,000</text>
+<path d="M719.93 316.14L717.83 316.14" fill="none" stroke="#444444" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M719.93 305.68L717.83 305.68" fill="none" stroke="#444444" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M719.93 297.14L717.83 297.14" fill="none" stroke="#444444" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M719.93 289.92L717.83 289.92" fill="none" stroke="#444444" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M719.93 283.66L717.83 283.66" fill="none" stroke="#444444" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M719.93 278.14L717.83 278.14" fill="none" stroke="#444444" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M719.93 240.73L717.83 240.73" fill="none" stroke="#444444" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M719.93 221.73L717.83 221.73" fill="none" stroke="#444444" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M719.93 208.25L717.83 208.25" fill="none" stroke="#444444" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M719.93 197.79L717.83 197.79" fill="none" stroke="#444444" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M719.93 189.25L717.83 189.25" fill="none" stroke="#444444" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M719.93 182.03L717.83 182.03" fill="none" stroke="#444444" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M719.93 175.77L717.83 175.77" fill="none" stroke="#444444" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M719.93 170.25L717.83 170.25" fill="none" stroke="#444444" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M719.93 132.84L717.83 132.84" fill="none" stroke="#444444" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M719.93 113.84L717.83 113.84" fill="none" stroke="#444444" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M719.93 100.36L717.83 100.36" fill="none" stroke="#444444" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M719.93 89.9L717.83 89.9" fill="none" stroke="#444444" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M719.93 81.36L717.83 81.36" fill="none" stroke="#444444" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M719.93 74.14L717.83 74.14" fill="none" stroke="#444444" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M719.93 67.88L717.83 67.88" fill="none" stroke="#444444" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M719.93 62.36L717.83 62.36" fill="none" stroke="#444444" stroke-width="0.6" stroke-linejoin="round"/>
+<text x="678.13" y="185.48" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 678.13 182.51)">training tokens per vocabulary entry</text>
+<text x="742.93" y="69.56" font-size="10" fill="#1a1a1a">694</text>
+<text x="790.69" y="130.63" font-size="10" fill="#1a1a1a">188</text>
+<text x="838.44" y="175.79" font-size="10" fill="#1a1a1a">72</text>
+<text x="886.19" y="217.67" font-size="10" fill="#1a1a1a">29</text>
+<text x="933.95" y="257.04" font-size="10" fill="#1a1a1a">13</text>
+<text x="978.41" y="291.51" font-size="10" fill="#1a1a1a">6</text>
+<text x="860.96" y="40.15" font-size="13" fill="#1a1a1a" text-anchor="middle">…and each token gets less training data</text>
+<text x="521.98" y="17.25" font-size="15" fill="#1a1a1a" text-anchor="middle">Vocabulary size trade-offs, measured on our 178 KB corpus (why_tokenization)</text>
+</svg>

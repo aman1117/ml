@@ -601,10 +601,11 @@ template <class T> Tensor<T> concat(const std::vector<Tensor<T>>& parts, int axi
 }
 template <class T> Tensor<T> stack(const std::vector<Tensor<T>>& parts, int axis = 0) {
     std::vector<Tensor<T>> r;
-    axis = norm_axis(axis, parts.at(0).ndim() + 1);
+    const int nd = parts.at(0).ndim() + 1;
+    axis = norm_axis(axis, nd);
     for (const auto& p : parts) {
-        Shape s = p.shape();
-        s.insert(s.begin() + axis, 1);
+        Shape s(static_cast<std::size_t>(nd), 1);  // the same shape with a 1 at `axis`
+        for (int i = 0, j = 0; i < nd; ++i) if (i != axis) s[static_cast<std::size_t>(i)] = p.dim(j++);
         r.push_back(p.reshape(s));
     }
     return concat(r, axis);

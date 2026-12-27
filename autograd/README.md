@@ -421,7 +421,7 @@ $p = (0.665, 0.245, 0.090)$, and $L = -\log 0.665 = 0.408$. Go back in two steps
 
 Here the sum is $-1.503 \cdot 0.665 = -1$. So the scores get $0.665 \cdot (-1.503 + 1) = -0.335$,
 then $0.245 \cdot (0 + 1) = 0.245$, and $0.090$. That is $p$ minus $(1, 0, 0)$: the formula
-$p - \operatorname{onehot}(y)$ from the MLP module.
+$p - \mathrm{onehot}(y)$ from the MLP module.
 
 **Where the rule comes from.** From $p_i = e^{z_i} / \sum_k e^{z_k}$ you get
 $\partial p_i / \partial z_i = p_i (1 - p_i)$ for the score's own output and

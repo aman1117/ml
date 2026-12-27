@@ -1,0 +1,245 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 950 304.4" width="1266.67" height="405.87" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<style>.m{font-family:Menlo,Consolas,'DejaVu Sans Mono','Liberation Mono',monospace}</style>
+<defs>
+<clipPath id="c0"><rect x="5" y="29.4" width="938" height="268"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="950" height="304.4" fill="#ffffff"/>
+<rect x="98" y="36.89" width="39" height="62.72" fill="white" rx="5" ry="5" stroke="#333333" stroke-width="1.3"/>
+<rect x="98" y="112.58" width="39" height="47.58" fill="#cfe2f3" rx="4" ry="4" stroke="#777777" stroke-width="0.8"/>
+<rect x="150" y="36.89" width="81" height="62.72" fill="white" rx="5" ry="5" stroke="#333333" stroke-width="1.3"/>
+<rect x="150" y="112.58" width="39" height="47.58" fill="#fde2c4" rx="4" ry="4" stroke="#777777" stroke-width="0.8"/>
+<rect x="192" y="112.58" width="39" height="47.58" fill="#fde2c4" rx="4" ry="4" stroke="#777777" stroke-width="0.8"/>
+<rect x="244" y="36.89" width="39" height="62.72" fill="white" rx="5" ry="5" stroke="#333333" stroke-width="1.3"/>
+<rect x="244" y="112.58" width="39" height="47.58" fill="#cfe2f3" rx="4" ry="4" stroke="#777777" stroke-width="0.8"/>
+<rect x="296" y="36.89" width="39" height="62.72" fill="white" rx="5" ry="5" stroke="#333333" stroke-width="1.3"/>
+<rect x="296" y="112.58" width="39" height="47.58" fill="#cfe2f3" rx="4" ry="4" stroke="#777777" stroke-width="0.8"/>
+<rect x="348" y="36.89" width="39" height="62.72" fill="white" rx="5" ry="5" stroke="#333333" stroke-width="1.3"/>
+<rect x="348" y="112.58" width="39" height="47.58" fill="#cfe2f3" rx="4" ry="4" stroke="#777777" stroke-width="0.8"/>
+<rect x="400" y="36.89" width="39" height="62.72" fill="white" rx="5" ry="5" stroke="#333333" stroke-width="1.3"/>
+<rect x="400" y="112.58" width="39" height="47.58" fill="#cfe2f3" rx="4" ry="4" stroke="#777777" stroke-width="0.8"/>
+<rect x="452" y="36.89" width="123" height="62.72" fill="white" rx="5" ry="5" stroke="#333333" stroke-width="1.3"/>
+<rect x="452" y="112.58" width="39" height="47.58" fill="#d5ecd0" rx="4" ry="4" stroke="#777777" stroke-width="0.8"/>
+<rect x="494" y="112.58" width="39" height="47.58" fill="#d5ecd0" rx="4" ry="4" stroke="#777777" stroke-width="0.8"/>
+<rect x="536" y="112.58" width="39" height="47.58" fill="#d5ecd0" rx="4" ry="4" stroke="#777777" stroke-width="0.8"/>
+<rect x="588" y="36.89" width="123" height="62.72" fill="white" rx="5" ry="5" stroke="#333333" stroke-width="1.3"/>
+<rect x="588" y="112.58" width="39" height="47.58" fill="#d5ecd0" rx="4" ry="4" stroke="#777777" stroke-width="0.8"/>
+<rect x="630" y="112.58" width="39" height="47.58" fill="#d5ecd0" rx="4" ry="4" stroke="#777777" stroke-width="0.8"/>
+<rect x="672" y="112.58" width="39" height="47.58" fill="#d5ecd0" rx="4" ry="4" stroke="#777777" stroke-width="0.8"/>
+<rect x="724" y="36.89" width="39" height="62.72" fill="white" rx="5" ry="5" stroke="#333333" stroke-width="1.3"/>
+<rect x="724" y="112.58" width="39" height="47.58" fill="#cfe2f3" rx="4" ry="4" stroke="#777777" stroke-width="0.8"/>
+<rect x="776" y="36.89" width="165" height="62.72" fill="white" rx="5" ry="5" stroke="#333333" stroke-width="1.3"/>
+<rect x="776" y="112.58" width="39" height="47.58" fill="#f6d5e5" rx="4" ry="4" stroke="#777777" stroke-width="0.8"/>
+<rect x="818" y="112.58" width="39" height="47.58" fill="#f6d5e5" rx="4" ry="4" stroke="#777777" stroke-width="0.8"/>
+<rect x="860" y="112.58" width="39" height="47.58" fill="#f6d5e5" rx="4" ry="4" stroke="#777777" stroke-width="0.8"/>
+<rect x="902" y="112.58" width="39" height="47.58" fill="#f6d5e5" rx="4" ry="4" stroke="#777777" stroke-width="0.8"/>
+<text x="117.5" y="66.08" font-size="20" fill="#1a1a1a" text-anchor="middle">h</text>
+<text x="117.5" y="90.27" font-size="9.5" fill="#555555" text-anchor="middle">U+68</text>
+<text x="117.5" y="131.5" font-size="14" fill="#1a1a1a" text-anchor="middle" class="m">68</text>
+<text x="117.5" y="152.04" font-size="10" fill="#555555" text-anchor="middle">104</text>
+<text x="106.7" y="180.43" font-size="11" fill="#d62728" text-anchor="middle" font-weight="bold" class="m">0</text>
+<text x="113.9" y="180.43" font-size="11" fill="#888888" text-anchor="middle" class="m">1</text>
+<text x="121.1" y="180.43" font-size="11" fill="#888888" text-anchor="middle" class="m">1</text>
+<text x="128.3" y="180.43" font-size="11" fill="#888888" text-anchor="middle" class="m">0</text>
+<text x="106.7" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">1</text>
+<text x="113.9" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">0</text>
+<text x="121.1" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">0</text>
+<text x="128.3" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">0</text>
+<text x="190.5" y="66.08" font-size="20" fill="#1a1a1a" text-anchor="middle">é</text>
+<text x="190.5" y="90.27" font-size="9.5" fill="#555555" text-anchor="middle">U+E9</text>
+<text x="169.5" y="131.5" font-size="14" fill="#1a1a1a" text-anchor="middle" class="m">C3</text>
+<text x="169.5" y="152.04" font-size="10" fill="#555555" text-anchor="middle">195</text>
+<text x="158.7" y="180.43" font-size="11" fill="#d62728" text-anchor="middle" font-weight="bold" class="m">1</text>
+<text x="165.9" y="180.43" font-size="11" fill="#d62728" text-anchor="middle" font-weight="bold" class="m">1</text>
+<text x="173.1" y="180.43" font-size="11" fill="#d62728" text-anchor="middle" font-weight="bold" class="m">0</text>
+<text x="180.3" y="180.43" font-size="11" fill="#888888" text-anchor="middle" class="m">0</text>
+<text x="158.7" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">0</text>
+<text x="165.9" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">0</text>
+<text x="173.1" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">1</text>
+<text x="180.3" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">1</text>
+<text x="211.5" y="131.5" font-size="14" fill="#1a1a1a" text-anchor="middle" class="m">A9</text>
+<text x="211.5" y="152.04" font-size="10" fill="#555555" text-anchor="middle">169</text>
+<text x="200.7" y="180.43" font-size="11" fill="#d62728" text-anchor="middle" font-weight="bold" class="m">1</text>
+<text x="207.9" y="180.43" font-size="11" fill="#d62728" text-anchor="middle" font-weight="bold" class="m">0</text>
+<text x="215.1" y="180.43" font-size="11" fill="#888888" text-anchor="middle" class="m">1</text>
+<text x="222.3" y="180.43" font-size="11" fill="#888888" text-anchor="middle" class="m">0</text>
+<text x="200.7" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">1</text>
+<text x="207.9" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">0</text>
+<text x="215.1" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">0</text>
+<text x="222.3" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">1</text>
+<text x="263.5" y="66.08" font-size="20" fill="#1a1a1a" text-anchor="middle">l</text>
+<text x="263.5" y="90.27" font-size="9.5" fill="#555555" text-anchor="middle">U+6C</text>
+<text x="263.5" y="131.5" font-size="14" fill="#1a1a1a" text-anchor="middle" class="m">6C</text>
+<text x="263.5" y="152.04" font-size="10" fill="#555555" text-anchor="middle">108</text>
+<text x="252.7" y="180.43" font-size="11" fill="#d62728" text-anchor="middle" font-weight="bold" class="m">0</text>
+<text x="259.9" y="180.43" font-size="11" fill="#888888" text-anchor="middle" class="m">1</text>
+<text x="267.1" y="180.43" font-size="11" fill="#888888" text-anchor="middle" class="m">1</text>
+<text x="274.3" y="180.43" font-size="11" fill="#888888" text-anchor="middle" class="m">0</text>
+<text x="252.7" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">1</text>
+<text x="259.9" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">1</text>
+<text x="267.1" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">0</text>
+<text x="274.3" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">0</text>
+<text x="315.5" y="66.08" font-size="20" fill="#1a1a1a" text-anchor="middle">l</text>
+<text x="315.5" y="90.27" font-size="9.5" fill="#555555" text-anchor="middle">U+6C</text>
+<text x="315.5" y="131.5" font-size="14" fill="#1a1a1a" text-anchor="middle" class="m">6C</text>
+<text x="315.5" y="152.04" font-size="10" fill="#555555" text-anchor="middle">108</text>
+<text x="304.7" y="180.43" font-size="11" fill="#d62728" text-anchor="middle" font-weight="bold" class="m">0</text>
+<text x="311.9" y="180.43" font-size="11" fill="#888888" text-anchor="middle" class="m">1</text>
+<text x="319.1" y="180.43" font-size="11" fill="#888888" text-anchor="middle" class="m">1</text>
+<text x="326.3" y="180.43" font-size="11" fill="#888888" text-anchor="middle" class="m">0</text>
+<text x="304.7" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">1</text>
+<text x="311.9" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">1</text>
+<text x="319.1" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">0</text>
+<text x="326.3" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">0</text>
+<text x="367.5" y="66.08" font-size="20" fill="#1a1a1a" text-anchor="middle">o</text>
+<text x="367.5" y="90.27" font-size="9.5" fill="#555555" text-anchor="middle">U+6F</text>
+<text x="367.5" y="131.5" font-size="14" fill="#1a1a1a" text-anchor="middle" class="m">6F</text>
+<text x="367.5" y="152.04" font-size="10" fill="#555555" text-anchor="middle">111</text>
+<text x="356.7" y="180.43" font-size="11" fill="#d62728" text-anchor="middle" font-weight="bold" class="m">0</text>
+<text x="363.9" y="180.43" font-size="11" fill="#888888" text-anchor="middle" class="m">1</text>
+<text x="371.1" y="180.43" font-size="11" fill="#888888" text-anchor="middle" class="m">1</text>
+<text x="378.3" y="180.43" font-size="11" fill="#888888" text-anchor="middle" class="m">0</text>
+<text x="356.7" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">1</text>
+<text x="363.9" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">1</text>
+<text x="371.1" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">1</text>
+<text x="378.3" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">1</text>
+<text x="419.5" y="66.08" font-size="20" fill="#1a1a1a" text-anchor="middle">␣</text>
+<text x="419.5" y="90.27" font-size="9.5" fill="#555555" text-anchor="middle">U+20</text>
+<text x="419.5" y="131.5" font-size="14" fill="#1a1a1a" text-anchor="middle" class="m">20</text>
+<text x="419.5" y="152.04" font-size="10" fill="#555555" text-anchor="middle">32</text>
+<text x="408.7" y="180.43" font-size="11" fill="#d62728" text-anchor="middle" font-weight="bold" class="m">0</text>
+<text x="415.9" y="180.43" font-size="11" fill="#888888" text-anchor="middle" class="m">0</text>
+<text x="423.1" y="180.43" font-size="11" fill="#888888" text-anchor="middle" class="m">1</text>
+<text x="430.3" y="180.43" font-size="11" fill="#888888" text-anchor="middle" class="m">0</text>
+<text x="408.7" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">0</text>
+<text x="415.9" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">0</text>
+<text x="423.1" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">0</text>
+<text x="430.3" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">0</text>
+<text x="513.5" y="66.08" font-size="20" fill="#1a1a1a" text-anchor="middle">世</text>
+<text x="513.5" y="90.27" font-size="9.5" fill="#555555" text-anchor="middle">U+4E16</text>
+<text x="471.5" y="131.5" font-size="14" fill="#1a1a1a" text-anchor="middle" class="m">E4</text>
+<text x="471.5" y="152.04" font-size="10" fill="#555555" text-anchor="middle">228</text>
+<text x="460.7" y="180.43" font-size="11" fill="#d62728" text-anchor="middle" font-weight="bold" class="m">1</text>
+<text x="467.9" y="180.43" font-size="11" fill="#d62728" text-anchor="middle" font-weight="bold" class="m">1</text>
+<text x="475.1" y="180.43" font-size="11" fill="#d62728" text-anchor="middle" font-weight="bold" class="m">1</text>
+<text x="482.3" y="180.43" font-size="11" fill="#d62728" text-anchor="middle" font-weight="bold" class="m">0</text>
+<text x="460.7" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">0</text>
+<text x="467.9" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">1</text>
+<text x="475.1" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">0</text>
+<text x="482.3" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">0</text>
+<text x="513.5" y="131.5" font-size="14" fill="#1a1a1a" text-anchor="middle" class="m">B8</text>
+<text x="513.5" y="152.04" font-size="10" fill="#555555" text-anchor="middle">184</text>
+<text x="502.7" y="180.43" font-size="11" fill="#d62728" text-anchor="middle" font-weight="bold" class="m">1</text>
+<text x="509.9" y="180.43" font-size="11" fill="#d62728" text-anchor="middle" font-weight="bold" class="m">0</text>
+<text x="517.1" y="180.43" font-size="11" fill="#888888" text-anchor="middle" class="m">1</text>
+<text x="524.3" y="180.43" font-size="11" fill="#888888" text-anchor="middle" class="m">1</text>
+<text x="502.7" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">1</text>
+<text x="509.9" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">0</text>
+<text x="517.1" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">0</text>
+<text x="524.3" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">0</text>
+<text x="555.5" y="131.5" font-size="14" fill="#1a1a1a" text-anchor="middle" class="m">96</text>
+<text x="555.5" y="152.04" font-size="10" fill="#555555" text-anchor="middle">150</text>
+<text x="544.7" y="180.43" font-size="11" fill="#d62728" text-anchor="middle" font-weight="bold" class="m">1</text>
+<text x="551.9" y="180.43" font-size="11" fill="#d62728" text-anchor="middle" font-weight="bold" class="m">0</text>
+<text x="559.1" y="180.43" font-size="11" fill="#888888" text-anchor="middle" class="m">0</text>
+<text x="566.3" y="180.43" font-size="11" fill="#888888" text-anchor="middle" class="m">1</text>
+<text x="544.7" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">0</text>
+<text x="551.9" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">1</text>
+<text x="559.1" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">1</text>
+<text x="566.3" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">0</text>
+<text x="649.5" y="66.08" font-size="20" fill="#1a1a1a" text-anchor="middle">界</text>
+<text x="649.5" y="90.27" font-size="9.5" fill="#555555" text-anchor="middle">U+754C</text>
+<text x="607.5" y="131.5" font-size="14" fill="#1a1a1a" text-anchor="middle" class="m">E7</text>
+<text x="607.5" y="152.04" font-size="10" fill="#555555" text-anchor="middle">231</text>
+<text x="596.7" y="180.43" font-size="11" fill="#d62728" text-anchor="middle" font-weight="bold" class="m">1</text>
+<text x="603.9" y="180.43" font-size="11" fill="#d62728" text-anchor="middle" font-weight="bold" class="m">1</text>
+<text x="611.1" y="180.43" font-size="11" fill="#d62728" text-anchor="middle" font-weight="bold" class="m">1</text>
+<text x="618.3" y="180.43" font-size="11" fill="#d62728" text-anchor="middle" font-weight="bold" class="m">0</text>
+<text x="596.7" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">0</text>
+<text x="603.9" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">1</text>
+<text x="611.1" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">1</text>
+<text x="618.3" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">1</text>
+<text x="649.5" y="131.5" font-size="14" fill="#1a1a1a" text-anchor="middle" class="m">95</text>
+<text x="649.5" y="152.04" font-size="10" fill="#555555" text-anchor="middle">149</text>
+<text x="638.7" y="180.43" font-size="11" fill="#d62728" text-anchor="middle" font-weight="bold" class="m">1</text>
+<text x="645.9" y="180.43" font-size="11" fill="#d62728" text-anchor="middle" font-weight="bold" class="m">0</text>
+<text x="653.1" y="180.43" font-size="11" fill="#888888" text-anchor="middle" class="m">0</text>
+<text x="660.3" y="180.43" font-size="11" fill="#888888" text-anchor="middle" class="m">1</text>
+<text x="638.7" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">0</text>
+<text x="645.9" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">1</text>
+<text x="653.1" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">0</text>
+<text x="660.3" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">1</text>
+<text x="691.5" y="131.5" font-size="14" fill="#1a1a1a" text-anchor="middle" class="m">8C</text>
+<text x="691.5" y="152.04" font-size="10" fill="#555555" text-anchor="middle">140</text>
+<text x="680.7" y="180.43" font-size="11" fill="#d62728" text-anchor="middle" font-weight="bold" class="m">1</text>
+<text x="687.9" y="180.43" font-size="11" fill="#d62728" text-anchor="middle" font-weight="bold" class="m">0</text>
+<text x="695.1" y="180.43" font-size="11" fill="#888888" text-anchor="middle" class="m">0</text>
+<text x="702.3" y="180.43" font-size="11" fill="#888888" text-anchor="middle" class="m">0</text>
+<text x="680.7" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">1</text>
+<text x="687.9" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">1</text>
+<text x="695.1" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">0</text>
+<text x="702.3" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">0</text>
+<text x="743.5" y="66.08" font-size="20" fill="#1a1a1a" text-anchor="middle">␣</text>
+<text x="743.5" y="90.27" font-size="9.5" fill="#555555" text-anchor="middle">U+20</text>
+<text x="743.5" y="131.5" font-size="14" fill="#1a1a1a" text-anchor="middle" class="m">20</text>
+<text x="743.5" y="152.04" font-size="10" fill="#555555" text-anchor="middle">32</text>
+<text x="732.7" y="180.43" font-size="11" fill="#d62728" text-anchor="middle" font-weight="bold" class="m">0</text>
+<text x="739.9" y="180.43" font-size="11" fill="#888888" text-anchor="middle" class="m">0</text>
+<text x="747.1" y="180.43" font-size="11" fill="#888888" text-anchor="middle" class="m">1</text>
+<text x="754.3" y="180.43" font-size="11" fill="#888888" text-anchor="middle" class="m">0</text>
+<text x="732.7" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">0</text>
+<text x="739.9" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">0</text>
+<text x="747.1" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">0</text>
+<text x="754.3" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">0</text>
+<text x="858.5" y="66.08" font-size="20" fill="#1a1a1a" text-anchor="middle">🙂</text>
+<text x="858.5" y="90.27" font-size="9.5" fill="#555555" text-anchor="middle">U+1F642</text>
+<text x="795.5" y="131.5" font-size="14" fill="#1a1a1a" text-anchor="middle" class="m">F0</text>
+<text x="795.5" y="152.04" font-size="10" fill="#555555" text-anchor="middle">240</text>
+<text x="784.7" y="180.43" font-size="11" fill="#d62728" text-anchor="middle" font-weight="bold" class="m">1</text>
+<text x="791.9" y="180.43" font-size="11" fill="#d62728" text-anchor="middle" font-weight="bold" class="m">1</text>
+<text x="799.1" y="180.43" font-size="11" fill="#d62728" text-anchor="middle" font-weight="bold" class="m">1</text>
+<text x="806.3" y="180.43" font-size="11" fill="#d62728" text-anchor="middle" font-weight="bold" class="m">1</text>
+<text x="784.7" y="195.57" font-size="11" fill="#d62728" text-anchor="middle" font-weight="bold" class="m">0</text>
+<text x="791.9" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">0</text>
+<text x="799.1" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">0</text>
+<text x="806.3" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">0</text>
+<text x="837.5" y="131.5" font-size="14" fill="#1a1a1a" text-anchor="middle" class="m">9F</text>
+<text x="837.5" y="152.04" font-size="10" fill="#555555" text-anchor="middle">159</text>
+<text x="826.7" y="180.43" font-size="11" fill="#d62728" text-anchor="middle" font-weight="bold" class="m">1</text>
+<text x="833.9" y="180.43" font-size="11" fill="#d62728" text-anchor="middle" font-weight="bold" class="m">0</text>
+<text x="841.1" y="180.43" font-size="11" fill="#888888" text-anchor="middle" class="m">0</text>
+<text x="848.3" y="180.43" font-size="11" fill="#888888" text-anchor="middle" class="m">1</text>
+<text x="826.7" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">1</text>
+<text x="833.9" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">1</text>
+<text x="841.1" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">1</text>
+<text x="848.3" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">1</text>
+<text x="879.5" y="131.5" font-size="14" fill="#1a1a1a" text-anchor="middle" class="m">99</text>
+<text x="879.5" y="152.04" font-size="10" fill="#555555" text-anchor="middle">153</text>
+<text x="868.7" y="180.43" font-size="11" fill="#d62728" text-anchor="middle" font-weight="bold" class="m">1</text>
+<text x="875.9" y="180.43" font-size="11" fill="#d62728" text-anchor="middle" font-weight="bold" class="m">0</text>
+<text x="883.1" y="180.43" font-size="11" fill="#888888" text-anchor="middle" class="m">0</text>
+<text x="890.3" y="180.43" font-size="11" fill="#888888" text-anchor="middle" class="m">1</text>
+<text x="868.7" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">1</text>
+<text x="875.9" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">0</text>
+<text x="883.1" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">0</text>
+<text x="890.3" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">1</text>
+<text x="921.5" y="131.5" font-size="14" fill="#1a1a1a" text-anchor="middle" class="m">82</text>
+<text x="921.5" y="152.04" font-size="10" fill="#555555" text-anchor="middle">130</text>
+<text x="910.7" y="180.43" font-size="11" fill="#d62728" text-anchor="middle" font-weight="bold" class="m">1</text>
+<text x="917.9" y="180.43" font-size="11" fill="#d62728" text-anchor="middle" font-weight="bold" class="m">0</text>
+<text x="925.1" y="180.43" font-size="11" fill="#888888" text-anchor="middle" class="m">0</text>
+<text x="932.3" y="180.43" font-size="11" fill="#888888" text-anchor="middle" class="m">0</text>
+<text x="910.7" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">0</text>
+<text x="917.9" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">0</text>
+<text x="925.1" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">1</text>
+<text x="932.3" y="195.57" font-size="11" fill="#888888" text-anchor="middle" class="m">0</text>
+<text x="90" y="64.62" font-size="11" fill="#1a1a1a" text-anchor="end">characters</text>
+<text x="90" y="77.82" font-size="11" fill="#1a1a1a" text-anchor="end">(code points)</text>
+<text x="90" y="132.74" font-size="11" fill="#1a1a1a" text-anchor="end">UTF-8 bytes</text>
+<text x="90" y="145.94" font-size="11" fill="#1a1a1a" text-anchor="end">(hex, decimal)</text>
+<text x="90" y="181.4" font-size="11" fill="#1a1a1a" text-anchor="end">the same byte</text>
+<text x="90" y="194.6" font-size="11" fill="#1a1a1a" text-anchor="end">in 8 bits</text>
+<text x="474" y="230.17" font-size="11" fill="#d62728" text-anchor="middle" xml:space="preserve">Red: what kind of byte it is.   0: a character of 1 byte   110: the first of 2   1110: the first of 3   11110: the first of 4   10: a following byte</text>
+<text x="474" y="258.42" font-size="11.5" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">10 characters → 18 bytes.   1 byte: ASCII   2: accents, Greek, Cyrillic, Arabic   3: most CJK, Devanagari   4: emoji</text>
+<text x="474" y="286.53" font-size="11.5" fill="#1a1a1a" text-anchor="middle" font-style="italic">Byte-level BPE starts from the 256 byte values: any string can be encoded, nothing is ever &lt;unk&gt;.</text>
+<text x="474" y="17.25" font-size="15" fill="#1a1a1a" text-anchor="middle">Unicode text is stored as UTF-8 bytes (1 to 4 per character)</text>
+</svg>

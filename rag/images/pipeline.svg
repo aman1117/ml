@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 1190 549.2" width="1586.67" height="732.27" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="5" y="25.4" width="1178" height="516.8"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="1190" height="549.2" fill="#ffffff"/>
+<rect x="12.68" y="32.76" width="1162.64" height="206.56" fill="#f7fbff" stroke="#9ecae1" stroke-width="1"/>
+<rect x="12.68" y="248.84" width="1162.64" height="286" fill="#fffaf2" stroke="#fdd0a2" stroke-width="1"/>
+<rect x="32.73" y="118.56" width="167.05" height="69.91" fill="#dbe9f6" rx="11.02" ry="11.02" stroke="#222222" stroke-width="1.4"/>
+<rect x="269.93" y="109.02" width="200.45" height="88.98" fill="#dbe9f6" rx="14.03" ry="14.03" stroke="#222222" stroke-width="1.4"/>
+<rect x="537.2" y="67.71" width="267.27" height="63.56" fill="#dbe9f6" rx="10.02" ry="10.02" stroke="#222222" stroke-width="1.4"/>
+<rect x="537.2" y="163.04" width="267.27" height="63.56" fill="#dbe9f6" rx="10.02" ry="10.02" stroke="#222222" stroke-width="1.4"/>
+<rect x="904.7" y="143.98" width="233.86" height="82.62" fill="#dbe9f6" rx="13.03" ry="13.03" stroke="#222222" stroke-width="1.4"/>
+<path d="M199.77 153.51L264.81 153.51" fill="none" stroke="black" stroke-width="1.8"/>
+<path d="M269.93 153.51L263.53 156.71 263.53 150.31Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M470.39 137.62L532.58 108.04" fill="none" stroke="black" stroke-width="1.8"/>
+<path d="M537.2 105.84L532.8 111.48 530.05 105.7Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M470.39 169.4L532.35 190.03" fill="none" stroke="black" stroke-width="1.8"/>
+<path d="M537.2 191.64L530.12 192.66 532.14 186.59Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M804.48 194.82L899.59 188.79" fill="none" stroke="black" stroke-width="1.8"/>
+<path d="M904.7 188.47L898.52 192.07 898.11 185.68Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="29.39" y="356.89" width="113.59" height="57.2" fill="#ffe8cc" rx="9.02" ry="9.02" stroke="#222222" stroke-width="1.4"/>
+<rect x="199.77" y="298.1" width="180.41" height="60.38" fill="#ffe8cc" rx="9.52" ry="9.52" stroke="#222222" stroke-width="1.4"/>
+<rect x="199.77" y="412.5" width="180.41" height="60.38" fill="#ffe8cc" rx="9.52" ry="9.52" stroke="#222222" stroke-width="1.4"/>
+<rect x="430.3" y="353.71" width="147" height="63.56" fill="#ffe8cc" rx="10.02" ry="10.02" stroke="#222222" stroke-width="1.4"/>
+<rect x="620.73" y="342.59" width="147" height="85.8" fill="#ffe8cc" rx="13.53" ry="13.53" stroke="#222222" stroke-width="1.4"/>
+<rect x="811.16" y="342.59" width="133.64" height="85.8" fill="#e3f4e1" rx="13.53" ry="13.53" stroke="#222222" stroke-width="1.4"/>
+<rect x="984.89" y="299.69" width="180.41" height="63.56" fill="#e3f4e1" rx="10.02" ry="10.02" stroke="#222222" stroke-width="1.4"/>
+<rect x="984.89" y="407.73" width="180.41" height="63.56" fill="#e3f4e1" rx="10.02" ry="10.02" stroke="#222222" stroke-width="1.4"/>
+<path d="M142.98 372.78L195.41 340.51" fill="none" stroke="black" stroke-width="1.8"/>
+<path d="M199.77 337.82L196 343.9 192.65 338.45Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M142.98 398.2L195.41 430.47" fill="none" stroke="black" stroke-width="1.8"/>
+<path d="M199.77 433.16L192.65 432.53 196 427.08Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M380.18 337.82L425.97 366.86" fill="none" stroke="black" stroke-width="1.8"/>
+<path d="M430.3 369.6L423.18 368.88 426.6 363.47Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M380.18 433.16L425.97 404.12" fill="none" stroke="black" stroke-width="1.8"/>
+<path d="M430.3 401.38L426.6 407.51 423.18 402.1Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M577.3 385.49L615.61 385.49" fill="none" stroke="black" stroke-width="1.8"/>
+<path d="M620.73 385.49L614.33 388.69 614.33 382.29Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M767.73 385.49L806.04 385.49" fill="none" stroke="black" stroke-width="1.8"/>
+<path d="M811.16 385.49L804.76 388.69 804.76 382.29Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M944.8 366.42L980.72 340.8" fill="none" stroke="black" stroke-width="1.8"/>
+<path d="M984.89 337.82L981.53 344.14 977.82 338.93Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M944.8 404.56L980.72 430.18" fill="none" stroke="black" stroke-width="1.8"/>
+<path d="M984.89 433.16L977.82 432.04 981.53 426.83Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<text x="116.25" y="149.72" font-size="11.5" fill="#1a1a1a" text-anchor="middle">6 READMEs</text>
+<text x="116.25" y="163.52" font-size="11.5" fill="#1a1a1a" text-anchor="middle">192,581 characters</text>
+<text x="370.16" y="142.82" font-size="11.5" fill="#1a1a1a" text-anchor="middle">chunk by heading</text>
+<text x="370.16" y="156.62" font-size="11.5" fill="#1a1a1a" text-anchor="middle">+ contextual header</text>
+<text x="370.16" y="170.42" font-size="11.5" fill="#1a1a1a" text-anchor="middle">275 chunks</text>
+<text x="670.84" y="95.69" font-size="11.5" fill="#1a1a1a" text-anchor="middle">inverted index (BM25)</text>
+<text x="670.84" y="109.49" font-size="11.5" fill="#1a1a1a" text-anchor="middle">2,177 terms, 17,598 postings</text>
+<text x="670.84" y="191.03" font-size="11.5" fill="#1a1a1a" text-anchor="middle">bi-encoder (4.2M parameters)</text>
+<text x="670.84" y="204.83" font-size="11.5" fill="#1a1a1a" text-anchor="middle">→ 275 × 128 unit vectors</text>
+<text x="1021.64" y="174.59" font-size="11.5" fill="#1a1a1a" text-anchor="middle">vector index</text>
+<text x="1021.64" y="188.39" font-size="11.5" fill="#1a1a1a" text-anchor="middle">exact here; IVF / PQ / HNSW</text>
+<text x="1021.64" y="202.19" font-size="11.5" fill="#1a1a1a" text-anchor="middle">when there are millions</text>
+<text x="86.18" y="388.59" font-size="11.5" fill="#1a1a1a" text-anchor="middle">question</text>
+<text x="289.98" y="324.49" font-size="11.5" fill="#1a1a1a" text-anchor="middle">BM25 top 100</text>
+<text x="289.98" y="338.29" font-size="11.5" fill="#1a1a1a" text-anchor="middle">(inverted index)</text>
+<text x="289.98" y="438.89" font-size="11.5" fill="#1a1a1a" text-anchor="middle">dense top 100</text>
+<text x="289.98" y="452.69" font-size="11.5" fill="#1a1a1a" text-anchor="middle">(vector index, cosine)</text>
+<text x="503.8" y="381.69" font-size="11.5" fill="#1a1a1a" text-anchor="middle">RRF fusion</text>
+<text x="503.8" y="395.49" font-size="11.5" fill="#1a1a1a" text-anchor="middle">Σ 1/(60 + rank)</text>
+<text x="694.23" y="374.79" font-size="11.5" fill="#1a1a1a" text-anchor="middle">rerank top 20</text>
+<text x="694.23" y="388.59" font-size="11.5" fill="#1a1a1a" text-anchor="middle">(logistic regression</text>
+<text x="694.23" y="402.39" font-size="11.5" fill="#1a1a1a" text-anchor="middle">on pair features)</text>
+<text x="877.98" y="374.79" font-size="11.5" fill="#1a1a1a" text-anchor="middle">prompt:</text>
+<text x="877.98" y="388.59" font-size="11.5" fill="#1a1a1a" text-anchor="middle">sources [1]..[4]</text>
+<text x="877.98" y="402.39" font-size="11.5" fill="#1a1a1a" text-anchor="middle">+ question</text>
+<text x="1075.09" y="327.67" font-size="11.5" fill="#1a1a1a" text-anchor="middle">generate + cite</text>
+<text x="1075.09" y="341.47" font-size="11.5" fill="#1a1a1a" text-anchor="middle">(extractive or LLM)</text>
+<text x="1075.09" y="435.72" font-size="11.5" fill="#1a1a1a" text-anchor="middle">or ABSTAIN if the best</text>
+<text x="1075.09" y="449.52" font-size="11.5" fill="#1a1a1a" text-anchor="middle">P(relevant) &lt; 0.2</text>
+<text x="29.39" y="58.51" font-size="13" fill="#3182bd" font-weight="bold">INDEX TIME (offline, run again when the documents change)</text>
+<text x="29.39" y="274.6" font-size="13" fill="#e6550d" font-weight="bold">QUERY TIME (per question)</text>
+<rect x="199.29" y="495.55" width="789.43" height="21.39" fill="#ece4f5" rx="5.17" ry="5.17" stroke="#9e9ac8" stroke-width="0.8"/>
+<text x="594" y="509.35" font-size="11.5" fill="#444444" text-anchor="middle" xml:space="preserve">measured: retrieval with recall@k, MRR, nDCG   |   answers: evidence in answer 0.41, citation precision 0.58, faithfulness 1.00, abstention accuracy 89%</text>
+<text x="594" y="17.25" font-size="15" fill="#1a1a1a" text-anchor="middle" font-weight="bold">The RAG pipeline in this folder (all numbers from the real system)</text>
+</svg>

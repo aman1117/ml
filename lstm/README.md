@@ -65,7 +65,7 @@ In `../rnn/README.md`, section 5, we saw what this means for learning. The loss 
 step $t$ depends on the memory at an earlier step $k$ through
 
 ```math
-\frac{\partial h_t}{\partial h_k} = \prod_{i=k+1}^{t} \operatorname{diag}(1 - h_i^2) \cdot W_{hh}
+\frac{\partial h_t}{\partial h_k} = \prod_{i=k+1}^{t} \mathrm{diag}(1 - h_i^2) \cdot W_{hh}
 ```
 
 **a product of $t - k$ Jacobians**. (A Jacobian is a table of slopes: one row per
@@ -107,7 +107,7 @@ Now look at the gradient along the belt, for all units at once
 
 ```math
 \begin{aligned}
-\frac{\partial c_t}{\partial c_{t-1}} &= \operatorname{diag}(f_t) && \text{(along the direct path)} \\[6pt]
+\frac{\partial c_t}{\partial c_{t-1}} &= \mathrm{diag}(f_t) && \text{(along the direct path)} \\[6pt]
 \text{vanilla RNN:} \quad dh_{t-1} &= W_{hh}^\top \cdot (\tanh' \odot dh_t) && \leftarrow \text{a matrix and a slope, every step} \\
 \text{LSTM:} \quad dc_{t-1} &= f_t \odot dc_t + \dots && \leftarrow \text{just an element-wise gate}
 \end{aligned}
@@ -142,7 +142,7 @@ g_t &= \tanh(a_t[2H{:}3H]) && \text{candidate: WHAT to write} && \in (-1, 1) \\
 o_t &= \sigma(a_t[3H{:}4H]) && \text{output gate: how much memory to SHOW} && \in (0, 1) \\[6pt]
 c_t &= f_t \odot c_{t-1} + i_t \odot g_t && \text{new cell state (not squashed)} \\
 h_t &= o_t \odot \tanh(c_t) && \text{new hidden state, in } (-1, 1) \\[6pt]
-y_t &= W_{hy} \cdot h_t + b_y, \quad p_t = \operatorname{softmax}(y_t) && \text{same output layer as the RNN}
+y_t &= W_{hy} \cdot h_t + b_y, \quad p_t = \mathrm{softmax}(y_t) && \text{same output layer as the RNN}
 \end{aligned}
 ```
 
@@ -290,7 +290,7 @@ Going backwards from the last step, with $dh_{\text{next}} = dc_{\text{next}} = 
 
 ```math
 \begin{aligned}
-dy_t &= p_t - \operatorname{onehot}(\text{target}_t) && \text{softmax + cross-entropy} \\
+dy_t &= p_t - \mathrm{onehot}(\text{target}_t) && \text{softmax + cross-entropy} \\
 dW_{hy} &\mathrel{+}= dy_t \cdot h_t^\top, \quad db_y \mathrel{+}= dy_t \\[6pt]
 dh_t &= W_{hy}^\top \cdot dy_t + dh_{\text{next}} && \text{from the output now + from the future} \\
 do_t &= dh_t \odot \tanh(c_t) && h = o \odot \tanh(c) \\
@@ -507,7 +507,7 @@ h_t &= (1 - z_t) \odot n_t + z_t \odot h_{t-1}
 - $r$ decides how much of the old memory the candidate may look at
   ($r \approx 0$: compute the candidate as if starting fresh).
 - There is no output gate and no separate $c$: the whole memory is always visible.
-- The gradient highway is $\partial h_t / \partial h_{t-1} = \operatorname{diag}(z_t) + (\text{terms through the gates})$:
+- The gradient highway is $\partial h_t / \partial h_{t-1} = \mathrm{diag}(z_t) + (\text{terms through the gates})$:
   with $z \approx 1$ the gradient passes straight back, like the LSTM's $f$.
 
 **Conventions differ, read carefully.** Some papers swap $z$ and $1 - z$
@@ -653,7 +653,7 @@ dominates. Totals 18,944 / 48,244 / 62,444.
 - **Then attention took over**, for the reasons in section 10. But the
   vocabulary of gating stayed.
 - **Gates live on inside Transformers.** LLaMA-style models use a **SwiGLU** MLP:
-  $\operatorname{FFN}(x) = W_2 \cdot (\operatorname{SiLU}(W_1 x) \odot W_3 x)$. The $\odot$ with a learned, input-dependent
+  $\mathrm{FFN}(x) = W_2 \cdot (\mathrm{SiLU}(W_1 x) \odot W_3 x)$. The $\odot$ with a learned, input-dependent
   branch is a gate, the same idea as $o \odot \tanh(c)$.
 - **Gated / linear RNNs are back.** To get Transformer-quality models with
   constant memory per generated token:

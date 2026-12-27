@@ -135,7 +135,7 @@ signal. Sigmoid's best slope is only 0.25, while ReLU passes the gradient throug
 ```math
 \begin{aligned}
 A_0 &= X \\
-Z_1 &= A_0 W_1 + b_1, \quad A_1 = \operatorname{ReLU}(Z_1) && \text{hidden layer} \\
+Z_1 &= A_0 W_1 + b_1, \quad A_1 = \mathrm{ReLU}(Z_1) && \text{hidden layer} \\
 Z_2 &= A_1 W_2 + b_2 && \text{output logits (no activation)}
 \end{aligned}
 ```
@@ -151,7 +151,7 @@ Backward (red) starts from the error at the end and walks back through the same 
 
 The **loss** is a single number that measures how bad the predictions are. Training = making it small.
 
-- **Regression** (predict a number): mean squared error, $L = \operatorname{mean}\big((\hat{y} - y)^2\big)$.
+- **Regression** (predict a number): mean squared error, $L = \mathrm{mean}\big((\hat{y} - y)^2\big)$.
   `backprop_by_hand.cpp` uses it with a $\tfrac{1}{2}$ in front, so that the 2 from the derivative of the
   square cancels. The best weights stay the same.
 - **Classification** (pick a class): **softmax + cross-entropy**. Used in `mlp.hpp`.
@@ -162,7 +162,7 @@ $(0.67, 0.24, 0.09)$. If class 0 is correct, the loss is $-\log 0.67 = 0.41$. In
 
 ```math
 \begin{aligned}
-p_k &= \operatorname{softmax}(z)_k = \frac{e^{z_k}}{\sum_j e^{z_j}} && \text{turn scores into probabilities that sum to 1} \\
+p_k &= \mathrm{softmax}(z)_k = \frac{e^{z_k}}{\sum_j e^{z_j}} && \text{turn scores into probabilities that sum to 1} \\
 L &= -\log p_{y} \quad (y = \text{correct class}) && \text{small if the model is confident AND right}
 \end{aligned}
 ```
@@ -178,7 +178,7 @@ The gradient of softmax + cross-entropy is beautifully simple ($\partial L / \pa
 when one score changes a little; section 6 explains the idea):
 
 ```math
-\frac{\partial L}{\partial z} = p - \operatorname{onehot}(y) \qquad \text{predicted probabilities minus the truth}
+\frac{\partial L}{\partial z} = p - \mathrm{onehot}(y) \qquad \text{predicted probabilities minus the truth}
 ```
 
 Why? Take the logarithm of the fraction: $L = -\ln p_y = -z_y + \ln \sum_j e^{z_j}$. The derivative of the second
@@ -240,7 +240,7 @@ dA_{\text{prev}} &= dZ\, W^\top && \text{pass the gradient down to the previous 
 ```
 
 The loss is a mean over the batch, so the walk starts at the last layer with
-$dZ = (p - \operatorname{onehot}(y)) / N$.
+$dZ = (p - \mathrm{onehot}(y)) / N$.
 
 **Why** $dW = A_{\text{prev}}^\top dZ$? Look at one weight. $Z_{nj} = \sum_i A_{ni} W_{ij} + b_j$, so $W_{ij}$ touches
 $Z_{nj}$ in every example $n$, each time multiplied by $A_{ni}$. Add up all these effects:
@@ -317,9 +317,9 @@ Start weights **small and random**:
 
 **Why exactly these numbers?** *Std* is the standard deviation: the typical distance from the mean. Its square is the
 **variance**. The fan-in $n$ is the number of inputs of a neuron. A neuron adds $n$ terms $w_i x_i$, and variances of
-independent terms add up: with inputs of variance 1, the sum has variance $n \cdot \operatorname{Var}(w)$. To keep it at 1
-we need $\operatorname{Var}(w) = 1/n$, that is std $\sqrt{1/n}$. ReLU throws away the negative half of the signal, so for ReLU
-we double it: $\operatorname{Var}(w) = 2/n$. With the wrong size, say twice too large, the signal doubles in every layer: after
+independent terms add up: with inputs of variance 1, the sum has variance $n \cdot \mathrm{Var}(w)$. To keep it at 1
+we need $\mathrm{Var}(w) = 1/n$, that is std $\sqrt{1/n}$. ReLU throws away the negative half of the signal, so for ReLU
+we double it: $\mathrm{Var}(w) = 2/n$. With the wrong size, say twice too large, the signal doubles in every layer: after
 10 layers it is $2^{10} = 1024$ times too large.
 
 ## 8. Training loop, in one picture

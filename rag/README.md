@@ -5,10 +5,10 @@ Perplexity and most enterprise LLM products: cut documents into chunks, find the
 ones for a question (BM25, a dense bi-encoder trained with InfoNCE, a vector index,
 hybrid fusion, a reranker), hand them to a generator that must cite them or say
 "I don't know", and, most importantly, **measure every stage**. Everything is built from
-scratch in NumPy (no LangChain, LlamaIndex, FAISS, vector database or
-sentence-transformers), with a hand-written backward pass for the embedding model, the
-same model in PyTorch, and a hand-labelled eval set. The corpus is this repo itself: the
-six READMEs you have already read, so you can judge every answer yourself.
+scratch in C++ (no LangChain, LlamaIndex, FAISS, vector database or embedding library),
+with a hand-written backward pass for the embedding model, the same model on our own
+[autograd engine](../autograd/), and a hand-labelled eval set. The corpus is this repo
+itself: the six READMEs you have already read, so you can judge every answer yourself.
 
 > **Prerequisite:** [`../attention/`](../attention/) (attention is a soft lookup of
 > values by query-key similarity; its section 13 says "RAG is attention over documents",
@@ -22,48 +22,47 @@ six READMEs you have already read, so you can judge every answer yourself.
 
 | File | What it teaches |
 |------|-----------------|
-| `corpus.py` | The corpus (the six READMEs, parsed into a heading tree at runtime) and the eval set loader. How to label retrieval so labels survive re-chunking: gold **evidence strings** located by character span, not chunk ids. `python rag/corpus.py` validates every label. |
+| `corpus.hpp`, `corpus.cpp` | The corpus (the six READMEs, parsed into a heading tree when a program starts) and the eval set loader. How to label retrieval so labels survive re-chunking: gold **evidence strings** located by character span, not chunk ids. `./run rag/corpus` checks every label. |
 | `qa.jsonl` | 63 hand-written questions: 21 keyword-heavy, 21 paraphrased ("semantic"), 15 multi-hop (2 evidence slots each), 6 unanswerable. Each has a gold answer and gold evidence (file + section + verbatim substring, with alternatives). |
-| `chunking.py` | Four chunkers with exact source spans: fixed characters, fixed words, sentence packing, markdown-heading-aware, plus **contextual headers** (heading path prefixed to each chunk). Statistics of bad cuts per strategy. |
-| `bm25.py` | Tokenizer (stopwords, a tiny stemmer), inverted index, **BM25** and **TF-IDF** scored term-at-a-time, `explain()` per-term contributions, brute-force references, a k1 × b sensitivity grid. |
-| `embed_numpy.py` | A dense **bi-encoder** trained from scratch: hashed word + char-trigram features, embedding bag, residual MLP, L2 normalisation, **InfoNCE with in-batch negatives**, all with hand-written backward; self-supervised pairs mined from the corpus; lazy (sparse) Adam. Saves `embedder.npz`. |
-| `gradient_check.py` | Numerical vs analytic gradients (L2 normalisation, InfoNCE wrt queries **and** passages, the encoder, the full pipeline), plus brute-force checks of BM25, TF-IDF, the metrics, RRF, IVF and PQ, and that every gold evidence string exists. Ends `Gradient check PASSED`. |
-| `index.py` | Vector search: exact (matmul + argpartition), **IVF** (k-means from scratch, `nprobe`), **product quantization** (ADC lookup tables, optional exact re-scoring). Recall@10 vs latency vs memory on our corpus and on 100k synthetic vectors. |
-| `retrieval_eval.py` | recall@k, precision@k, MRR, nDCG@k from scratch; TF-IDF vs BM25 vs dense vs **hybrid (RRF)** vs **+ learned reranker** vs + MMR; per question type, with **bootstrap CIs** and paired bootstrap tests; chunker × retriever ablation. |
-| `rag_pipeline.py` | Query → retrieve → rerank → grounded prompt with numbered sources → **extractive generator with citations and abstention** (offline), or any OpenAI-compatible LLM endpoint (urllib). End-to-end metrics: answer F1/EM, citation precision/recall, faithfulness, abstention. Ask it questions. |
-| `rag_visual.py` | **Start here.** One question through the whole pipeline in your terminal, step by step: chunking, BM25 term scores, the query embedding, RRF, reranking, the prompt, the answer, the scores. |
-| `rag_pytorch.py` | The same bi-encoder in PyTorch (`nn.EmbeddingBag`, `F.normalize`, `F.cross_entropy`): identical embeddings and gradients to 1e-15; then idiomatic training (SparseAdam, larger batch, more pairs, **BM25-mined hard negatives**) with an honest before/after. |
-| `make_figures.py` → `images/` | Draws every picture in this README from real computations (~4 s once `embedder.npz` and `index_results.npz` exist, ~45 s from scratch). |
+| `chunking.hpp`, `chunking.cpp` | Four chunkers with exact source spans: fixed characters, fixed words, sentence packing, markdown-heading-aware, plus **contextual headers** (heading path prefixed to each chunk). Statistics of bad cuts per strategy. |
+| `bm25.hpp`, `bm25.cpp` | Tokenizer (stopwords, a tiny stemmer), inverted index, **BM25** and **TF-IDF** scored term-at-a-time, `explain()` per-term contributions, brute-force references, a k1 × b sensitivity grid. |
+| `embed.hpp`, `embed.cpp` | A dense **bi-encoder** trained from scratch: hashed word + char-trigram features, embedding bag, residual MLP, L2 normalisation, **InfoNCE with in-batch negatives**, all with hand-written backward; self-supervised pairs mined from the corpus; lazy (sparse) Adam. Saves `embedder.bin`. |
+| `gradient_check.cpp` | Numerical vs analytic gradients (L2 normalisation, InfoNCE wrt queries **and** passages, the encoder, the full pipeline), plus brute-force checks of BM25, TF-IDF, the metrics, RRF, IVF and PQ, and that every gold evidence string exists. Ends `Gradient check PASSED`. |
+| `index.hpp`, `index_benchmark.hpp`, `index.cpp` | Vector search: exact (one matrix product + a small heap), **IVF** (k-means from scratch, `nprobe`), **product quantization** (ADC lookup tables, optional exact re-scoring). Recall@10 vs latency vs memory on our corpus and on 100k synthetic vectors. |
+| `retrieval_eval.hpp`, `retrieval_eval.cpp` | recall@k, precision@k, MRR, nDCG@k from scratch; TF-IDF vs BM25 vs dense vs **hybrid (RRF)** vs **+ learned reranker** vs + MMR; per question type, with **bootstrap CIs** and paired bootstrap tests; is the reranker's probability calibrated?; chunker × retriever ablation. |
+| `rag_pipeline.hpp`, `rag_pipeline.cpp` | Query → retrieve → rerank → grounded prompt with numbered sources → **extractive generator with citations and abstention** (offline), or an LLM behind any OpenAI-compatible http endpoint. End-to-end metrics: answer F1/EM, citation precision/recall, faithfulness, abstention. Ask it questions. |
+| `rag_visual.cpp` | **Start here.** One question through the whole pipeline in your terminal, step by step: chunking, BM25 term scores, the query embedding, RRF, reranking, the prompt, the answer, the scores. |
+| `rag_autograd.cpp` | The same bi-encoder on our [autograd engine](../autograd/): identical embeddings and gradients to 1e-15; then idiomatic training (sparse Adam, larger batch, more pairs, **BM25-mined hard negatives**) with an honest before/after. |
+| `make_figures.cpp` → `images/` | Draws every picture in this README from real computations (~1 s once `embedder.bin` and `index_results.bin` exist, ~15 s from scratch). |
 
 ### Suggested order
 
-1. Read sections 1–3, then run `python rag/corpus.py` (the corpus and the eval set).
-2. Run `python rag/rag_visual.py` and press Enter through the 8 steps. Then try
+1. Read sections 1–3, then run `./run rag/corpus` (the corpus and the eval set).
+2. Run `./run rag/rag_visual` and press Enter through the 8 steps. Then try
    `--query "How many parameters does the char-level LSTM have compared with the mini-GPT?"`
    to watch a retrieval miss.
-3. Read section 4 and run `python rag/chunking.py`.
-4. Read section 5 and run `python rag/bm25.py` (and `--query "your words"`).
-5. Read sections 6–7. Read `Encoder.backward` and `info_nce` in `embed_numpy.py`, run
-   `python rag/gradient_check.py`, then train: `python rag/embed_numpy.py` (~25 s).
-6. Read section 8 and run `python rag/index.py` (~20 s).
-7. Read sections 9–11 and run `python rag/retrieval_eval.py` (~2 s).
-8. Read sections 12–13, run `python rag/rag_pipeline.py`, then ask your own questions:
-   `python rag/rag_pipeline.py "what does the causal mask do?"`. If you have Ollama or
-   any OpenAI-compatible server, set `OPENAI_BASE_URL` and `RAG_MODEL` and run it again.
-9. Read section 14 and run `python rag/rag_pytorch.py` (~70 s).
+3. Read section 4 and run `./run rag/chunking`.
+4. Read section 5 and run `./run rag/bm25` (and `--query "your words"`).
+5. Read sections 6–7. Read `Encoder::backward` and `info_nce` in `embed.hpp`, run
+   `./run rag/gradient_check`, then train: `./run rag/embed` (~6 s).
+6. Read section 8 and run `./run rag/index` (~6 s).
+7. Read sections 9–11 and run `./run rag/retrieval_eval` (~1 s).
+8. Read sections 12–13, run `./run rag/rag_pipeline`, then ask your own questions:
+   `./run rag/rag_pipeline "what does the causal mask do?"`. If you have Ollama or
+   another OpenAI-compatible server on your machine, set `OPENAI_BASE_URL` and `RAG_MODEL`
+   and run it again.
+9. Read section 14 and run `./run rag/rag_autograd` (~30 s).
 10. Read sections 15–18, answer the interview questions out loud, do the exercises.
 
-To redraw the pictures: `python rag/make_figures.py`.
+To redraw the pictures: `./run rag/make_figures`.
 
-Run the scripts from the repo root with the venv active (see the root `README.md`). On
-Macs, NumPy 2.0 with Apple Accelerate emits spurious `RuntimeWarning: ... encountered in
-matmul` messages even when results are correct; the scripts filter out just those.
-`embedder.npz` and `index_results.npz` are gitignored and regenerated on demand. Timings
-quoted below are from an 18-core Apple-silicon laptop and vary by 10–20% between runs;
-every metric is deterministic on a given machine. Corpus-only numbers (chunks, BM25,
-TF-IDF) are identical everywhere, but metrics that depend on the trained encoder
-(dense, hybrid, reranker, end-to-end) can differ slightly across CPUs/BLAS builds; the
-ones quoted here were regenerated on an x86 Windows machine.
+Run everything from the repo root. `./run` builds the program first if needed.
+`embedder.bin` and `index_results.bin` are not in git; the programs make them when they
+are missing. Timings quoted below are from an 18-core Apple-silicon laptop and vary by
+10–20% between runs; every metric is deterministic on a given machine. Corpus-only
+numbers (chunks, BM25, TF-IDF) are identical everywhere, but metrics that depend on the
+trained encoder (dense, hybrid, reranker, end-to-end) can differ slightly between CPUs
+and compilers, because they round long sums of 32-bit numbers differently.
 
 ---
 
@@ -78,7 +77,7 @@ up that sounds right. Three ways to give it the knowledge:
 |---|---|---|---|
 | How | train the weights on your docs | paste all docs into the prompt | retrieve the few relevant chunks, paste those |
 | Fresh data | retrain | re-paste (free) | re-index the changed docs (minutes) |
-| Cost per question | cheap at inference | pays for every token, every time (attention is $O(T^2)$, [`../transformer/`](../transformer/) section 11) | a search (here: 0.2 ms) + a short prompt |
+| Cost per question | cheap at inference | pays for every token, every time (attention is $O(T^2)$: twice as many tokens, four times the work; [`../transformer/`](../transformer/) section 11) | a search (here: ~0.1 ms) + a short prompt |
 | Citations / "where did this come from?" | no | weak (the model may or may not say) | **yes, by construction**: the generator sees numbered sources |
 | Access control (user A can't see doc B) | impossible once trained in | must filter before pasting | filter at retrieval time |
 | Scales to | what fits in the weights; teaches *style and skills* better than facts | $\sim 10^5\text{–}10^6$ tokens per prompt | billions of chunks |
@@ -97,7 +96,7 @@ evaluate retrieval separately, with labels. That's what most of this folder is a
 
 ## 2. The pipeline
 
-![The RAG pipeline](images/pipeline.png)
+![The RAG pipeline](images/pipeline.svg)
 
 **What to look at:** two phases. **Index time** (top, offline, re-run when the documents
 change): 6 READMEs, 192,581 characters, are cut into 275 chunks, each prefixed with its
@@ -107,23 +106,23 @@ and through the bi-encoder (4.2M parameters) into a $275 \times 128$ matrix of u
 Rank Fusion merges them, a small learned model reranks the top 20, the best 4 become
 numbered sources in a prompt, and the generator answers with citations, or abstains
 when the best chunk's probability of being relevant is below 0.2. The bottom line is
-the score card from `rag_pipeline.py` (section 13).
+the score card from `./run rag/rag_pipeline` (section 13).
 
-Every box is one function you can read:
+Every box is one function you can read (this is the idea, not the exact code):
 
 ```
-chunks   = chunk_markdown(docs, max_chars=1000, contextual=True)        chunking.py
-bm25     = BM25([tokenize(c.text) for c in chunks])                     bm25.py
-emb      = encoder.encode([c.text for c in chunks])      (275, 128)      embed_numpy.py
+chunks   = get_chunks("markdown+ctx")                                    chunking.hpp
+bm25     = BM25(tokenize_all(texts_of(chunks)))                          bm25.hpp
+emb      = encoder.encode(texts_of(chunks))              (275, 128)      embed.hpp
 -- per question --
-r_sparse = argsort(-bm25.score(tokenize(q)))                            bm25.py
-r_dense  = argsort(-(emb @ encoder.encode([q])[0]))                     index.py (exact)
-fused    = rrf([r_sparse[:100], r_dense[:100]])                         retrieval_eval.py
-top4     = rerank(q, top 20 of fused)                                   retrieval_eval.py
-answer   = extractive(q, top4)  or  llm(build_prompt(q, top4))          rag_pipeline.py
+r_sparse = argsort(-bm25.score(tokenize(q)))                             bm25.hpp
+r_dense  = argsort(-matmul(emb, encoder.encode({q}).row(0)))             index.hpp (exact)
+fused    = rrf({top 100 of r_sparse, top 100 of r_dense})                retrieval_eval.hpp
+top4     = rag.retrieve(q)            rerank the top 20 of fused         rag_pipeline.hpp
+answer   = rag.extractive(q, top4)  or  rag.llm(q, top4)                 rag_pipeline.hpp
 ```
 
-`python rag/rag_visual.py` walks one question through all of it with the real numbers.
+`./run rag/rag_visual` walks one question through all of it with the real numbers.
 
 ## 3. An eval set before anything else
 
@@ -149,10 +148,10 @@ names its evidence:
                "text": "0.5 MB per token for LLaMA-2-7B in fp16"}]}
 ```
 
-`corpus.py` finds the evidence string (ignoring line wrapping) and stores its character
+`corpus.hpp` finds the evidence string (ignoring line wrapping) and stores its character
 span. A chunk from **any** chunker is relevant to that slot if it covers at least half
 of the span. Multi-hop questions have two slots; a slot may list alternatives (`alt`)
-when the same fact appears in several places. `gradient_check.py` re-verifies on every
+when the same fact appears in several places. `gradient_check.cpp` re-verifies on every
 run that all 90 evidence strings occur **exactly once** in their file, inside the named
 section, so if someone edits a README, CI tells you which labels broke.
 
@@ -181,13 +180,13 @@ the wrong place: the answer is split across two chunks that each look half-relev
 | `markdown` | never cross a heading; pack whole paragraphs / code blocks $\le 1000$ chars; split only oversized blocks by sentence | 275 | 698 | 0 | 0 |
 | `markdown+ctx` | the same, each prefixed with `file \| title > section > subsection` | 275 | 698 | 0 | 0 |
 
-(`python rag/chunking.py`.) The contextual header is the cheapest trick in RAG: a chunk
+(`./run rag/chunking`.) The contextual header is the cheapest trick in RAG: a chunk
 that says "Setting the forget bias to **1** ..." is easier to find for "LSTM forget-gate
 bias" if it also carries `lstm/README.md | LSTM and GRU: RNNs with gated memory > 3. The
 LSTM equations > The forget-gate bias = 1 trick`. Anthropic's *Contextual Retrieval*
 (2024) does the same with an LLM-written sentence of context per chunk.
 
-![Chunking strategies](images/chunking.png)
+![Chunking strategies](images/chunking.svg)
 
 **What to look at:** the same 3,633 characters of `lstm/README.md` cut five ways
 (dashed lines are headings). The fixed chunkers start and stop anywhere: 93% of
@@ -196,12 +195,13 @@ LSTM equations > The forget-gate bias = 1 trick`. Anthropic's *Contextual Retrie
 packer never cuts a sentence but still straddles headings (54%). The markdown chunker
 snaps to the section structure (0 and 0). The red bars are gold evidence spans
 of three questions; thanks to the overlap (and short evidence strings), no strategy
-happened to split any of the 90 evidence strings (`python rag/chunking.py`).
+happened to split any of the 90 evidence strings (`./run rag/chunking`).
 
 Honest caveat, measured in section 11: on this corpus the strategy matters **less** than
-you'd expect. With 57 questions the 95% confidence intervals on recall@5 are about $\pm 0.1$
-wide, and the chunkers differ by less than that. Clean boundaries matter more for the
-*generator* (it reads whole, on-topic chunks) than for these retrieval scores.
+you'd expect. Recall@5 is the share of the needed passages that are among the first 5
+results. With 57 questions we know it only to about 10 points either way, an interval 20
+points wide, and the chunkers differ by less than that. Clean boundaries matter more for
+the *generator* (it reads whole, on-topic chunks) than for these retrieval scores.
 
 ## 5. Sparse retrieval: TF-IDF and BM25
 
@@ -209,36 +209,54 @@ Represent each chunk by its words (after lowercasing, dropping ~100 stopwords an
 tiny suffix-stripper: `gates/gated → gat`, `layers → layer`). A query matches a chunk
 through the words they share, and rarer words count more.
 
-**TF-IDF.** Weight each term $(1 + \ln \text{tf}) \cdot \text{idf}$, with $\text{idf} = \ln \dfrac{1 + N}{1 + \text{df}} + 1$
-($N$ chunks, $\text{df}$ = chunks containing the term), and score by cosine similarity. No knob
-for how fast repeated words stop mattering; length is handled by the vector norm.
+**TF-IDF.** How much more should a rare word count? Take our $N = 275$ chunks. A word that
+occurs in 3 of them gets the weight $\ln(276/4) + 1 = 5.2$, a word in 91 of them
+$\ln(276/92) + 1 = 2.1$. Without the logarithm the rare word would count 23 times as much
+instead of 2.5 times. In general: weight each term $(1 + \ln \text{tf}) \cdot \text{idf}$, with
+$\text{idf} = \ln \dfrac{1 + N}{1 + \text{df}} + 1$ ($\text{tf}$ = how often the term occurs in the chunk, $\text{df}$ =
+chunks containing the term), and score by cosine similarity. No knob for how fast repeated
+words stop mattering; length is handled by the vector norm.
 
 **BM25** (Robertson & Zaragoza 2009) comes from the probabilistic relevance framework:
 rank by the odds that a chunk is relevant given the terms it contains. Three steps:
 
-1. Assume terms contribute independently, so the log-odds is a sum over query terms.
-   With no relevance information, each term's weight becomes an inverse document
-   frequency (the Robertson-Spärck Jones weight): $\operatorname{idf}(t) = \ln\left(1 + \dfrac{N - \text{df} + 0.5}{\text{df} + 0.5}\right)$.
+1. Treat the query terms as independent clues. Odds of 1:4 mean 1 relevant chunk for 4
+   irrelevant ones, and each independent clue multiplies the odds: a word that is 6 times
+   more common in relevant chunks makes them 6:4. Logarithms turn products into sums, so
+   the log-odds is a **sum over query terms**. With no relevance information, each term's
+   weight becomes an inverse document frequency (the Robertson-Spärck Jones weight, with a
+   "1 +" that search engines added later):
+   $\mathrm{idf}(t) = \ln\left(1 + \dfrac{N - \text{df} + 0.5}{\text{df} + 0.5}\right)$.
+   The 0.5 avoids dividing by 0. Without the "1 +", a word in more than half of the chunks
+   would get a negative weight: 200 of 275 gives $\ln(75.5/200.5) = -0.98$; with it, $+0.32$.
 2. A term occurring in a chunk is evidence the chunk is *about* it ("eliteness"), but
-   evidence that **saturates**: the 10th "attention" says little more than the 5th. The
-   2-Poisson eliteness model is approximated by $\text{tf} / (\text{tf} + k_1)$, which goes from 0 to 1.
+   evidence that **saturates**: chunks about a word use it often, others rarely, so after a
+   few hits we are already sure. The 10th "attention" says little more than the 5th. The
+   theory models the counts of the two kinds of chunks with two Poisson distributions; a
+   simple curve of nearly the same shape is $\text{tf} / (\text{tf} + k_1)$, which goes from 0 to 1. With
+   $k_1 = 1.2$: 1 hit gives 0.45, 2 hits 0.63, 5 hits 0.81, 10 hits 0.89.
 3. A long chunk has more of every word just by being long, so $\text{tf}$ is normalised by
-   length relative to the average: $k_1$ is replaced by $k_1 \cdot (1 - b + b \cdot \lvert d \rvert / \text{avgdl})$.
+   length relative to the average: $k_1$ is replaced by $k_1 \cdot (1 - b + b \cdot \lvert d \rvert / \text{avgdl})$. This
+   mixes "ignore the length" ($b = 0$) and "divide by the length" ($b = 1$). A chunk of twice
+   the average length with $b = 0.75$ gets $0.25 + 0.75 \cdot 2 = 1.75$ in the brackets.
 
 ```math
 \begin{aligned}
-\operatorname{BM25}(q, d) &= \sum_{t \in q} \operatorname{idf}(t) \cdot \frac{\operatorname{tf}(t,d) \cdot (k_1 + 1)}{\operatorname{tf}(t,d) + k_1 \cdot \left(1 - b + b \cdot \dfrac{|d|}{\text{avgdl}}\right)} \\[6pt]
-k_1 &= 1.2 && \text{saturation speed (0: present-or-not, } \infty \text{: raw tf)} && \operatorname{tf}(t,d)\text{: count of } t \text{ in chunk } d \\
+\mathrm{BM25}(q, d) &= \sum_{t \in q} \mathrm{idf}(t) \cdot \frac{\mathrm{tf}(t,d) \cdot (k_1 + 1)}{\mathrm{tf}(t,d) + k_1 \cdot \left(1 - b + b \cdot \dfrac{|d|}{\text{avgdl}}\right)} \\[6pt]
+k_1 &= 1.2 && \text{saturation speed (0: present-or-not, } \infty \text{: raw tf)} && \mathrm{tf}(t,d)\text{: count of } t \text{ in chunk } d \\
 b &= 0.75 && \text{length normalisation (0: none, 1: full)} && |d|, \text{avgdl: chunk length, average}
 \end{aligned}
 ```
 
-![BM25 curves](images/bm25_curves.png)
+The factor $k_1 + 1$ only rescales: one hit in a chunk of average length then counts exactly
+1. It doesn't change the ranking.
+
+![BM25 curves](images/bm25_curves.svg)
 
 **What to look at:** left, BM25's contribution saturates at $k_1 + 1$ while raw tf grows
 forever; TF-IDF's $1 + \ln \text{tf}$ grows slowly but without a ceiling. Middle, at $b = 0.75$ a
-chunk twice the average length gets 18% less credit for the same 3 hits; the orange
-histogram shows our chunk lengths, 95% of them between 0.25× and 1.5× the average.
+chunk twice the average length gets 18% less credit for the same 3 hits ($6.6/5.1 = 1.29$
+instead of $6.6/4.2 = 1.57$); the orange histogram shows our chunk lengths, 95% of them between 0.25× and 1.5× the average.
 Right, the idf of real terms in our index: `alibi` (in 3 chunks) is worth 4.37,
 `im2col` (in 11) 3.18, `attention` (in 91) only 1.10. Terms like `md` and `readm` from the headers are in all 275 chunks and
 get an idf of ~0, so the headers' file names cost nothing.
@@ -249,20 +267,22 @@ query's terms ("term at a time") and adds each term's contribution, so chunks th
 no word with the query are never touched. That is why web search engines can score
 billions of documents per query, and why BM25 has no "index" to approximate.
 
-`python rag/bm25.py` explains a query term by term:
+`./run rag/bm25` explains a query term by term:
 
 ```
-Query: 'What does the causal mask do?'   tokens: ['causal', 'mask']
-  1.   8.66  [transformer/README.md] Why the causal mask makes parallel training = generation
-             causal: tf 5 x idf 2.60 -> 4.49, mask: tf 7 x idf 2.27 -> 4.18
+Query: 'What does the causal mask do?'
+  tokens after lowercase / stopwords / stemming: ['causal', 'mask']
+  1.   8.66  [transformer/README.md] Why the causal mask makes parallel training = ge
+             causal: tf 5 counts as 1.73 x idf 2.60 = 4.49, mask: tf 7 counts as 1.84 x idf 2.27 = 4.18
   2.   6.99  [transformer/README.md] 3. Self-attention, with the causal mask
-             causal: tf 2 x idf 2.60 -> 3.73, mask: tf 2 x idf 2.27 -> 3.26
+             causal: tf 2 counts as 1.43 x idf 2.60 = 3.73, mask: tf 2 counts as 1.43 x idf 2.27 = 3.26
   3.   6.95  [attention/README.md] 6. Masking
-             causal: tf 1 x idf 2.60 -> 2.73, mask: tf 6 x idf 2.27 -> 4.22
+             causal: tf 1 counts as 1.05 x idf 2.60 = 2.73, mask: tf 6 counts as 1.86 x idf 2.27 = 4.22
 ```
 
 Notice saturation at work: 6 "mask"s earn 4.22, only 30% more than 2 earn (3.26), and
-7 in a longer chunk earn a little less (4.18). The same script sweeps $k_1 \in [0.3, 3]$ and $b \in [0, 1]$: recall@5 on
+7 in a longer chunk earn a little less (4.18). However often a word occurs, it never counts
+as more than $k_1 + 1 = 2.2$. The same program sweeps $k_1 \in [0.3, 3]$ and $b \in [0, 1]$: recall@5 on
 qa.jsonl stays between 0.754 and 0.798 everywhere, so the textbook defaults are fine
 here. Dropping the stemmer costs 0.05 (0.781 → 0.728), keeping stopwords 0.10 (→ 0.684).
 
@@ -274,8 +294,8 @@ whatever their words. A **bi-encoder** embeds queries and chunks *separately* (s
 chunks can be embedded once, offline) and scores with a dot product.
 
 The famous ones (DPR, Karpukhin et al. 2020; Contriever, E5, OpenAI's embedding models)
-are Transformers pretrained on billions of tokens. Ours must train in half a minute on
-190 KB, so each part is the smallest thing that keeps the mechanism:
+are Transformers pretrained on billions of tokens. Ours must train in seconds on 190 KB,
+so each part is the smallest thing that keeps the mechanism:
 
 ```
 text      "Why divide by √d_k?"  ->  content words: divide, d, k   (lowercase, no stopwords)
@@ -283,6 +303,10 @@ features  each word -> its own bucket + its character trigrams:  "<divide>" -> "
           hashed into B = 32,768 buckets (the hashing trick, Weinberger et al. 2009):
           no vocabulary, no out-of-vocabulary words; "gating" shares trigrams with "gate"
 ```
+
+Two features can land in the same bucket. With $n$ different features, one of them shares
+its bucket with a chance of about $1 - e^{-n/B}$. Our corpus has 6,078 different words and
+trigrams, so that is 17%: some noise, but the model can live with it.
 
 ```math
 \begin{aligned}
@@ -293,9 +317,14 @@ e &= z / \lVert z \rVert && (n, D) && \text{unit length, so a dot product is a c
 \end{aligned}
 ```
 
-4,227,200 parameters, 99.6% of them in $E$. At initialisation ($W_2$ small), $e$ is
-already a random projection of the bag of n-grams: a fuzzy lexical matcher. Training
-bends it towards "texts about the same thing".
+The sign $\propto$ means "proportional to": divide by the sum, so that the weights add up to 1.
+Two features with idf 4 and 1 get the weights 0.8 and 0.2.
+
+4,227,200 parameters, 99.2% of them in $E$. At initialisation ($W_2$ small), $e$ is
+already a random projection of the bag of n-grams: a fuzzy lexical matcher. Why does that
+work? Two random vectors with 128 entries are almost at right angles (cosine about
+$\pm 0.09$), so only features that both texts share add to the dot product. Training bends it
+towards "texts about the same thing".
 
 ### InfoNCE with in-batch negatives
 
@@ -305,22 +334,32 @@ query against every passage:
 ```math
 \begin{aligned}
 S &= Q P^\top / \tau && Q, P: (N, D) \text{ unit rows}, \quad S: (N, N) \\
-L &= -\frac{1}{N} \sum_i \log \operatorname{softmax}(S_i)_i = -\frac{1}{N} \sum_i \log \left[ \frac{\exp(S_{ii})}{\sum_j \exp(S_{ij})} \right]
+L &= -\frac{1}{N} \sum_i \log \mathrm{softmax}(S_i)_i = -\frac{1}{N} \sum_i \log \left[ \frac{\exp(S_{ii})}{\sum_j \exp(S_{ij})} \right]
 \end{aligned}
 ```
 
 Each query must pick its own passage out of the $N$ in the batch: a softmax
 classification with $N$ classes, where the other $N - 1$ passages are **free negatives**
 (they were embedded anyway). This is InfoNCE (Oord et al. 2018, *Contrastive Predictive
-Coding*), and $\log N - L$ is a lower bound on the mutual information between queries and
-passages, which is why bigger batches (more negatives) help: they make the
-classification harder and the bound tighter. Our batch is 128, so chance is $\ln 128 = 4.85$.
+Coding*). Our batch is 128, so chance is $\ln 128 = 4.85$.
+
+Why do bigger batches (more negatives) help? They make the classification harder, and they
+can show more. **Mutual information** says how much knowing the query narrows down the
+passage. $\ln N - L$, measured on unseen pairs, is a lower bound on it, and picking 1 of $N$
+can never prove more than $\ln N$.
 
 **The temperature $\tau$.** Cosines live in $[-1, 1]$. With $\tau = 1$ the logits differ by at most
-2, so even a perfect encoder can't do better than $L = \ln(1 + 127 \cdot e^{-2}) = 2.9$. With
-$\tau = 0.05$ (ours) they span $\pm 20$ and the loss can approach 0. Small $\tau$ also focuses the
-gradient on the hardest negatives: $\partial L / \partial S_{ij} = (P_{ij} - \delta_{ij}) / N$, and with a sharp softmax
-almost all of $P_{i \cdot}$ sits on the few negatives that score close to the positive.
+2, so even a perfect encoder can't get below $L = \ln(1 + 127 \cdot e^{-2}) = 2.9$. The real floor
+is even higher, because 128 vectors can't all point away from each other. The best they
+can do is to spread out evenly, with a cosine of $-1/127$ between any two different ones.
+The right passage then leads by only $1 + 1/127 = 128/127$, and
+$L = \ln(1 + 127 \cdot e^{-128/127}) = 3.86$: not much better than chance. With $\tau = 0.05$ (ours) the
+logits span $\pm 20$ and the loss can approach 0.
+
+Small $\tau$ also focuses the gradient on the hardest negatives. Let $A_{ij}$ be the softmax of
+row $i$ of $S$ (the probability that query $i$ gives to passage $j$), and let $\delta_{ij}$ be 1 on the
+diagonal and 0 elsewhere. Then $\partial L / \partial S_{ij} = (A_{ij} - \delta_{ij}) / N$, and with a sharp softmax
+almost all of row $i$ of $A$ sits on the few passages that score close to the positive.
 
 **Where do pairs come from without labels?** We may not train on qa.jsonl (that's the
 test set), so pairs are **mined from the corpus**, fresh samples every epoch:
@@ -347,37 +386,39 @@ held out to measure generalisation. Two details that mattered:
 **Hard negatives** are negatives that *look* relevant: they share the query's words but
 are the wrong passage. In-batch negatives are mostly easy (a paragraph about CNNs vs a
 question about LSTMs). DPR adds one BM25-retrieved hard negative per question, and
-`rag_pytorch.py` tries exactly that (section 14).
+`rag_autograd.cpp` tries exactly that (section 14).
 
-![InfoNCE training](images/infonce.png)
+![InfoNCE training](images/infonce.svg)
 
 **What to look at:** left, the InfoNCE loss drops from 2.84 to 0.16 (chance is 4.85),
 while top-1 accuracy on the **held-out** sections only moves from 0.42 to 0.50. Middle
 and right: cosine between 8 held-out headings and paragraphs, before and after training.
-The diagonal (the true pairs) rises from a mean of 0.14 to 0.22 and the row argmax
-lands on it for 50% of rows instead of 38%, but off-diagonal pairs from related topics
-light up too. Honest reading: with 190 KB of text, the model mostly learns **this
+The framed diagonal (the true pairs) rises from a mean of 0.14 to 0.22, and the largest
+value of a row lies on it for 50% of the rows instead of 38%, but pairs from related
+topics light up too. Honest reading: with 190 KB of text, the model mostly learns **this
 corpus** (which is the one we'll search, so that is useful), and generalises only a
 little to unseen text. This is why real systems start from an embedding model
 pretrained on billions of pairs and, at most, fine-tune it on their domain.
 
-![Embedding space](images/embedding_pca.png)
+![Embedding space](images/embedding_pca.svg)
 
 **What to look at:** the 275 chunk embeddings projected to 2D with PCA (implemented
-with one SVD in `make_figures.py`), coloured by source README. At random init, chunks
+with one SVD in `make_figures.cpp`), coloured by source README. PCA finds the direction in
+which the points spread the most, then the next one at a right angle to it. At random init, chunks
 from different READMEs already have a lower cosine (0.13) than chunks of the same README
 (0.24): shared words. After training, different READMEs move apart (0.01) while
 same-README similarity stays the same (0.25), and the first two components separate the
 repo's branches: CNN and MLP (top left), LSTM (bottom left), attention and Transformer
-(right), with the RNN chunks in between. Two PCs explain only 18% of the variance, so the
-real geometry has many more directions.
+(right), with the RNN chunks in between. The two directions hold only 18% of the variance
+(of all squared distances from the centre): the picture is a shadow, not the whole shape.
 
 On qa.jsonl the trained encoder lifts dense recall@5 from 0.474 (random init) to 0.623
-and MRR from 0.374 to 0.483 (`python rag/embed_numpy.py`, ~25 s). Over 4 seeds (each also
-re-draws the held-out split), `python rag/embed_numpy.py --seeds 0 1 2 3` (~2 min) gives
-dense recall@5 $0.623 \pm 0.025$ (0.588–0.658) and hybrid recall@5 $0.748 \pm 0.031$
-(0.702–0.781): seed noise alone moves these numbers by several points, and our default
-seed 0 is exactly at the mean for dense and happens to be the best seed for hybrid.
+and MRR from 0.374 to 0.483 (`./run rag/embed`, ~6 s). Over 4 seeds (each also re-draws
+the held-out split), `./run rag/embed --seeds 0 1 2 3` (~25 s) gives dense recall@5
+$0.623 \pm 0.025$ (0.588–0.658) and hybrid recall@5 $0.748 \pm 0.031$ (0.702–0.781). Here $\pm$ is
+the standard deviation over the 4 seeds, not a confidence interval. Seed noise alone moves
+these numbers by several points, and our default seed 0 is exactly at the mean for dense
+and happens to be the best seed for hybrid.
 
 ## 7. The backward pass
 
@@ -386,11 +427,11 @@ in one call, $n = 2N$), then the loss on the two halves:
 
 ```math
 \begin{aligned}
-x &= \operatorname{bag}(E) && (n, D) && x_i = \textstyle\sum_j w_{ij} E[\text{id}_{ij}] \\
+x &= \mathrm{bag}(E) && (n, D) && x_i = \textstyle\sum_j w_{ij} E[\text{id}_{ij}] \\
 u &= x W_1 + b_1 && (n, D) && h = \tanh(u) \\
 z &= x + h W_2 && (n, D) && e = z / \lVert z \rVert \ \text{(row-wise)} \\
 S &= e_Q e_P^\top / \tau && (N, M) && M \ge N\text{: positives, then any extra (hard) negatives} \\
-L &= -\frac{1}{N} \sum_i \log \operatorname{softmax}(S_i)_i
+L &= -\frac{1}{N} \sum_i \log \mathrm{softmax}(S_i)_i
 \end{aligned}
 ```
 
@@ -398,10 +439,10 @@ Backward, row-vector convention, $dX = \partial L / \partial X$:
 
 ```math
 \begin{aligned}
-dS &= \big(\operatorname{softmax}(S) - I_{N \times M}\big) / N && && \text{softmax-CE, exactly as in ../mlp/} \\
+dS &= \big(\mathrm{softmax}(S) - I_{N \times M}\big) / N && && \text{softmax-CE, exactly as in ../mlp/} \\
 de_Q &= dS \, e_P / \tau && (N, D) \\
 de_P &= dS^\top e_Q / \tau && (M, D) && \text{both sides get a gradient: concatenate, one backward} \\
-dz &= \big(de - e \odot \operatorname{rowsum}(de \odot e)\big) / \lVert z \rVert && && \text{L2 normalisation} \\
+dz &= \big(de - e \odot \mathrm{rowsum}(de \odot e)\big) / \lVert z \rVert && && \text{L2 normalisation} \\
 dW_2 &= h^\top dz, \quad dh = dz \, W_2^\top, \quad du = dh \odot (1 - h^2) && && \text{tanh} \\
 dW_1 &= x^\top du, \quad db_1 = \textstyle\sum_{\text{rows}} du \\
 dx &= dz + du \, W_1^\top && && \text{residual: the gradient also skips the MLP} \\
@@ -411,23 +452,27 @@ dE[\text{id}_{ij}] &\mathrel{+}= w_{ij} \cdot dx_i && && \text{embedding bag: a 
 
 Two lines deserve a second look:
 
-- **L2 normalisation.** $\partial e / \partial z = (I - e e^\top) / \lVert z \rVert$: the part of $de$ along $e$ is removed.
+- **L2 normalisation.** One entry is $e_i = z_i / \lVert z \rVert$, and the length changes by
+  $\partial \lVert z \rVert / \partial z_j = z_j / \lVert z \rVert$. So the quotient rule gives
+  $\partial e_i / \partial z_j = \delta_{ij} / \lVert z \rVert - z_i z_j / \lVert z \rVert^3$, or as a matrix
+  $\partial e / \partial z = (I - e e^\top) / \lVert z \rVert$: the part of $de$ along $e$ is removed.
   Making $z$ longer doesn't change $e$, only rotating it does, so the gradient is
-  tangent to the sphere. Forget the projection term and the check reports a relative
-  error of 0.40 instead of 4e-11 (exercise 1).
+  tangent to the sphere. Check with numbers: $z = (3, 4)$ has $e = (0.6, 0.8)$, and
+  $de = (1, 0)$ gives $dz = (0.128, -0.096)$, at a right angle to $e$. Forget the projection
+  term and the check reports a relative error of 0.40 instead of 4e-11 (exercise 1).
 - **The embedding bag** is a sparse matmul (a $(n, B)$ matrix of weights times $E$), so
-  its gradient is that matrix transposed times $dx$. A batch touches a few thousand of
+  its gradient is that matrix transposed times $dx$. A batch touches only about 3,000 of
   the 32,768 rows, so `backward` returns $dE$ **sparse** (rows, values) and the
-  optimizer updates only those rows (lazy Adam, like `torch.optim.SparseAdam`).
+  optimizer updates only those rows (lazy Adam, like `SparseAdam` in PyTorch).
 
-`python rag/gradient_check.py` compares all of this with central differences in float64
+`./run rag/gradient_check` compares all of this with central differences in float64
 (each piece on its own, then texts → features → encoder → InfoNCE → every parameter,
 with a hard negative and a false-negative mask): worst relative error 1.6e-10. It also
 checks BM25 and TF-IDF from the inverted index against a dense brute-force formula
 (max difference 4e-15), the metrics and RRF against hand-computed values, IVF with every
 list probed against exact search, PQ's lookup tables against reconstructed vectors, and
-the 90 evidence strings: 32 checks, ~0.3 s, `Gradient check PASSED`.
-`rag_pytorch.py` then shows autograd agrees with our backward to 1e-15 (section 14).
+the 90 evidence strings: 32 checks, well under a second, `Gradient check PASSED`.
+`rag_autograd.cpp` then shows autograd agrees with our backward to 1e-15 (section 14).
 
 ## 8. Vector indexes: exact, IVF, PQ, HNSW
 
@@ -435,11 +480,11 @@ Once chunks are vectors, retrieval is "find the $k$ rows of $X$ $(n, D)$ with th
 dot product with $q$":
 
 ```
-scores = X q                          (n,)    n·D multiply-adds, reads all n·D·4 bytes
-top_k  = argpartition(-scores, k)             O(n), then sort only those k   (index.topk)
+scores = matmul(X, q)                 (n,)    n·D multiply-adds, reads all n·D·4 bytes
+top_k  = topk(scores, k)                      one pass that keeps the k best in a small heap
 ```
 
-For our 275 chunks that takes **9 µs**. Nothing else in this section matters at that
+For our 275 chunks that takes **5 µs**. Nothing else in this section matters at that
 size, and you should not run a vector database for it. At 100 million chunks × 768 dims
 it is 307 GB of float32 per query scan, and you need **approximate nearest neighbour**
 (ANN) search, which trades a little recall for a lot of speed and/or memory:
@@ -447,63 +492,79 @@ it is 307 GB of float32 per query scan, and you need **approximate nearest neigh
 | Index | Idea | Knob | Pays with |
 |-------|------|------|-----------|
 | Exact | scan everything | — | $O(n \cdot D)$ time, $4 \cdot n \cdot D$ bytes |
-| **IVF** (inverted file) | k-means the vectors into `nlist` clusters; at query time open only the `nprobe` clusters whose centroids score highest | `nprobe` | misses neighbours in unopened clusters; speed-up $\approx \text{nlist} / \text{nprobe}$ |
+| **IVF** (inverted file) | k-means the vectors into `nlist` clusters; at query time open only the `nprobe` clusters whose centroids score highest | `nprobe` | misses neighbours in unopened clusters; about $\text{nlist} / \text{nprobe}$ times less work when many clusters are opened |
 | **PQ** (Jégou et al. 2011) | split each vector into $m$ sub-vectors, k-means each subspace to 256 centroids, store $m$ one-byte codes; score with a per-query $(m, 256)$ lookup table | $m$ | approximation error; memory $\div \thinspace 4D/m$ |
 | **HNSW** (Malkov & Yashunin 2018; not built here) | a layered proximity graph: greedy walk from a sparse top layer down to the dense bottom layer | $M$ links, `efSearch` | $\sim 2M$ extra ints per vector; slow, memory-hungry builds; the default in most vector DBs |
 
 Combinations are standard (FAISS's `IVF-PQ`: cluster, then store PQ codes of the
 residuals; re-rank the shortlist with exact vectors kept on SSD).
 
-`python rag/index.py` measures it all, one query at a time (like a request to a server):
+**How many clusters?** With `nprobe` 1, a query is compared with `nlist` centroids and then
+with about $n / \text{nlist}$ vectors. The sum $\text{nlist} + n / \text{nlist}$ is smallest when both parts are
+equal, at $\text{nlist} = \sqrt{n}$. For $n = 100{,}000$ that is 316 clusters and $316 + 316 = 632$
+comparisons instead of 100,000: 158 times less work.
+
+**Why can a table replace a dot product?** Because a dot product splits into pieces:
+$(1, 2, 3, 4) \cdot (5, 6, 7, 8) = (1 \cdot 5 + 2 \cdot 6) + (3 \cdot 7 + 4 \cdot 8) = 17 + 53$. Each piece of a stored vector is
+one of only 256 centroids, so all possible values of that piece fit in a small table.
+
+`./run rag/index` measures it all, one query at a time (like a request to a server):
 
 ```
-1. Our corpus: 275 chunk vectors x D=128 (138 KB)  exact search: 9 µs per query.
-   IVF nlist=16: nprobe 1: recall@10 0.49, nprobe 4: 0.90, nprobe 8: 0.97, nprobe 16: 1.00
-2. Synthetic clustered unit vectors: n=100,000 x D=128 (48.8 MB float32)
-   exact: 0.81 ms per query (0.632 ms/query when 300 queries are batched into one matmul)
-   IVF nlist=316 (≈ √n), built in 0.5 s:
-     nprobe recall@10  ms/query speed-up
-          1     0.775     0.024    34.0x
-          8     0.863     0.072    11.3x
-         64     0.965     0.399     2.0x
-        128     0.991     0.763     1.1x
-3. Synthetic uniform unit vectors (no structure), same IVF:  nprobe 8: 0.156, nprobe 128: 0.795
+1. Our corpus: 275 chunk vectors x D=128 (138 KB), 63 qa.jsonl questions as queries
+   exact search: 5 µs per query. Nothing to optimise here.
+   IVF nlist=16: nprobe 1: recall@10 0.49, nprobe 2: 0.71, nprobe 4: 0.90, nprobe 8: 0.97, nprobe 16: 1.00
+2. Synthetic clustered unit vectors: n=100,000 x D=128 (48.8 MB float32), 300 held-out queries
+   exact: 1.44 ms per query one at a time (0.138 ms/query when all 300 are batched into one matrix product)
+   IVF nlist=316 (≈ √n), k-means on 30k samples, built in 0.3 s:
+     nprobe recall@10  ms/query speed-up  vectors scored
+          1     0.775     0.011   125.9x             316
+          8     0.863     0.048    29.8x           2,532
+         64     0.965     0.341     4.2x          20,253
+        128     0.991     0.688     2.1x          40,506
+3. Synthetic uniform unit vectors (no structure), same IVF:  nprobe 8: recall@10 0.156, nprobe 128: 0.795
 ```
 
-![Recall vs latency vs memory](images/ann_tradeoff.png)
+![Recall vs latency vs memory](images/ann_tradeoff.svg)
 
 **What to look at:** left, recall@10 against milliseconds per query on 100,000 vectors.
-On clustered data (1,000 overlapping "topics", like real embeddings) IVF is 34× faster
-than exact at nprobe 1 with 78% recall, and reaches 97% at 2×: every point on the blue
-curve is a choice between speed and recall. (Recalls are deterministic; the timings
-move by 10–20% between runs: an earlier run measured 40× at nprobe 1.) On **uniform** random vectors (grey), IVF is
-useless: 16% recall at nprobe 8. ANN works because real embeddings have structure, and
-in 128 dimensions random points are all nearly equidistant (the curse of dimensionality).
+On clustered data (1,000 overlapping "topics", like real embeddings) IVF is ~125× faster
+than exact at nprobe 1 with 78% recall, and reaches 97% at ~4×: every point on the blue
+curve is a choice between speed and recall. (The gain at nprobe 1 is close to the 158 times
+less work counted above. Recalls are deterministic; the timings move by 10–20% between
+runs.) On **uniform** random vectors (grey), IVF is
+useless: 16% recall at nprobe 8. ANN works because real embeddings have structure. In 128
+dimensions the cosine of two random directions averages 0 with a spread of
+$1/\sqrt{128} = 0.09$, so almost all angles lie between 80° and 100°: nobody is much nearer than
+anybody else (the **curse of dimensionality**).
 Right, memory: float32 needs 512 bytes per vector, PQ with $m = 16$ needs 16 (32× less;
 100M vectors: 51 GB → 1.6 GB). PQ alone loses recall (0.46 at $m = 16$), but re-scoring its
 top 100 with exact vectors recovers 0.98.
 
-Honest note on the PQ timings: in NumPy, the per-query table lookups (`flat[codes + offsets]`)
-are slower than BLAS's matmul (2.4 ms vs 0.81 ms exact at $m = 16$), so PQ is **not** faster here.
-In FAISS the same lookups are SIMD-vectorised in registers and PQ is much faster than a
-float scan. The memory saving is real in both.
+PQ is also faster than the exact scan here (~0.5 ms vs ~1.4 ms at $m = 16$): it adds up 16
+numbers from a table instead of 128 products, and reads 16 bytes per vector instead of
+512. FAISS goes further. It keeps small tables in the registers of the CPU and does 16 or
+32 lookups with one instruction.
 
 ## 9. Hybrid search and Reciprocal Rank Fusion
 
-BM25 and the dense model fail on different questions (`retrieval_eval.py` lists them:
+BM25 and the dense model fail on different questions (`./run rag/retrieval_eval` lists them:
 BM25 wins 15, dense wins 5 of the 20 questions where they disagree at recall@5). Fusing
-them should help, but their scores live on different scales (BM25: 0–15, unbounded;
-cosine: −1 to 1) and the scale changes with every query. **Reciprocal Rank Fusion**
+them should help, but their scores live on different scales (BM25: 0 to 34 on our questions,
+with no upper limit; cosine: −1 to 1) and the scale changes with every query. **Reciprocal Rank Fusion**
 (Cormack, Clarke & Büttcher 2009) ignores scores and uses only ranks:
 
 ```math
-\operatorname{RRF}(d) = \sum_{\text{rankers } r} \frac{1}{k + \operatorname{rank}_r(d)} \qquad k = 60, \quad \text{rank 1 = best}
+\mathrm{RRF}(d) = \sum_{\text{rankers } r} \frac{1}{k + \mathrm{rank}_r(d)} \qquad k = 60, \quad \text{rank 1 = best}
 ```
 
 A chunk ranked 1st by both gets $2/61 = 0.0328$; 1st by one and absent from the other's
 top 100 gets $1/61 = 0.0164$: being liked by both beats being loved by one. $k = 60$
 (from the paper) flattens the curve so that rank 1 vs rank 3 matters less than
-"appears in both lists". `rag_visual.py` step 4 prints the fusion table for a real query.
+"appears in both lists". With $k = 0$, rank 1 would be worth 3 times as much as rank 3; with
+$k = 60$ it is worth only 3% more ($1/61$ against $1/63$). A chunk that both rankers put at rank
+$r$ beats a chunk with a single first place as long as $2/(60 + r) > 1/61$, that is, down to
+rank 61. `rag_visual.cpp` step 4 prints the fusion table for a real query.
 
 ## 10. Reranking
 
@@ -527,11 +588,15 @@ top 20–100:
   terms in the chunk's heading path, RRF score), combined by logistic regression. It
   needs labels, so it is trained with **5-fold cross-validation over questions**: every
   question is reranked by a model that never saw its labels. Trained on all questions,
-  the weights are     `bm25/max +3.37, cosine +1.67, idf coverage +1.05, rrf +0.83, heading +0.77,
-    bigram +0.32, bias −6.54`. No class re-weighting, on purpose: its output is then a
-  **calibrated probability** that a chunk is relevant, which section 12 uses to abstain.
+  the weights are `bm25/max +3.37, cosine +1.67, idf coverage +1.05, rrf +0.83, heading +0.77, bigram +0.32, bias −6.54`.
+  The probability is $P = 1 / (1 + e^{-s})$, where $s$ is the weighted sum of the six features minus
+  6.54. If all features have their maximum of 1, then $s = 1.47$ and $P = 0.81$.
+  No class re-weighting, on purpose: the output is then meant to be a **calibrated
+  probability** that a chunk is relevant, which section 12 uses to abstain. Is it? Of the 71
+  candidates with $P$ between 0.2 and 0.4 (0.29 on average), 28% are relevant; of the 105
+  between 0.1 and 0.2 (0.14 on average), 17%. Close enough.
 - **MMR** (Carbonell & Goldstein 1998) re-orders for diversity:
-  $\arg\max_d \thinspace \lambda \cdot \operatorname{sim}(q, d) - (1 - \lambda) \cdot \max_{\text{picked } p} \operatorname{sim}(d, p)$, so the 2nd result isn't a
+  $\arg\max_d \thinspace \lambda \cdot \mathrm{sim}(q, d) - (1 - \lambda) \cdot \max_{\text{picked } p} \thinspace \mathrm{sim}(d, p)$, so the 2nd result isn't a
   near-copy of the 1st.
 
 ## 11. Retrieval metrics, and how sure we can be
@@ -542,18 +607,24 @@ Per answerable question, with its evidence slots and a ranked list of chunks:
 \begin{aligned}
 \text{recall@}k &= \frac{\#\,\text{slots satisfied by the top } k}{\#\,\text{slots}} && \text{did we find it?} \\
 \text{precision@}k &= \frac{\#\,\text{top-}k \text{ chunks satisfying any slot}}{k} && \text{how much noise?} \\
-\text{MRR} &= \frac{1}{\text{rank of the first relevant chunk}} && \text{how high?} \\
+\text{RR} &= \frac{1}{\text{rank of the first relevant chunk}} && \text{how high?} \\
 \text{nDCG@}k &= \frac{\sum_{i \le k} \text{gain}_i / \log_2(i + 1)}{\text{the same for the best possible ranking}} \\
 \text{gain}_i &= \text{number of slots chunk } i \text{ satisfies for the first time}
 \end{aligned}
 ```
+
+The tables show the mean of each number over all questions. The mean of RR, the reciprocal
+rank, is called **MRR**: first hits at ranks 1 and 4 give $(1 + 0.25)/2 = 0.63$, and a
+question without a hit counts 0. In **nDCG** a hit at rank 1 counts
+$1/\log_2 2 = 1$ and one at rank 3 counts $1/\log_2 4 = 0.5$: lower ranks count less, but not nothing.
+One relevant chunk at rank 2 gives $0.63/1 = 0.63$.
 
 recall@k is what matters most for RAG: if the evidence isn't in the prompt, the
 generator can't use it. nDCG (Järvelin & Kekäläinen 2002) also rewards putting it first.
 Precision@5 is low by construction here (most questions have 1–2 relevant chunks out of
 5 slots), so don't compare it with web-search numbers.
 
-`python rag/retrieval_eval.py` (2 s) on the default `markdown+ctx` chunks:
+`./run rag/retrieval_eval` (~1 s) on the default `markdown+ctx` chunks:
 
 ```
   retriever       recall@1          recall@5 recall@10    P@5               MRR  nDCG@10
@@ -565,7 +636,7 @@ Precision@5 is low by construction here (most questions have 1–2 relevant chun
   hybrid+mmr         0.289  0.719 [0.61,0.82]     0.798  0.189  0.534 [0.44,0.64]    0.575
 ```
 
-![Retriever comparison](images/retrievers.png)
+![Retriever comparison](images/retrievers.svg)
 
 **What to look at:** left, recall@5 per question type with 95% bootstrap intervals.
 Keyword questions are nearly solved by everything lexical (1.00 for BM25, hybrid and the
@@ -577,9 +648,10 @@ tied-best on keyword (1.00) and semantic (0.71) questions; on multi-hop, TF-IDF 
 85–89% of the evidence.
 
 **How sure are we?** With 57 questions, one question is 1.8 points of recall. The
-intervals are $\pm 0.1$ wide, so most differences in that table are noise. The **paired**
-bootstrap resamples questions but keeps each question's pair of scores together, which
-removes the per-question difficulty from the comparison:
+intervals reach about 0.1 to each side, so most differences in that table are noise. The
+**paired** bootstrap resamples questions but keeps each question's pair of scores together,
+which removes the per-question difficulty from the comparison. "P(no improvement)" is the
+share of the resamples in which the difference is 0 or negative:
 
 ```
   hybrid        - bm25  : +0.000  95% CI [-0.096, +0.097]  P(no improvement) = 0.533
@@ -591,10 +663,14 @@ removes the per-question difficulty from the comparison:
 So, honestly: dense is significantly *worse* than BM25 here, hybrid is significantly
 better than dense, but fusing in this weak dense model only ties BM25 alone (+0.000).
 The reranker's +0.035 recall@5 over hybrid is within noise, and its improvements in MRR
-(0.581 → 0.641) and nDCG (0.634 → 0.670) are suggestive, not established. To detect a 3-point difference you need several hundred
-questions, which is the main practical lesson of retrieval evaluation (`../evals/`).
+(0.581 → 0.641) and nDCG (0.634 → 0.670) are suggestive, not established. How many questions
+would settle a 3-point difference? The interval $[-0.009, 0.096]$ is $2 \cdot 1.96$ standard errors
+wide, so the standard error is 0.027, and a single question's difference has a spread of
+$0.027 \cdot \sqrt{57} = 0.20$. To find a true difference of 0.03 in 80% of such experiments it must be
+2.8 standard errors, which takes $(2.8 \cdot 0.20 / 0.03)^2 \approx 350$ questions. That is the main
+practical lesson of retrieval evaluation (`../evals/`).
 
-![Chunking x retriever](images/ablation.png)
+![Chunking x retriever](images/ablation.svg)
 
 **What to look at:** recall@5 for every chunker × retriever. The spread within a column
 is 0.06–0.12, less than the width of one confidence interval, so no chunker clearly wins.
@@ -609,7 +685,7 @@ I would not claim either.
 
 ## 12. Generation with citations and abstention
 
-The retrieved chunks become numbered sources in a prompt (`RAG.build_prompt`):
+The retrieved chunks become numbered sources in a prompt (`RAG::build_prompt`):
 
 ```
 Sources:
@@ -630,7 +706,8 @@ instructions (section 13). Two generators:
 
 **Extractive (default, offline).** Split the 4 chunks into sentences and code lines,
 score each by
-$0.6 \cdot (\text{idf-weighted fraction of question terms it contains}) + 0.4 \cdot \text{cosine to the question} + 0.2 \cdot \text{its chunk's reranker probability}$,
+$0.6 \cdot (\text{idf-weighted fraction of question terms it contains}) + 0.4 \cdot \text{cosine to the question} + 0.2 \cdot \text{its chunk's reranker probability}$
+(weights chosen by hand; the score is not a probability, only the order matters),
 quote the best one, and a
 second one only if it scores $\ge$ 75% of the best **and** adds question terms the first
 lacked (useful for multi-hop). Headings, questions and sections like "Interview check"
@@ -639,7 +716,7 @@ cannot synthesise either.
 
 **Abstention.** Before generating, look at the reranker's calibrated $P(\text{relevant})$ of the
 best retrieved chunk. If it is below a threshold (0.2), answer "I don't know: the
-retrieved sources don't answer this." The threshold sweep from `rag_pipeline.py`:
+retrieved sources don't answer this." The threshold sweep from `./run rag/rag_pipeline`:
 
 ```
     threshold 0.15: abstains on  17% of unanswerable,   2% of answerable
@@ -655,12 +732,13 @@ picked 0.2 *after* looking at this sweep, on the same questions, so the abstenti
 numbers below are optimistic; and 6 questions are anecdotes, not an estimate.
 
 **An LLM generator** is one environment variable away. `call_llm` POSTs to
-`{OPENAI_BASE_URL}/chat/completions` with `urllib` (no SDK), so it works with OpenAI,
-vLLM, llama.cpp's server or Ollama:
+`{OPENAI_BASE_URL}/chat/completions` with the small HTTP client in `common/net.hpp`. It
+speaks plain http, so it works with a server on your own machine: Ollama, vLLM or the
+llama.cpp server. (OpenAI's own address needs https; put a local proxy in front of it.)
 
 ```
 ollama pull llama3.2 && ollama serve
-OPENAI_BASE_URL=http://localhost:11434/v1 RAG_MODEL=llama3.2 python rag/rag_pipeline.py
+OPENAI_BASE_URL=http://localhost:11434/v1 RAG_MODEL=llama3.2 ./run rag/rag_pipeline
 ```
 
 The answer is parsed for `[n]` citations and scored with the same metrics. No LLM was
@@ -676,13 +754,13 @@ ideas with token overlap instead of an LLM judge):
 
 | Metric | Question it answers | Ours |
 |--------|--------------------|------|
-| answer correctness | does it match the gold answer? | token F1 / exact match (SQuAD-style), gold-answer recall, and "evidence in answer" (does a quoted sentence overlap a gold evidence span?) |
+| answer correctness | does it match the gold answer? | token F1 (the balance of "which share of my words is right?" and "which share of the right words do I have?"), exact match, gold-answer recall, and "evidence in answer" (does a quoted sentence overlap a gold evidence span?) |
 | citation precision | are the cited chunks relevant? | cited chunks containing gold evidence / cited chunks |
 | citation recall | is every needed piece cited? | gold slots covered by a cited chunk / slots |
 | faithfulness | is every sentence supported by what it cites? | answer sentences whose content words are $\ge$ 70% present in their cited chunks |
 | abstention | does it refuse when it should, and only then? | abstained on unanswerable / wrongly abstained on answerable |
 
-`python rag/rag_pipeline.py` (0.5 s for all 63 questions):
+`./run rag/rag_pipeline` (well under a second for all 63 questions):
 
 ```
   metric                                all   keyword  semantic  multihop
@@ -694,10 +772,10 @@ ideas with token overlap instead of an LLM judge):
   citation recall         0.570 [0.45,0.68]     0.857     0.381     0.433
   faithfulness            1.000 [1.00,1.00]     1.000     1.000     1.000
   abstained on unanswerable: 67%   wrongly abstained on answerable: 9%   abstention accuracy: 89%
-  latency per question: retrieve + rerank median 0.2 ms, extractive generation median 1.0 ms
+  latency per question: retrieve + rerank median 0.1 ms, extractive generation median 0.3 ms
 ```
 
-![End-to-end metrics](images/end_to_end.png)
+![End-to-end metrics](images/end_to_end.svg)
 
 **What to look at:** left, the same metrics by question type. Faithfulness is 1.00
 everywhere **by construction** (copying can't be unfaithful), which is exactly why
@@ -720,7 +798,7 @@ fifth of the answerable ones (13 of 57 just above the highest red ✕, more beyo
   LSTM title paragraph better than the LSTM equations. The extractive answer then quotes
   the table's header row and a prerequisite line: citation precision 0.50, faithfulness
   1.00, and no number at all. Faithful, cited, and useless. Run
-  `python rag/rag_visual.py --query` with that
+  `./run rag/rag_visual --query` with that
   question to watch it happen. Fixes: query decomposition ("LSTM parameters" +
   "mini-GPT parameters"), more retrieved chunks, better embeddings.
 - **Wrong chunk boundaries.** A fixed-size chunk that ends with "Setting the forget bias
@@ -729,7 +807,7 @@ fifth of the answerable ones (13 of 57 just above the highest red ✕, more beyo
 - **Lost in the middle** (Liu et al. 2023): LLMs use information at the start and end of
   a long context much better than in the middle (a U-shaped accuracy curve). Retrieving
   more chunks is not free: put the best chunks first (we sort by reranker score) and
-    keep $k$ small.
+  keep $k$ small.
 - **Stale index.** The README changes, the index doesn't, and the system cites a number
   that no longer exists. Here the check script catches stale *labels*; in production,
   re-index on change and store the source version with every chunk.
@@ -744,44 +822,49 @@ fifth of the answerable ones (13 of 57 just above the highest red ✕, more beyo
 - **Answerable but out of scope**: the right behaviour is abstention, and as section 12
   shows, a single confidence threshold separates them poorly.
 
-## 14. The PyTorch version
+## 14. The autograd version
 
-`python rag/rag_pytorch.py` first proves the PyTorch model is the same function. The
-mapping is one line each: `nn.EmbeddingBag(mode="sum", per_sample_weights=w)` is our
-weighted mean (our weights already sum to 1), `nn.Linear` stores `W.T`, `F.normalize`
-is our L2 step, and `F.cross_entropy(Q @ P.T / τ, arange(N))` is InfoNCE:
+`./run rag/rag_autograd` first proves that the model on our [autograd engine](../autograd/)
+is the same function. The mapping is one line each: an `EmbeddingBag` with a weight per
+entry is our weighted mean (our weights already sum to 1), `Linear` + `tanh` + a residual is
+our MLP, `z / sqrt(sum(z * z))` is our L2 step, and `cross_entropy(Q Pᵀ / τ, 0..N-1)` is
+InfoNCE:
 
 ```
-  embeddings of 338 texts (275 chunks + 63 questions): max |diff| = 4.2e-16
-  InfoNCE on 64 real pairs: NumPy 0.3761269034  PyTorch 0.3761269034
-  autograd dE  == hand-written backward: max |diff| = 6.9e-17 (relative 5.1e-16)
+  embeddings of 338 texts (275 chunks + 63 questions): max |diff| = 0.0e+00
+  InfoNCE on 64 real pairs: by hand 0.3761269319  autograd 0.3761269319
+  autograd dE  == hand-written backward: max |diff| = 5.6e-17 (relative 4.1e-16)
   autograd dW1 == hand-written backward: max |diff| = 1.7e-17 (relative 9.4e-16)
-  autograd db1 == hand-written backward: max |diff| = 3.5e-16 (relative 1.0e-15)
-  autograd dW2 == hand-written backward: max |diff| = 4.5e-17 (relative 1.0e-15)
+  autograd db1 == hand-written backward: max |diff| = 3.6e-16 (relative 1.1e-15)
+  autograd dW2 == hand-written backward: max |diff| = 3.5e-17 (relative 7.8e-16)
 ```
 
-Then it trains the idiomatic way: `nn.EmbeddingBag(sparse=True)` with
-`torch.optim.SparseAdam` (the lazy Adam we wrote by hand), `AdamW` for the dense layers,
+(In PyTorch the same model is `nn.EmbeddingBag(mode="sum")` with `per_sample_weights`,
+`nn.Linear`, `F.normalize` and `F.cross_entropy`; `nn.EmbeddingBag(sparse=True)` with
+`torch.optim.SparseAdam` gives the sparse updates.)
+
+Then it trains the idiomatic way: a sparse Adam for the embedding table (only the rows of
+the batch change, as in our hand-written one), `AdamW` for the dense layers,
 a cosine schedule, batch 256 (255 in-batch negatives), twice as many ict/drop pairs per
 epoch, and optionally one **BM25-mined hard negative** per query: the highest-scoring
 training paragraph from a different section. The honest result on qa.jsonl:
 
 ```
   dense model                                   recall@5     MRR  nDCG@10   semantic  hybrid R@5
-  NumPy, batch 128 (embedder.npz)                  0.623   0.483    0.528      0.381       0.781
-  PyTorch, batch 256 (21 s)                        0.605   0.441    0.495      0.429       0.772
-  PyTorch, batch 256 + hard negatives (45 s)       0.561   0.444    0.499      0.429       0.754
+  by hand, batch 128 (rag/embedder.bin)            0.623   0.483    0.528      0.381       0.781
+  autograd, batch 256                              0.605   0.441    0.495      0.429       0.772
+  autograd, batch 256 + hard negatives             0.596   0.457    0.509      0.429       0.781
 ```
 
 Bigger batches and more pairs changed little (−0.02 recall@5, −0.03 nDCG: close to the
-seed noise of section 6), and hard negatives made the dense model *worse* (recall@5
-0.605 → 0.561). Why? In a 190 KB corpus that explains attention in two
-READMEs and RNNs in three, the "hard negative" for a query is often a passage that *also*
-answers it (the same idea, explained again in another folder): a **false negative**, and
-training pushes them apart. DPR's hard negatives work because Wikipedia has millions of
-passages and the BM25 top hit for a question is usually genuinely wrong. Real recipes
-filter hard negatives (e.g. drop those a stronger model scores as positive) for this
-reason.
+seed noise of section 6), and the hard negatives, the trick that made DPR famous, did
+not help either (recall@5 0.605 → 0.596, nDCG 0.495 → 0.509: noise). Why not? In a 190 KB
+corpus that explains attention in two READMEs and RNNs in three, the "hard negative" for a
+query is often a passage that *also* answers it (the same idea, explained again in another
+folder): a **false negative**, and training pushes them apart. DPR's hard negatives work
+because Wikipedia has millions of passages and the BM25 top hit for a question is usually
+genuinely wrong. Real recipes filter hard negatives (e.g. drop those a stronger model
+scores as positive) for this reason.
 
 ## 15. Results (an honest look)
 
@@ -806,8 +889,8 @@ reason.
 - **End to end**, the extractive generator puts a gold evidence span in its answer for
   41% of answerable questions, cites relevant chunks 58% of the time, and abstains on
   two thirds of the unanswerable questions while wrongly refusing 9% of answerable ones.
-- **Approximate search** is irrelevant at 275 chunks (8 µs exact) and essential at
-  scale: IVF 11× faster at 86% recall on 100k structured vectors, PQ 32× smaller.
+- **Approximate search** is irrelevant at 275 chunks (5 µs exact) and essential at
+  scale: IVF ~28× faster at 86% recall on 100k structured vectors, PQ 32× smaller.
 
 ## 16. Production concerns
 
@@ -825,8 +908,8 @@ reason.
   invalidate on re-index. Be careful with "semantic caches" (reuse the answer of a
   *similar* question): "what is the LSTM's forget bias?" and "what is the GRU's update
   bias?" are close in embedding space and have different answers.
-- **Latency budget.** Measure every stage. Ours: retrieve + rerank 0.2 ms, extractive
-  generation ~1 ms, so an LLM's generation would be essentially all of the latency. In
+- **Latency budget.** Measure every stage. Ours: retrieve + rerank ~0.1 ms, extractive
+  generation ~0.3 ms, so an LLM's generation would be essentially all of the latency. In
   production the usual expensive stages are the query-embedding model, the cross-encoder
   reranker and the LLM's time-to-first-token; set a budget per stage and measure p50 and
   p99, not the mean (`../serving/`).
@@ -845,8 +928,8 @@ reason.
   chunk id. Include unanswerable questions.
 - **Start with BM25.** If a dense model doesn't beat it on *your* questions, you don't
   need it yet. Then try hybrid with RRF: it is nearly free and rarely hurts.
-- **Look at the misses**, question by question (`retrieval_eval.py` prints where BM25
-  and dense disagree; `rag_visual.py --query` shows one in detail). Half of the
+- **Look at the misses**, question by question (`./run rag/retrieval_eval` prints where BM25
+  and dense disagree; `./run rag/rag_visual --query` shows one in detail). Half of the
   "failures" in our first run were partly label errors (section 3).
 - **Check the tokenizer**: print the query tokens. A stemmer that maps two unrelated
   words together, or a stopword list that eats "not", silently breaks lexical search.
@@ -858,7 +941,7 @@ reason.
   of recall need a paired test before you believe them.
 - **Dense training**: mask false negatives from the same source, add feature/word
   dropout on small data, watch held-out accuracy, not just the loss (ours fell from
-    2.84 to 0.16 while held-out top-1 barely moved).
+  2.84 to 0.16 while held-out top-1 barely moved).
 - **Prompt hygiene**: number the sources, ask for citations, give an explicit
   "I don't know" option, put the best chunks first, and keep `k` small.
 
@@ -867,7 +950,7 @@ reason.
 [`../attention/`](../attention/) ended with "Retrieval / RAG is attention over documents:
 embed the question (query) and the documents (keys), score by dot product, pick the best
 matches, and give their text (values) to the LLM." This folder is that sentence, built:
-the query-key dot product is `emb @ q`, the softmax over keys became a top-k, and the
+the query-key dot product is `matmul(emb, q)`, the softmax over keys became a top-k, and the
 values are chunks of text the LLM's own attention then reads.
 
 - **RAG is the most deployed LLM pattern**: enterprise search and support bots,
@@ -921,28 +1004,28 @@ Answer each one out loud in under a minute:
 
 ## 20. Exercises
 
-1. Break the L2-normalisation backward: delete `- e * np.sum(de * e, axis=-1, keepdims=True)`
-   in `l2_normalize_backward` and run `python rag/gradient_check.py`. Which checks fail?
-   Restore it, then drop the `/ tau` from the passage gradient in `info_nce`
-   (`dS.T @ q / tau`) and watch it catch that too.
-2. In `Encoder.backward`, replace the residual `dx = dz + du @ p["W1"].T` with
-   `dx = du @ p["W1"].T`. Which parameters' checks fail and why?
+1. Break the L2-normalisation backward: delete `- out.e * sum(de * out.e, -1, true)`
+   in `l2_normalize_backward` (`embed.hpp`) and run `./run rag/gradient_check`. Which checks
+   fail? Restore it, then drop the `/ t` from the passage gradient in `info_nce`
+   (`matmul(dS.t(), q) / t`) and watch it catch that too.
+2. In `Encoder::backward`, replace the residual `dx = dz + matmul(du, W1.t())` with
+   `dx = matmul(du, W1.t())`. Which parameters' checks fail and why?
 3. Write 20 new questions (at least 5 paraphrased, 5 unanswerable) into `qa.jsonl`, run
-   `python rag/corpus.py` to validate the evidence, and see whether any conclusion in
+   `./run rag/corpus` to validate the evidence, and see whether any conclusion in
    section 11 changes.
 4. Implement query decomposition for multi-hop questions: split on "and" / "compared
    with", retrieve for each part, merge with RRF. Does m01 get fixed? What happens to
    the multi-hop recall?
-5. `python rag/embed_numpy.py --kinds heading` and `--kinds ict,drop`: which pair type
+5. `./run rag/embed --kinds heading` and `--kinds ict,drop`: which pair type
    carries the dense model? Then `--feat-drop 0` and `--tau 0.2`.
 6. Add word bigrams as hashed features in `token_features`/`raw_features` and
    retrain. Does dense recall on keyword questions improve?
-7. Implement a small **HNSW** in `index.py` (one layer is enough to start: a k-NN graph
+7. Implement a small **HNSW** in `index.hpp` (one layer is enough to start: a k-NN graph
    with greedy search plus random restarts) and add it to the recall-latency plot.
 8. Implement **IVF-PQ**: PQ-encode the residual $x - \text{centroid}$ inside each IVF list. Compare
    recall and memory with IVF and PQ alone.
 9. Replace the logistic-regression reranker with a **cross-encoder**: a tiny Transformer
-   from `../transformer/transformer_numpy.py` over `[question ; chunk]` tokens, trained
+   from `../transformer/transformer.hpp` over `[question ; chunk]` tokens, trained
    with cross-validation on qa.jsonl. Does it beat the features? (Honest expectation:
    not with 57 questions.)
 10. Put the best chunk in the middle of the prompt instead of first, run the LLM path

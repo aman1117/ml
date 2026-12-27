@@ -360,6 +360,12 @@ class Canvas {
             body += " stroke=\"" + color + "\" stroke-width=\"" + num(lw) + "\" stroke-linejoin=\"round\"" + dash(ls, lw) + opacity(a, "stroke-opacity");
         body += "/>\n";
     }
+    /// A filled rectangle given by its two corners. Neighbours that share an edge write the same number for it,
+    /// so no renderer can leave a white line between them (a rounded width could).
+    void block(double x0, double y0, double x1, double y1, const std::string& fill, double a = 1) {
+        see(x0, y0), see(x1, y1);
+        body += f("<path d=\"M{} {}H{}V{}H{}Z\" fill=\"{}\"{}/>\n", num(x0), num(y0), num(x1), num(y1), num(x0), fill, opacity(a));
+    }
     void rect(double x, double y, double w, double h, const std::string& fill, const std::string& stroke = "none", double lw = 0, double a = 1,
               double rx = 0, double ry = 0, const std::string& ls = "-") {
         if (w < 0) x += w, w = -w;
@@ -1041,7 +1047,7 @@ Axes& Axes::add_image(ArrD m, Style s) {
                 i64 j = k + 1;
                 while (j < cols && shade(j) == col) ++j;  // one rectangle per run of equal colour
                 const double l = x0 + (x1 - x0) * static_cast<double>(k) / static_cast<double>(cols), q = x0 + (x1 - x0) * static_cast<double>(j) / static_cast<double>(cols);
-                c.rect(l, std::min(t0, t1), q - l, std::fabs(t1 - t0), col, "none", 0, s.alpha.value_or(1));
+                c.block(l, t0, q, t1, col, s.alpha.value_or(1));
                 k = j;
             }
         }

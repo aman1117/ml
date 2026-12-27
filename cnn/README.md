@@ -314,7 +314,7 @@ $dx_1 = do_0 w_1 + do_1 w_0$. The general case is the same, only with more indic
 \begin{aligned}
 \text{out}[n, f, i, j] &= \sum_c \sum_u \sum_v x_{\text{pad}}[n, c, i \cdot s + u, j \cdot s + v] \cdot W[f, c, u, v] + b[f] \\
 dW[f, c, u, v] &= \sum_n \sum_i \sum_j d\text{out}[n, f, i, j] \cdot x_{\text{pad}}[n, c, i \cdot s + u, j \cdot s + v] \\
-&= \operatorname{correlate}(x_{\text{pad}}, d\text{out}) && \leftarrow d\text{out} \text{ plays the role of the kernel} \\
+&= \mathrm{correlate}(x_{\text{pad}}, d\text{out}) && \leftarrow d\text{out} \text{ plays the role of the kernel} \\
 db[f] &= \sum_n \sum_i \sum_j d\text{out}[n, f, i, j] \\
 dX &= \text{FULL (true) convolution of } d\text{out} \text{ with } W \text{, then remove the padding}
 \end{aligned}
@@ -341,11 +341,11 @@ The fast version is plain matrix calculus on the im2col matrix (section 10):
 
 ```math
 \begin{aligned}
-\text{cols} &= \operatorname{im2col}(x) && (N \cdot H_{\text{out}} \cdot W_{\text{out}},\ C_{\text{in}} \cdot k \cdot k) \\
+\text{cols} &= \mathrm{im2col}(x) && (N \cdot H_{\text{out}} \cdot W_{\text{out}},\ C_{\text{in}} \cdot k \cdot k) \\
 \text{out} &= \text{cols}\, W_m^\top + b && W_m = W \text{ reshaped to } (C_{\text{out}},\ C_{\text{in}} \cdot k \cdot k) \\
 dW_m &= d\text{out}^\top \text{cols} && \text{same pattern as } dW = A_{\text{prev}}^\top dZ \text{ in ../mlp/} \\
 d\text{cols} &= d\text{out}\, W_m \\
-dX &= \operatorname{col2im}(d\text{cols}) && \text{add each patch-row back where it came from (overlaps add up)}
+dX &= \mathrm{col2im}(d\text{cols}) && \text{add each patch-row back where it came from (overlaps add up)}
 \end{aligned}
 ```
 
@@ -475,7 +475,7 @@ Then it trains the idiomatic way: shuffled batches, a model object, `loss.backwa
 variance 1 (the average squared distance from the mean), so they become $(-1, 1)$. In general:
 
 ```math
-\operatorname{BN}(z) = \gamma \cdot \frac{z - \text{mean}}{\sqrt{\text{var} + \epsilon}} + \beta \qquad \text{mean, var per channel over } (N, H, W)
+\mathrm{BN}(z) = \gamma \cdot \frac{z - \text{mean}}{\sqrt{\text{var} + \epsilon}} + \beta \qquad \text{mean, var per channel over } (N, H, W)
 ```
 
 $\epsilon = 10^{-5}$ avoids a division by 0. $\gamma$ and $\beta$ are learned, one pair per channel: with them the
@@ -485,7 +485,7 @@ The engine has no BatchNorm, so `cnn_autograd.hpp` adds it with a hand-written b
 $\hat{z} = (z - \text{mean}) / \sqrt{\text{var} + \epsilon}$ and averages over one channel:
 
 ```math
-dz = \frac{\gamma}{\sqrt{\text{var} + \epsilon}} \cdot \big( d\text{out} - \operatorname{mean}(d\text{out}) - \hat{z} \cdot \operatorname{mean}(d\text{out} \cdot \hat{z}) \big)
+dz = \frac{\gamma}{\sqrt{\text{var} + \epsilon}} \cdot \big( d\text{out} - \mathrm{mean}(d\text{out}) - \hat{z} \cdot \mathrm{mean}(d\text{out} \cdot \hat{z}) \big)
 ```
 
 The two subtracted terms are there because every $z$ also moves the mean and the variance of its channel.
@@ -525,10 +525,10 @@ loss, and it shows where the network is looking.
 Two words that sound alike and mean different things:
 
 - **Equivariant:** move the input and the output **moves the same way**.
-  $\operatorname{conv}(\operatorname{shift}(x)) = \operatorname{shift}(\operatorname{conv}(x))$. Convolution is equivariant because the same kernel is
+  $\mathrm{conv}(\mathrm{shift}(x)) = \mathrm{shift}(\mathrm{conv}(x))$. Convolution is equivariant because the same kernel is
   applied everywhere. The proof is one line: let $x'$ be the image moved $d$ pixels to the right,
   $x'[i, j] = x[i, j - d]$. Then $\text{out}'[i, j] = \sum_u \sum_v x[i + u, j - d + v] \cdot K[u, v] + b = \text{out}[i, j - d]$.
-- **Invariant:** move the input and the output **doesn't change**. $f(\operatorname{shift}(x)) = f(x)$.
+- **Invariant:** move the input and the output **doesn't change**. $f(\mathrm{shift}(x)) = f(x)$.
   That's what a classifier wants: "it's a vertical bar", wherever it is.
 
 Conv layers give equivariance. **Invariance has to come from pooling**: a little from each

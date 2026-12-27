@@ -65,7 +65,7 @@ an RNN handle sequences of any length with a fixed number of parameters.
 \begin{aligned}
 h_t &= \tanh(W_{xh} x_t + W_{hh} h_{t-1} + b_h) && \text{new hidden state} \\
 y_t &= W_{hy} h_t + b_y && \text{output logits} \\
-p_t &= \operatorname{softmax}(y_t) && \text{probabilities over the vocabulary}
+p_t &= \mathrm{softmax}(y_t) && \text{probabilities over the vocabulary}
 \end{aligned}
 ```
 
@@ -159,7 +159,7 @@ $\odot$ multiplies element by element, and $W^\top$ is $W$ with rows and columns
 
 ```math
 \begin{aligned}
-dy_t &= p_t - \operatorname{onehot}(\text{target}_t) && \text{softmax + cross-entropy gradient} \\
+dy_t &= p_t - \mathrm{onehot}(\text{target}_t) && \text{softmax + cross-entropy gradient} \\
 dW_{hy} &\mathrel{+}= dy_t \, h_t^\top \\
 db_y &\mathrel{+}= dy_t \\
 dh_t &= W_{hy}^\top dy_t + dh_{\text{next}} && \text{from the output AND from the future} \\
@@ -230,7 +230,7 @@ while the weights start at about 0.01.
 To generate text: feed a seed character, get $p_t$, **sample** the next character
 from $p_t$, feed it back as the next input, and repeat.
 
-**Temperature** controls randomness: $p = \operatorname{softmax}(y / T)$.
+**Temperature** controls randomness: $p = \mathrm{softmax}(y / T)$.
 Take two characters with the scores 2 and 0. $T = 1$ gives 88% and 12%. $T = 0.5$ doubles the scores to
 4 and 0: 98% and 2%. $T = 2$ halves them to 1 and 0: 73% and 27%.
 - $T < 1$: more confident and repetitive.
@@ -257,10 +257,10 @@ signal is left.
 (row) changes with each unit of $h_k$ (column). Every step back multiplies it by one matrix:
 
 ```math
-\frac{\partial h_t}{\partial h_k} = \prod_{i=k+1}^{t} \operatorname{diag}(1 - h_i^2) \, W_{hh}
+\frac{\partial h_t}{\partial h_k} = \prod_{i=k+1}^{t} \mathrm{diag}(1 - h_i^2) \, W_{hh}
 ```
 
-$\prod$ means: multiply all the factors, with the newest step on the left. $\operatorname{diag}(1 - h_i^2)$ is a matrix with the
+$\prod$ means: multiply all the factors, with the newest step on the left. $\mathrm{diag}(1 - h_i^2)$ is a matrix with the
 $\tanh$ slopes of step $i$ on its diagonal and zeros elsewhere, so it multiplies each row of $W_{hh}$ by the slope
 of that unit.
 

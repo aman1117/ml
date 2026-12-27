@@ -6,7 +6,7 @@ input sequence into **one fixed-size vector**, and that fails as inputs get long
 add **attention**, a differentiable, soft dictionary lookup that lets the decoder re-read
 the whole input at every step, and the wall disappears. We write attention from scratch
 (forward and backward, gradient-checked), prove that our autograd engine computes the same thing, and
-end with the general form $\operatorname{Attention}(Q, K, V) = \operatorname{softmax}(Q K^\top / \sqrt{d_k}) V$ that every
+end with the general form $\mathrm{Attention}(Q, K, V) = \mathrm{softmax}(Q K^\top / \sqrt{d_k}) V$ that every
 Transformer layer is built on.
 
 > **Prerequisite:** [`../rnn/`](../rnn/) (hidden states, BPTT, teacher forcing) and
@@ -75,14 +75,14 @@ papers. The code keeps one example per **row**, like `../mlp/`, so there the mat
 
 ```math
 \begin{aligned}
-\text{encoder:} &\quad h_j = [\overrightarrow{h}_j ; \overleftarrow{h}_j] = \operatorname{BiGRU}(\operatorname{embed}(x_j)) && \text{one vector per input char} \\
+\text{encoder:} &\quad h_j = [\overrightarrow{h}_j ; \overleftarrow{h}_j] = \mathrm{BiGRU}(\mathrm{embed}(x_j)) && \text{one vector per input char} \\
 \text{summary:} &\quad c = [\overrightarrow{h}_S ; \overleftarrow{h}_1] && \text{the whole input in ONE vector} \\
 \text{decoder:} &\quad s_0 = \tanh(W_b c + b_b) \\
-&\quad s_t = \operatorname{GRU}(\operatorname{embed}(y_{t-1}), s_{t-1}) && \text{reads its previous output char} \\
+&\quad s_t = \mathrm{GRU}(\mathrm{embed}(y_{t-1}), s_{t-1}) && \text{reads its previous output char} \\
 \text{context:} &\quad c_t = c && \text{(no attention: the same vector every step)} \\
 &\quad c_t = \textstyle\sum_j \alpha_{tj} h_j && \text{(attention: section 3)} \\
 \text{output:} &\quad \tilde{h}_t = \tanh(W_c [s_t ; c_t] + b_c) \\
-&\quad p(y_t \mid y_{<t}, x) = \operatorname{softmax}(W_o \tilde{h}_t + b_o) \\
+&\quad p(y_t \mid y_{<t}, x) = \mathrm{softmax}(W_o \tilde{h}_t + b_o) \\
 \text{loss:} &\quad L = -\textstyle\sum_t \log p(y^*_t \mid y^*_{<t}, x) && \text{cross-entropy on every output char (the code averages them)}
 \end{aligned}
 ```
@@ -96,7 +96,7 @@ Shapes (defaults; $B$ = batch, $S$ = input length, $T$ = output length, $V$ = vo
 | Symbol | Shape | Meaning |
 |--------|-------|---------|
 | $x$, $y$ | $(B, S)$, $(B, T)$ | input and output character ids |
-| $\operatorname{embed}(\cdot)$ | $(B, \cdot, 32)$ | learned character embeddings (shared by both sides) |
+| $\mathrm{embed}(\cdot)$ | $(B, \cdot, 32)$ | learned character embeddings (shared by both sides) |
 | $h$ | $(B, S, 128)$ | encoder states: 64 forward + 64 backward per input char |
 | $c$ | $(B, 128)$ | the summary vector: the **bottleneck** |
 | $s_t$ | $(B, 128)$ | decoder state at step $t$ |
@@ -191,8 +191,8 @@ the scores:
 
 ```math
 \begin{aligned}
-\text{score:} &\quad e_{tj} = \operatorname{score}(s_t, h_j) && \text{how relevant is input } j \text{ for output step } t\text{?} \\
-\text{weights:} &\quad \alpha_{tj} = \operatorname{softmax}_j(e_{tj}) && \text{positive, } \textstyle\sum_j \alpha_{tj} = 1 \\
+\text{score:} &\quad e_{tj} = \mathrm{score}(s_t, h_j) && \text{how relevant is input } j \text{ for output step } t\text{?} \\
+\text{weights:} &\quad \alpha_{tj} = \mathrm{softmax}_j(e_{tj}) && \text{positive, } \textstyle\sum_j \alpha_{tj} = 1 \\
 \text{context:} &\quad c_t = \textstyle\sum_j \alpha_{tj} h_j && \text{a weighted average of the encoder states}
 \end{aligned}
 ```
@@ -205,7 +205,7 @@ end to end, from (input, output) pairs only, because every step is differentiabl
 
 The scoring function is the only design choice:
 
-| Name | $\operatorname{score}(s, h)$ | Paper |
+| Name | $\mathrm{score}(s, h)$ | Paper |
 |------|---------------|-------|
 | additive (concat) | $v^\top \tanh(W_q s + W_k h)$ | Bahdanau et al. 2014 |
 | dot | $s^\top h$ | Luong et al. 2015 |
@@ -265,7 +265,7 @@ hand-made numbers that `attention_visual.cpp` steps through.
 With many queries at once (one per output step, or one per token in a Transformer):
 
 ```math
-\operatorname{Attention}(Q, K, V) = \operatorname{softmax}\!\left(\frac{Q K^\top}{\sqrt{d_k}}\right) V \qquad \text{(softmax over each ROW, i.e. over the keys)}
+\mathrm{Attention}(Q, K, V) = \mathrm{softmax}\!\left(\frac{Q K^\top}{\sqrt{d_k}}\right) V \qquad \text{(softmax over each ROW, i.e. over the keys)}
 ```
 
 From here on the vectors are **rows**, as in the code, so $K^\top$ stands on the right. $V$ now means the values (in
@@ -277,7 +277,7 @@ section 1 it was the vocabulary size) and $S$ the scores.
 | $K$ | $(m, d_k)$ | $m$ keys (same size as the queries, so we can dot them) |
 | $V$ | $(m, d_v)$ | $m$ values, one per key |
 | $S = Q K^\top / \sqrt{d_k}$ | $(n, m)$ | every query's score for every key |
-| $A = \operatorname{softmax}(S)$ | $(n, m)$ | attention weights, each row sums to 1 |
+| $A = \mathrm{softmax}(S)$ | $(n, m)$ | attention weights, each row sums to 1 |
 | $\text{Out} = A V$ | $(n, d_v)$ | one context vector per query |
 
 With a batch, add a leading $B$: $(B, n, d_k)$ and so on. In our seq2seq model,
@@ -328,7 +328,7 @@ to $-\infty$. Then $\exp(-\infty) = 0$: exactly zero weight, and zero gradient.
 \begin{aligned}
 S &= Q K^\top / \sqrt{d_k} \\
 S_{ij} &= -\infty \quad \text{wherever } \text{mask}_{ij} = \text{False} && \text{(our code uses } -10^9\text{: exp underflows to exactly 0)} \\
-A &= \operatorname{softmax}(S)
+A &= \mathrm{softmax}(S)
 \end{aligned}
 ```
 
@@ -354,7 +354,7 @@ Forward, for one batch element (rows = queries):
 ```math
 \begin{aligned}
 S &= Q K^\top / \sqrt{d} && (n, m) \\
-A &= \operatorname{softmax}(S) && (n, m) \quad \text{row-wise} \\
+A &= \mathrm{softmax}(S) && (n, m) \quad \text{row-wise} \\
 \text{Out} &= A V && (n, d_v)
 \end{aligned}
 ```
@@ -371,7 +371,7 @@ dK &= dS^\top Q / \sqrt{d} && (m, d)
 \end{aligned}
 ```
 
-The only new piece is the softmax. For one row, $a = \operatorname{softmax}(s)$ has Jacobian
+The only new piece is the softmax. For one row, $a = \mathrm{softmax}(s)$ has Jacobian
 $\partial a_i / \partial s_j = a_i (\delta_{ij} - a_j)$, where $\delta_{ij}$ is 1 if $i = j$ and 0 otherwise.
 
 **Why?** Write $a_i = e^{s_i} / Z$ with the sum $Z = \sum_k e^{s_k}$, so $\partial Z / \partial s_j = e^{s_j}$. The quotient rule gives
@@ -418,8 +418,8 @@ pairs: c→7  k→2  a→5  f→9      query: a      answer: 5       (2..8 pairs
 q &= E_{\text{key}}[\text{query}]\, W_q && (B, 1, 16) \\
 k_i &= E_{\text{key}}[\text{key}_i]\, W_k && (B, 8, 16) \\
 v_i &= E_{\text{val}}[\text{value}_i] && (B, 8, 16) \\
-\text{ctx} &= \operatorname{softmax}\!\left(\frac{q k^\top}{\sqrt{16}} + \text{mask}\right) v \\
-p &= \operatorname{softmax}(\text{ctx}\, W_o + b_o) && (B, 10)
+\text{ctx} &= \mathrm{softmax}\!\left(\frac{q k^\top}{\sqrt{16}} + \text{mask}\right) v \\
+p &= \mathrm{softmax}(\text{ctx}\, W_o + b_o) && (B, 10)
 \end{aligned}
 ```
 
@@ -477,7 +477,7 @@ additive attention: forward and all 6 autograd gradients == our hand-written cod
 ```
 
 Multi-head attention (our `MultiheadAttention`, PyTorch's `nn.MultiheadAttention`) is just
-$\operatorname{softmax}(Q K^\top / \sqrt{d}) V$ with learned projections around it
+$\mathrm{softmax}(Q K^\top / \sqrt{d}) V$ with learned projections around it
 ($W_Q, W_K, W_V$ in, $W_O$ out), once per head on its own part of the vectors. Set them to identity, with one head, and
 you get our function back.
 
@@ -509,7 +509,7 @@ In this folder the queries come from one sequence (the decoder) and the keys/val
 ```math
 \begin{aligned}
 Q &= X W_Q, \quad K = X W_K, \quad V = X W_V && X: (L, d_{\text{model}}), \text{ one row per token} \\
-\text{Out} &= \operatorname{softmax}\!\left(\frac{Q K^\top}{\sqrt{d_k}} + \text{mask}\right) V && \text{every token looks at every (allowed) token}
+\text{Out} &= \mathrm{softmax}\!\left(\frac{Q K^\top}{\sqrt{d_k}} + \text{mask}\right) V && \text{every token looks at every (allowed) token}
 \end{aligned}
 ```
 
@@ -550,7 +550,7 @@ causal mask from section 6 makes it a language model.
 Attention started as a fix for RNN translation. It became the core of modern AI:
 
 - **Every Transformer layer is this.** GPT-style models are stacks of
-  $\operatorname{softmax}(Q K^\top / \sqrt{d_k}) V$ (self-attention, causal mask, many heads) plus MLPs. The function
+  $\mathrm{softmax}(Q K^\top / \sqrt{d_k}) V$ (self-attention, causal mask, many heads) plus MLPs. The function
   you gradient-checked here is the one running in every layer of every LLM.
 - **Cross-attention is still everywhere.** Encoder-decoder Transformers (the original 2017
   model, T5, Whisper for speech → text) have exactly the decoder-queries / encoder-keys-values
@@ -576,7 +576,7 @@ Answer each one out loud in under a minute:
 1. Draw an RNN encoder-decoder. What are teacher forcing, `<sos>` and `<eos>` for?
 2. What is the bottleneck problem? What does `bottleneck.cpp` show, with numbers?
 3. Write Bahdanau (additive) attention and Luong (dot / general) attention. What's the difference in cost?
-4. Write $\operatorname{Attention}(Q, K, V)$ and give the shape of every intermediate result.
+4. Write $\mathrm{Attention}(Q, K, V)$ and give the shape of every intermediate result.
 5. Why divide by $\sqrt{d_k}$? Derive the variance of $q \cdot k$ for independent random entries with mean 0 and variance 1.
 6. Explain attention as a soft dictionary lookup. What are queries, keys and values in seq2seq? In self-attention?
 7. How does a padding mask work, and why $-\infty$ (or a large negative number) *before* the softmax? What is a causal mask?

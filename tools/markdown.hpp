@@ -221,12 +221,26 @@ inline bool italic_at(const std::string& s, std::size_t at) {
     return italic;
 }
 
+/// Commands that GitHub's maths renderer refuses: the page shows a red box instead of the formula.
+/// (The list is in the JavaScript of github.com, class MathRendererElement.)
+inline std::string refused_command(const std::string& formula) {
+    for (const char* c : {"operatorname", "phantom", "hphantom", "vphantom", "colorbox", "fcolorbox", "definecolor", "mathchoice", "unicode", "mmlToken",
+                          "DeclareMathOperator", "DeclarePairedDelimiters", "renewtagform", "newtagform", "Newextarrow"})
+        if (contains(formula, std::string("\\") + c)) return std::string("GitHub refuses \\") + c + (std::string(c) == "operatorname" ? "; write \\mathrm{...}" : "");
+    return "";
+}
+
 /// One message per formula that GitHub will not show as written.
 inline std::vector<std::pair<int, std::string>> math_problems(const Doc& d) {
     std::vector<std::pair<int, std::string>> out;
-    for (const Fence& f : d.fences)
-        if (f.language == "math" && f.indented)
-            out.push_back({f.line - 1, "a ```math block inside a list is shown as code: use one line of $$...$$ instead"});
+    long budget = 0;  // GitHub stops showing formulas once their number plus their opening braces passes 2000 on one page
+    for (const Fence& f : d.fences) {
+        if (f.language != "math") continue;
+        if (f.indented) out.push_back({f.line - 1, "a ```math block inside a list is shown as code: use one line of $$...$$ instead"});
+        const std::string body = join(f.content, "\n");
+        budget += 1 + static_cast<long>(std::count(body.begin(), body.end(), '{'));
+        if (const std::string why = refused_command(body); !why.empty()) out.push_back({f.line, why});
+    }
     static const std::vector<std::string> tex = {"\\times", "\\text", "\\approx", "\\frac", "\\cdot", "\\le ", "\\ge ", "\\sqrt", "\\sum", "\\lambda", "\\mu", "\\sigma"};
     std::vector<std::pair<int, std::string>> para;
     const auto flush = [&] {
@@ -278,7 +292,13 @@ inline std::vector<std::pair<int, std::string>> math_problems(const Doc& d) {
                 if (close_br != std::string::npos && close_br > a && all.find(']', open_br) == close_br && (next == std::string::npos || next > close_br)) bad("not shown as maths: formulas do not work inside a link text");
             }
             if (!wide && !body.empty() && (body[0] == ' ' || body.back() == ' ')) bad("not shown as maths: no spaces just inside the $ signs");
-            if (!wide && body.find('\n') != std::string::npos && body.find("\n\n") != std::string::npos) bad("formula spans paragraphs");
+            if (body.find('\n') != std::string::npos) bad("not shown as maths: a formula must stay on one line");
+            if (!wide && !body.empty() && body.back() == ')' && std::string(")]'\"").find(after) != std::string::npos)
+                bad(std::string("not shown as maths: it ends in ')' and ") + after + " follows directly; move the bracket or add a word");
+            for (const char* word : {"select", "begin"})
+                if (const auto w = body.find(word); !wide && w != std::string::npos && (w == 0 || body[w - 1] != '\\')) bad(std::string("GitHub hides a formula that contains the letters '") + word + "'; use another word");
+            if (const std::string why = refused_command(body); !why.empty()) bad(why);
+            budget += 1 + static_cast<long>(std::count(body.begin(), body.end(), '{'));
         }
         for (const std::string& t : tex)
             if (const auto p = outside.find(t); p != std::string::npos) {
@@ -310,6 +330,7 @@ inline std::vector<std::pair<int, std::string>> math_problems(const Doc& d) {
         }
     }
     flush();
+    if (budget > 1900) out.push_back({1, "too much maths for one page: formulas plus '{' make " + std::to_string(budget) + ", and GitHub stops showing formulas after 2000"});
     return out;
 }
 
@@ -453,6 +474,7 @@ class Linter {
                     while (b > 0 && (std::isalnum(static_cast<unsigned char>(l[b - 1])) || std::string("_/.-*<>").find(l[b - 1]) != std::string::npos)) --b;
                     const std::string name = l.substr(b, p + 4 - b);
                     if (name.find_first_of("*<>") != std::string::npos || contains(l.substr(b > 24 ? b - 24 : 0, std::min<std::size_t>(b, 24)), "github.com") || contains(name, "//")) continue;
+                    if (contains(l.substr(p + 4, 11), "](https://")) continue;  // the text of a link to another repository
                     if (!known_file(folder, name)) say(static_cast<int>(i) + 1, "no such file: " + name);
                 }
         }
