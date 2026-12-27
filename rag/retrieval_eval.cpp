@@ -79,9 +79,11 @@ void check_calibration(Retriever& ret, const EvalSet& eval, const QuestionWeight
     }
 }
 
-/// The other chunkers with the same encoder.
+/// The other chunkers with the same encoder. Every table cell is known to about ±0.1, but the paired
+/// differences below it are sharper: all chunkers answer the same questions.
 void ablation(const Encoder<float>& enc) {
     const std::vector<std::string> methods(METHODS.begin(), METHODS.begin() + 5);
+    std::map<std::string, std::map<std::string, std::vector<double>>> recall;  // chunker -> method -> recall@5 of each question
     print("\nAblation: chunking strategy x retriever (recall@5 / nDCG@10)");
     out("  {:13s} {:>6s}", "chunker", "chunks");
     for (const std::string& m : methods) out("{:>16s}", m);
@@ -91,7 +93,20 @@ void ablation(const Encoder<float>& enc) {
         Retriever ret(c.name, enc);
         const std::map<std::string, Scores> res = run_all(ret, eval, cross_validate(ret, eval), methods);
         out("  {:13s} {:6d}", c.name, ret.chunks.size());
-        for (const std::string& m : methods) out("{:>16s}", f("{:.3f} / {:.3f}", mean_metric(res.at(m), eval, &Metrics::recall5), mean_metric(res.at(m), eval, &Metrics::ndcg10)));
+        for (const std::string& m : methods) {
+            recall[c.name][m] = metric_values(res.at(m), eval, &Metrics::recall5);
+            out("{:>16s}", f("{:.3f} / {:.3f}", average(recall[c.name][m]), mean_metric(res.at(m), eval, &Metrics::ndcg10)));
+        }
+        print();
+    }
+    print("\n  recall@5 minus that of {}, paired (* = the 95% interval does not contain 0; luck alone gives about 1 in 20)", DEFAULT_CHUNKER);
+    for (const Chunker& c : CHUNKERS) {
+        if (c.name == DEFAULT_CHUNKER) continue;
+        out("  {:20s}", c.name);
+        for (const std::string& m : methods) {
+            const Interval d = paired_bootstrap(recall[c.name][m], recall[DEFAULT_CHUNKER][m]).diff;
+            out("{:>16s}", f("{:+.3f} {}", d.mean, d.lo > 1e-9 || d.hi < -1e-9 ? "*" : " "));
+        }
         print();
     }
 }

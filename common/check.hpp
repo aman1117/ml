@@ -8,8 +8,8 @@
 ///     checks.report("mean wait matches the formula", ok, f("{:.3f} vs {:.3f}", sim, exact));
 ///     return checks.finish();      // prints "Estimation check PASSED"
 
-#include <cstdio>
 #include <chrono>
+#include <cstdio>
 #include <string>
 #include <string_view>
 #include <vector>

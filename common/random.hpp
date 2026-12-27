@@ -25,6 +25,7 @@
 #include <stdexcept>
 #include <string>
 #include <string_view>
+#include <type_traits>
 #include <utility>
 #include <vector>
 
@@ -121,6 +122,12 @@ class Random {
     template <class C> const typename C::value_type& choice(const C& items) {
         if (items.empty()) throw std::out_of_range("choice from an empty sequence");
         return items[static_cast<std::size_t>(below(static_cast<std::int64_t>(items.size())))];
+    }
+    /// From a temporary list the element is copied: a reference into it would point to freed memory.
+    template <class C>
+        requires(!std::is_lvalue_reference_v<C>)
+    typename C::value_type choice(C&& items) {
+        return choice(static_cast<const C&>(items));
     }
     char choice(std::string_view s) { return s[static_cast<std::size_t>(below(static_cast<std::int64_t>(s.size())))]; }
 

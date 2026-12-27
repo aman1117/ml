@@ -334,7 +334,7 @@ class Retriever {
 
 /// Batch gradient descent on the mean logistic loss + L2 (not on the bias). No class re-weighting, on
 /// purpose: then the output is meant to be a CALIBRATED probability that a chunk is relevant (about 1 in
-/// 15 candidates is), which rag_pipeline.hpp uses to abstain. retrieval_eval.cpp checks the calibration.
+/// 16 candidates is), which rag_pipeline.hpp uses to abstain. retrieval_eval.cpp checks the calibration.
 inline ArrD train_logreg(const ArrD& X, const ArrD& y, double l2 = 1e-3, int steps = 2000, double lr = 1.0) {
     const i64 n = X.dim(0), D = X.dim(1);
     const ArrD Xb = concat<double>({X, ones({n, 1})}, 1), Xt = Xb.t();

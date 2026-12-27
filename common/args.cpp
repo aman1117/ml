@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <charconv>
+#include <cmath>
 #include <cstdlib>
 #include <filesystem>
 
@@ -70,7 +71,7 @@ double Args::real(const std::string& name, double fallback, const std::string& h
     const std::string s = value_of(name, repr(fallback), help);
     char* end = nullptr;
     const double v = std::strtod(s.c_str(), &end);
-    if (s.empty() || *end) fail(name + " needs a number, got '" + s + "'");
+    if (s.empty() || *end || (!std::isfinite(v) && std::isfinite(fallback))) fail(name + " needs a number, got '" + s + "'");
     return v;
 }
 std::string Args::str(const std::string& name, const std::string& fallback, const std::string& help) {
@@ -116,7 +117,7 @@ std::vector<double> Args::reals(const std::string& name, const std::vector<doubl
     for (const std::string& s : words) {
         char* end = nullptr;
         v.push_back(std::strtod(s.c_str(), &end));
-        if (*end) fail(name + " needs numbers, got '" + s + "'");
+        if (*end || !std::isfinite(v.back())) fail(name + " needs numbers, got '" + s + "'");
     }
     return v;
 }

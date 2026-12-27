@@ -18,6 +18,10 @@ itself: the six READMEs you have already read, so you can judge every answer you
 > this folder implements the bits it needs, like the bootstrap, inline). The MLP
 > backprop of [`../mlp/`](../mlp/) is all the calculus you need for section 7.
 
+<!-- maths -->
+> **Maths for this module:** [Shared information and rare words](https://github.com/aman1117/math/blob/main/information/README.md#shared-information-and-rare-words) (why rare words count) · [Curves that saturate or blow up](https://github.com/aman1117/math/blob/main/functions/README.md#curves-that-saturate-or-blow-up) (BM25) · [Angles and cosine similarity](https://github.com/aman1117/math/blob/main/vectors/README.md#angles-and-cosine-similarity) (embeddings) · [Softmax, temperature and log-sum-exp](https://github.com/aman1117/math/blob/main/exponents_logs/README.md#softmax-temperature-and-log-sum-exp) (the contrastive loss) · [Nearest neighbours](https://github.com/aman1117/math/blob/main/geometry/README.md#nearest-neighbours) (the index) · [Precision and recall](https://github.com/aman1117/math/blob/main/metrics/README.md#precision-and-recall) (recall@k) · [Ranking](https://github.com/aman1117/math/blob/main/metrics/README.md#ranking) (MRR and nDCG) · [Confidence intervals](https://github.com/aman1117/math/blob/main/statistics/README.md#confidence-intervals) (error bars). [Every section, with the lessons that explain it](https://github.com/aman1117/math/blob/main/where_used/ml.md#rag).
+<!-- /maths -->
+
 ## Files
 
 | File | What it teaches |
@@ -33,7 +37,7 @@ itself: the six READMEs you have already read, so you can judge every answer you
 | `rag_pipeline.hpp`, `rag_pipeline.cpp` | Query → retrieve → rerank → grounded prompt with numbered sources → **extractive generator with citations and abstention** (offline), or an LLM behind any OpenAI-compatible http endpoint. End-to-end metrics: answer F1/EM, citation precision/recall, faithfulness, abstention. Ask it questions. |
 | `rag_visual.cpp` | **Start here.** One question through the whole pipeline in your terminal, step by step: chunking, BM25 term scores, the query embedding, RRF, reranking, the prompt, the answer, the scores. |
 | `rag_autograd.cpp` | The same bi-encoder on our [autograd engine](../autograd/): identical embeddings and gradients to 1e-15; then idiomatic training (sparse Adam, larger batch, more pairs, **BM25-mined hard negatives**) with an honest before/after. |
-| `make_figures.cpp` → `images/` | Draws every picture in this README from real computations (~1 s once `embedder.bin` and `index_results.bin` exist, ~15 s from scratch). |
+| `make_figures.cpp` → `images/` | Draws every picture in this README from real computations (~1 s once `embedder.bin` and `index_results.bin` exist, ~12 s from scratch). |
 
 ### Suggested order
 
@@ -51,7 +55,7 @@ itself: the six READMEs you have already read, so you can judge every answer you
    `./run rag/rag_pipeline "what does the causal mask do?"`. If you have Ollama or
    another OpenAI-compatible server on your machine, set `OPENAI_BASE_URL` and `RAG_MODEL`
    and run it again.
-9. Read section 14 and run `./run rag/rag_autograd` (~30 s).
+9. Read section 14 and run `./run rag/rag_autograd` (~27 s).
 10. Read sections 15–18, answer the interview questions out loud, do the exercises.
 
 To redraw the pictures: `./run rag/make_figures`.
@@ -99,9 +103,9 @@ evaluate retrieval separately, with labels. That's what most of this folder is a
 ![The RAG pipeline](images/pipeline.svg)
 
 **What to look at:** two phases. **Index time** (top, offline, re-run when the documents
-change): 6 READMEs, 192,581 characters, are cut into 275 chunks, each prefixed with its
-heading path; every chunk goes into an inverted index (2,177 terms, 17,598 postings)
-and through the bi-encoder (4.2M parameters) into a $275 \times 128$ matrix of unit vectors.
+change): 6 READMEs, 228,943 characters, are cut into 319 chunks, each prefixed with its
+heading path; every chunk goes into an inverted index (2,304 terms, 20,277 postings)
+and through the bi-encoder (4.2M parameters) into a $319 \times 128$ matrix of unit vectors.
 **Query time** (bottom): the question gets a BM25 ranking and a dense ranking, Reciprocal
 Rank Fusion merges them, a small learned model reranks the top 20, the best 4 become
 numbered sources in a prompt, and the generator answers with citations, or abstains
@@ -113,7 +117,7 @@ Every box is one function you can read (this is the idea, not the exact code):
 ```
 chunks   = get_chunks("markdown+ctx")                                    chunking.hpp
 bm25     = BM25(tokenize_all(texts_of(chunks)))                          bm25.hpp
-emb      = encoder.encode(texts_of(chunks))              (275, 128)      embed.hpp
+emb      = encoder.encode(texts_of(chunks))              (319, 128)      embed.hpp
 -- per question --
 r_sparse = argsort(-bm25.score(tokenize(q)))                             bm25.hpp
 r_dense  = argsort(-matmul(emb, encoder.encode({q}).row(0)))             index.hpp (exact)
@@ -159,10 +163,16 @@ section, so if someone edits a README, CI tells you which labels broke.
 retriever missed. Four multi-hop questions (m01, m03, m06, m15) had a perfectly valid
 answer location I hadn't labelled; for example the comparison table in
 `transformer/README.md` section 15 also says the mini-GPT has 107,776 parameters. I added
-them as alternatives, which raised BM25's recall@5 from 0.763 to 0.781. Auditing
+them as alternatives, which raises BM25's recall@5 from 0.728 to 0.754. Auditing
 failures is how real eval sets get better; doing it only for failures (never for
 successes) biases scores upwards a little, so the audit rule must be "add any valid
 location you find", not "fix the questions we got wrong".
+
+Such labels are never complete. A later search through all six READMEs, for every question
+and not only for the missed ones, found 33 more places that answer one of 20 questions.
+They are not in `qa.jsonl` yet. With them recall@5 is 0.03 to 0.05 higher for every
+retriever (BM25: 0.781), and the order of the retrievers stays the same. So read the
+recalls below as slightly too low.
 
 ## 4. Chunking
 
@@ -174,11 +184,11 @@ the wrong place: the answer is split across two chunks that each look half-relev
 
 | Strategy | Rule | Chunks | Mean chars | Span two sections | End mid-sentence |
 |----------|------|-------:|-----------:|------------------:|-----------------:|
-| `fixed-chars` | every 1000 chars, 200 overlap | 243 | 987 | 145 | 227 |
-| `fixed-words` | every 160 words, 40 overlap | 259 | 985 | 165 | 227 |
-| `sentence` | pack whole sentences $\le 1000$ chars, 1-sentence overlap | 222 | 939 | 120 | 0 |
-| `markdown` | never cross a heading; pack whole paragraphs / code blocks $\le 1000$ chars; split only oversized blocks by sentence | 275 | 698 | 0 | 0 |
-| `markdown+ctx` | the same, each prefixed with `file \| title > section > subsection` | 275 | 698 | 0 | 0 |
+| `fixed-chars` | every 1000 chars, 200 overlap | 289 | 987 | 149 | 275 |
+| `fixed-words` | every 160 words, 40 overlap | 307 | 988 | 164 | 271 |
+| `sentence` | pack whole sentences $\le 1000$ chars, 1-sentence overlap | 273 | 905 | 122 | 6 |
+| `markdown` | never cross a heading; pack whole paragraphs / code blocks $\le 1000$ chars; split only oversized blocks by sentence | 319 | 716 | 0 | 6 |
+| `markdown+ctx` | the same, each prefixed with `file \| title > section > subsection` | 319 | 716 | 0 | 6 |
 
 (`./run rag/chunking`.) The contextual header is the cheapest trick in RAG: a chunk
 that says "Setting the forget bias to **1** ..." is easier to find for "LSTM forget-gate
@@ -188,20 +198,36 @@ LSTM equations > The forget-gate bias = 1 trick`. Anthropic's *Contextual Retrie
 
 ![Chunking strategies](images/chunking.svg)
 
-**What to look at:** the same 3,633 characters of `lstm/README.md` cut five ways
-(dashed lines are headings). The fixed chunkers start and stop anywhere: 93% of
-`fixed-chars` chunks end mid-sentence and 60% straddle two sections, so a chunk about
+**What to look at:** the same 3,641 characters of `lstm/README.md` cut five ways
+(dashed lines are headings). The fixed chunkers start and stop anywhere: 95% of
+`fixed-chars` chunks end mid-sentence and 52% straddle two sections, so a chunk about
 "Why sigmoid for gates" also contains half of "The forget-gate bias trick". The sentence
-packer never cuts a sentence but still straddles headings (54%). The markdown chunker
-snaps to the section structure (0 and 0). The red bars are gold evidence spans
+packer keeps sentences whole but still straddles headings (45%). The markdown chunker
+snaps to the section structure (0). The red bars are gold evidence spans
 of three questions; thanks to the overlap (and short evidence strings), no strategy
 happened to split any of the 90 evidence strings (`./run rag/chunking`).
 
-Honest caveat, measured in section 11: on this corpus the strategy matters **less** than
-you'd expect. Recall@5 is the share of the needed passages that are among the first 5
-results. With 57 questions we know it only to about 10 points either way, an interval 20
-points wide, and the chunkers differ by less than that. Clean boundaries matter more for
-the *generator* (it reads whole, on-topic chunks) than for these retrieval scores.
+**Should the loader clean the text first?** Each of the six READMEs starts with a box of links
+to maths lessons. It answers none of our questions, and its first sentence is longer than 1,000
+characters, so even the careful chunkers must cut it: these are the 6 bad cuts in the table.
+I trained 8 encoders with the box and 8 without it, and compared recall@5:
+
+| | BM25 | dense | hybrid | hybrid + rerank |
+|---|--:|--:|--:|--:|
+| with the box | 0.754 | 0.604 | 0.729 | 0.760 |
+| without the box | 0.754 | 0.614 | 0.719 | 0.759 |
+
+The 95% interval of every difference contains 0 (dense: −0.048 to +0.026), and no answer ever
+quotes the box. So it stays in. Cleaning is worth its code only when a measurement says so.
+
+Honest caveat, measured in section 11: on this corpus the chunking strategy matters **less**
+than you'd expect, and the crude `fixed-chars` chunks are not worse, sometimes even better.
+Recall@5 is the share of the needed passages that are among the first 5 results. With 57
+questions we know it only to about 10 points either way, an interval 20 points wide, and most
+chunkers differ by less than that. The answers don't care either: with every strategy they
+contain 35–38% of the gold evidence (try `./run rag/rag_pipeline --chunker fixed-chars`). What
+heading-aware chunks give you is order: each one belongs to a single section, so a citation can
+name that section and a reader can check it.
 
 ## 5. Sparse retrieval: TF-IDF and BM25
 
@@ -209,9 +235,9 @@ Represent each chunk by its words (after lowercasing, dropping ~100 stopwords an
 tiny suffix-stripper: `gates/gated → gat`, `layers → layer`). A query matches a chunk
 through the words they share, and rarer words count more.
 
-**TF-IDF.** How much more should a rare word count? Take our $N = 275$ chunks. A word that
-occurs in 3 of them gets the weight $\ln(276/4) + 1 = 5.2$, a word in 91 of them
-$\ln(276/92) + 1 = 2.1$. Without the logarithm the rare word would count 23 times as much
+**TF-IDF.** How much more should a rare word count? Take our $N = 319$ chunks. A word that
+occurs in 3 of them gets the weight $\ln(320/4) + 1 = 5.4$, a word in 103 of them
+$\ln(320/104) + 1 = 2.1$. Without the logarithm the rare word would count 26 times as much
 instead of 2.5 times. In general: weight each term $(1 + \ln \text{tf}) \cdot \text{idf}$, with
 $\text{idf} = \ln \dfrac{1 + N}{1 + \text{df}} + 1$ ($\text{tf}$ = how often the term occurs in the chunk, $\text{df}$ =
 chunks containing the term), and score by cosine similarity. No knob for how fast repeated
@@ -228,7 +254,7 @@ rank by the odds that a chunk is relevant given the terms it contains. Three ste
    "1 +" that search engines added later):
    $\mathrm{idf}(t) = \ln\left(1 + \dfrac{N - \text{df} + 0.5}{\text{df} + 0.5}\right)$.
    The 0.5 avoids dividing by 0. Without the "1 +", a word in more than half of the chunks
-   would get a negative weight: 200 of 275 gives $\ln(75.5/200.5) = -0.98$; with it, $+0.32$.
+   would get a negative weight: 200 of 319 gives $\ln(119.5/200.5) = -0.52$; with it, $+0.47$.
 2. A term occurring in a chunk is evidence the chunk is *about* it ("eliteness"), but
    evidence that **saturates**: chunks about a word use it often, others rarely, so after a
    few hits we are already sure. The 10th "attention" says little more than the 5th. The
@@ -256,9 +282,9 @@ The factor $k_1 + 1$ only rescales: one hit in a chunk of average length then co
 **What to look at:** left, BM25's contribution saturates at $k_1 + 1$ while raw tf grows
 forever; TF-IDF's $1 + \ln \text{tf}$ grows slowly but without a ceiling. Middle, at $b = 0.75$ a
 chunk twice the average length gets 18% less credit for the same 3 hits ($6.6/5.1 = 1.29$
-instead of $6.6/4.2 = 1.57$); the orange histogram shows our chunk lengths, 95% of them between 0.25× and 1.5× the average.
-Right, the idf of real terms in our index: `alibi` (in 3 chunks) is worth 4.37,
-`im2col` (in 11) 3.18, `attention` (in 91) only 1.10. Terms like `md` and `readm` from the headers are in all 275 chunks and
+instead of $6.6/4.2 = 1.57$); the orange histogram shows our chunk lengths, 93% of them between 0.25× and 1.5× the average.
+Right, the idf of real terms in our index: `alibi` (in 3 chunks) is worth 4.52,
+`im2col` (in 12) 3.24, `attention` (in 103) only 1.13. Terms like `md` and `readm` from the headers are in all 319 chunks and
 get an idf of ~0, so the headers' file names cost nothing.
 
 **The inverted index.** For every term, a posting list: the ids of the chunks that
@@ -272,19 +298,19 @@ billions of documents per query, and why BM25 has no "index" to approximate.
 ```
 Query: 'What does the causal mask do?'
   tokens after lowercase / stopwords / stemming: ['causal', 'mask']
-  1.   8.66  [transformer/README.md] Why the causal mask makes parallel training = ge
-             causal: tf 5 counts as 1.73 x idf 2.60 = 4.49, mask: tf 7 counts as 1.84 x idf 2.27 = 4.18
-  2.   6.99  [transformer/README.md] 3. Self-attention, with the causal mask
-             causal: tf 2 counts as 1.43 x idf 2.60 = 3.73, mask: tf 2 counts as 1.43 x idf 2.27 = 3.26
-  3.   6.95  [attention/README.md] 6. Masking
-             causal: tf 1 counts as 1.05 x idf 2.60 = 2.73, mask: tf 6 counts as 1.86 x idf 2.27 = 4.22
+  1.   8.88  [transformer/README.md] Why the causal mask makes parallel training = ge
+             causal: tf 5 counts as 1.73 x idf 2.65 = 4.60, mask: tf 7 counts as 1.85 x idf 2.32 = 4.28
+  2.   7.18  [transformer/README.md] 3. Self-attention, with the causal mask
+             causal: tf 2 counts as 1.44 x idf 2.65 = 3.84, mask: tf 2 counts as 1.44 x idf 2.32 = 3.35
+  3.   7.14  [attention/README.md] 6. Masking
+             causal: tf 1 counts as 1.06 x idf 2.65 = 2.82, mask: tf 6 counts as 1.87 x idf 2.32 = 4.33
 ```
 
-Notice saturation at work: 6 "mask"s earn 4.22, only 30% more than 2 earn (3.26), and
-7 in a longer chunk earn a little less (4.18). However often a word occurs, it never counts
+Notice saturation at work: 6 "mask"s earn 4.33, only 29% more than 2 earn (3.35), and
+7 in a longer chunk earn a little less (4.28). However often a word occurs, it never counts
 as more than $k_1 + 1 = 2.2$. The same program sweeps $k_1 \in [0.3, 3]$ and $b \in [0, 1]$: recall@5 on
-qa.jsonl stays between 0.754 and 0.798 everywhere, so the textbook defaults are fine
-here. Dropping the stemmer costs 0.05 (0.781 → 0.728), keeping stopwords 0.10 (→ 0.684).
+qa.jsonl stays between 0.728 and 0.772 everywhere, so the textbook defaults are fine
+here. Dropping the stemmer costs 0.09 (0.754 → 0.667), and so does keeping the stopwords.
 
 ## 6. Dense retrieval and contrastive learning
 
@@ -294,7 +320,7 @@ whatever their words. A **bi-encoder** embeds queries and chunks *separately* (s
 chunks can be embedded once, offline) and scores with a dot product.
 
 The famous ones (DPR, Karpukhin et al. 2020; Contriever, E5, OpenAI's embedding models)
-are Transformers pretrained on billions of tokens. Ours must train in seconds on 190 KB,
+are Transformers pretrained on billions of tokens. Ours must train in seconds on 230 KB,
 so each part is the smallest thing that keeps the mechanism:
 
 ```
@@ -305,8 +331,8 @@ features  each word -> its own bucket + its character trigrams:  "<divide>" -> "
 ```
 
 Two features can land in the same bucket. With $n$ different features, one of them shares
-its bucket with a chance of about $1 - e^{-n/B}$. Our corpus has 6,078 different words and
-trigrams, so that is 17%: some noise, but the model can live with it.
+its bucket with a chance of about $1 - e^{-n/B}$. Our corpus has 6,327 different words and
+trigrams, so that is 18%: some noise, but the model can live with it.
 
 ```math
 \begin{aligned}
@@ -370,13 +396,13 @@ test set), so pairs are **mined from the corpus**, fresh samples every epoch:
 | ict | one sentence of a paragraph | the rest of the paragraph, **without** that sentence | the Inverse Cloze Task (Lee et al. 2019): which statements belong together, without copying words |
 | drop | 30–50% of a paragraph's content words, shuffled | the paragraph | keyword-style queries; robust to missing words and order |
 
-896 pairs per epoch from 319 paragraphs in 105 sections; 12 sections (117 pairs) are
+1,021 pairs per epoch from 362 paragraphs in 105 sections; 12 sections (168 pairs) are
 held out to measure generalisation. Two details that mattered:
 
 - **False negatives.** Two paragraphs under one heading both answer the heading query,
   so in-batch "negatives" from the same section are masked out of the softmax
   (`group_mask`). Without this the model is punished for being right.
-- **Feature dropout.** 896 pairs and 4.2M parameters memorise in a few hundred steps.
+- **Feature dropout.** 1,021 pairs and 4.2M parameters memorise in a few hundred steps.
   Every training text drops half of its hashed features at random (a fresh subset each
   time). In quick comparisons while building this folder it helped both the held-out
   pairs and qa.jsonl (try `--feat-drop 0`). Honest caveat: I chose the feature dropout
@@ -390,35 +416,35 @@ question about LSTMs). DPR adds one BM25-retrieved hard negative per question, a
 
 ![InfoNCE training](images/infonce.svg)
 
-**What to look at:** left, the InfoNCE loss drops from 2.84 to 0.16 (chance is 4.85),
-while top-1 accuracy on the **held-out** sections only moves from 0.42 to 0.50. Middle
+**What to look at:** left, the InfoNCE loss drops from 2.93 to 0.16 (chance is 4.85),
+while top-1 accuracy on the **held-out** sections only moves from 0.46 to 0.51. Middle
 and right: cosine between 8 held-out headings and paragraphs, before and after training.
-The framed diagonal (the true pairs) rises from a mean of 0.14 to 0.22, and the largest
-value of a row lies on it for 50% of the rows instead of 38%, but pairs from related
-topics light up too. Honest reading: with 190 KB of text, the model mostly learns **this
+The framed diagonal (the true pairs) rises from a mean of 0.03 to 0.12, and it holds the
+largest value of its row for 4 of the 8 headings instead of 1, but pairs from related
+topics light up too. Honest reading: with 230 KB of text, the model mostly learns **this
 corpus** (which is the one we'll search, so that is useful), and generalises only a
 little to unseen text. This is why real systems start from an embedding model
 pretrained on billions of pairs and, at most, fine-tune it on their domain.
 
 ![Embedding space](images/embedding_pca.svg)
 
-**What to look at:** the 275 chunk embeddings projected to 2D with PCA (implemented
+**What to look at:** the 319 chunk embeddings projected to 2D with PCA (implemented
 with one SVD in `make_figures.cpp`), coloured by source README. PCA finds the direction in
 which the points spread the most, then the next one at a right angle to it. At random init, chunks
-from different READMEs already have a lower cosine (0.13) than chunks of the same README
-(0.24): shared words. After training, different READMEs move apart (0.01) while
-same-README similarity stays the same (0.25), and the first two components separate the
-repo's branches: CNN and MLP (top left), LSTM (bottom left), attention and Transformer
-(right), with the RNN chunks in between. The two directions hold only 18% of the variance
+from different READMEs already have a lower cosine (0.12) than chunks of the same README
+(0.24): shared words. After training, different READMEs move apart (0.03) while
+same-README similarity stays about the same (0.26), and the first two components separate the
+repo's branches: CNN and MLP (top), LSTM (bottom left), attention and Transformer (bottom
+right), with the RNN chunks between MLP and LSTM. The two directions hold only 17% of the variance
 (of all squared distances from the centre): the picture is a shadow, not the whole shape.
 
-On qa.jsonl the trained encoder lifts dense recall@5 from 0.474 (random init) to 0.623
-and MRR from 0.374 to 0.483 (`./run rag/embed`, ~6 s). Over 4 seeds (each also re-draws
-the held-out split), `./run rag/embed --seeds 0 1 2 3` (~25 s) gives dense recall@5
-$0.623 \pm 0.025$ (0.588–0.658) and hybrid recall@5 $0.748 \pm 0.031$ (0.702–0.781). Here $\pm$ is
-the standard deviation over the 4 seeds, not a confidence interval. Seed noise alone moves
-these numbers by several points, and our default seed 0 is exactly at the mean for dense
-and happens to be the best seed for hybrid.
+On qa.jsonl the trained encoder lifts dense recall@5 from 0.447 (random init) to 0.596
+and MRR from 0.367 to 0.428 (`./run rag/embed`, ~6 s). Over 4 seeds (each also re-draws
+the held-out split), `./run rag/embed --seeds 0 1 2 3` (~24 s) gives dense recall@5
+$0.603 \pm 0.007$ (0.596–0.614) and hybrid recall@5 $0.711 \pm 0.022$ (0.675–0.737). Here $\pm$ is
+the standard deviation over the 4 seeds, not a confidence interval. Four seeds can look calmer
+than the truth: over 8 seeds dense gives $0.604 \pm 0.023$. So seed noise alone moves these
+numbers by a few points. Our default seed 0 is an ordinary one.
 
 ## 7. The backward pass
 
@@ -484,7 +510,7 @@ scores = matmul(X, q)                 (n,)    n·D multiply-adds, reads all n·D
 top_k  = topk(scores, k)                      one pass that keeps the k best in a small heap
 ```
 
-For our 275 chunks that takes **5 µs**. Nothing else in this section matters at that
+For our 319 chunks that takes **5 µs**. Nothing else in this section matters at that
 size, and you should not run a vector database for it. At 100 million chunks × 768 dims
 it is 307 GB of float32 per query scan, and you need **approximate nearest neighbour**
 (ANN) search, which trades a little recall for a lot of speed and/or memory:
@@ -511,17 +537,17 @@ one of only 256 centroids, so all possible values of that piece fit in a small t
 `./run rag/index` measures it all, one query at a time (like a request to a server):
 
 ```
-1. Our corpus: 275 chunk vectors x D=128 (138 KB), 63 qa.jsonl questions as queries
+1. Our corpus: 319 chunk vectors x D=128 (160 KB), 63 qa.jsonl questions as queries
    exact search: 5 µs per query. Nothing to optimise here.
-   IVF nlist=16: nprobe 1: recall@10 0.49, nprobe 2: 0.71, nprobe 4: 0.90, nprobe 8: 0.97, nprobe 16: 1.00
+   IVF nlist=16: nprobe 1: recall@10 0.48, nprobe 2: 0.71, nprobe 4: 0.87, nprobe 8: 0.97, nprobe 16: 1.00
 2. Synthetic clustered unit vectors: n=100,000 x D=128 (48.8 MB float32), 300 held-out queries
-   exact: 1.44 ms per query one at a time (0.138 ms/query when all 300 are batched into one matrix product)
-   IVF nlist=316 (≈ √n), k-means on 30k samples, built in 0.3 s:
+   exact: 1.34 ms per query one at a time (0.131 ms/query when all 300 are batched into one matrix product)
+   IVF nlist=316 (≈ √n), k-means on 30k samples, built in 0.2 s:
      nprobe recall@10  ms/query speed-up  vectors scored
-          1     0.775     0.011   125.9x             316
-          8     0.863     0.048    29.8x           2,532
-         64     0.965     0.341     4.2x          20,253
-        128     0.991     0.688     2.1x          40,506
+          1     0.775     0.011   126.9x             316
+          8     0.863     0.045    29.7x           2,532
+         64     0.965     0.324     4.1x          20,253
+        128     0.991     0.635     2.1x          40,506
 3. Synthetic uniform unit vectors (no structure), same IVF:  nprobe 8: recall@10 0.156, nprobe 128: 0.795
 ```
 
@@ -541,7 +567,7 @@ Right, memory: float32 needs 512 bytes per vector, PQ with $m = 16$ needs 16 (32
 100M vectors: 51 GB → 1.6 GB). PQ alone loses recall (0.46 at $m = 16$), but re-scoring its
 top 100 with exact vectors recovers 0.98.
 
-PQ is also faster than the exact scan here (~0.5 ms vs ~1.4 ms at $m = 16$): it adds up 16
+PQ is also faster than the exact scan here (~0.5 ms vs ~1.3 ms at $m = 16$): it adds up 16
 numbers from a table instead of 128 products, and reads 16 bytes per vector instead of
 512. FAISS goes further. It keeps small tables in the registers of the CPU and does 16 or
 32 lookups with one instruction.
@@ -550,7 +576,7 @@ numbers from a table instead of 128 products, and reads 16 bytes per vector inst
 
 BM25 and the dense model fail on different questions (`./run rag/retrieval_eval` lists them:
 BM25 wins 15, dense wins 5 of the 20 questions where they disagree at recall@5). Fusing
-them should help, but their scores live on different scales (BM25: 0 to 34 on our questions,
+them should help, but their scores live on different scales (BM25: 0 to 31 on our questions,
 with no upper limit; cosine: −1 to 1) and the scale changes with every query. **Reciprocal Rank Fusion**
 (Cormack, Clarke & Büttcher 2009) ignores scores and uses only ranks:
 
@@ -588,13 +614,13 @@ top 20–100:
   terms in the chunk's heading path, RRF score), combined by logistic regression. It
   needs labels, so it is trained with **5-fold cross-validation over questions**: every
   question is reranked by a model that never saw its labels. Trained on all questions,
-  the weights are `bm25/max +3.37, cosine +1.67, idf coverage +1.05, rrf +0.83, heading +0.77, bigram +0.32, bias −6.54`.
+  the weights are `bm25/max +3.39, cosine +1.50, idf coverage +1.13, rrf +0.81, heading +0.65, bigram +0.32, bias −6.60`.
   The probability is $P = 1 / (1 + e^{-s})$, where $s$ is the weighted sum of the six features minus
-  6.54. If all features have their maximum of 1, then $s = 1.47$ and $P = 0.81$.
+  6.60. If all features have their maximum of 1, then $s = 1.20$ and $P = 0.77$.
   No class re-weighting, on purpose: the output is then meant to be a **calibrated
-  probability** that a chunk is relevant, which section 12 uses to abstain. Is it? Of the 71
-  candidates with $P$ between 0.2 and 0.4 (0.29 on average), 28% are relevant; of the 105
-  between 0.1 and 0.2 (0.14 on average), 17%. Close enough.
+  probability** that a chunk is relevant, which section 12 uses to abstain. Is it? Of the 67
+  candidates with $P$ between 0.2 and 0.4 (0.28 on average), 30% are relevant. That fits. Of
+  the 102 between 0.1 and 0.2 (0.14 on average), 22% are: there it is a little too careful.
 - **MMR** (Carbonell & Goldstein 1998) re-orders for diversity:
   $\arg\max_d \thinspace \lambda \cdot \mathrm{sim}(q, d) - (1 - \lambda) \cdot \max_{\text{picked } p} \thinspace \mathrm{sim}(d, p)$, so the 2nd result isn't a
   near-copy of the 1st.
@@ -628,24 +654,24 @@ Precision@5 is low by construction here (most questions have 1–2 relevant chun
 
 ```
   retriever       recall@1          recall@5 recall@10    P@5               MRR  nDCG@10
-  tfidf              0.404  0.772 [0.67,0.87]     0.851  0.207  0.611 [0.51,0.71]    0.656
-  bm25               0.404  0.781 [0.68,0.87]     0.886  0.200  0.621 [0.52,0.72]    0.673
-  dense              0.272  0.623 [0.50,0.75]     0.772  0.165  0.483 [0.38,0.59]    0.528
-  hybrid             0.333  0.781 [0.68,0.88]     0.877  0.200  0.581 [0.48,0.68]    0.634
-  hybrid+rerank      0.412  0.816 [0.72,0.90]     0.851  0.214  0.641 [0.54,0.74]    0.670
-  hybrid+mmr         0.289  0.719 [0.61,0.82]     0.798  0.189  0.534 [0.44,0.64]    0.575
+  tfidf              0.351  0.711 [0.60,0.82]     0.825  0.193  0.565 [0.46,0.67]    0.608
+  bm25               0.412  0.754 [0.64,0.86]     0.825  0.200  0.608 [0.51,0.71]    0.644
+  dense              0.193  0.596 [0.47,0.71]     0.719  0.154  0.428 [0.33,0.53]    0.478
+  hybrid             0.368  0.719 [0.61,0.82]     0.816  0.186  0.573 [0.47,0.68]    0.612
+  hybrid+rerank      0.439  0.772 [0.67,0.87]     0.860  0.207  0.642 [0.54,0.74]    0.674
+  hybrid+mmr         0.237  0.658 [0.54,0.76]     0.798  0.175  0.473 [0.38,0.57]    0.532
 ```
 
 ![Retriever comparison](images/retrievers.svg)
 
 **What to look at:** left, recall@5 per question type with 95% bootstrap intervals.
-Keyword questions are nearly solved by everything lexical (1.00 for BM25, hybrid and the
-reranker, 0.95 for TF-IDF); our dense model is worse there (0.90): exact rare terms are
+Keyword questions are nearly solved by matching words (0.90 for TF-IDF, BM25 and the
+reranker, 0.86 for hybrid); our dense model is worse there (0.76): exact rare terms are
 BM25's home turf. On **semantic** questions, where dense retrieval is supposed to shine,
-our small dense model (0.38) is *still* below BM25 (0.62). Hybrid + rerank is the best or
-tied-best on keyword (1.00) and semantic (0.71) questions; on multi-hop, TF-IDF edges it
-(0.73 vs 0.70). Right: recall grows with $k$; at $k = 10$ every lexical method finds
-85–89% of the evidence.
+our small dense model (0.57) is *still* below BM25 (0.67). Hybrid + rerank is the best or
+tied-best on all three types: keyword (0.90), semantic (0.71) and multi-hop (0.67, like BM25
+and hybrid). Right: recall grows with $k$; at $k = 10$ every method that looks at the words finds
+80–86% of the evidence, the dense model alone 72%.
 
 **How sure are we?** With 57 questions, one question is 1.8 points of recall. The
 intervals reach about 0.1 to each side, so most differences in that table are noise. The
@@ -654,33 +680,45 @@ which removes the per-question difficulty from the comparison. "P(no improvement
 share of the resamples in which the difference is 0 or negative:
 
 ```
-  hybrid        - bm25  : +0.000  95% CI [-0.096, +0.097]  P(no improvement) = 0.533
-  hybrid        - dense : +0.158  95% CI [+0.053, +0.263]  P(no improvement) = 0.002
-  hybrid+rerank - hybrid: +0.035  95% CI [-0.009, +0.096]  P(no improvement) = 0.126
-  dense         - bm25  : -0.158  95% CI [-0.281, -0.018]  P(no improvement) = 0.990
+  hybrid        - bm25  : -0.035  95% CI [-0.114, +0.035]  P(no improvement) = 0.843
+  hybrid        - dense : +0.123  95% CI [+0.018, +0.219]  P(no improvement) = 0.011
+  hybrid+rerank - hybrid: +0.053  95% CI [-0.009, +0.123]  P(no improvement) = 0.056
+  dense         - bm25  : -0.158  95% CI [-0.281, -0.026]  P(no improvement) = 0.994
 ```
 
-So, honestly: dense is significantly *worse* than BM25 here, hybrid is significantly
-better than dense, but fusing in this weak dense model only ties BM25 alone (+0.000).
-The reranker's +0.035 recall@5 over hybrid is within noise, and its improvements in MRR
-(0.581 → 0.641) and nDCG (0.634 → 0.670) are suggestive, not established. How many questions
-would settle a 3-point difference? The interval $[-0.009, 0.096]$ is $2 \cdot 1.96$ standard errors
-wide, so the standard error is 0.027, and a single question's difference has a spread of
-$0.027 \cdot \sqrt{57} = 0.20$. To find a true difference of 0.03 in 80% of such experiments it must be
-2.8 standard errors, which takes $(2.8 \cdot 0.20 / 0.03)^2 \approx 350$ questions. That is the main
+So, honestly: dense is significantly *worse* than BM25 here, and hybrid is significantly
+better than dense, but fusing in this weak dense model does not help BM25 (−0.035, within noise).
+The reranker's +0.053 recall@5 over hybrid is within noise too, and its improvements in MRR
+(0.573 → 0.642) and nDCG (0.612 → 0.674) are suggestive, not established. How many questions
+would settle a 3-point difference? The interval $[-0.009, 0.123]$ is $2 \cdot 1.96$ standard errors
+wide, so the standard error is 0.0337, and a single question's difference has a spread of
+$0.0337 \cdot \sqrt{57} = 0.25$. To find a true difference of 0.03 in 80% of such experiments it must be
+2.8 standard errors, which takes $(2.8 \cdot 0.25 / 0.03)^2 \approx 550$ questions. That is the main
 practical lesson of retrieval evaluation (`../evals/`).
 
 ![Chunking x retriever](images/ablation.svg)
 
 **What to look at:** recall@5 for every chunker × retriever. The spread within a column
-is 0.06–0.12, less than the width of one confidence interval, so no chunker clearly wins.
-Two patterns worth noting: (1) the **dense** model is worst on the `fixed-chars` and
-`sentence` chunks (0.52 each), because it was trained on paragraphs; (2) overlap can help
-lexical recall (`fixed-chars`: TF-IDF 0.816 and BM25 0.798, the best cells of both
-columns): the same evidence appears in two chunks, two chances to be retrieved, at the
-price of duplicated prompt text; but `fixed-words` overlaps too and gains nothing (BM25
-0.763). Contextual headers help BM25 a little (0.763 → 0.781 on `markdown` vs
-`markdown+ctx`) and slightly hurt dense (0.640 → 0.623); with these intervals,
+is 0.04–0.13, less than the width of one confidence interval. The paired test is sharper,
+because all chunkers answer the same questions. `./run rag/retrieval_eval` prints it (* = the 95%
+interval of the difference does not contain 0):
+
+```
+  recall@5 minus that of markdown+ctx
+                                tfidf            bm25           dense          hybrid   hybrid+rerank
+  fixed-chars                 +0.105 *        -0.009          +0.044          +0.079 *        +0.070
+  fixed-words                 +0.009          -0.053          +0.026          -0.053          -0.061
+  sentence                    +0.044          -0.026          +0.035          -0.009          -0.009
+  markdown                    +0.035          -0.009          +0.044          +0.000          +0.009
+```
+
+Of 20 tests, about one gets a star by luck alone. Two have one, and both say that the crude
+`fixed-chars` chunks **beat** my default. Two possible reasons: their overlap puts the same
+evidence into two chunks, two chances to be retrieved, and five chunks of 987 characters are
+simply more text than five of 716. But `fixed-words` has both advantages too and gains nothing,
+so I can't say for sure. In the full system (hybrid + rerank) the difference is not established.
+Contextual headers help BM25 a little (0.746 → 0.754 on `markdown` vs `markdown+ctx`) and
+slightly hurt dense (0.640 → 0.596); with these intervals,
 I would not claim either.
 
 ## 12. Generation with citations and abstention
@@ -719,17 +757,19 @@ best retrieved chunk. If it is below a threshold (0.2), answer "I don't know: th
 retrieved sources don't answer this." The threshold sweep from `./run rag/rag_pipeline`:
 
 ```
-    threshold 0.15: abstains on  17% of unanswerable,   2% of answerable
-    threshold 0.20: abstains on  67% of unanswerable,   9% of answerable
-    threshold 0.25: abstains on  83% of unanswerable,  18% of answerable
-    threshold 0.30: abstains on 100% of unanswerable,  40% of answerable
+    threshold 0.15: abstains on  17% of unanswerable,   5% of answerable
+    threshold 0.20: abstains on  50% of unanswerable,  16% of answerable
+    threshold 0.25: abstains on 100% of unanswerable,  26% of answerable
+    threshold 0.30: abstains on 100% of unanswerable,  42% of answerable
 ```
 
-The six unanswerable questions get confidences of 0.14–0.26; but so do many paraphrased
+The six unanswerable questions get confidences of 0.13–0.23; but so do many paraphrased
 answerable questions, because the reranker is least sure exactly where retrieval is
 hardest. Abstention is a trade-off curve, not a solved problem. Honest caveat: I
-picked 0.2 *after* looking at this sweep, on the same questions, so the abstention
-numbers below are optimistic; and 6 questions are anecdotes, not an estimate.
+picked 0.2 *after* looking at such a sweep, on the same questions. On the text of that day it
+refused 67% of the unanswerable questions and 9% of the others. Then the six READMEs were
+revised, and the same threshold refuses 50% and 16%: a number tuned on the test set rarely
+stays as good as it looked. (And 6 questions are anecdotes, not an estimate.)
 
 **An LLM generator** is one environment variable away. `call_llm` POSTs to
 `{OPENAI_BASE_URL}/chat/completions` with the small HTTP client in `common/net.hpp`. It
@@ -764,16 +804,19 @@ ideas with token overlap instead of an LLM judge):
 
 ```
   metric                                all   keyword  semantic  multihop
-  evidence in answer      0.413 [0.30,0.54]     0.619     0.250     0.300
-  gold-answer recall      0.395 [0.31,0.48]     0.581     0.198     0.410
-  token F1                0.247 [0.20,0.30]     0.332     0.134     0.285
+  evidence in answer      0.354 [0.23,0.48]     0.476     0.231     0.286
+  gold-answer recall      0.345 [0.26,0.43]     0.480     0.177     0.393
+  token F1                0.208 [0.16,0.26]     0.267     0.112     0.259
   exact match             0.000 [0.00,0.00]     0.000     0.000     0.000
-  citation precision      0.577 [0.46,0.69]     0.762     0.375     0.533
-  citation recall         0.570 [0.45,0.68]     0.857     0.381     0.433
+  citation precision      0.562 [0.44,0.69]     0.619     0.462     0.571
+  citation recall         0.482 [0.36,0.61]     0.667     0.333     0.433
   faithfulness            1.000 [1.00,1.00]     1.000     1.000     1.000
-  abstained on unanswerable: 67%   wrongly abstained on answerable: 9%   abstention accuracy: 89%
+  abstained on unanswerable: 50%   wrongly abstained on answerable: 16%   abstention accuracy: 81%
   latency per question: retrieve + rerank median 0.1 ms, extractive generation median 0.3 ms
 ```
+
+(Evidence in answer, citation precision and faithfulness are averages over the 48 answers it
+gave. In the other rows an abstention counts as 0.)
 
 ![End-to-end metrics](images/end_to_end.svg)
 
@@ -782,10 +825,11 @@ everywhere **by construction** (copying can't be unfaithful), which is exactly w
 faithfulness alone is a bad success metric: a faithful answer can still quote the
 wrong passage. Exact match is 0: a quoted sentence never equals a short hand-written
 answer, which is why we also report recall-style scores. Keyword questions are answered
-best (evidence in answer 0.62); semantic ones worst (0.25), the same ordering as
-retrieval. Right, the abstention trade-off: every threshold that refuses all 6
-unanswerable questions (red ✕ marks show their confidences) also refuses more than a
-fifth of the answerable ones (13 of 57 just above the highest red ✕, more beyond).
+best (evidence in answer 0.48); semantic ones worst (0.23): the generator picks sentences by
+the words they share with the question, and a paraphrased question shares few. Right, the
+abstention trade-off: every threshold that refuses all 6 unanswerable questions (red ✕ marks
+show their confidences) also refuses more than a fifth of the answerable ones (12 of 57 just
+above the highest red ✕, more beyond).
 
 ### Failure modes, with real examples
 
@@ -793,17 +837,18 @@ fifth of the answerable ones (13 of 57 just above the highest red ✕, more beyo
   "How many parameters does the char-level LSTM have compared with the mini-GPT?" (m01):
   every retriever finds the mini-GPT half (the comparison table in
   `transformer/README.md` section 15 lists 107,776), but none finds the LSTM's 62,444 in
-  its top 5: the query words ("char-level", "mini-GPT", "parameters") match the
-  Transformer intro, the LSTM *resources* list, the Transformer *Files* table and the
-  LSTM title paragraph better than the LSTM equations. The extractive answer then quotes
-  the table's header row and a prerequisite line: citation precision 0.50, faithfulness
+  its top 5: the query words ("char-level", "mini-GPT", "compared") match the
+  Transformer intro, the Transformer results, the interview questions of the RNN README and
+  the LSTM *resources* list better than the LSTM equations. The extractive answer then quotes
+  a prerequisite line and the table's header row: citation precision 0.50, faithfulness
   1.00, and no number at all. Faithful, cited, and useless. Run
   `./run rag/rag_visual --query` with that
   question to watch it happen. Fixes: query decomposition ("LSTM parameters" +
   "mini-GPT parameters"), more retrieved chunks, better embeddings.
-- **Wrong chunk boundaries.** A fixed-size chunk that ends with "Setting the forget bias
-  to" and a next chunk that starts "**1** (Gers et al. 2000 ...". Section 4's 93% of
-  `fixed-chars` chunks ending mid-sentence is the risk; heading-aware chunking removes it.
+- **Wrong chunk boundaries.** One of our `fixed-chars` chunks starts in the middle of the LSTM's
+  forget-bias paragraph: "gap between LSTM and GRU) starts $f$ at $\sigma(1) = 0.73$". Which bias,
+  and why? That is in the chunk before. Section 4's 95% of `fixed-chars` chunks ending
+  mid-sentence is the risk; heading-aware chunking removes nearly all of it.
 - **Lost in the middle** (Liu et al. 2023): LLMs use information at the start and end of
   a long context much better than in the middle (a U-shaped accuracy curve). Retrieving
   more chunks is not free: put the best chunks first (we sort by reranker score) and
@@ -831,12 +876,12 @@ our MLP, `z / sqrt(sum(z * z))` is our L2 step, and `cross_entropy(Q Pᵀ / τ, 
 InfoNCE:
 
 ```
-  embeddings of 338 texts (275 chunks + 63 questions): max |diff| = 0.0e+00
-  InfoNCE on 64 real pairs: by hand 0.3761269319  autograd 0.3761269319
-  autograd dE  == hand-written backward: max |diff| = 5.6e-17 (relative 4.1e-16)
-  autograd dW1 == hand-written backward: max |diff| = 1.7e-17 (relative 9.4e-16)
-  autograd db1 == hand-written backward: max |diff| = 3.6e-16 (relative 1.1e-15)
-  autograd dW2 == hand-written backward: max |diff| = 3.5e-17 (relative 7.8e-16)
+  embeddings of 382 texts (319 chunks + 63 questions): max |diff| = 0.0e+00
+  InfoNCE on 64 real pairs: by hand 0.9250157370  autograd 0.9250157370
+  autograd dE  == hand-written backward: max |diff| = 4.4e-17 (relative 4.4e-16)
+  autograd dW1 == hand-written backward: max |diff| = 3.1e-17 (relative 1.4e-15)
+  autograd db1 == hand-written backward: max |diff| = 4.4e-16 (relative 7.8e-16)
+  autograd dW2 == hand-written backward: max |diff| = 6.9e-17 (relative 9.0e-16)
 ```
 
 (In PyTorch the same model is `nn.EmbeddingBag(mode="sum")` with `per_sample_weights`,
@@ -851,14 +896,14 @@ training paragraph from a different section. The honest result on qa.jsonl:
 
 ```
   dense model                                   recall@5     MRR  nDCG@10   semantic  hybrid R@5
-  by hand, batch 128 (rag/embedder.bin)            0.623   0.483    0.528      0.381       0.781
-  autograd, batch 256                              0.605   0.441    0.495      0.429       0.772
-  autograd, batch 256 + hard negatives             0.596   0.457    0.509      0.429       0.781
+  by hand, batch 128 (rag/embedder.bin)            0.596   0.428    0.478      0.571       0.719
+  autograd, batch 256                              0.570   0.465    0.506      0.524       0.746
+  autograd, batch 256 + hard negatives             0.596   0.424    0.476      0.476       0.728
 ```
 
-Bigger batches and more pairs changed little (−0.02 recall@5, −0.03 nDCG: close to the
+Bigger batches and more pairs changed little (−0.03 recall@5, +0.03 nDCG: close to the
 seed noise of section 6), and the hard negatives, the trick that made DPR famous, did
-not help either (recall@5 0.605 → 0.596, nDCG 0.495 → 0.509: noise). Why not? In a 190 KB
+not help either (recall@5 0.570 → 0.596, nDCG 0.506 → 0.476: noise). Why not? In a 230 KB
 corpus that explains attention in two READMEs and RNNs in three, the "hard negative" for a
 query is often a passage that *also* answers it (the same idea, explained again in another
 folder): a **false negative**, and training pushes them apart. DPR's hard negatives work
@@ -868,29 +913,29 @@ scores as positive) for this reason.
 
 ## 15. Results (an honest look)
 
-- **BM25 is a very strong baseline.** recall@5 0.781 with zero training, robust to its
-  hyperparameters (0.754–0.798 over a $7 \times 5$ grid of $k_1$, $b$). Always run it first.
-- **Our dense model is weaker than BM25** (0.623 vs 0.781, significant by paired
-  bootstrap), even on paraphrased questions (0.38 vs 0.62). It learned this corpus but
-  not "language": 190 KB of self-supervised pairs is a few million times less than what a
+- **BM25 is a very strong baseline.** recall@5 0.754 with zero training, robust to its
+  hyperparameters (0.728–0.772 over a $7 \times 5$ grid of $k_1$, $b$). Always run it first.
+- **Our dense model is weaker than BM25** (0.596 vs 0.754, significant by paired
+  bootstrap), even on paraphrased questions (0.57 vs 0.67). It learned this corpus but
+  not "language": 230 KB of self-supervised pairs is a few million times less than what a
   real embedding model sees. The *mechanism* (hashing, contrastive loss, in-batch
   negatives, temperature, the backward pass) is the real thing; the data is the gap.
-- **Hybrid alone only ties BM25 here** (0.781 vs 0.781, and 0.748 averaged over 4 encoder
+- **Hybrid alone does not beat BM25 here** (0.719 vs 0.754, and 0.711 averaged over 4 encoder
   seeds): the two retrievers fail on different questions, but our dense model is too weak
-  to add much. With the reranker on top it is the best overall (0.816), but that edge over
+  to add much. With the reranker on top it is the best overall (0.772), but that edge over
   BM25 is not significant with 57 questions.
-- **The learned reranker** improves the ranking (MRR 0.581 → 0.641, nDCG 0.634 → 0.670)
-  and, a little, what gets into the top 5 (recall@5 0.781 → 0.816, within noise); and it
+- **The learned reranker** improves the ranking (MRR 0.573 → 0.642, nDCG 0.612 → 0.674)
+  and, a little, what gets into the top 5 (recall@5 0.719 → 0.772, within noise); and it
   provides the calibrated confidence used to abstain. A real cross-encoder would do much
   more.
-- **Chunking strategy**: differences within noise on retrieval; heading-aware chunks are
-  still the right default because they never cut a sentence or mix two sections, which
-  matters for the generator.
-- **End to end**, the extractive generator puts a gold evidence span in its answer for
-  41% of answerable questions, cites relevant chunks 58% of the time, and abstains on
-  two thirds of the unanswerable questions while wrongly refusing 9% of answerable ones.
-- **Approximate search** is irrelevant at 275 chunks (5 µs exact) and essential at
-  scale: IVF ~28× faster at 86% recall on 100k structured vectors, PQ 32× smaller.
+- **Chunking strategy**: mostly noise. Where the difference is clear, the crude `fixed-chars`
+  wins (with TF-IDF and with hybrid). Heading-aware chunks are still my default, because every
+  citation then points to one section. That is a choice, not a measured win.
+- **End to end**, an answer of the extractive generator contains 35% of the gold evidence on
+  average, 56% of the chunks it cites are relevant, and it abstains on half of the unanswerable
+  questions while wrongly refusing 16% of the answerable ones.
+- **Approximate search** is irrelevant at 319 chunks (5 µs exact) and essential at
+  scale: IVF ~30× faster at 86% recall on 100k structured vectors, PQ 32× smaller.
 
 ## 16. Production concerns
 
@@ -941,7 +986,7 @@ scores as positive) for this reason.
   of recall need a paired test before you believe them.
 - **Dense training**: mask false negatives from the same source, add feature/word
   dropout on small data, watch held-out accuracy, not just the loss (ours fell from
-  2.84 to 0.16 while held-out top-1 barely moved).
+  2.93 to 0.16 while held-out top-1 barely moved).
 - **Prompt hygiene**: number the sources, ask for citations, give an explicit
   "I don't know" option, put the best chunks first, and keep `k` small.
 

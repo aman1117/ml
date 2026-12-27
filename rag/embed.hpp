@@ -5,7 +5,7 @@
 /// BM25 only matches words that are literally shared. A dense retriever maps the query and every
 /// chunk to a vector, so that "texts about the same thing" end up close even when they use different
 /// words. The famous ones (DPR, E5, OpenAI embeddings) are Transformers pretrained on billions of
-/// tokens. Ours must train in seconds on 190 KB of text, so every part is the smallest thing that
+/// tokens. Ours must train in seconds on 230 KB of text, so every part is the smallest thing that
 /// still teaches the real mechanism:
 ///
 ///   text -> features   lower-case words (stopwords dropped) + their character trigrams ("<gate>" ->
@@ -38,7 +38,7 @@
 ///   drop      30-50% of a paragraph's content words, shuffled -> the paragraph. A keyword-style
 ///             query; teaches robustness to missing words and order.
 /// Pairs from the same section are "false negatives" for each other (two paragraphs under one heading
-/// both answer the heading query), so their off-diagonal scores are masked. With only ~900 pairs per
+/// both answer the heading query), so their off-diagonal scores are masked. With only ~1,000 pairs per
 /// epoch and 4.2M parameters the model memorises fast, so every training text also goes through
 /// FEATURE DROPOUT: half of its hashed features are dropped at random, a fresh subset each time (a
 /// cheap augmentation, like word dropout). 10% of the sections are held out to measure generalisation
@@ -55,6 +55,7 @@
 #include "common/archive.hpp"
 #include "common/check.hpp"
 #include "common/hash.hpp"
+#include "common/parallel.hpp"
 #include "rag/bm25.hpp"
 #include "rag/chunking.hpp"
 
@@ -453,7 +454,16 @@ struct Trained {
     History history;
 };
 
+/// At most 4 threads while this object lives: our matrices are small, and more threads would only wait
+/// for each other.
+struct FewThreads {
+    const int before = num_threads();
+    FewThreads() { set_num_threads(std::min(4, before)); }
+    ~FewThreads() { set_num_threads(before); }
+};
+
 inline Trained train(const TrainOptions& o = {}) {
+    const FewThreads few;
     Generator rng(o.seed), val_rng(o.seed + 1), count_rng(o.seed);
     const std::vector<Unit> units = corpus_units();
     const UnitSplit split = split_groups(units, o.val_frac, o.seed);

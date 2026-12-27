@@ -22,6 +22,7 @@
 ///
 /// corpus.cpp prints the statistics of the corpus and of the eval set.
 
+#include <algorithm>
 #include <optional>
 #include <set>
 #include <string>

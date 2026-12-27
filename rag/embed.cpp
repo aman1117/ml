@@ -56,7 +56,6 @@ int main(int argc, char** argv) {
     o.kinds = Kinds(kinds.begin(), kinds.end());
     for (const std::string& k : kinds)
         if (!ALL_KINDS.contains(k)) return print("unknown pair type {}; choose from heading, ict, drop", k), 2;
-    set_num_threads(std::min(4, num_threads()));  // the matrices are small: more threads only wait for each other
     if (!seeds.empty()) return compare_seeds(seeds, o), 0;
 
     const double t0 = now();

@@ -24,6 +24,7 @@
 ///
 /// chunking.cpp prints statistics per strategy, and one passage cut by every strategy.
 
+#include <algorithm>
 #include <functional>
 #include <map>
 

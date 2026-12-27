@@ -3,6 +3,7 @@
 ///     ./run rag/rag_pipeline                                    (evaluate on qa.jsonl)
 ///     ./run rag/rag_pipeline "what does the causal mask do?"    (ask a question)
 ///     ./run rag/rag_pipeline --show-prompt "why divide by sqrt(d_k)?"
+///     ./run rag/rag_pipeline --chunker fixed-chars              (cut the READMEs another way)
 ///     OPENAI_BASE_URL=http://localhost:11434/v1 RAG_MODEL=llama3.2 ./run rag/rag_pipeline
 #include "rag/rag_pipeline.hpp"
 
@@ -69,8 +70,8 @@ void print_sweep(const AnswerTable& rows, const EvalSet& eval) {
     for (const Question& q : eval.questions)
         if (!q.answerable()) parts.push_back(f("{} {:.2f}", q.id, rows.at(q.id).confidence));
     print("  confidence of the unanswerable questions: {}", join(parts, ", "));
-    print("  (honest caveat: the threshold {} was picked from this sweep, on these same questions, so the abstention numbers are optimistic; with {} unanswerable questions "
-          "they are anecdotes, not estimates)", ABSTAIN_THRESHOLD, parts.size());
+    print("  (honest caveat: the threshold {} was picked from such a sweep, on these same questions and an earlier version of the READMEs; with {} unanswerable questions "
+          "these numbers are anecdotes, not estimates)", ABSTAIN_THRESHOLD, parts.size());
 }
 
 }  // namespace
@@ -79,10 +80,13 @@ int main(int argc, char** argv) {
     Args args(argc, argv, "Answer questions about the READMEs with citations, or abstain.");
     const bool show_prompt = args.flag("--show-prompt", "print what an LLM would get");
     const bool verbose = args.flag("--verbose", "print every eval answer");
+    std::vector<std::string> chunkers;
+    for (const Chunker& c : CHUNKERS) chunkers.push_back(c.name);
+    const std::string chunker = args.choice("--chunker", DEFAULT_CHUNKER, chunkers, "how to cut the READMEs");
     const std::vector<std::string> question = args.positional("question", "ask this instead of running the evaluation");
     args.done();
     const double t0 = now();
-    RAG rag;
+    RAG rag{Retriever(chunker)};
     if (!question.empty()) return ask(rag, join(question, " "), show_prompt), 0;
 
     const AnswerTable rows = evaluate(rag, false, verbose);

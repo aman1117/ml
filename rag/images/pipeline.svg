@@ -43,14 +43,14 @@
 <path d="M944.8 404.56L980.72 430.18" fill="none" stroke="black" stroke-width="1.8"/>
 <path d="M984.89 433.16L977.82 432.04 981.53 426.83Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
 <text x="116.25" y="149.72" font-size="11.5" fill="#1a1a1a" text-anchor="middle">6 READMEs</text>
-<text x="116.25" y="163.52" font-size="11.5" fill="#1a1a1a" text-anchor="middle">192,581 characters</text>
+<text x="116.25" y="163.52" font-size="11.5" fill="#1a1a1a" text-anchor="middle">228,943 characters</text>
 <text x="370.16" y="142.82" font-size="11.5" fill="#1a1a1a" text-anchor="middle">chunk by heading</text>
 <text x="370.16" y="156.62" font-size="11.5" fill="#1a1a1a" text-anchor="middle">+ contextual header</text>
-<text x="370.16" y="170.42" font-size="11.5" fill="#1a1a1a" text-anchor="middle">275 chunks</text>
+<text x="370.16" y="170.42" font-size="11.5" fill="#1a1a1a" text-anchor="middle">319 chunks</text>
 <text x="670.84" y="95.69" font-size="11.5" fill="#1a1a1a" text-anchor="middle">inverted index (BM25)</text>
-<text x="670.84" y="109.49" font-size="11.5" fill="#1a1a1a" text-anchor="middle">2,177 terms, 17,598 postings</text>
+<text x="670.84" y="109.49" font-size="11.5" fill="#1a1a1a" text-anchor="middle">2,304 terms, 20,277 postings</text>
 <text x="670.84" y="191.03" font-size="11.5" fill="#1a1a1a" text-anchor="middle">bi-encoder (4.2M parameters)</text>
-<text x="670.84" y="204.83" font-size="11.5" fill="#1a1a1a" text-anchor="middle">→ 275 × 128 unit vectors</text>
+<text x="670.84" y="204.83" font-size="11.5" fill="#1a1a1a" text-anchor="middle">→ 319 × 128 unit vectors</text>
 <text x="1021.64" y="174.59" font-size="11.5" fill="#1a1a1a" text-anchor="middle">vector index</text>
 <text x="1021.64" y="188.39" font-size="11.5" fill="#1a1a1a" text-anchor="middle">exact here; IVF / PQ / HNSW</text>
 <text x="1021.64" y="202.19" font-size="11.5" fill="#1a1a1a" text-anchor="middle">when there are millions</text>
@@ -74,6 +74,6 @@
 <text x="29.39" y="58.51" font-size="13" fill="#3182bd" font-weight="bold">INDEX TIME (offline, run again when the documents change)</text>
 <text x="29.39" y="274.6" font-size="13" fill="#e6550d" font-weight="bold">QUERY TIME (per question)</text>
 <rect x="199.29" y="495.55" width="789.43" height="21.39" fill="#ece4f5" rx="5.17" ry="5.17" stroke="#9e9ac8" stroke-width="0.8"/>
-<text x="594" y="509.35" font-size="11.5" fill="#444444" text-anchor="middle" xml:space="preserve">measured: retrieval with recall@k, MRR, nDCG   |   answers: evidence in answer 0.41, citation precision 0.58, faithfulness 1.00, abstention accuracy 89%</text>
+<text x="594" y="509.35" font-size="11.5" fill="#444444" text-anchor="middle" xml:space="preserve">measured: retrieval with recall@k, MRR, nDCG   |   answers: evidence in answer 0.35, citation precision 0.56, faithfulness 1.00, abstention accuracy 81%</text>
 <text x="594" y="17.25" font-size="15" fill="#1a1a1a" text-anchor="middle" font-weight="bold">The RAG pipeline in this folder (all numbers from the real system)</text>
 </svg>

@@ -199,7 +199,7 @@ void fig_bm25(const Retriever& ret) {
     for (const auto& [d, names] : words) {
         const double x = static_cast<double>(d), y = std::log(1 + (N - x + 0.5) / (x + 0.5));
         ax[2]->plot({x}, {y}, "o", color("black"), ms(5), zorder(4));
-        ax[2]->text(x, y, join(names, ", "), offset(below ? -7 : 7, below ? -9 : 6), ha(below ? "right" : "left"), va("center"), fontsize(10));
+        ax[2]->text(x, y, join(names, ", "), offset(below ? -7 : 8, below ? -9 : 1), ha(below ? "right" : "left"), va("center"), fontsize(10));
         below = !below;
     }
     ax[2]->set_xscale("log").set_xlabel(f("document frequency df (out of N = {} chunks)", ix.N)).set_ylabel("idf").legend(loc("upper right"));
