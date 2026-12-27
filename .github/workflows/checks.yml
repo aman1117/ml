@@ -5,7 +5,8 @@ on:
   pull_request:
 
 jobs:
-  # Every module's check with four compilers, then every link, formula and command in the text.
+  # Every module's check with three compilers, then every link, formula and command in the text.
+  # (macOS has its own file: GitHub sometimes has no free Mac and then cancels the job.)
   checks:
     strategy:
       fail-fast: false
@@ -13,11 +14,8 @@ jobs:
         include:
           - { os: ubuntu-latest, cxx: g++ }
           - { os: ubuntu-latest, cxx: clang++ }
-          - { os: macos-latest, cxx: clang++ }
           - { os: windows-latest, cxx: cl }
     runs-on: ${{ matrix.os }}
-    # GitHub sometimes has no free macOS machine; that alone must not turn the badge red.
-    continue-on-error: ${{ matrix.os == 'macos-latest' }}
     env:
       CXX: ${{ matrix.cxx }}
     steps:

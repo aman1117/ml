@@ -1,0 +1,14 @@
+name: macos
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: macos-latest
+    env:
+      CXX: clang++
+    steps:
+      - uses: actions/checkout@v5
+      - run: ./run checks
