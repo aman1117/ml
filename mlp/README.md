@@ -258,7 +258,7 @@ forget the formula, the shapes tell you (unless all sizes happen to be equal).
 against $\dfrac{L(w + \epsilon) - L(w - \epsilon)}{2\epsilon}$. It's slow but it can't be wrong in the same way.
 Nudging to both sides is much more exact than nudging to one. For $w^3$ at $w = 1$ (true slope 3) and
 $\epsilon = 0.1$, one side gives 3.31 and two sides give 3.01. Don't make $\epsilon$ too small either: below about
-$10^{-7}$ the rounding errors of the computer take over.
+$5 \times 10^{-6}$ the rounding errors of the computer take over.
 
 **Autograd** (`loss.backward()` in PyTorch and in our own [`../autograd/`](../autograd/)) does exactly this for you
 automatically. `mlp_autograd.cpp` proves it gives the same numbers.
