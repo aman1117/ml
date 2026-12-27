@@ -799,7 +799,7 @@ prompt tokens, engine steps, queue depth, in-flight requests, batch size and KV 
 use (per model), uptime, and `serving_model_info{version, quantization, role}`.
 
 **One JSON line per request** in `serving/out/requests.jsonl` (a real one from the load
-test, shortened):
+test, shortened; a server that you start yourself writes to `serving/out/server.jsonl`):
 
 ```json
 {"ts": "2026-12-27T12:05:30.284+00:00", "request_id": "cmpl-3b308bfc8b6f",

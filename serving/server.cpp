@@ -32,7 +32,7 @@ int main(int argc, char** argv) {
     o.limits.default_timeout =
         args.real("--timeout", o.limits.default_timeout, "seconds per request, if it does not say");
     o.limits.max_prompt_chars = args.integer("--max-prompt-chars", o.limits.max_prompt_chars);
-    o.log_file = args.str("--log-file", o.log_file);
+    o.log_file = args.str("--log-file", log_path("server.jsonl"));  // not the log of the load test
     o.log_text = !args.flag("--no-log-text", "log prompt hashes, not text");
     const bool canary = args.choice("--canary", "none", {"none", "draft"},
                                     "also serve the small draft model as a canary version") == "draft";
