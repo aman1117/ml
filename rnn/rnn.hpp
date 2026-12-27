@@ -12,6 +12,7 @@
 
 #include <array>
 #include <cmath>
+#include <functional>
 #include <string>
 #include <vector>
 
@@ -129,13 +130,17 @@ struct TrainOptions {
     double lr = 0.1, clip = 5.0;
     i64 sample_every = 1000;
     u64 seed = 0;
+    bool verbose = true;  ///< print samples on the way
+    /// Called for every chunk: the iteration, the model before it learns from the chunk, and the
+    /// loss (summed over the characters of the chunk).
+    std::function<void(i64 it, const RNN& model, double loss)> watch = {};
 };
 /// Read the text again and again in chunks. Returns the model and its vocabulary.
 inline std::pair<RNN, Vocab> train(const std::string& text, const TrainOptions& o = {}) {
     const Vocab vocab(text);
     const i64 V = vocab.size();
     const std::vector<i64> data = vocab.encode(text);
-    print("data: {} chars, vocab size: {}", data.size(), V);
+    if (o.verbose) print("data: {} chars, vocab size: {}", data.size(), V);
 
     RNN model(V, o.hidden, o.seed);
     Weights mem(V, o.hidden);  // Adagrad: for every weight, the sum of its squared gradients
@@ -151,7 +156,7 @@ inline std::pair<RNN, Vocab> train(const std::string& text, const TrainOptions& 
         const std::vector<i64> inputs(data.begin() + p, data.begin() + p + o.seq_len);
         const std::vector<i64> targets(data.begin() + p + 1, data.begin() + p + o.seq_len + 1);  // the next characters
 
-        if (it % o.sample_every == 0) {
+        if (o.verbose && it % o.sample_every == 0) {
             print("\n----- iter {}, loss {:.3f} -----", it, smooth_loss);
             print("{}", vocab.decode(model.sample(h, inputs[0], 200)));
         }
@@ -159,6 +164,7 @@ inline std::pair<RNN, Vocab> train(const std::string& text, const TrainOptions& 
         // The memory h is carried forward, but gradients stop at the border of the chunk: this is
         // truncated BPTT.
         RNN::Run run = model.forward(inputs, targets, h);
+        if (o.watch) o.watch(it, model, run.loss);
         Weights g = model.backward(run.cache);
         h = std::move(run.h);
 

@@ -654,7 +654,7 @@ std::vector<Axes::Tick> Axes::ticks(const Axis& a, double length, bool horizonta
             if (!inside(v)) continue;
             std::string t;
             if (a.names) t = i < a.names->size() ? (*a.names)[i] : "";
-            else if (a.format) t = a.format(v);
+            else if (a.format) t = a.format(v + 0.0);  // + 0.0 turns -0 into 0
             else t = replace_all(std::fabs(v) >= 10000 && v == std::floor(v) ? f("{:,.0f}", v) : f("{:g}", v), "-", "−");
             out.push_back({v, t});
         }
@@ -680,7 +680,7 @@ std::vector<Axes::Tick> Axes::ticks(const Axis& a, double length, bool horizonta
         for (double k = std::ceil(lo / step - 1e-9); k * step <= hi + 1e-9 * step; ++k) {
             const double v = k * step;
             std::string t;
-            if (a.format) t = a.format(v);
+            if (a.format) t = a.format(v + 0.0);
             else if (big >= 1e6) {
                 const double unit = big >= 1e9 ? 1e9 : 1e6;
                 t = std::fabs(v) < step / 2 ? "0" : replace_all(f("{:g}", round_to(v / unit, 6)), "-", "−") + (unit == 1e9 ? "B" : "M");
@@ -701,7 +701,7 @@ std::vector<Axes::Tick> Axes::ticks(const Axis& a, double length, bool horizonta
         at.push_back(0);
         for (int k = 0; k <= 40; ++k) at.push_back(a.scale.linthresh * std::pow(base, k));
         for (const double v : at)
-            if (inside(v)) out.push_back({v, a.format ? a.format(v) : v == 0 ? "0" : plain_number(v, std::fabs(v) < 1 ? 2 : 0, true)});
+            if (inside(v)) out.push_back({v, a.format ? a.format(v + 0.0) : v == 0 ? "0" : plain_number(v, std::fabs(v) < 1 ? 2 : 0, true)});
         return out;
     }
     const int e0 = static_cast<int>(std::ceil(a.scale.forward(lo) - 1e-9)), e1 = static_cast<int>(std::floor(a.scale.forward(hi) + 1e-9));
@@ -709,7 +709,7 @@ std::vector<Axes::Tick> Axes::ticks(const Axis& a, double length, bool horizonta
     const int stride = std::max(1, (e1 - e0) / max_n + ((e1 - e0) % max_n ? 1 : 0));
     const bool plain = base == 10 ? e0 >= -3 && e1 <= 5 : e0 >= -4 && e1 <= 13;
     const auto name = [&](double v, int e) {
-        if (a.format) return a.format(v);
+        if (a.format) return a.format(v + 0.0);
         if (plain) return v >= 1 ? f("{:,.0f}", v) : f("{:g}", v);
         return f("${:g}^{{{}}}$", base, e);
     };
@@ -724,7 +724,7 @@ std::vector<Axes::Tick> Axes::ticks(const Axis& a, double length, bool horizonta
                 const double v = k * std::pow(10, e);
                 if (!inside(v)) continue;
                 std::string t;
-                if (few && (k == 2 || k == 5 || (e1 < e0 && k % 2 == 0))) t = a.format ? a.format(v) : v >= 1 ? f("{:,.0f}", v) : f("{:g}", v);
+                if (few && (k == 2 || k == 5 || (e1 < e0 && k % 2 == 0))) t = a.format ? a.format(v + 0.0) : v >= 1 ? f("{:,.0f}", v) : f("{:g}", v);
                 out.push_back({v, t, !t.empty()});
             }
     }

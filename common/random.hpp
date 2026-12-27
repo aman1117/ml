@@ -91,7 +91,11 @@ class Random {
     /// Uniform integer in [0, n), without bias (rejection sampling).
     std::int64_t below(std::int64_t n);
     std::int64_t randrange(std::int64_t stop) { return below(stop); }
-    std::int64_t randrange(std::int64_t start, std::int64_t stop) { return start + below(stop - start); }
+    std::int64_t randrange(std::int64_t start, std::int64_t stop) {
+        if (stop <= start) throw std::invalid_argument("empty range for a random integer");
+        const auto lo = static_cast<std::uint64_t>(start);  // unsigned, because the range may be wider than 2^63
+        return static_cast<std::int64_t>(lo + below_unsigned(static_cast<std::uint64_t>(stop) - lo));
+    }
     std::int64_t randrange(std::int64_t start, std::int64_t stop, std::int64_t step) {
         return start + step * below((stop - start + step - 1) / step);
     }
@@ -159,6 +163,7 @@ class Random {
     }
 
   private:
+    std::uint64_t below_unsigned(std::uint64_t n);
     void seed_words(std::uint64_t s);
     void seed_key(const std::vector<std::uint32_t>& key);
     void seed_text(std::string_view text);

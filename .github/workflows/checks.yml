@@ -5,23 +5,38 @@ on:
   pull_request:
 
 jobs:
+  # Every module's check with four compilers, then every link, formula and command in the text.
   checks:
-    runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
-        # 3.9 is the oldest version the code supports (the author's venv);
-        # 3.11 is the recommended one in the README.
-        python-version: ["3.9", "3.11"]
+        include:
+          - { os: ubuntu-latest, cxx: g++ }
+          - { os: ubuntu-latest, cxx: clang++ }
+          - { os: macos-latest, cxx: clang++ }
+          - { os: windows-latest, cxx: cl }
+    runs-on: ${{ matrix.os }}
+    # GitHub sometimes has no free macOS machine; that alone must not turn the badge red.
+    continue-on-error: ${{ matrix.os == 'macos-latest' }}
+    env:
+      CXX: ${{ matrix.cxx }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: ${{ matrix.python-version }}
-          cache: pip
-      - name: Install dependencies (CPU-only PyTorch)
-        run: |
-          python -m pip install --upgrade pip
-          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
-          python -m pip install numpy matplotlib
-      - name: Run every module's check
-        run: python run_checks.py
+      - uses: actions/checkout@v5
+      - if: runner.os != 'Windows'
+        run: ./run checks
+      - if: runner.os == 'Windows'
+        run: .\run.ps1 checks
+
+  # The same checks, stopping at the first memory error or undefined operation.
+  memory-safety:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: LAB_SAFE=1 ./run checks
+
+  # Every program compiles, not only the checks.
+  build-all:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: cmake -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build --parallel

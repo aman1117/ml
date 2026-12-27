@@ -21,6 +21,7 @@ int main(int argc, char** argv) {
     std::vector<std::string> wanted = args.positional("module ...", "folders to check, or docs");
     args.done();
     std::vector<std::string> known = MODULES;
+    if (file_exists(repo_path("review/review_check.cpp"))) known.push_back("review");
     known.push_back("docs");
     if (wanted.empty()) wanted = known;
     for (const std::string& m : wanted)

@@ -1,7 +1,7 @@
 # Recurrent Neural Networks (RNNs)
 
-A hands-on guide to vanilla RNNs: the intuition, the math, a from-scratch NumPy
-implementation, and the same model in PyTorch.
+A hands-on guide to vanilla RNNs: the intuition, the math, a from-scratch C++
+implementation, and the same model on our own autograd engine.
 
 > **Prerequisite:** [`../mlp/`](../mlp/). An RNN is an MLP layer reused at every
 > timestep, so learn backprop and gradient descent there first.
@@ -10,39 +10,36 @@ implementation, and the same model in PyTorch.
 
 | File | What it teaches |
 |------|-----------------|
-| `rnn_numpy.py` | Full RNN in NumPy: forward pass, backprop through time (BPTT), Adagrad, sampling. Trains a character-level language model and saves it to `model.npz`. |
-| `generate.py` | Loads the trained model. You type the start of some text and it continues it. |
-| `gradient_check.py` | Verifies the hand-written BPTT gradients against numerical gradients. |
-| `vanishing_gradients.py` | Shows numerically why gradients vanish or explode over long sequences. |
-| `rnn_pytorch.py` | Same model in PyTorch, plus a check that `nn.RNN` computes exactly the equations below. |
+| `rnn.hpp`, `rnn.cpp` | Full RNN from scratch: forward pass, backprop through time (BPTT), Adagrad, sampling. Trains a character-level language model and saves it to `model.bin`. |
+| `generate.cpp` | Loads the trained model. You type the start of some text and it continues it. |
+| `gradient_check.cpp` | Verifies the hand-written BPTT gradients against numerical gradients. |
+| `vanishing_gradients.hpp`, `vanishing_gradients.cpp` | Shows numerically why gradients vanish or explode over long sequences. |
+| `rnn_autograd.cpp` | Same model on our [autograd engine](../autograd/), plus a check that its RNN layer computes exactly the equations below. |
 | `input.txt` | Small training text. Replace it with any text you like. |
-| `rnn_step_visual.py` | Step-by-step terminal walkthrough: watch the trained RNN read a prompt one character at a time (input, memory, the two contributions, `tanh`, top-5 next-char guesses). |
-| `make_figures.py` | Trains the model and draws every picture in this README into `images/`. All numbers in the pictures are computed, not made up. |
-| `images/` | The figures (PNG) shown below. |
+| `rnn_step_visual.cpp` | Step-by-step terminal walkthrough: watch the trained RNN read a prompt one character at a time (input, memory, the two contributions, `tanh`, top-5 next-char guesses). |
+| `make_figures.cpp` | Trains the model and draws every picture in this README into `images/`. All numbers in the pictures are computed, not made up. |
+| `images/` | The figures (SVG) shown below. |
 
 ### Suggested order
 
 1. Read sections 1–2 of this file (look closely at the pictures).
-2. Run `python rnn/rnn_step_visual.py` and press Enter to step through the RNN
+2. Run `./run rnn/rnn_step_visual` and press Enter to step through the RNN
    reading `keep` one character at a time. Then try
-   `python rnn/rnn_step_visual.py --prompt "said the keep"`.
+   `./run rnn/rnn_step_visual --prompt "said the keep"`.
 3. Read sections 3–4.
-4. Read `rnn_numpy.py` top to bottom, then run `python rnn/gradient_check.py`.
-5. Train: `python rnn/rnn_numpy.py`. Watch the samples improve.
-   Then talk to it: `python rnn/generate.py` and type a prompt like `The keeper`.
+4. Read `rnn.hpp` top to bottom, then run `./run rnn/gradient_check`.
+5. Train: `./run rnn/rnn`. Watch the samples improve.
+   Then talk to it: `./run rnn/generate` and type a prompt like `The keeper`.
    It's a text *continuer*, not a chatbot: it only predicts the next character
    in the style of `input.txt`.
-6. Read section 5, then run `python rnn/vanishing_gradients.py`.
-7. Run `python rnn/rnn_pytorch.py` and compare it with the NumPy version.
+6. Read section 5, then run `./run rnn/vanishing_gradients`.
+7. Run `./run rnn/rnn_autograd` and compare it with the hand-written version.
 8. Read section 8 (how this leads to ChatGPT) and answer the interview questions in section 9.
 9. Do the exercises at the end.
 
-To redraw the pictures: `python rnn/make_figures.py` (about 15 s).
+To redraw the pictures: `./run rnn/make_figures` (a few seconds).
 
-Run the scripts from the repo root with the venv active (see the root `README.md`).
-On Macs, NumPy 2.0 with Apple Accelerate emits spurious
-`RuntimeWarning: ... encountered in matmul` messages even when results are correct.
-The scripts filter out just those warnings.
+Run everything from the repo root. `./run` builds the program first if needed.
 
 ---
 
@@ -72,14 +69,14 @@ p_t &= \operatorname{softmax}(y_t) && \text{probabilities over the vocabulary}
 \end{aligned}
 ```
 
-![One RNN time step](images/rnn_cell.png)
+![One RNN time step](images/rnn_cell.svg)
 
 **What to look at:** the new memory $h_t$ is built from two arrows, what the cell just
 read ($W_{xh} x_t$, blue) and what it remembered ($W_{hh} h_{t-1}$, orange). $h_t$ then goes
 up to make a prediction *and* right to become the next step's memory. The inset shows
-the real trained model: after reading "said the k" it gives 95% to `'e'`.
+the real trained model: after reading "said the k" it gives 92% to `'e'`.
 
-Shapes (column vectors, as in `rnn_numpy.py`), with $V$ = input/vocab size and $H$ = hidden size:
+Shapes (column vectors, as in `rnn.hpp`), with $V$ = input/vocab size and $H$ = hidden size:
 
 | Symbol | Shape | Meaning |
 |--------|-------|---------|
@@ -91,6 +88,12 @@ Shapes (column vectors, as in `rnn_numpy.py`), with $V$ = input/vocab size and $
 | $b_h$, $b_y$ | $(H, 1)$, $(V, 1)$ | biases |
 
 $h_{-1}$ (the initial state) is usually zeros.
+
+**One-hot** means: a 1 at the place of the character and 0 everywhere else. So $W_{xh} x_t$ is
+simply one column of $W_{xh}$, and `rnn.hpp` just picks that column.
+
+In [`../mlp/`](../mlp/) an example is a row and a layer computes $XW + b$. Here a vector is a column
+and a layer computes $Wx + b$. It is the same rule with rows and columns swapped.
 
 **Why $\tanh$?** It keeps $h$ in $(-1, 1)$, so repeatedly applying $W_{hh}$ doesn't blow
 up the activations, and it's zero-centered. ReLU RNNs exist but are harder to keep stable.
@@ -114,7 +117,7 @@ h_{-1} → [ h_0 ] ──→ [ h_1 ] ──→ [ h_2 ] ──→ ...
 Sequence length = depth. This view explains both how training works (backprop
 through the unrolled graph) and why it's hard (very deep networks → vanishing gradients).
 
-![The RNN unrolled over "keepe"](images/unrolled.png)
+![The RNN unrolled over "keepe"](images/unrolled.svg)
 
 **What to look at:** the boxes with the same colour are the *same* matrix, reused at every
 step; only $h$ changes. Each step has its own target (the next character) and its own
@@ -122,11 +125,11 @@ loss, and the chunk's loss is their sum. The note at the bottom shows that the m
 matters: with an empty $h_{-1}$ the same model is far less sure that `'e'` follows "ke".
 
 To see the same thing with real numbers in your terminal, run
-`python rnn/rnn_step_visual.py`.
+`./run rnn/rnn_step_visual`.
 
 ### Looking inside: what the memory `h_t` looks like
 
-![Hidden state heatmap](images/hidden_state.png)
+![Hidden state heatmap](images/hidden_state.svg)
 
 **What to look at:** each column is the full memory right after one character. Some
 units learn readable jobs on their own, like the highlighted "just saw a space" unit.
@@ -141,10 +144,18 @@ The loss is the summed cross-entropy:
 L = \sum_t -\log p_t[\text{target}_t]
 ```
 
-**BPTT** is ordinary backprop on the unrolled graph. Because weights are shared,
-**each weight's gradient is the sum of its gradients at every timestep**.
+Here $p_t[\text{target}_t]$ is the probability that the model gave to the correct character, and $\log$ is
+the natural logarithm. **Why a sum?** The probability of the whole text is the *product* of the
+probabilities of its characters (each given the ones before it), and the logarithm turns a product into
+a sum. Two characters with probabilities 0.5 and 0.25 have $0.5 \cdot 0.25 = 0.125$ together, and
+$-\log 0.125 = 2.08 = 0.69 + 1.39$.
 
-Going backwards from the last step, with $dh_{\text{next}} = 0$ initially ($dX$ is short for $\partial L / \partial X$):
+**BPTT** is ordinary backprop on the unrolled graph. Because weights are shared,
+**each weight's gradient is the sum of its gradients at every timestep**. The smallest example:
+$y = w \cdot (w \cdot x)$ uses $w$ twice. Its slope is $2wx = wx + wx$, one part for each use.
+
+Going backwards from the last step, with $dh_{\text{next}} = 0$ initially ($dX$ is short for $\partial L / \partial X$,
+$\odot$ multiplies element by element, and $W^\top$ is $W$ with rows and columns swapped):
 
 ```math
 \begin{aligned}
@@ -164,12 +175,12 @@ The key line is $dh_t = W_{hy}^\top dy_t + dh_{\text{next}}$. The hidden state a
 **now** (through the output) **and in the future** (through $h_{t+1}$), so both paths
 contribute to the gradient.
 
-![Gradient of the last step's loss flowing back through time](images/bptt.png)
+![Gradient of the last step's loss flowing back through time](images/bptt.svg)
 
 **What to look at:** this is the $dh_{\text{next}} = W_{hh}^\top da_t$ line run backwards from the
 *last* prediction only, on a real 25-character chunk. Each bar is how much learning
-signal reaches that earlier step. It fades as it goes back (log scale!), so early
-characters barely get credit for the last prediction. Section 5 explains why.
+signal reaches that earlier step: the length of the gradient vector there. It fades as it goes back
+(log scale!), so early characters barely get credit for the last prediction. Section 5 explains why.
 
 ### Truncated BPTT
 
@@ -179,21 +190,40 @@ of `seq_len` (e.g. 25) characters:
 - **Forward**: carry the hidden state across chunks, so the model keeps context.
 - **Backward**: only backprop within the chunk. Gradients don't flow across chunk boundaries.
 
-In NumPy this happens naturally. In PyTorch you call `h = h.detach()` between chunks.
+In `rnn.hpp` this happens naturally: `backward()` sees one chunk only. With autograd
+(`rnn_autograd.cpp`, or PyTorch) you call `h = h.detach()` between chunks.
 
 ### Gradient clipping
 
 Gradients can occasionally explode (section 5). Clipping, either element-wise
-(`np.clip`) or by global norm (`clip_grad_norm_`), is a standard, cheap fix.
+(`std::clamp`) or by global norm (`clip_grad_norm`), is a standard, cheap fix.
+
+- **Element-wise:** every single number is limited, in `rnn.hpp` to the range from -5 to 5.
+- **By global norm** (PyTorch: `clip_grad_norm_`): put all gradients into one long vector $g$. Its length is
+  $\lVert g \rVert = \sqrt{g_1^2 + g_2^2 + \dots}$. If the length is above a limit $c$, multiply $g$ by
+  $c / \lVert g \rVert$: the direction stays, only the length changes. Example: $(3, 4)$ has length 5. Clipped to
+  length 1 it becomes $(0.6, 0.8)$.
+
+The clipped gradient then moves the weight. `rnn.hpp` uses **Adagrad**. For every weight it keeps $m$, the
+sum of all its squared gradients so far ($\eta$ is the learning rate, 0.1):
+
+```math
+m \leftarrow m + g^2 \qquad\qquad w \leftarrow w - \frac{\eta \, g}{\sqrt{m + 10^{-8}}}
+```
+
+At the first step $m = g^2$, so the weight moves by $\eta$, however big the gradient is. After that, a weight
+that has seen big gradients takes smaller steps. (The $10^{-8}$ only prevents a division by zero.)
 
 ### Watching it learn
 
-![Training loss and samples](images/training_progress.png)
+![Training loss and samples](images/training_progress.svg)
 
 **What to look at:** the loss starts at random guessing, $\ln 44 \approx 3.78$ per character,
 and falls to about 1. The samples underneath go from random symbols, to "the the the",
-to word-like text. This is what `python rnn/rnn_numpy.py` prints, drawn as a picture.
-(The plot shows loss *per character*; `rnn_numpy.py` prints the sum over 25 characters.)
+to word-like text. This is what `./run rnn/rnn` prints, drawn as a picture.
+(The plot shows loss *per character*; `rnn.cpp` prints the sum over 25 characters.)
+The jump at the very start comes from Adagrad's first steps: they move most weights by about 0.1,
+while the weights start at about 0.01.
 
 ## 4. Inference: sampling text
 
@@ -201,13 +231,15 @@ To generate text: feed a seed character, get $p_t$, **sample** the next characte
 from $p_t$, feed it back as the next input, and repeat.
 
 **Temperature** controls randomness: $p = \operatorname{softmax}(y / T)$.
+Take two characters with the scores 2 and 0. $T = 1$ gives 88% and 12%. $T = 0.5$ doubles the scores to
+4 and 0: 98% and 2%. $T = 2$ halves them to 1 and 0: 73% and 27%.
 - $T < 1$: more confident and repetitive.
 - $T > 1$: more random and creative, with more errors.
 
-![Next-character probabilities at three temperatures](images/next_char_probs.png)
+![Next-character probabilities at three temperatures](images/next_char_probs.svg)
 
-**What to look at:** the model is fairly sure `'r'` follows "The keepe" (56% at $T = 1$).
-$T = 0.5$ makes it almost certain (93%), while $T = 2$ flattens the bars so unlikely
+**What to look at:** after "The keepe" the model's favourite is `'r'` (38% at $T = 1$).
+$T = 0.5$ makes the favourite win more often (65%), while $T = 2$ flattens the bars (18%) so unlikely
 characters get picked much more often. The logits are the same; only the division by $T$ changes.
 
 During training we use **teacher forcing**: the true previous character is the
@@ -217,11 +249,23 @@ input, not the model's own prediction.
 
 How much does the loss at step $t$ depend on the hidden state at an earlier step $k$?
 
+**One unit first.** Take $h_t = \tanh(w h_{t-1})$. By the chain rule, every step back multiplies the slope by
+$(1 - h_t^2) w$. With $w = 0.9$ each factor is at most 0.9, so after 20 steps at most $0.9^{20} = 0.12$ of the
+signal is left.
+
+**Many units.** Now the slopes form a table, the **Jacobian** $\partial h_t / \partial h_k$: how much each unit of $h_t$
+(row) changes with each unit of $h_k$ (column). Every step back multiplies it by one matrix:
+
 ```math
 \frac{\partial h_t}{\partial h_k} = \prod_{i=k+1}^{t} \operatorname{diag}(1 - h_i^2) \, W_{hh}
 ```
 
-This is a product of $t - k$ matrices. Roughly:
+$\prod$ means: multiply all the factors, with the newest step on the left. $\operatorname{diag}(1 - h_i^2)$ is a matrix with the
+$\tanh$ slopes of step $i$ on its diagonal and zeros elsewhere, so it multiplies each row of $W_{hh}$ by the slope
+of that unit.
+
+This is a product of $t - k$ matrices. How much can one matrix stretch a vector? At most by its **largest
+singular value** (that is the definition). Roughly:
 
 - If the largest singular value of $W_{hh}$ (times the tanh slope $\le 1$) is **$< 1$**, the
   product **shrinks exponentially** → **vanishing gradients**. The model can't
@@ -230,25 +274,34 @@ This is a product of $t - k$ matrices. Roughly:
   which cause unstable training and NaNs.
 - Saturated tanh units ($\lvert h \rvert \approx 1$ → slope $\approx 0$) make vanishing even worse.
 
-`vanishing_gradients.py` shows this numerically:
+`vanishing_gradients.cpp` shows this numerically:
 
-![Gradient norm vs distance for different W_hh radii](images/vanishing_gradients.png)
+![Gradient norm vs distance for different W_hh radii](images/vanishing_gradients.svg)
 
 **What to look at:** on a log scale, $\text{radius}^d$ is a straight line. Below radius 1 the
 lines dive (vanishing), and above 1 the linear ones shoot up (exploding). With $\tanh$
 (right) saturation drags even radius 1.5 back down. The BPTT picture in section 3 is the
 same effect inside our real trained model.
 
+The **radius** (spectral radius) is the size of the largest eigenvalue of $W_{hh}$. It is the average stretch per
+step in the long run, and it can be much smaller than the largest singular value. The matrix with radius 0.9
+(left picture) can stretch a vector by 1.77 in one step, but after 59 steps only 0.005 is left. The singular
+value limits one step; the radius decides the long run.
+
 **Fixes:**
+
 | Problem | Fix |
 |---------|-----|
 | Exploding | Gradient clipping |
 | Vanishing | **LSTM / GRU** (gated, additive memory paths), careful init (orthogonal / identity $W_{hh}$), skip connections, and eventually attention / Transformers |
 
+(An **orthogonal** matrix keeps the length of every vector, like a rotation. So the signal neither shrinks
+nor explodes.)
+
 ## 6. Architectures and variants
 
 **Input/output patterns**
-- **Many-to-one**: sentiment classification (use only the final $h_T$).
+- **Many-to-one**: sentiment classification (use only the final $h_T$; here $T$ is the last step, not the temperature).
 - **One-to-many**: image captioning (an image feature initializes $h$).
 - **Many-to-many, aligned**: char language model, POS tagging (an output at every step).
 - **Many-to-many, seq2seq**: translation (an encoder RNN produces a context, a decoder RNN generates the output).
@@ -268,9 +321,9 @@ same effect inside our real trained model.
 
 - Initialize $W_{hh}$ small (or orthogonal). With large random weights the activations saturate.
 - A healthy starting loss for a char model $\approx \text{seq-len} \cdot \ln V$ (uniform guessing).
-  `rnn_numpy.py` prints the **summed** loss over `seq_len` chars, while `rnn_pytorch.py`
-  prints the **mean per character**. Divide the NumPy number by `seq_len` to compare.
-- `input.txt` is tiny (~4 KB), so the PyTorch model memorizes it (loss → ~0.02).
+  `rnn.cpp` prints the **summed** loss over `seq_len` chars, while `rnn_autograd.cpp`
+  prints the **mean per character**. Divide the first number by `seq_len` to compare.
+- `input.txt` is tiny (~4 KB), so the model of `rnn_autograd.cpp` memorizes it (loss → ~0.02).
   That's **overfitting**. For real learning, use a bigger text (1 MB+) and hold out a
   validation split to watch for overfitting.
 - If the loss is NaN: lower the learning rate and check clipping.
@@ -282,7 +335,7 @@ same effect inside our real trained model.
 
 Your char-RNN does **the same job as GPT**: *autoregressive next-token prediction*.
 Read some text, predict a probability for every possible next token, sample one,
-append it, repeat. `generate.py` is a tiny version of what happens when ChatGPT replies.
+append it, repeat. `generate.cpp` is a tiny version of what happens when ChatGPT replies.
 
 | | This folder | GPT-style LLM |
 |---|---|---|
@@ -296,7 +349,8 @@ append it, repeat. `generate.py` is a tiny version of what happens when ChatGPT 
 The concepts you learn here carry over directly:
 - **Cross-entropy on the next token** is exactly the LLM pre-training loss.
 - **Perplexity** = $\exp(\text{mean loss per token})$ is the standard way to report language-model quality.
-  Uniform guessing over $V$ tokens gives perplexity $V$. Lower is better.
+  Uniform guessing over $V$ tokens gives perplexity $V$. Lower is better. A loss of $\ln 4 = 1.39$ gives
+  perplexity 4: the model is as unsure as in a fair choice among 4 characters.
 - **Sampling:** temperature (here), plus top-k and top-p (nucleus) sampling in real LLMs.
 - **Teacher forcing**, **truncated context**, and **gradient clipping** are all still used.
 - The **vanishing-gradient problem** is the reason LSTMs, and then attention, were invented.
@@ -319,27 +373,28 @@ Answer each one out loud in under a minute:
 8. What is teacher forcing? What is "exposure bias"?
 9. What does temperature do when sampling? What about top-k and top-p?
 10. What is perplexity? A model has a loss of 1.0 nat per token: what's its perplexity?
+    (A nat is the unit of a loss computed with the natural logarithm. 1 nat = 1.44 bits.)
 11. Why did Transformers replace RNNs? Name one advantage RNNs still have.
 12. How is a character-level RNN language model related to GPT?
 
 ## 10. Exercises
 
 1. Derive the BPTT equations in section 3 on paper. Then break one line in
-   `backward()` and confirm that `gradient_check.py` catches it.
+   `backward()` and confirm that `gradient_check.cpp` catches it.
 2. Train with `--hidden 32` vs `--hidden 256`, and `--seq-len 5` vs `--seq-len 50`. Compare the final loss and samples.
 3. Sample at temperatures 0.5, 1.0 and 1.5.
-4. Replace `tanh` with ReLU in `rnn_numpy.py`. What happens without clipping?
+4. Replace `tanh` with ReLU in `rnn.hpp`. What happens without clipping?
 5. Initialize $W_{hh}$ as an orthogonal matrix. Does training change?
 6. Turn it into a **many-to-one** classifier (e.g. predict whether a binary string has an even number of 1s).
-7. Add a second layer (stacked RNN) to the NumPy model.
-8. Implement an LSTM cell in NumPy and reuse the gradient checker.
+7. Add a second layer (stacked RNN) to the hand-written model.
+8. Write an LSTM cell by hand and reuse the gradient checker.
 9. Hold out the last 10% of the text as validation data and report the validation **perplexity** during training.
-10. Add **top-k sampling** to `generate.py` (only sample from the $k$ most likely characters).
+10. Add **top-k sampling** to `generate.cpp` (only sample from the $k$ most likely characters).
 11. Train on a 1 MB+ text (e.g. a book from Project Gutenberg) and compare the samples with `input.txt`.
 
 ## 11. Resources
 
-- Andrej Karpathy, *The Unreasonable Effectiveness of Recurrent Neural Networks* (blog), and `min-char-rnn.py` (gist), on which `rnn_numpy.py` is modeled.
+- Andrej Karpathy, *The Unreasonable Effectiveness of Recurrent Neural Networks* (blog), and his `min-char-rnn` (gist), on which `rnn.hpp` is modeled.
 - Christopher Olah, *Understanding LSTM Networks* (blog).
 - Stanford CS231n, Lecture 10: Recurrent Neural Networks.
 - Goodfellow, Bengio & Courville, *Deep Learning*, Chapter 10.

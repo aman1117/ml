@@ -16,6 +16,25 @@ std::size_t utf8_char_len(std::string_view s, std::size_t i) {
     return std::min(n, s.size() - i);
 }
 
+bool utf8_valid(std::string_view s) {
+    for (std::size_t i = 0; i < s.size();) {
+        const auto b = [&](std::size_t k) { return i + k < s.size() ? static_cast<unsigned char>(s[i + k]) : 0u; };
+        const auto more = [&](std::size_t k) { return (b(k) & 0xC0) == 0x80; };
+        if (b(0) < 0x80) {
+            ++i;
+        } else if (b(0) >= 0xC2 && b(0) <= 0xDF && more(1)) {
+            i += 2;
+        } else if ((b(0) >> 4) == 14 && more(1) && more(2) && !(b(0) == 0xE0 && b(1) < 0xA0) && !(b(0) == 0xED && b(1) >= 0xA0)) {
+            i += 3;
+        } else if (b(0) >= 0xF0 && b(0) <= 0xF4 && more(1) && more(2) && more(3) && !(b(0) == 0xF0 && b(1) < 0x90) && !(b(0) == 0xF4 && b(1) >= 0x90)) {
+            i += 4;
+        } else {
+            return false;
+        }
+    }
+    return true;
+}
+
 std::size_t utf8_len(std::string_view s) {
     std::size_t n = 0;
     for (const char c : s) n += (static_cast<unsigned char>(c) & 0xC0) != 0x80;

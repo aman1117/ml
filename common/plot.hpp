@@ -405,7 +405,7 @@ class Axes {
 };
 
 struct Grid {
-    std::vector<double> width_ratios, height_ratios;
+    std::vector<double> width_ratios = {}, height_ratios = {};
     double wspace = -1, hspace = -1;  ///< minimum gap between panels, as a fraction of a panel
 };
 

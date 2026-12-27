@@ -6,18 +6,26 @@ param([Parameter(Mandatory = $true)][string]$Name, [Parameter(ValueFromRemaining
 Set-Location $PSScriptRoot
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Name = $Name -replace '\\', '/' -replace '\.cpp$', ''
-function Build($Target) {
+function Build([string[]]$Targets) {
     if (-not (Test-Path build/CMakeCache.txt)) { cmake -B build -DCMAKE_BUILD_TYPE=Release | Out-Null }
-    $log = cmake --build build --config Release --parallel --target $Target 2>&1
+    $log = cmake --build build --config Release --parallel --target $Targets 2>&1
     if ($LASTEXITCODE -ne 0) { $log; exit 1 }
 }
 if ($Name -eq 'checks') {
-    Build checks
+    $Targets = @('checks')
+    if ($Rest) {
+        $Targets = @('tools.run_checks')
+        foreach ($Module in $Rest) {
+            if ($Module -eq 'docs') { $Targets += 'tools.docs_check' }
+            elseif (Test-Path $Module) { $Targets += "checks.$Module" }
+        }
+    }
+    Build $Targets
     & ./build/tools/run_checks.exe @Rest
     exit $LASTEXITCODE
 }
 if (-not (Test-Path "$Name.cpp")) { Write-Error "no program $Name (expected the file $Name.cpp)"; exit 1 }
 if (-not (Test-Path "build/$Name.exe")) { cmake -B build | Out-Null }
-Build ($Name -replace '/', '.')
+Build @($Name -replace '/', '.')
 & "./build/$Name.exe" @Rest
 exit $LASTEXITCODE

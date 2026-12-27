@@ -41,7 +41,7 @@ else()
 endif()
 
 add_custom_target(checks)  # every *_check program: what CI builds and runs
-file(GLOB programs RELATIVE ${CMAKE_SOURCE_DIR} CONFIGURE_DEPENDS */*.cpp)
+file(GLOB programs RELATIVE ${CMAKE_SOURCE_DIR} CONFIGURE_DEPENDS */*.cpp projects/*/*.cpp)
 foreach(source ${programs})
   if(source MATCHES "^(common|build[^/]*|mine)/")
     continue()
@@ -55,6 +55,10 @@ foreach(source ${programs})
   set_target_properties(${target} PROPERTIES OUTPUT_NAME ${program}
     RUNTIME_OUTPUT_DIRECTORY "$<1:${CMAKE_BINARY_DIR}/${folder}>")
   if(program MATCHES "_check$" OR folder STREQUAL "tools")
-    add_dependencies(checks ${target})
+    if(NOT TARGET checks.${folder})
+      add_custom_target(checks.${folder})  # the checks of one module
+      add_dependencies(checks checks.${folder})
+    endif()
+    add_dependencies(checks.${folder} ${target})
   endif()
 endforeach()

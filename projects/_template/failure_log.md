@@ -2,7 +2,7 @@
 
 Every failure found in an eval run, a load test or production logs goes here, and
 **every entry becomes at least one regression eval case**. Use the taxonomy from
-`../../serving/monitor.py` and `../../agents/agent_eval.py` where it fits.
+`../../serving/monitor.hpp` and `../../agents/agent_eval.cpp` where it fits.
 
 | # | First seen | Source (eval / load test / prod log) | Category | Example (request id or input) | Frequency | Root cause | Fix | Eval case added | Status |
 |---|------------|--------------------------------------|----------|-------------------------------|-----------|------------|-----|-----------------|--------|

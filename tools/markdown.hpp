@@ -434,7 +434,7 @@ class Linter {
             for (auto p = l.find("./run "); p != std::string::npos; p = l.find("./run ", p + 1)) {
                 std::string name = l.substr(p + 6);
                 name = name.substr(0, name.find_first_of(" `\t\"'|)>;,"));
-                if (name.empty() || name == "checks" || name.find_first_of("<[*{") != std::string::npos || contains(name, "...")) continue;
+                if (name.empty() || name == "checks" || name.find_first_of("<[*{") != std::string::npos || contains(name, "...") || contains(name, "NN")) continue;
                 if (!file_exists(repo_path(rstrip(name, ".") + (name.ends_with(".cpp") ? "" : ".cpp")))) say(static_cast<int>(i) + 1, "no such program: ./run " + name);
             }
             if (contains(l, ".py") && !contains(l, "github.com")) {
@@ -458,6 +458,7 @@ class Linter {
         }
     }
     bool known_file(const std::string& folder, const std::string& name) {
+        if (name == "llama.cpp" || name == "whisper.cpp") return true;  // well-known projects with a file-like name
         const fs::path root = repo_path();
         std::string n = name;
         while (n.starts_with("../")) n = n.substr(3);
@@ -466,7 +467,7 @@ class Linter {
         if (names_.empty())
             for (auto it = fs::recursive_directory_iterator(root); it != fs::recursive_directory_iterator(); ++it) {
                 const std::string leaf = it->path().filename().string();
-                if (it->is_directory() && (leaf == "build" || leaf == ".git" || leaf == "mine")) it.disable_recursion_pending();
+                if (it->is_directory() && (leaf.starts_with("build") || leaf == ".git" || leaf == "mine")) it.disable_recursion_pending();
                 else names_.insert(leaf);
             }
         for (const std::string& s : siblings) {

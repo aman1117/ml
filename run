@@ -17,10 +17,18 @@ name=${1%.cpp}
 shift
 build() {
   log=$dir/last_build.log
-  cmake --build "$dir" --parallel --target "$1" > "$log" 2>&1 || { cat "$log"; exit 1; }
+  cmake --build "$dir" --parallel --target "$@" > "$log" 2>&1 || { cat "$log"; exit 1; }
 }
 if [ "$name" = checks ]; then
-  build checks
+  targets=tools.run_checks
+  [ $# -gt 0 ] || targets=checks
+  for module in "$@"; do
+    case $module in
+      docs) targets="$targets tools.docs_check" ;;
+      *) [ ! -d "$module" ] || targets="$targets checks.$module" ;;
+    esac
+  done
+  build $targets
   exec "$dir/tools/run_checks" "$@"
 fi
 if [ ! -f "$name.cpp" ]; then

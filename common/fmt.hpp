@@ -10,6 +10,7 @@
 /// always look like floats (`1.0`, not `1`), and containers (`[1, 2, 3]`).
 /// With no arguments the text is printed exactly as written, so braces need no escaping.
 
+#include <concepts>
 #include <array>
 #include <cstdint>
 #include <cstdio>
@@ -170,11 +171,13 @@ i64 round_even(double x);
 
 /// Integer division and remainder that round towards minus infinity, as in mathematics:
 /// floordiv(-7, 2) == -4 and floormod(-7, 2) == 1 (C++'s / and % give -3 and -1).
-constexpr i64 floordiv(i64 a, i64 b) {
+constexpr i64 floordiv(std::integral auto x, std::integral auto y) {
+    const i64 a = static_cast<i64>(x), b = static_cast<i64>(y);
     const i64 q = a / b;
     return (a % b != 0 && ((a < 0) != (b < 0))) ? q - 1 : q;
 }
-constexpr i64 floormod(i64 a, i64 b) {
+constexpr i64 floormod(std::integral auto x, std::integral auto y) {
+    const i64 a = static_cast<i64>(x), b = static_cast<i64>(y);
     const i64 r = a % b;
     return (r != 0 && ((r < 0) != (b < 0))) ? r + b : r;
 }

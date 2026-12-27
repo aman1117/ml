@@ -443,14 +443,17 @@ template <class T> T max(const Array<T>& a) { return *std::max_element(a.begin()
 template <class T> T min(const Array<T>& a) { return *std::min_element(a.begin(), a.end()); }
 template <class T> i64 argmax(const Array<T>& a) { return std::max_element(a.begin(), a.end()) - a.begin(); }
 template <class T> i64 argmin(const Array<T>& a) { return std::min_element(a.begin(), a.end()) - a.begin(); }
-/// Variance dividing by n - ddof (ddof = 1 gives the unbiased sample variance).
-template <class T> double var(const Array<T>& a, int ddof = 0) {
+/// Average squared distance from the mean, over all elements.
+template <class T> double var(const Array<T>& a) {
     const double m = mean(a);
-    ArrD d = a.template as<double>();
-    for (double& x : d) x = (x - m) * (x - m);
-    return sum(d) / static_cast<double>(a.size() - ddof);
+    Array<double> d({a.size()});
+    for (i64 i = 0; i < a.size(); ++i) d[i] = (a[i] - m) * (a[i] - m);
+    return sum(d) / static_cast<double>(a.size());
 }
-template <class T> double stddev(const Array<T>& a, int ddof = 0) { return std::sqrt(var(a, ddof)); }
+template <class T> double stddev(const Array<T>& a) { return std::sqrt(var(a)); }
+/// The same, divided by n - 1: for a sample that stands for something bigger.
+template <class T> double sample_var(const Array<T>& a) { return var(a) * static_cast<double>(a.size()) / static_cast<double>(a.size() - 1); }
+template <class T> double sample_stddev(const Array<T>& a) { return std::sqrt(sample_var(a)); }
 /// Euclidean length of the whole array.
 template <class T> double norm(const Array<T>& a) {
     double s = 0;

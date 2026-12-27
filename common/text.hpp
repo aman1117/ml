@@ -12,6 +12,8 @@ namespace lab {
 
 /// Number of bytes of the character starting at byte i (1 to 4).
 std::size_t utf8_char_len(std::string_view s, std::size_t i);
+/// Is this well-formed UTF-8 (no cut or stray bytes, no overlong forms, no surrogates)?
+bool utf8_valid(std::string_view s);
 /// Number of characters.
 std::size_t utf8_len(std::string_view s);
 /// The first n characters.

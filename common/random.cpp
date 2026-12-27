@@ -107,12 +107,15 @@ std::string Random::randbytes(std::size_t n) {
     return out;
 }
 
+std::uint64_t Random::below_unsigned(std::uint64_t n) {
+    const int k = bit_length(n);
+    std::uint64_t r = getrandbits(k);
+    while (r >= n) r = getrandbits(k);  // throw away instead of taking the remainder: no bias
+    return r;
+}
 std::int64_t Random::below(std::int64_t n) {
     if (n <= 0) throw std::invalid_argument("empty range for a random integer");
-    const int k = bit_length(static_cast<std::uint64_t>(n));
-    std::uint64_t r = getrandbits(k);
-    while (r >= static_cast<std::uint64_t>(n)) r = getrandbits(k);
-    return static_cast<std::int64_t>(r);
+    return static_cast<std::int64_t>(below_unsigned(static_cast<std::uint64_t>(n)));
 }
 
 double Random::gauss(double mu, double sigma) {

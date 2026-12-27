@@ -4,7 +4,7 @@ One sentence: who uses it and what it does for them.
 
 **Dates:** start YYYY-MM-DD, ship by YYYY-MM-DD (6–8 weeks).
 **Modules used:** e.g. `../../rag/`, `../../evals/`, `../../serving/`.
-**Run everything:** `python projects/NN-name/run.py` (data → eval → serve → report).
+**Run everything:** `./run projects/NN-name/run` (data → eval → serve → report).
 
 ---
 
@@ -19,7 +19,7 @@ One sentence: who uses it and what it does for them.
 - Primary metric and target (e.g. answer correctness ≥ 80% with citation precision ≥ 90%):
 - Guardrail metrics (latency p95, cost per request, abstention rate, ...):
 - The smallest improvement that matters, and the eval size needed to detect it
-  (`../../evals/stats.py`):
+  (`../../evals/eval_stats.hpp`):
 
 ## 3. Eval set (write before coding)
 
