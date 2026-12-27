@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 902.45 431.94" width="1203.27" height="575.91" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="57.64" y="46.92" width="221.84" height="294.38"/></clipPath>
+<clipPath id="c1"><rect x="330.22" y="46.92" width="160.29" height="294.38"/></clipPath>
+<clipPath id="c2"><rect x="541.25" y="46.92" width="353.75" height="294.38"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="902.45" height="431.94" fill="#ffffff"/>
+<g clip-path="url(#c0)">
+<rect x="68.63" y="81.24" width="57.1" height="259.06" fill="#7f7f7f"/>
+<rect x="140.01" y="318.83" width="57.1" height="21.47" fill="#1f77b4"/>
+<rect x="211.39" y="329.91" width="57.1" height="10.39" fill="#2ca02c"/>
+</g>
+<path d="M58.64 47.92L58.64 340.3" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M58.64 340.3L278.48 340.3" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M97.18 340.3L97.18 343.8" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="97.18" y="354.3" font-size="10" fill="#1a1a1a" text-anchor="middle">MLP</text>
+<path d="M168.56 340.3L168.56 343.8" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="168.56" y="354.3" font-size="10" fill="#1a1a1a" text-anchor="middle">CNN</text>
+<text x="168.56" y="366.3" font-size="10" fill="#1a1a1a" text-anchor="middle">(flatten)</text>
+<path d="M239.94 340.3L239.94 343.8" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="239.94" y="354.3" font-size="10" fill="#1a1a1a" text-anchor="middle">CNN</text>
+<text x="239.94" y="366.3" font-size="10" fill="#1a1a1a" text-anchor="middle">(gap)</text>
+<path d="M58.64 340.3L55.14 340.3" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="52.14" y="343" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M58.64 301.83L55.14 301.83" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="52.14" y="304.53" font-size="10" fill="#1a1a1a" text-anchor="end">5,000</text>
+<path d="M58.64 263.36L55.14 263.36" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="52.14" y="266.06" font-size="10" fill="#1a1a1a" text-anchor="end">10,000</text>
+<path d="M58.64 224.89L55.14 224.89" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="52.14" y="227.59" font-size="10" fill="#1a1a1a" text-anchor="end">15,000</text>
+<path d="M58.64 186.42L55.14 186.42" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="52.14" y="189.12" font-size="10" fill="#1a1a1a" text-anchor="end">20,000</text>
+<path d="M58.64 147.94L55.14 147.94" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="52.14" y="150.64" font-size="10" fill="#1a1a1a" text-anchor="end">25,000</text>
+<path d="M58.64 109.47L55.14 109.47" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="52.14" y="112.17" font-size="10" fill="#1a1a1a" text-anchor="end">30,000</text>
+<path d="M58.64 71L55.14 71" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="52.14" y="73.7" font-size="10" fill="#1a1a1a" text-anchor="end">35,000</text>
+<text x="11.28" y="197.08" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 11.28 194.11)">number of parameters</text>
+<text x="97.18" y="75.82" font-size="11.5" fill="#1a1a1a" text-anchor="middle">33,670</text>
+<text x="168.56" y="313.42" font-size="11.5" fill="#1a1a1a" text-anchor="middle">2,790</text>
+<text x="239.94" y="324.5" font-size="11.5" fill="#1a1a1a" text-anchor="middle">1,350</text>
+<text x="168.56" y="39.19" font-size="13" fill="#1a1a1a" text-anchor="middle">model size</text>
+<g clip-path="url(#c1)">
+<rect x="338.42" y="104.48" width="63.95" height="235.82" fill="#7f7f7f"/>
+<rect x="418.36" y="80.99" width="63.95" height="259.31" fill="#1f77b4"/>
+</g>
+<path d="M331.22 47.92L331.22 340.3" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M331.22 340.3L489.51 340.3" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M370.4 340.3L370.4 343.8" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="370.4" y="354.3" font-size="10" fill="#1a1a1a" text-anchor="middle">MLP</text>
+<path d="M450.34 340.3L450.34 343.8" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="450.34" y="354.3" font-size="10" fill="#1a1a1a" text-anchor="middle">CNN</text>
+<text x="450.34" y="366.3" font-size="10" fill="#1a1a1a" text-anchor="middle">(flatten)</text>
+<path d="M331.22 340.3L327.72 340.3" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="324.72" y="343" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M331.22 288.09L327.72 288.09" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="324.72" y="290.79" font-size="10" fill="#1a1a1a" text-anchor="end">20</text>
+<path d="M331.22 235.88L327.72 235.88" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="324.72" y="238.58" font-size="10" fill="#1a1a1a" text-anchor="end">40</text>
+<path d="M331.22 183.67L327.72 183.67" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="324.72" y="186.37" font-size="10" fill="#1a1a1a" text-anchor="end">60</text>
+<path d="M331.22 131.46L327.72 131.46" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="324.72" y="134.16" font-size="10" fill="#1a1a1a" text-anchor="end">80</text>
+<path d="M331.22 79.25L327.72 79.25" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="324.72" y="81.95" font-size="10" fill="#1a1a1a" text-anchor="end">100</text>
+<text x="297.76" y="197.08" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 297.76 194.11)">validation accuracy (%)</text>
+<text x="370.4" y="99.07" font-size="11.5" fill="#1a1a1a" text-anchor="middle">90.3%</text>
+<text x="450.34" y="75.57" font-size="11.5" fill="#1a1a1a" text-anchor="middle">99.3%</text>
+<text x="410.37" y="39.19" font-size="13" fill="#1a1a1a" text-anchor="middle">shapes anywhere</text>
+<g clip-path="url(#c2)">
+<rect x="553.8" y="119.87" width="39.9" height="220.43" fill="#c6dbef" stroke="#3182bd" stroke-width="0.8"/>
+<rect x="658.8" y="112.26" width="39.9" height="228.04" fill="#c6dbef" stroke="#3182bd" stroke-width="0.8"/>
+<rect x="763.8" y="113.78" width="39.9" height="226.52" fill="#c6dbef" stroke="#3182bd" stroke-width="0.8"/>
+<rect x="595.8" y="301.47" width="39.9" height="38.83" fill="#7f7f7f" stroke="black" stroke-width="0.8"/>
+<rect x="700.8" y="298.04" width="39.9" height="42.26" fill="#1f77b4" stroke="black" stroke-width="0.8"/>
+<rect x="805.8" y="117.21" width="39.9" height="223.09" fill="#2ca02c" stroke="black" stroke-width="0.8"/>
+<path d="M542.25 302.23L894 302.23" fill="none" stroke="#d62728" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="5.55 2.4"/>
+</g>
+<path d="M542.25 47.92L542.25 340.3" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M542.25 340.3L894 340.3" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M594.75 340.3L594.75 343.8" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="594.75" y="354.3" font-size="10" fill="#1a1a1a" text-anchor="middle">MLP</text>
+<path d="M699.75 340.3L699.75 343.8" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="699.75" y="354.3" font-size="10" fill="#1a1a1a" text-anchor="middle">CNN (flatten)</text>
+<path d="M804.75 340.3L804.75 343.8" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="804.75" y="354.3" font-size="10" fill="#1a1a1a" text-anchor="middle">CNN (gap)</text>
+<path d="M542.25 340.3L538.75 340.3" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="535.75" y="343" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M542.25 294.62L538.75 294.62" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="535.75" y="297.32" font-size="10" fill="#1a1a1a" text-anchor="end">20</text>
+<path d="M542.25 248.93L538.75 248.93" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="535.75" y="251.63" font-size="10" fill="#1a1a1a" text-anchor="end">40</text>
+<path d="M542.25 203.25L538.75 203.25" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="535.75" y="205.95" font-size="10" fill="#1a1a1a" text-anchor="end">60</text>
+<path d="M542.25 157.56L538.75 157.56" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="535.75" y="160.26" font-size="10" fill="#1a1a1a" text-anchor="end">80</text>
+<path d="M542.25 111.88L538.75 111.88" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="535.75" y="114.58" font-size="10" fill="#1a1a1a" text-anchor="end">100</text>
+<text x="508.79" y="197.08" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 508.79 194.11)">accuracy (%)</text>
+<text x="573.75" y="114.46" font-size="11.5" fill="#1a1a1a" text-anchor="middle">96.5%</text>
+<text x="678.75" y="106.84" font-size="11.5" fill="#1a1a1a" text-anchor="middle">99.8%</text>
+<text x="783.75" y="108.37" font-size="11.5" fill="#1a1a1a" text-anchor="middle">99.2%</text>
+<text x="615.75" y="296.05" font-size="11.5" fill="#1a1a1a" text-anchor="middle">17.0%</text>
+<text x="720.75" y="292.63" font-size="11.5" fill="#1a1a1a" text-anchor="middle">18.5%</text>
+<text x="825.75" y="111.79" font-size="11.5" fill="#1a1a1a" text-anchor="middle">97.7%</text>
+<text x="869.85" y="296.49" font-size="11" fill="#d62728" text-anchor="middle">chance</text>
+<text x="718.13" y="39.19" font-size="13" fill="#1a1a1a" text-anchor="middle">train on LEFT-half shapes, test on both halves</text>
+<rect x="560.41" y="53.92" width="315.43" height="22.66" fill="#ffffff" rx="3" ry="3" stroke="#cccccc" stroke-width="0.8" opacity="0.88"/>
+<rect x="566.46" y="61.29" width="23.1" height="7.92" fill="#c6dbef" stroke="#3182bd" stroke-width="0.8"/>
+<text x="596.16" y="68.22" font-size="11" fill="#1a1a1a">left half (seen in training)</text>
+<rect x="733.1" y="61.29" width="23.1" height="7.92" fill="#888888" stroke="black" stroke-width="0.8"/>
+<text x="762.8" y="68.22" font-size="11" fill="#1a1a1a">right half (never seen)</text>
+<text x="476.32" y="16.5" font-size="14" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Weight sharing: fewer parameters, better accuracy, and (with global pooling) it works at new positions</text>
+<text x="450" y="389.02" font-size="12" fill="#1a1a1a" text-anchor="middle">MLP: right-half pixels never carried a shape in training; their first-layer weights moved 2.70 on average, those of left-half pixels 10.00.</text>
+<text x="450" y="405.22" font-size="12" fill="#1a1a1a" text-anchor="middle">CNN (flatten): the convs still detect the shape on the right, but the dense layer has a separate weight per position.</text>
+<text x="450" y="421.42" font-size="12" fill="#1a1a1a" text-anchor="middle">CNN (gap): global average pooling forgets WHERE and keeps WHAT.</text>
+</svg>
