@@ -16,17 +16,21 @@ sentence costs 7× more in Hindi.
 > and `input.txt`, part of the corpus used here). There is no backward pass by hand in this
 > folder: a tokenizer has nothing to train by gradient descent, it is counting and merging.
 
+<!-- maths -->
+> **Maths for this module:** [Binary, hexadecimal and other bases](https://github.com/aman1117/math/blob/main/number_theory/README.md#binary-hexadecimal-and-other-bases) (bytes and UTF-8) · [Greedy choices](https://github.com/aman1117/math/blob/main/complexity/README.md#greedy-choices) (the merge loop) · [Codes and compression](https://github.com/aman1117/math/blob/main/information/README.md#codes-and-compression) (tokens as a code) · [Cross-entropy and perplexity](https://github.com/aman1117/math/blob/main/information/README.md#cross-entropy-and-perplexity) (bits per byte) · [Zipf, Pareto and the 80/20 rule](https://github.com/aman1117/math/blob/main/distributions/README.md#zipf-pareto-and-the-8020-rule) (word frequencies) · [Overfitting and honest tests](https://github.com/aman1117/math/blob/main/metrics/README.md#overfitting-and-honest-tests) (the held-out text). [Every section, with the lessons that explain it](https://github.com/aman1117/math/blob/main/where_used/ml.md#tokenizer).
+<!-- /maths -->
+
 ## Files
 
 | File | What it teaches |
 |------|-----------------|
-| `bpe.hpp`, `bpe.cpp` | Byte-level BPE from scratch: the GPT-2 and GPT-4 pre-tokenization regexes as two small scanners, training with **incremental pair counts** and a heap (3,840 merges from 178 KB in ~0.02 s), encoding by merge rank with a heap over a linked list + a chunk cache, decoding of invalid UTF-8, special tokens (`<|endoftext|>`, ChatML), save/load JSON. `bpe.cpp` trains and saves `tokenizer.json`. |
+| `bpe.hpp`, `bpe.cpp` | Byte-level BPE from scratch: the GPT-2 and GPT-4 pre-tokenization regexes as two small scanners, training with **incremental pair counts** and a heap (3,840 merges from 210 KB in ~0.02 s), encoding by merge rank with a heap over a linked list + a chunk cache, decoding of invalid UTF-8, special tokens (`<|endoftext|>`, ChatML), save/load JSON. `bpe.cpp` trains and saves `tokenizer.json`. |
 | `unicode.hpp` | Reading UTF-8 one character at a time, and the tables that tell letters, digits and spaces apart in every script. |
 | `bpe_visual.cpp` | Step-by-step terminal walkthrough: characters → UTF-8 bytes → regex chunks → 10 merges on a tiny corpus (pair-count table, the winning pair, the new token, the sequence shrinking) → encoding a new word with the learned merges → the real tokenizer on English, numbers, code, French, Chinese, emoji, with coloured token boundaries. |
 | `bpe_check.cpp` | The tokenizer's `gradient_check.cpp`: round-trips on random Unicode (emoji, ZWJ, CJK, combining marks, random code points) and on random bytes, fast encoder == naive encoder == replaying the merges, fast trainer == naive trainer (same merges, including ties and `"aaaa"`), determinism, truncation, special tokens never split, vocabulary bookkeeping, JSON. Optional comparison with GPT-2's own merges, if you download them. ~0.2 s. |
-| `why_tokenization.hpp`, `why_tokenization.cpp` | The key trade-offs, measured: words vs characters vs bytes vs BPE-256…7810 (compression, `<unk>` rate, embedding cost, data per token), what the regex buys, Zipf's law and never-seen "stepping stone" tokens, and five failure modes (letters, digits, case/leading space, other languages, trailing space). |
+| `why_tokenization.hpp`, `why_tokenization.cpp` | The key trade-offs, measured: words vs characters vs bytes vs BPE-256…8317 (compression, `<unk>` rate, embedding cost, data per token), what the regex buys, Zipf's law and never-seen "stepping stone" tokens, and five failure modes (letters, digits, case/leading space, other languages, trailing space). |
 | `bpe_autograd.hpp`, `bpe_autograd.cpp` | (1) The same BPE trainer as whole-array operations (one counter per possible pair, a rewrite of the whole array per merge), proven to learn the identical 3,840 merges. (2) The `GPT` of `../transformer/transformer_autograd.hpp` trained on characters, BPE-512 and BPE-4096 with the same model, batch, steps and context, compared in bits per byte on a held-out split (a few minutes). |
-| `make_figures.cpp` → `images/` | Draws every picture in this README from real computations (~1 s once `bpe_autograd.bin` exists, a few minutes from scratch). |
+| `make_figures.cpp` → `images/` | Draws every picture in this README from real computations (< 1 s once `bpe_autograd.bin` exists, a few minutes from scratch). |
 
 ### Suggested order
 
@@ -45,7 +49,7 @@ To redraw the pictures: `./run tokenizer/make_figures`.
 
 Run everything from the repo root. `./run` builds the program first if needed. The corpus
 is read at run time from `../rnn/input.txt` and the READMEs of `../mlp/`, `../cnn/`,
-`../rnn/`, `../lstm/`, `../attention/` and `../transformer/` (197 KB); if those files
+`../rnn/`, `../lstm/`, `../attention/` and `../transformer/` (234 KB); if those files
 change, the tokenizer is retrained automatically and the numbers below shift slightly.
 
 ---
@@ -66,32 +70,32 @@ model can and can't "see".
 
 ![Compression vs vocabulary size](images/compression.svg)
 
-**What to look at:** `why_tokenization.cpp` measures all of them on our corpus (177,599
-training bytes, the held-out set is the last 19,685 bytes):
+**What to look at:** `why_tokenization.cpp` measures all of them on our corpus (210,369
+training bytes, the held-out set is the last 23,324 bytes):
 
 ```
   scheme                             V train tok bytes/tok val b/tok val <unk> 256 tok = 2·V·d d=64   d=768 tok/entry
-  words (4095 + <unk>)            4096    47,496      3.74      3.91     19.0%    1000 B       524k    6.3M        12
-  characters (+ <unk>)             120   176,841      1.00      1.00      0.0%     256 B        15k    184k      1474
-  bytes (BPE, 0 merges)            256   177,599      1.00      1.00      0.0%     256 B        33k    393k       694
-  BPE 512                          512    96,464      1.84      1.81      0.0%     464 B        66k    786k       188
-  BPE 1024                        1024    73,600      2.41      2.34      0.0%     599 B       131k    1.6M        72
-  BPE 2048                        2048    60,221      2.95      2.78      0.0%     711 B       262k    3.1M        29
-  BPE 4096                        4096    51,980      3.42      3.15      0.0%     806 B       524k    6.3M        13
-  BPE 7810 (every chunk merged)   7810    47,496      3.74      3.41      0.0%     874 B      1000k   12.0M         6
+  words (4095 + <unk>)            4096    57,215      3.68      3.81     18.3%     976 B       524k    6.3M        14
+  characters (+ <unk>)             120   209,567      1.00      1.00      0.0%     256 B        15k    184k      1746
+  bytes (BPE, 0 merges)            256   210,369      1.00      1.00      0.0%     256 B        33k    393k       822
+  BPE 512                          512   115,882      1.82      1.79      0.0%     458 B        66k    786k       226
+  BPE 1024                        1024    88,593      2.37      2.29      0.0%     585 B       131k    1.6M        87
+  BPE 2048                        2048    72,402      2.91      2.73      0.0%     700 B       262k    3.1M        35
+  BPE 4096                        4096    62,598      3.36      3.12      0.0%     799 B       524k    6.3M        15
+  BPE 8317 (every chunk merged)   8317    57,215      3.68      3.38      0.0%     864 B       1.1M   12.8M         7
 ```
 
-Left panel: every doubling of $V$ buys fewer, longer tokens: 1.00 → 3.15 bytes per token
-on held-out text from 256 to 4,096 tokens, i.e. a 256-token context window holds 806
-bytes instead of 256. But each doubling buys less than the one before: +0.81, +0.53,
-+0.44, +0.37 bytes per token. A word vocabulary of the same size looks even better
-(3.91), but only because 19.0% of the held-out bytes are thrown away into `<unk>`;
+Left panel: every doubling of $V$ buys fewer, longer tokens: 1.00 → 3.12 bytes per token
+on held-out text from 256 to 4,096 tokens, i.e. a 256-token context window holds 799
+bytes instead of 256. But each doubling buys less than the one before: +0.79, +0.50,
++0.44, +0.39 bytes per token. A word vocabulary of the same size looks even better
+(3.81), but only because 18.3% of the held-out bytes are thrown away into `<unk>`;
 characters need `<unk>` for 0.03% (characters that never occurred in training). Bytes
 and BPE never do. Middle: the price is the embedding table and output head,
 $2 \cdot V \cdot d$ parameters: 524k at $V = 4096, d = 64$, five times the 100k weights
 in the two blocks of our mini-GPT; even in GPT-2 small, the 50k vocabulary is a large
 share of the model. Right: the same training text spread over more entries gives each
-embedding less data: 694 occurrences per byte, 13 per BPE-4096 token. At $V = 7{,}810$
+embedding less data: 822 occurrences per byte, 15 per BPE-4096 token. At $V = 8{,}317$
 merging ran out of pairs: every distinct regex chunk of the training text is one token,
 and BPE has become a word vocabulary that falls back to pieces for new words.
 
@@ -173,21 +177,21 @@ token in green. Note that `the` at the very start stays `th|e` while `␣the` be
 token: without a leading space it is a different chunk (section 5) and would need its
 own merge.
 
-On the real corpus (`./run tokenizer/bpe`) the first merges are `'␣t'`, `'he'`,
-`'␣a'`, `'␣␣'` (1,790 times: indented code and tables in the READMEs), `'er'`, `'on'`,
-`'in'`, and merge 8 is already `'␣the'` (1,435). Late merges are rare: merge 2,000 is
-`'With'` (6 occurrences), merge 3,500 `'␣fades'` (3).
+On the real corpus (`./run tokenizer/bpe`) the first merges are `'th'`, `'␣a'`,
+`'er'`, `'␣th'`, `'in'`, `'on'`, `'␣␣'` (1,806 times: indented code and tables in the
+READMEs), and merge 8 is already `'␣the'` (1,747). Late merges are rare: merge 2,000 is
+`'Many'` (7 occurrences), merge 3,500 `'charac'` (3).
 
 ### Making training fast: incremental pair counts
 
 The naive loop recounts every pair of the corpus after every merge. For a corpus of $N$
 bytes that is $O(N)$ work per merge (it grows in proportion to $N$) and
-$O(N \cdot \text{merges})$ in total: here up to 177,599 × 3,840 ≈ 680 million pair
+$O(N \cdot \text{merges})$ in total: here up to 210,369 × 3,840 ≈ 810 million pair
 counts. `train_bpe` in `bpe.hpp` does three things that real trainers (HF `tokenizers`,
 SentencePiece) also do:
 
-1. **Count identical chunks once.** The 47,496 regex chunks of the training text are
-   only 5,100 distinct strings (`" the"` appears ~1,300 times); each is stored once with
+1. **Count identical chunks once.** The 57,215 regex chunks of the training text are
+   only 5,502 distinct strings (`" the"` appears ~1,600 times); each is stored once with
    its frequency, and $\text{count}[\text{pair}] = \sum \text{frequency} \times \text{occurrences}$.
 2. **Only touch what changed.** `where[pair]` = the set of chunks that contain the pair.
    A merge of `(a, b)` re-counts only those chunks: subtract their old pairs, add their
@@ -208,12 +212,12 @@ for (const auto& [p, change] : delta) {
 }
 ```
 
-Result: 3,840 merges from 178 KB in ~**0.02 s**. `bpe_check.cpp` trains both versions on
+Result: 3,840 merges from 210 KB in ~**0.02 s**. `bpe_check.cpp` trains both versions on
 four small corpora (including ties and overlapping pairs like `"aaaa"`) and checks they
-learn the **same merges** (~0.005 s vs ~0.1 s there). `bpe_autograd.hpp` part 1 writes
+learn the **same merges** (~0.004 s vs ~0.1 s there). `bpe_autograd.hpp` part 1 writes
 the naive full-recount version as whole-array operations (one long array of ids with
 `-1` between chunks, one counter per possible pair, a rewrite of the whole array for the
-merge) and checks that all 3,840 merges are identical on the full training text (~0.4 s:
+merge) and checks that all 3,840 merges are identical on the full training text (~0.5 s:
 recounting everything is simple and parallel, but it does $O(N)$ work per merge).
 
 Two properties fall out of the greedy loop:
@@ -249,7 +253,7 @@ neighbouring pairs, skip stale entries. That is $O(n \log n)$ per chunk instead 
 $O(n^2)$ "recount the pairs after each merge" loop: a chunk of $n$ bytes has at most
 $n - 1$ merges, and each step of the heap takes about $\log_2 n$ comparisons. There is
 also a cache of already-encoded chunks (natural text repeats chunks constantly), so
-encoding all 178 KB takes ~0.005 s. `bpe_check.cpp` checks the heap encoder against both
+encoding all 210 KB takes ~0.006 s. `bpe_check.cpp` checks the heap encoder against both
 the naive loop and literally replaying every merge in training order, on random Unicode
 strings and real text.
 
@@ -265,7 +269,7 @@ a character is complete.
 
 ![Token boundaries](images/token_boundaries.svg)
 
-**What to look at:** the same three lines with 0, 256 and 3,840 merges: 127 → 76 → 49
+**What to look at:** the same three lines with 0, 256 and 3,840 merges: 127 → 78 → 50
 tokens. With $V = 4096$, frequent words of this corpus are single tokens with their
 leading space (`␣keeper`, `␣gradient`, `␣tokens`); a rarer word is split into
 meaningful-ish pieces (`␣Backprop|agation`), the number into `12|3|45`, French into
@@ -302,12 +306,12 @@ training the same $V = 4096$ BPE on whole lines instead of regex chunks:
 
 ```
   Why pre-tokenize? The same V=4096 BPE trained on whole lines (no regex):
-     bytes/token train 4.14, val 3.46   (GPT-4 regex: train 3.42, val 3.15)
-     1,872 of 3,840 learned tokens glue a word to the next one (GPT-4 regex: 0), e.g. 'e␣', 's␣', 't␣', ',␣', 'd␣', 'the␣', '.␣', 'y␣'
+     bytes/token train 4.08, val 3.39   (GPT-4 regex: train 3.36, val 3.12)
+     1,798 of 3,840 learned tokens glue a word to the next one (GPT-4 regex: 0), e.g. 'e␣', 's␣', 't␣', ',␣', 'the␣', 'd␣', '.␣', 'y␣'
 ```
 
 Honest result: on this text, no regex compresses *better* (frequent cross-word strings
-like `'the␣'` are real patterns). But half the vocabulary becomes word-space-punctuation
+like `'the␣'` are real patterns). But almost half the vocabulary becomes word-space-punctuation
 glue, the same word gets many unrelated tokens depending on its neighbours, and the
 model loses the clean "one token ≈ one word piece" structure. GPT-2's paper
 (Radford et al. 2019) introduced the regex for exactly this reason. GPT-4's version adds
@@ -365,7 +369,7 @@ Hi!<|im_end|>
 <|im_start|>assistant
 ```
 
-`./run tokenizer/bpe` encodes it to 27 tokens, 5 of them special. The model was
+`./run tokenizer/bpe` encodes it to 26 tokens, 5 of them special. The model was
 fine-tuned to produce `<|im_end|>` when its answer is done, and the server stops there.
 LLaMA-3 uses `<|begin_of_text|>`, `<|start_header_id|>`…`<|end_header_id|>` and
 `<|eot_id|>` instead; the idea is identical. Using the **wrong template** for a model
@@ -377,15 +381,15 @@ newlines are ordinary tokens (`s|ys|tem` with our small vocabulary).
 
 From the table in section 1, a bigger $V$:
 
-- **compresses more** (3.15 held-out bytes per token at 4,096 vs 1.81 at 512): shorter
+- **compresses more** (3.12 held-out bytes per token at 4,096 vs 1.79 at 512): shorter
   sequences, cheaper attention ($T^2$), more text in the context window, fewer decoding
   steps at inference;
 - **costs parameters**: `wte` and `lm_head` are $V \times d$ each, and the softmax over $V$
   is computed for every position ($V \cdot d$ multiply-adds per token for the head);
-- **thins the data**: the training text is split among more entries (13 occurrences
+- **thins the data**: the training text is split among more entries (15 occurrences
   per token at 4,096), so rare tokens are poorly trained;
 - and **generalizes worse per merge**: held-out compression grows slower than training
-  compression (3.42 vs 3.15 at 4,096; 3.74 vs 3.41 at 7,810), because late merges
+  compression (3.36 vs 3.12 at 4,096; 3.68 vs 3.38 at 8,317), because late merges
   memorize strings that are frequent only in the training text.
 
 Production choices: GPT-2 50,257; GPT-4 (`cl100k_base`) ~100k; GPT-4o (`o200k_base`)
@@ -396,12 +400,12 @@ embedding share is small, and better compression of code and many languages pays
 
 **What to look at:** left, token counts of the $V = 4096$ tokenizer on its own training
 text follow **Zipf's law**: the token of rank $r$ (the $r$-th most frequent one) occurs
-about $C / r^{0.96}$ times, for some constant $C$. When both axes are logarithmic this
-is a straight line, and the exponent is its slope (fitted slope −0.96 on ranks 10–1000;
+about $C / r^{0.95}$ times, for some constant $C$. When both axes are logarithmic this
+is a straight line, and the exponent is its slope (fitted slope −0.95 on ranks 10–1000;
 a perfect Zipf law has −1): 10 times the rank means about 9 times fewer occurrences. The
-top tokens are `␣` (1,721), `␣the` (1,299), `,` (1,269) and `.` (1,086). Right: 2,544 of
-the 3,840 learned tokens occur 5 times or fewer, and **366 occur zero times** as
-themselves (`'``'`, `'tention'`, `'tep'`, `'radient'`, …). Those were **stepping
+top tokens are `␣` (2,080), `␣the` (1,605), `,` (1,456) and `.` (1,312). Right: 2,361 of
+the 3,840 learned tokens occur 5 times or fewer, and **394 occur zero times** as
+themselves (`'``'`, `'tention'`, `'radient'`, `'␣pa'`, …). Those were **stepping
 stones**: `tention` was only a step towards `ttention`, `attention` and `␣attention`,
 which then swallowed every occurrence. In a model, such a token's input embedding never
 receives a gradient (only weight decay) and its output row is only ever pushed down.
@@ -410,8 +414,8 @@ This is the mechanism behind **glitch tokens** (section 9).
 ## 8. Bits per byte: comparing models across tokenizers
 
 The loss each training run reports is **per token**. That number cannot be compared
-across tokenizers: a BPE-4096 token carries about 3.2 bytes of held-out text, so
-predicting it is a harder problem than predicting one character, but you need 3.2× fewer
+across tokenizers: a BPE-4096 token carries about 3.1 bytes of held-out text, so
+predicting it is a harder problem than predicting one character, but you need 3.1× fewer
 predictions. The fair unit is the cost of the whole text, normalized by something every
 tokenizer agrees on, its size in UTF-8 bytes:
 
@@ -436,20 +440,20 @@ same problem; "per-byte" or "per-word" perplexity fixes it. The Pile paper, Gao 
 `./run tokenizer/bpe_autograd` trains the `GPT` of
 `../transformer/transformer_autograd.hpp` (used unchanged: 3 layers,
 $d_{\text{model}} = 96$, 4 heads, dropout 0.1, AdamW + warmup + cosine) on the same
-177,599 training bytes cut three ways, with the same batch (32), steps (600) and context
+210,369 training bytes cut three ways, with the same batch (32), steps (600) and context
 (128 **tokens**), so roughly the same compute. The held-out set is the last 10% of the
 corpus.
 
 ```
                V     params bytes/tok val b/tok ctx bytes val nats/tok train bpb  val bpb best val  uniform   time
-chars        121    371,232      1.00     1.002       129        2.368     3.174    3.411    3.411    6.907    65s
-BPE-512      515    446,880      1.84     1.812       236        3.324     2.111    2.646    2.646    4.971    67s
-BPE-4096    4099  1,135,008      3.42     3.158       437        6.273     0.746    2.866    2.514    3.800   123s
+chars        122    371,424      1.00     1.002       128        2.332     3.134    3.359    3.359    6.919   145s
+BPE-512      515    446,880      1.82     1.792       232        3.325     2.223    2.678    2.678    5.028   170s
+BPE-4096    4099  1,135,008      3.36     3.124       430        5.984     0.896    2.764    2.519    3.842   405s
 ```
 
 `bytes/tok` is measured on the training text and `val b/tok` on the held-out text; the loss of
-the held-out text needs the second one. Check the last row: $6.273 / 0.693 = 9.05$ bits per
-token, and $9.05 / 3.158 = 2.866$ bits per byte. `uniform` is the score of a model that has
+the held-out text needs the second one. Check the last row: $5.984 / 0.693 = 8.63$ bits per
+token, and $8.63 / 3.124 = 2.76$ bits per byte. `uniform` is the score of a model that has
 learned nothing and gives each of its $V$ tokens the same chance: $\log_2 V$ bits per token,
 divided by `val b/tok`. It is 6.9 for characters but only 3.8 for BPE-4096, because the
 tokenizer has already done a part of the compression.
@@ -457,23 +461,23 @@ tokenizer has already done a part of the compression.
 ![Bits per byte](images/bpb_curves.svg)
 
 **What to look at:** left, the per-token loss ranks the models backwards: characters
-"win" with 2.37 nats per token, BPE-4096 "loses" with 6.27. Middle, in bits per byte,
-BPE-512 is best at the end (2.65 vs 3.41 for characters), and BPE-4096 is best of all
-early on (2.51 at step 150) but then **overfits**: its training bpb falls to 0.75 while
-validation rises to 2.87. Right, per megabyte of text seen, BPE models learn faster:
-with the same 128-token context, each step shows them 1.8× (BPE-512) or 3.4×
-(BPE-4096) more text, and they see 236 or 437 bytes of context instead of 129.
+"win" with 2.33 nats per token, BPE-4096 "loses" with 5.98. Middle, in bits per byte,
+BPE-512 is best at the end (2.68 vs 3.36 for characters), and BPE-4096 is best of all
+early on (2.52 at step 150) but then **overfits**: its training bpb falls to 0.90 while
+validation rises to 2.76. Right, per megabyte of text seen, BPE models learn faster:
+with the same 128-token context, each step shows them 1.8× (BPE-512) or 3.3×
+(BPE-4096) more text, and they see 232 or 430 bytes of context instead of 128.
 
-**Honest caveats.** This corpus is tiny for a 4,096-token vocabulary: 51,980 training
-tokens means 13 occurrences per vocabulary entry, and 69% of the BPE-4096 model's
+**Honest caveats.** This corpus is tiny for a 4,096-token vocabulary: 62,598 training
+tokens means 15 occurrences per vocabulary entry, and 69% of the BPE-4096 model's
 1.1M parameters sit in `wte` + `lm_head`, so it memorizes the training text (train
-0.75 vs val 2.87 bits per byte). With early stopping it would still win. The character
+0.90 vs val 2.76 bits per byte). With early stopping it would still win. The character
 model is the opposite: at 600 steps it has seen only 2.5 MB and is still improving;
-trained much longer it would close part of the gap, but it would need ~3.4× the steps
+trained much longer it would close part of the gap, but it would need ~3.3× the steps
 to see the same text. With real data (billions of tokens) every entry of a 50k–200k
 vocabulary is well trained and the compression advantage dominates, which is why every
 frontier LLM uses subword tokens. The samples make the same point: the BPE-4096 model
-writes whole words (`"The keeper was clean. The boats cap of every one token ..."`), the
+writes mostly whole words (`"In the light turned away the rocks are computed"`), the
 character model is still at the misspelled-word stage. Run-to-run, the table above is
 reproducible on this machine (fixed seeds); timings vary with load.
 
@@ -488,14 +492,14 @@ measures each with our tokenizer:
 how our two $V = 4096$ tokenizers split the 9,000 numbers 1000–9999. Panel c: the same
 sentence in ten languages (plus code and emoji).
 
-- **Counting and spelling.** `" strawberry"` is `␣st|raw|ber|ry` = `[367, 1134, 580,
-  1047]`. Asking "how many r's?" requires the model to have memorized the spelling of
+- **Counting and spelling.** `" strawberry"` is `␣st|raw|ber|ry` = `[365, 1232, 524,
+  948]`. Asking "how many r's?" requires the model to have memorized the spelling of
   each token inside its embedding; the letters are not in the input. Same for
   reversing a word, rhyming, or character-level edits. (Large models mostly can spell
   their tokens, because spelling appears in training data, but it's indirect.)
 - **Arithmetic.** With the GPT-2 regex, all digits of a number form one chunk and BPE
   splits it however its merges happen to fall: 8 different split shapes for 4-digit
-  numbers (`1|01|0`, `10|20`, `1|7|00`, …). That is every possible shape: each of the 3
+  numbers (`1|01|0`, `10|11`, `2|3|00`, …). That is every possible shape: each of the 3
   gaps between the digits is cut or not, and $2^3 = 8$. The same digit position lands in
   a different token from one number to the next, so column-wise addition has to be
   relearned for every alignment. The GPT-4 regex caps chunks at 3 digits, so the gap
@@ -504,20 +508,20 @@ sentence in ten languages (plus code and emoji).
   makes it consistent); LLaMA-1/2 split every digit; splitting right-to-left (aligned to
   the ones' place) helps further (Singh & Strouse 2024).
 - **Same word, different tokens.** `the`, `␣the`, `The`, `␣The` are four unrelated ids
-  (512, 263, 520, 398) and `␣THE` is three pieces. 468 words of our vocabulary exist both
+  (481, 263, 523, 407) and `␣THE` is three pieces. 457 words of our vocabulary exist both
   with and without a leading space. The model must learn from data that they mean the
   same thing.
-- **Other languages cost more.** Our English-trained tokenizer needs 21 tokens for the
-  English sentence, 29–36 for German, Spanish and French, 51–66 for Chinese, Korean and
-  Japanese, 86–94 for Arabic and Russian, and 141 (6.7×) for Hindi, where every byte is
+- **Other languages cost more.** Our English-trained tokenizer needs 20 tokens for the
+  English sentence, 30–36 for German, Spanish and French, 51–66 for Chinese, Korean and
+  Japanese, 86–94 for Arabic and Russian, and 141 (7×) for Hindi, where every byte is
   a token. Real tokenizers are trained on multilingual data, but the imbalance remains:
   Petrov et al. (2023) find up to ~15× differences in tokenized length for the same text
   across languages, which means higher API prices, a shorter effective context, and less
   training signal per idea for those languages.
 - **Trailing whitespace.** `"The answer is "` ends with a lone `␣` token. In the
-  training text the lone `␣` (id 32) appears 1,721 times and is followed by a digit
-  1,444 times (84%), by whitespace 267 times (16%), and by a letter only three times
-  (0.2%), because the regex glues a space to the following word (`␣answer`). A prompt
+  training text the lone `␣` (id 32) appears 2,080 times and is followed by a digit
+  1,783 times (86%), by whitespace 287 times (14%), and by a letter only three times
+  (0.1%), because the regex glues a space to the following word (`␣answer`). A prompt
   ending in a space puts the model in a state it has barely seen: completions get worse.
   Strip trailing spaces, or use **token healing** (back up one token and constrain the
   next one to start with the removed text, as the `guidance` library does).
@@ -596,11 +600,11 @@ and serving (stop sequences, streaming UTF-8, token-based billing and rate limit
 | | this folder | GPT-2 (2019) | GPT-4o / LLaMA-3 class |
 |---|---|---|---|
 | Algorithm | byte-level BPE | byte-level BPE | byte-level BPE (tiktoken) |
-| Training text | 178 KB English Markdown | WebText (~40 GB) | multilingual web + code, many TB |
+| Training text | 210 KB English Markdown | WebText (~40 GB) | multilingual web + code, many TB |
 | Merges | 3,840 | 50,000 | ~128k–200k vocabulary |
 | Regex | GPT-4 style (a small scanner) | GPT-2 | GPT-4 style and newer |
 | Special tokens | `<|endoftext|>`, ChatML | `<|endoftext|>` | chat roles, tools, end-of-turn, fill-in-the-middle |
-| Speed | ~0.005 s for 178 KB (one thread, cached) | — | Rust, multi-threaded, GB/s |
+| Speed | ~0.006 s for 210 KB (one thread, cached) | — | Rust, multi-threaded, GB/s |
 
 What changes at scale is engineering, not the algorithm: the trainer runs over
 deduplicated chunk counts from a huge sample (exactly our tally of chunks), encoding
@@ -678,7 +682,7 @@ Answer each one out loud in under a minute:
     `--steps 1500`: does it move?
 11. Download GPT-2's merges (the command is at the top of `bpe_check.cpp`), run
     `./run tokenizer/bpe_check` again and confirm our encoder reproduces GPT-2's ids. Then count
-    how many GPT-2 tokens our 178 KB corpus needs vs our tokenizer.
+    how many GPT-2 tokens our 210 KB corpus needs vs our tokenizer.
 12. Add a byte-fallback character tokenizer (characters seen $\ge N$ times + 256 byte
     tokens) and compare its compression and `<unk>`-free guarantee with byte-level BPE.
 

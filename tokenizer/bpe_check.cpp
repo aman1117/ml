@@ -17,7 +17,7 @@
 ///     is not in this repository; without it the comparison is skipped. To get it (456 KB):
 ///         curl --create-dirs -o tokenizer/out/vocab.bpe https://openaipublic.blob.core.windows.net/gpt-2/encodings/main/vocab.bpe
 ///
-///     ./run tokenizer/bpe_check        (~1 s)
+///     ./run tokenizer/bpe_check        (< 1 s)
 #include <filesystem>
 
 #include "common/args.hpp"

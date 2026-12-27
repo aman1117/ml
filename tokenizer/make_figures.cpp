@@ -10,7 +10,7 @@
 ///   - bpb_curves        characters vs BPE mini-GPTs in bits per byte (from bpe_autograd.bin; if that
 ///                       file is missing, the three models are trained first, which takes a few minutes)
 ///
-///     ./run tokenizer/make_figures        (~1 s once bpe_autograd.bin exists)
+///     ./run tokenizer/make_figures        (< 1 s once bpe_autograd.bin exists)
 #include <set>
 
 #include "common/parallel.hpp"
@@ -228,14 +228,17 @@ void fig_failures(const Tokenizer& tok, const std::string& train) {
     fig.grid(2, 2, {.height_ratios = {1, 1.05}, .hspace = 0.2});
 
     Axes& a = fig.cell(0, 0);
-    blank(a, 470, 268);
+    const double width = 470;
+    blank(a, width, 268);
     const std::vector<std::string> words = {" strawberry", " Mississippi", "the", " the", " The", " THE", "The answer is", "The answer is "};
     for (std::size_t k = 0; k < words.size(); ++k) {
         const double y = 248 - 32 * static_cast<double>(k);
         const Ids ids = tok.encode_ordinary(words[k]);
         a.text(128, y, repr(words[k]), ha("right"), va("center"), fontsize(11), mono());
         const double end = token_row(a, 138, y, tok.token_strs(ids), 11);
-        a.text(end + 6, y, repr(ids), va("center"), fontsize(10.5), color(GREY), mono());
+        std::string list = repr(ids);
+        for (Ids some = ids; end + 6 + 0.602 * 10.5 * static_cast<double>(utf8_len(list)) > width; list = replace_all(repr(some), "]", ", …]")) some.pop_back();
+        a.text(end + 6, y, list, va("center"), fontsize(10.5), color(GREY), mono());
     }
     a.set_title("a) The model sees ids, not letters (or case, or spaces)", loc("left"));
 
@@ -302,7 +305,7 @@ void fig_bpb(const std::vector<tokenizer_autograd::Result>& results) {
         ax[1]->plot(step, val, "o-", ms(4), color(col), lw(2)).plot(step, train, "--", color(col), lw(1.4));
         finals.push_back({val.back(), col});
         if (r.best().step != r.last().step)
-            ax[1]->text(static_cast<double>(r.best().step), r.best().val_bpb, f("best {:.2f}", r.best().val_bpb), offset(0, -9), ha("center"), va("top"), fontsize(10.5), color(col));
+            ax[1]->text(static_cast<double>(r.best().step), r.best().val_bpb, f("best {:.2f}", r.best().val_bpb), offset(-8, -9), va("top"), fontsize(10.5), color(col));
         ax[2]->plot(mb, val, "o-", ms(4), color(col), lw(2), label(r.label));
         legend.push_back(line_handle(r.label, color(col), lw(2)));
     }

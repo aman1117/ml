@@ -42,7 +42,7 @@ void units(const Tokenizer& full, const Tokenizer& tok, const Corpus& text) {
     print("     bytes/token train {:.2f}, val {:.2f}   (GPT-4 regex: train {:.2f}, val {:.2f})", bpt(lines, text.train), bpt(lines, text.val), bpt(tok, text.train), bpt(tok, text.val));
     print("     {:,} of {:,} learned tokens glue a word to the next one (GPT-4 regex: {}), e.g. {}", glued.size(), lines.merges.size(), learned_where(tok, glues_words).size(), examples(lines, glued, 8));
     for (const std::string w : {" keeper.", " keeper's"}) print("     {!r:12s} lines: {:18s} regex: {}", w, pieces(lines, w), pieces(tok, w));
-    print("     Without the regex, BPE compresses this text better but spends half its vocabulary on");
+    print("     Without the regex, BPE compresses this text better but spends almost half its vocabulary on");
     print("     word+space+punctuation combinations: 'the␣', '.␣', ',␣' instead of reusable words.");
 }
 
@@ -98,11 +98,9 @@ void failure_modes(const Tokenizer& tok, const std::string& train, const Zipf& z
 
     print("\n  e) Trailing whitespace");
     for (const std::string p : {"The answer is", "The answer is "}) print("     {!r:18s} -> {}", p, pieces(tok, p));
-    const Dict<std::string, i64> after = after_lone_space(tok, z.ids);
-    i64 total = 0;
     std::vector<std::string> list;
-    for (const auto& [kind, n] : most_common(after)) total += n, list.push_back(f("{} {:,}", kind, n));
-    print("     In training, the lone ' ' token (id 32) appears {:,} times. Next token starts with: {}", total, join(list, ", "));
+    for (const auto& [kind, n] : most_common(after_lone_space(tok, z.ids))) list.push_back(f("{} {:,}", kind, n));
+    print("     In training, the lone ' ' token (id 32) appears {:,} times. Next token starts with: {}", z.counts[' '], join(list, ", "));
     print("     A letter almost never follows it (the regex glues the space to the word: ' answer'),");
     print("     so a prompt ending in a space asks the model to continue from a state it has");
     print("     barely seen. Strip trailing spaces from prompts (or use 'token healing').");

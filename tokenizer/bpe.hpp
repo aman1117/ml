@@ -20,7 +20,7 @@
 ///      searched BEFORE the text is cut into chunks, never split, and only allowed when the caller
 ///      says so. Save and load as JSON.
 ///   5. The corpus: ../rnn/input.txt plus the READMEs of the six earlier modules, read at run time
-///      (~197 KB of English Markdown with equations and code). The first 90% is the training split;
+///      (~234 KB of English Markdown with equations and code). The first 90% is the training split;
 ///      the last 10% (the end of transformer/README.md) is held out.
 ///
 /// bpe.cpp trains and saves the tokenizer; bpe_check.cpp compares everything here with slow, simple

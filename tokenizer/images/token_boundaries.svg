@@ -146,18 +146,20 @@
 <rect x="265.73" y="184.23" width="13.22" height="22.69" fill="#cfe2f3" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
 <rect x="280.75" y="184.23" width="13.22" height="22.69" fill="#fde2c4" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
 <rect x="295.77" y="184.23" width="26.47" height="22.69" fill="#d5ecd0" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
-<rect x="324.04" y="184.23" width="26.47" height="22.69" fill="#f6d5e5" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
-<rect x="352.3" y="184.23" width="13.22" height="22.69" fill="#fff2b3" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
+<rect x="324.04" y="184.23" width="13.22" height="22.69" fill="#f6d5e5" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
+<rect x="339.06" y="184.23" width="26.47" height="22.69" fill="#fff2b3" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
 <rect x="367.33" y="184.23" width="13.22" height="22.69" fill="#e1d8f0" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
 <rect x="382.35" y="184.23" width="13.22" height="22.69" fill="#cfe2f3" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
 <rect x="397.37" y="184.23" width="39.71" height="22.69" fill="#fde2c4" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
 <rect x="438.88" y="184.23" width="19.84" height="22.69" fill="#d5ecd0" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
 <rect x="460.52" y="184.23" width="19.84" height="22.69" fill="#f6d5e5" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
-<rect x="482.17" y="184.23" width="26.47" height="22.69" fill="#fff2b3" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
-<rect x="510.43" y="184.23" width="19.84" height="22.69" fill="#e1d8f0" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
-<rect x="6" y="213.11" width="13.22" height="22.69" fill="#cfe2f3" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
-<rect x="21.02" y="213.11" width="19.84" height="22.69" fill="#fde2c4" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
-<rect x="42.67" y="213.11" width="66.2" height="22.69" fill="#d5ecd0" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
+<rect x="482.17" y="184.23" width="13.22" height="22.69" fill="#fff2b3" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
+<rect x="497.19" y="184.23" width="13.22" height="22.69" fill="#e1d8f0" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
+<rect x="512.21" y="184.23" width="19.84" height="22.69" fill="#cfe2f3" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
+<rect x="533.86" y="184.23" width="13.22" height="22.69" fill="#fde2c4" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
+<rect x="6" y="213.11" width="26.47" height="22.69" fill="#cfe2f3" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
+<rect x="34.27" y="213.11" width="19.84" height="22.69" fill="#fde2c4" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
+<rect x="55.91" y="213.11" width="52.95" height="22.69" fill="#d5ecd0" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
 <rect x="110.66" y="213.11" width="13.22" height="22.69" fill="#f6d5e5" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
 <rect x="125.69" y="213.11" width="19.84" height="22.69" fill="#fff2b3" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
 <rect x="147.33" y="213.11" width="13.22" height="22.69" fill="#e1d8f0" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
@@ -186,13 +188,13 @@
 <rect x="6" y="242" width="13.22" height="22.69" fill="#cfe2f3" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
 <rect x="21.02" y="242" width="13.22" height="22.69" fill="#fde2c4" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
 <rect x="36.04" y="242" width="19.84" height="22.69" fill="#d5ecd0" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
-<rect x="57.69" y="242" width="19.84" height="22.69" fill="#f6d5e5" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
-<rect x="79.33" y="242" width="19.84" height="22.69" fill="#fff2b3" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
+<rect x="57.69" y="242" width="26.47" height="22.69" fill="#f6d5e5" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
+<rect x="85.95" y="242" width="13.22" height="22.69" fill="#fff2b3" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
 <rect x="100.98" y="242" width="19.84" height="22.69" fill="#e1d8f0" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
 <rect x="122.62" y="242" width="19.84" height="22.69" fill="#cfe2f3" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
 <rect x="144.26" y="242" width="19.84" height="22.69" fill="#fde2c4" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
-<rect x="165.91" y="242" width="19.84" height="22.69" fill="#d5ecd0" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
-<rect x="187.55" y="242" width="13.22" height="22.69" fill="#f6d5e5" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
+<rect x="165.91" y="242" width="13.22" height="22.69" fill="#d5ecd0" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
+<rect x="180.93" y="242" width="19.84" height="22.69" fill="#f6d5e5" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
 <rect x="202.57" y="242" width="19.84" height="22.69" fill="#fff2b3" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
 <rect x="224.22" y="242" width="13.22" height="22.69" fill="#e1d8f0" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
 <rect x="239.24" y="242" width="19.84" height="22.69" fill="#cfe2f3" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
@@ -238,24 +240,25 @@
 <rect x="441.95" y="338.95" width="13.22" height="22.69" fill="#cfe2f3" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
 <rect x="6" y="367.84" width="19.84" height="22.69" fill="#cfe2f3" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
 <rect x="27.64" y="367.84" width="19.84" height="22.69" fill="#fde2c4" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
-<rect x="49.29" y="367.84" width="19.84" height="22.69" fill="#d5ecd0" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
-<rect x="70.93" y="367.84" width="19.84" height="22.69" fill="#f6d5e5" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
+<rect x="49.29" y="367.84" width="26.47" height="22.69" fill="#d5ecd0" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
+<rect x="77.55" y="367.84" width="13.22" height="22.69" fill="#f6d5e5" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
 <rect x="92.58" y="367.84" width="19.84" height="22.69" fill="#fff2b3" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
 <rect x="114.22" y="367.84" width="33.09" height="22.69" fill="#e1d8f0" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
-<rect x="149.11" y="367.84" width="19.84" height="22.69" fill="#cfe2f3" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
-<rect x="170.75" y="367.84" width="13.22" height="22.69" fill="#fde2c4" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
+<rect x="149.11" y="367.84" width="13.22" height="22.69" fill="#cfe2f3" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
+<rect x="164.13" y="367.84" width="19.84" height="22.69" fill="#fde2c4" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
 <rect x="185.77" y="367.84" width="19.84" height="22.69" fill="#d5ecd0" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
 <rect x="207.42" y="367.84" width="13.22" height="22.69" fill="#f6d5e5" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
-<rect x="222.44" y="367.84" width="33.09" height="22.69" fill="#fff2b3" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
-<rect x="257.33" y="367.84" width="19.84" height="22.69" fill="#e1d8f0" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
-<rect x="278.97" y="367.84" width="13.22" height="22.69" fill="#cfe2f3" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
-<rect x="293.99" y="367.84" width="13.22" height="22.69" fill="#fde2c4" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
-<rect x="309.02" y="367.84" width="33.09" height="22.69" fill="#d5ecd0" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
-<rect x="343.9" y="367.84" width="33.09" height="22.69" fill="#f6d5e5" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
-<rect x="378.79" y="367.84" width="33.09" height="22.69" fill="#fff2b3" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
-<rect x="413.68" y="367.84" width="33.09" height="22.69" fill="#e1d8f0" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
-<rect x="448.57" y="367.84" width="33.09" height="22.69" fill="#cfe2f3" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
-<rect x="483.46" y="367.84" width="33.09" height="22.69" fill="#fde2c4" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
+<rect x="222.44" y="367.84" width="19.84" height="22.69" fill="#fff2b3" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
+<rect x="244.08" y="367.84" width="19.84" height="22.69" fill="#e1d8f0" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
+<rect x="265.73" y="367.84" width="19.84" height="22.69" fill="#cfe2f3" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
+<rect x="287.37" y="367.84" width="13.22" height="22.69" fill="#fde2c4" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
+<rect x="302.39" y="367.84" width="13.22" height="22.69" fill="#d5ecd0" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
+<rect x="317.42" y="367.84" width="33.09" height="22.69" fill="#f6d5e5" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
+<rect x="352.3" y="367.84" width="33.09" height="22.69" fill="#fff2b3" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
+<rect x="387.19" y="367.84" width="33.09" height="22.69" fill="#e1d8f0" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
+<rect x="422.08" y="367.84" width="33.09" height="22.69" fill="#cfe2f3" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
+<rect x="456.97" y="367.84" width="33.09" height="22.69" fill="#fde2c4" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
+<rect x="491.86" y="367.84" width="33.09" height="22.69" fill="#d5ecd0" rx="3" ry="3" stroke="#777777" stroke-width="0.7"/>
 <text x="6" y="46.3" font-size="12.5" fill="#1a1a1a" font-weight="bold">bytes (V = 256): 127 tokens for 127 bytes (1.00 bytes/token)</text>
 <text x="12.61" y="72.71" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">T</text>
 <text x="27.63" y="72.71" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">h</text>
@@ -384,7 +387,7 @@
 <text x="547.82" y="130.47" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">\xe5</text>
 <text x="582.71" y="130.47" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">\xa1</text>
 <text x="617.6" y="130.47" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">\x94</text>
-<text x="6" y="172.14" font-size="12.5" fill="#1a1a1a" font-weight="bold">BPE-512: 76 tokens for 127 bytes (1.67 bytes/token)</text>
+<text x="6" y="172.14" font-size="12.5" fill="#1a1a1a" font-weight="bold">BPE-512: 78 tokens for 127 bytes (1.63 bytes/token)</text>
 <text x="12.61" y="198.55" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">T</text>
 <text x="30.94" y="198.55" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">he</text>
 <text x="55.9" y="198.55" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">␣ke</text>
@@ -400,18 +403,20 @@
 <text x="272.34" y="198.55" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">␣</text>
 <text x="287.36" y="198.55" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">B</text>
 <text x="309" y="198.55" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">ack</text>
-<text x="337.27" y="198.55" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">pro</text>
-<text x="358.92" y="198.55" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">p</text>
+<text x="330.65" y="198.55" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">p</text>
+<text x="352.29" y="198.55" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">rop</text>
 <text x="373.94" y="198.55" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">a</text>
 <text x="388.96" y="198.55" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">g</text>
 <text x="417.23" y="198.55" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">ation</text>
 <text x="448.8" y="198.55" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">␣c</text>
 <text x="470.45" y="198.55" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">om</text>
-<text x="495.4" y="198.55" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">put</text>
-<text x="520.36" y="198.55" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">es</text>
-<text x="12.61" y="227.43" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">t</text>
-<text x="30.94" y="227.43" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">he</text>
-<text x="75.77" y="227.43" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">␣gradient</text>
+<text x="488.78" y="198.55" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">p</text>
+<text x="503.8" y="198.55" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">u</text>
+<text x="522.13" y="198.55" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">te</text>
+<text x="540.47" y="198.55" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">s</text>
+<text x="19.23" y="227.43" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">the</text>
+<text x="44.19" y="227.43" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">␣g</text>
+<text x="82.39" y="227.43" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">radient</text>
 <text x="117.27" y="227.43" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">:</text>
 <text x="135.61" y="227.43" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">␣d</text>
 <text x="153.94" y="227.43" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">W</text>
@@ -440,13 +445,13 @@
 <text x="12.61" y="256.31" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">L</text>
 <text x="27.63" y="256.31" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">e</text>
 <text x="45.97" y="256.31" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">␣g</text>
-<text x="67.61" y="256.31" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">ar</text>
-<text x="89.25" y="256.31" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">di</text>
+<text x="70.92" y="256.31" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">ard</text>
+<text x="92.57" y="256.31" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">i</text>
 <text x="110.9" y="256.31" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">en</text>
 <text x="132.54" y="256.31" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">␣a</text>
 <text x="154.19" y="256.31" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">ll</text>
-<text x="175.83" y="256.31" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">um</text>
-<text x="194.16" y="256.31" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">a</text>
+<text x="172.52" y="256.31" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">u</text>
+<text x="190.85" y="256.31" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">ma</text>
 <text x="212.5" y="256.31" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">␣l</text>
 <text x="230.83" y="256.31" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">a</text>
 <text x="249.16" y="256.31" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">␣l</text>
@@ -461,7 +466,7 @@
 <text x="463.82" y="256.31" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">\xe5</text>
 <text x="498.71" y="256.31" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">\xa1</text>
 <text x="533.6" y="256.31" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">\x94</text>
-<text x="6" y="297.98" font-size="12.5" fill="#1a1a1a" font-weight="bold">BPE-4096: 49 tokens for 127 bytes (2.59 bytes/token)</text>
+<text x="6" y="297.98" font-size="12.5" fill="#1a1a1a" font-weight="bold">BPE-4096: 50 tokens for 127 bytes (2.54 bytes/token)</text>
 <text x="19.23" y="324.39" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">The</text>
 <text x="60.74" y="324.39" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">␣keeper</text>
 <text x="98.94" y="324.39" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">␣l</text>
@@ -493,23 +498,24 @@
 <text x="448.56" y="353.27" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">)</text>
 <text x="15.92" y="382.15" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">Le</text>
 <text x="37.57" y="382.15" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">␣g</text>
-<text x="59.21" y="382.15" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">ar</text>
-<text x="80.85" y="382.15" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">di</text>
+<text x="62.52" y="382.15" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">ard</text>
+<text x="84.17" y="382.15" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">i</text>
 <text x="102.5" y="382.15" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">en</text>
 <text x="130.76" y="382.15" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">␣all</text>
-<text x="159.03" y="382.15" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">um</text>
-<text x="177.36" y="382.15" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">a</text>
+<text x="155.72" y="382.15" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">u</text>
+<text x="174.05" y="382.15" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">ma</text>
 <text x="195.7" y="382.15" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">␣l</text>
 <text x="214.03" y="382.15" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">a</text>
-<text x="238.98" y="382.15" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">␣lam</text>
-<text x="267.25" y="382.15" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">pe</text>
-<text x="285.58" y="382.15" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">.</text>
-<text x="300.6" y="382.15" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">␣</text>
-<text x="325.56" y="382.15" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">\xe7</text>
-<text x="360.45" y="382.15" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">\x81</text>
-<text x="395.34" y="382.15" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">\xaf</text>
-<text x="430.22" y="382.15" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">\xe5</text>
-<text x="465.11" y="382.15" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">\xa1</text>
-<text x="500" y="382.15" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">\x94</text>
+<text x="232.36" y="382.15" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">␣l</text>
+<text x="254.01" y="382.15" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">am</text>
+<text x="275.65" y="382.15" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">pe</text>
+<text x="293.98" y="382.15" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">.</text>
+<text x="309" y="382.15" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">␣</text>
+<text x="333.96" y="382.15" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">\xe7</text>
+<text x="368.85" y="382.15" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">\x81</text>
+<text x="403.74" y="382.15" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">\xaf</text>
+<text x="438.62" y="382.15" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">\xe5</text>
+<text x="473.51" y="382.15" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">\xa1</text>
+<text x="508.4" y="382.15" font-size="11" fill="#1a1a1a" text-anchor="middle" class="m">\x94</text>
 <text x="391" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">Token boundaries (each box is one token; ␣ = space, \xNN = one byte of a multi-byte character)</text>
 </svg>
