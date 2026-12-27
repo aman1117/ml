@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="88.87 -1 758.26 750.8" width="1011.02" height="1001.07" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="94.87" y="49.8" width="746.26" height="331.28"/></clipPath>
+<clipPath id="c1"><rect x="94.87" y="412.52" width="746.26" height="331.28"/></clipPath>
+</defs>
+<rect x="88.87" y="-1" width="758.26" height="750.8" fill="#ffffff"/>
+<path d="M201.87 104.93L307.51 139.42" fill="none" stroke="black" stroke-width="1.8"/>
+<path d="M312.38 141.01L305.3 142.07 307.29 135.99Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M409.36 147.78L713.22 147.78" fill="none" stroke="black" stroke-width="1.8"/>
+<path d="M718.34 147.78L711.94 150.98 711.94 144.58Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M409.36 170.33L515.27 222.21" fill="none" stroke="black" stroke-width="1.8"/>
+<path d="M519.87 224.46L512.72 224.52 515.53 218.77Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M409.36 312.42L515.31 258.36" fill="none" stroke="black" stroke-width="1.8"/>
+<path d="M519.87 256.04L515.63 261.8 512.72 256.09Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M616.85 224.46L713.83 172.74" fill="none" stroke="black" stroke-width="1.8"/>
+<path d="M718.34 170.33L714.2 176.17 711.19 170.52Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M201.87 204.16L307.51 169.67" fill="none" stroke="black" stroke-width="1.8"/>
+<path d="M312.38 168.08L307.29 173.11 305.3 167.02Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="107.15" y="76.74" width="94.72" height="47.36" fill="#fff3d6" rx="3.61" ry="3.61" stroke="black" stroke-width="1.8"/>
+<rect x="107.15" y="184.99" width="94.72" height="47.36" fill="#d8ecff" rx="3.61" ry="3.61" stroke="black" stroke-width="1.8"/>
+<rect x="314.64" y="302.27" width="94.72" height="47.36" fill="#fff3d6" rx="3.61" ry="3.61" stroke="black" stroke-width="1.8"/>
+<rect x="314.64" y="130.86" width="94.72" height="47.36" fill="white" rx="3.61" ry="3.61" stroke="black" stroke-width="1.8"/>
+<rect x="522.13" y="216.57" width="94.72" height="47.36" fill="white" rx="3.61" ry="3.61" stroke="black" stroke-width="1.8"/>
+<rect x="720.6" y="130.86" width="94.72" height="47.36" fill="#ffd6d6" rx="3.61" ry="3.61" stroke="black" stroke-width="1.8"/>
+<text x="154.51" y="96.13" font-size="13" fill="#1a1a1a" text-anchor="middle">w</text>
+<text x="154.51" y="111.73" font-size="13" fill="#1a1a1a" text-anchor="middle">= 2</text>
+<text x="154.51" y="204.38" font-size="13" fill="#1a1a1a" text-anchor="middle">x</text>
+<text x="154.51" y="219.98" font-size="13" fill="#1a1a1a" text-anchor="middle">= 3</text>
+<text x="362" y="321.66" font-size="13" fill="#1a1a1a" text-anchor="middle">b</text>
+<text x="362" y="337.26" font-size="13" fill="#1a1a1a" text-anchor="middle">= 1</text>
+<text x="362" y="150.26" font-size="13" fill="#1a1a1a" text-anchor="middle">a = w · x</text>
+<text x="362" y="165.86" font-size="13" fill="#1a1a1a" text-anchor="middle">= 6</text>
+<text x="569.49" y="235.96" font-size="13" fill="#1a1a1a" text-anchor="middle">c = a + b</text>
+<text x="569.49" y="251.56" font-size="13" fill="#1a1a1a" text-anchor="middle">= 7</text>
+<text x="767.96" y="150.26" font-size="13" fill="#1a1a1a" text-anchor="middle">L = a · c</text>
+<text x="767.96" y="165.86" font-size="13" fill="#1a1a1a" text-anchor="middle">= 42</text>
+<text x="468" y="41.86" font-size="14" fill="#1f5fbf" text-anchor="middle" font-weight="bold">1. FORWARD: every operation computes its value and remembers where it came from</text>
+<path d="M312.38 503.73L207.35 469.44" fill="none" stroke="#c62828" stroke-width="2.4"/>
+<path d="M201.87 467.65L209.83 466.46 207.6 473.31Z" fill="#c62828" stroke="#c62828" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M718.34 510.5L415.12 510.5" fill="none" stroke="#c62828" stroke-width="2.4"/>
+<path d="M409.36 510.5L416.56 506.9 416.56 514.1Z" fill="#c62828" stroke="#c62828" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M519.87 587.18L414.53 535.59" fill="none" stroke="#c62828" stroke-width="2.4"/>
+<path d="M409.36 533.05L417.41 532.99 414.24 539.45Z" fill="#c62828" stroke="#c62828" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M519.87 618.76L414.49 672.52" fill="none" stroke="#c62828" stroke-width="2.4"/>
+<path d="M409.36 675.14L414.14 668.66 417.41 675.07Z" fill="#c62828" stroke="#c62828" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M718.34 533.05L621.93 584.47" fill="none" stroke="#c62828" stroke-width="2.4"/>
+<path d="M616.85 587.18L621.51 580.62 624.9 586.97Z" fill="#c62828" stroke="#c62828" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="107.15" y="439.46" width="94.72" height="47.36" fill="#fff3d6" rx="3.61" ry="3.61" stroke="black" stroke-width="1.8"/>
+<rect x="107.15" y="547.71" width="94.72" height="47.36" fill="#d8ecff" rx="3.61" ry="3.61" stroke="black" stroke-width="1.8"/>
+<rect x="314.64" y="664.99" width="94.72" height="47.36" fill="#fff3d6" rx="3.61" ry="3.61" stroke="black" stroke-width="1.8"/>
+<rect x="314.64" y="493.58" width="94.72" height="47.36" fill="white" rx="3.61" ry="3.61" stroke="black" stroke-width="1.8"/>
+<rect x="522.13" y="579.29" width="94.72" height="47.36" fill="white" rx="3.61" ry="3.61" stroke="black" stroke-width="1.8"/>
+<rect x="720.6" y="493.58" width="94.72" height="47.36" fill="#ffd6d6" rx="3.61" ry="3.61" stroke="black" stroke-width="1.8"/>
+<text x="154.51" y="458.85" font-size="13" fill="#1a1a1a" text-anchor="middle">w</text>
+<text x="154.51" y="474.45" font-size="13" fill="#1a1a1a" text-anchor="middle">= 2</text>
+<text x="154.51" y="567.1" font-size="13" fill="#1a1a1a" text-anchor="middle">x</text>
+<text x="154.51" y="582.7" font-size="13" fill="#1a1a1a" text-anchor="middle">= 3</text>
+<text x="362" y="684.38" font-size="13" fill="#1a1a1a" text-anchor="middle">b</text>
+<text x="362" y="699.98" font-size="13" fill="#1a1a1a" text-anchor="middle">= 1</text>
+<text x="362" y="512.98" font-size="13" fill="#1a1a1a" text-anchor="middle">a = w · x</text>
+<text x="362" y="528.58" font-size="13" fill="#1a1a1a" text-anchor="middle">= 6</text>
+<text x="569.49" y="598.68" font-size="13" fill="#1a1a1a" text-anchor="middle">c = a + b</text>
+<text x="569.49" y="614.28" font-size="13" fill="#1a1a1a" text-anchor="middle">= 7</text>
+<text x="767.96" y="512.98" font-size="13" fill="#1a1a1a" text-anchor="middle">L = a · c</text>
+<text x="767.96" y="528.58" font-size="13" fill="#1a1a1a" text-anchor="middle">= 42</text>
+<rect x="245.93" y="455.64" width="65.25" height="15" fill="white" rx="1.5" ry="1.5"/>
+<text x="278.55" y="466.51" font-size="12.5" fill="#c62828" text-anchor="middle">13 × x = 39</text>
+<rect x="539.3" y="486.31" width="51.35" height="15" fill="white" rx="1.5" ry="1.5"/>
+<text x="564.98" y="497.19" font-size="12.5" fill="#c62828" text-anchor="middle">1 × c = 7</text>
+<rect x="467.54" y="541.34" width="9.95" height="15" fill="white" rx="1.5" ry="1.5"/>
+<text x="472.51" y="552.22" font-size="12.5" fill="#c62828" text-anchor="middle">6</text>
+<rect x="469.79" y="647.34" width="9.95" height="15" fill="white" rx="1.5" ry="1.5"/>
+<text x="474.77" y="658.22" font-size="12.5" fill="#c62828" text-anchor="middle">6</text>
+<rect x="658.49" y="568.4" width="52.05" height="15" fill="white" rx="1.5" ry="1.5"/>
+<text x="684.51" y="579.28" font-size="12.5" fill="#c62828" text-anchor="middle">1 × a = 6</text>
+<text x="260.51" y="563.25" font-size="11" fill="#555555" text-anchor="middle">x is data:</text>
+<text x="260.51" y="576.45" font-size="11" fill="#555555" text-anchor="middle">no gradient</text>
+<text x="154.51" y="502.28" font-size="12.5" fill="#c62828" text-anchor="middle" font-weight="bold">∂L/∂w = 39</text>
+<text x="362" y="727.82" font-size="12.5" fill="#c62828" text-anchor="middle" font-weight="bold">∂L/∂b = 6</text>
+<text x="362" y="556.41" font-size="12.5" fill="#c62828" text-anchor="middle" font-weight="bold">∂L/∂a = 7 + 6 = 13</text>
+<text x="569.49" y="642.11" font-size="12.5" fill="#c62828" text-anchor="middle" font-weight="bold">∂L/∂c = 6</text>
+<text x="767.96" y="556.41" font-size="12.5" fill="#c62828" text-anchor="middle" font-weight="bold">∂L/∂L = 1</text>
+<text x="468" y="404.58" font-size="14" fill="#c62828" text-anchor="middle" font-weight="bold">2. BACKWARD: every operation sends gradients to its inputs, from right to left</text>
+<text x="468" y="18" font-size="16" fill="#1a1a1a" text-anchor="middle" font-weight="bold">A computation graph: the calculation draws it, the gradients walk back through it</text>
+</svg>

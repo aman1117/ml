@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="115.35 -1 741.3 765.2" width="988.4" height="1020.27" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="121.35" y="49.8" width="729.3" height="215.17"/></clipPath>
+<clipPath id="c1"><rect x="121.35" y="296.41" width="729.3" height="215.17"/></clipPath>
+<clipPath id="c2"><rect x="121.35" y="543.03" width="729.3" height="215.17"/></clipPath>
+</defs>
+<rect x="115.35" y="-1" width="741.3" height="765.2" fill="#ffffff"/>
+<rect x="155.79" y="96.78" width="41.8" height="41.8" fill="white" stroke="black" stroke-width="1.2"/>
+<rect x="197.59" y="96.78" width="41.8" height="41.8" fill="white" stroke="black" stroke-width="1.2"/>
+<rect x="155.79" y="138.58" width="41.8" height="41.8" fill="white" stroke="black" stroke-width="1.2"/>
+<rect x="197.59" y="138.58" width="41.8" height="41.8" fill="white" stroke="black" stroke-width="1.2"/>
+<rect x="155.79" y="180.38" width="41.8" height="41.8" fill="white" stroke="black" stroke-width="1.2"/>
+<rect x="197.59" y="180.38" width="41.8" height="41.8" fill="white" stroke="black" stroke-width="1.2"/>
+<rect x="289.55" y="117.68" width="41.8" height="41.8" fill="#fff3d6" stroke="black" stroke-width="1.2"/>
+<rect x="331.34" y="117.68" width="41.8" height="41.8" fill="#ffe08a" stroke="black" stroke-width="1.2"/>
+<rect x="289.55" y="159.48" width="41.8" height="41.8" fill="#fff3d6" stroke="black" stroke-width="1.2"/>
+<rect x="331.34" y="159.48" width="41.8" height="41.8" fill="#fff3d6" stroke="black" stroke-width="1.2"/>
+<rect x="427.48" y="96.78" width="41.8" height="41.8" fill="white" stroke="black" stroke-width="1.2"/>
+<rect x="469.28" y="96.78" width="41.8" height="41.8" fill="#ffe08a" stroke="black" stroke-width="1.2"/>
+<rect x="427.48" y="138.58" width="41.8" height="41.8" fill="white" stroke="black" stroke-width="1.2"/>
+<rect x="469.28" y="138.58" width="41.8" height="41.8" fill="#ffe08a" stroke="black" stroke-width="1.2"/>
+<rect x="427.48" y="180.38" width="41.8" height="41.8" fill="white" stroke="black" stroke-width="1.2"/>
+<rect x="469.28" y="180.38" width="41.8" height="41.8" fill="#ffe08a" stroke="black" stroke-width="1.2"/>
+<text x="176.69" y="121.32" font-size="13.5" fill="#1a1a1a" text-anchor="middle">1</text>
+<text x="218.49" y="121.32" font-size="13.5" fill="#1a1a1a" text-anchor="middle">2</text>
+<text x="176.69" y="163.12" font-size="13.5" fill="#1a1a1a" text-anchor="middle">3</text>
+<text x="218.49" y="163.12" font-size="13.5" fill="#1a1a1a" text-anchor="middle">4</text>
+<text x="176.69" y="204.92" font-size="13.5" fill="#1a1a1a" text-anchor="middle">0</text>
+<text x="218.49" y="204.92" font-size="13.5" fill="#1a1a1a" text-anchor="middle">1</text>
+<text x="197.59" y="86.73" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">X (3, 2)</text>
+<text x="264.47" y="164.88" font-size="20" fill="#1a1a1a" text-anchor="middle">@</text>
+<text x="310.45" y="142.22" font-size="13.5" fill="#1a1a1a" text-anchor="middle">1</text>
+<text x="352.24" y="142.22" font-size="13.5" fill="#1a1a1a" text-anchor="middle">0</text>
+<text x="310.45" y="184.02" font-size="13.5" fill="#1a1a1a" text-anchor="middle">2</text>
+<text x="352.24" y="184.02" font-size="13.5" fill="#1a1a1a" text-anchor="middle">1</text>
+<text x="331.34" y="107.63" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">W (2, 2)</text>
+<text x="398.22" y="164.88" font-size="20" fill="#1a1a1a" text-anchor="middle">=</text>
+<text x="448.38" y="121.32" font-size="13.5" fill="#1a1a1a" text-anchor="middle">5</text>
+<text x="490.18" y="121.32" font-size="13.5" fill="#1a1a1a" text-anchor="middle">2</text>
+<text x="448.38" y="163.12" font-size="13.5" fill="#1a1a1a" text-anchor="middle">11</text>
+<text x="490.18" y="163.12" font-size="13.5" fill="#1a1a1a" text-anchor="middle">4</text>
+<text x="448.38" y="204.92" font-size="13.5" fill="#1a1a1a" text-anchor="middle">2</text>
+<text x="490.18" y="204.92" font-size="13.5" fill="#1a1a1a" text-anchor="middle">1</text>
+<text x="469.28" y="86.73" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Y (3, 2)</text>
+<text x="548.7" y="136.6" font-size="12.5" fill="#1a1a1a">One weight, W[0, 1], is used once per example:</text>
+<text x="548.7" y="154.1" font-size="12.5" fill="#1a1a1a">it changes the whole yellow column of Y,</text>
+<text x="548.7" y="171.6" font-size="12.5" fill="#1a1a1a">each time multiplied by X[n, 0].</text>
+<text x="548.7" y="189.1" font-size="12.5" fill="#1a1a1a">So its gradient is a sum over the examples.</text>
+<text x="486" y="41.86" font-size="14" fill="#1f5fbf" text-anchor="middle" font-weight="bold">FORWARD: Y = X W</text>
+<rect x="155.79" y="364.29" width="41.8" height="41.8" fill="#bfe3ff" stroke="black" stroke-width="1.2"/>
+<rect x="197.59" y="364.29" width="41.8" height="41.8" fill="#bfe3ff" stroke="black" stroke-width="1.2"/>
+<rect x="239.39" y="364.29" width="41.8" height="41.8" fill="#bfe3ff" stroke="black" stroke-width="1.2"/>
+<rect x="155.79" y="406.09" width="41.8" height="41.8" fill="white" stroke="black" stroke-width="1.2"/>
+<rect x="197.59" y="406.09" width="41.8" height="41.8" fill="white" stroke="black" stroke-width="1.2"/>
+<rect x="239.39" y="406.09" width="41.8" height="41.8" fill="white" stroke="black" stroke-width="1.2"/>
+<rect x="331.34" y="343.39" width="41.8" height="41.8" fill="white" stroke="black" stroke-width="1.2"/>
+<rect x="373.14" y="343.39" width="41.8" height="41.8" fill="#ffd59e" stroke="black" stroke-width="1.2"/>
+<rect x="331.34" y="385.19" width="41.8" height="41.8" fill="white" stroke="black" stroke-width="1.2"/>
+<rect x="373.14" y="385.19" width="41.8" height="41.8" fill="#ffd59e" stroke="black" stroke-width="1.2"/>
+<rect x="331.34" y="426.99" width="41.8" height="41.8" fill="white" stroke="black" stroke-width="1.2"/>
+<rect x="373.14" y="426.99" width="41.8" height="41.8" fill="#ffd59e" stroke="black" stroke-width="1.2"/>
+<rect x="469.28" y="364.29" width="41.8" height="41.8" fill="white" stroke="black" stroke-width="1.2"/>
+<rect x="511.08" y="364.29" width="41.8" height="41.8" fill="#9be29b" stroke="black" stroke-width="1.2"/>
+<rect x="469.28" y="406.09" width="41.8" height="41.8" fill="white" stroke="black" stroke-width="1.2"/>
+<rect x="511.08" y="406.09" width="41.8" height="41.8" fill="white" stroke="black" stroke-width="1.2"/>
+<text x="176.69" y="388.84" font-size="13.5" fill="#1a1a1a" text-anchor="middle">1</text>
+<text x="218.49" y="388.84" font-size="13.5" fill="#1a1a1a" text-anchor="middle">3</text>
+<text x="260.29" y="388.84" font-size="13.5" fill="#1a1a1a" text-anchor="middle">0</text>
+<text x="176.69" y="430.63" font-size="13.5" fill="#1a1a1a" text-anchor="middle">2</text>
+<text x="218.49" y="430.63" font-size="13.5" fill="#1a1a1a" text-anchor="middle">4</text>
+<text x="260.29" y="430.63" font-size="13.5" fill="#1a1a1a" text-anchor="middle">1</text>
+<text x="218.49" y="354.25" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Xᵀ (2, 3)</text>
+<text x="306.27" y="411.49" font-size="20" fill="#1a1a1a" text-anchor="middle">@</text>
+<text x="352.24" y="367.94" font-size="13.5" fill="#1a1a1a" text-anchor="middle">1</text>
+<text x="394.04" y="367.94" font-size="13.5" fill="#1a1a1a" text-anchor="middle">0</text>
+<text x="352.24" y="409.73" font-size="13.5" fill="#1a1a1a" text-anchor="middle">0</text>
+<text x="394.04" y="409.73" font-size="13.5" fill="#1a1a1a" text-anchor="middle">2</text>
+<text x="352.24" y="451.53" font-size="13.5" fill="#1a1a1a" text-anchor="middle">1</text>
+<text x="394.04" y="451.53" font-size="13.5" fill="#1a1a1a" text-anchor="middle">1</text>
+<text x="373.14" y="333.35" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">G = ∂L/∂Y (3, 2)</text>
+<text x="440.02" y="411.49" font-size="20" fill="#1a1a1a" text-anchor="middle">=</text>
+<text x="490.18" y="388.84" font-size="13.5" fill="#1a1a1a" text-anchor="middle">1</text>
+<text x="531.98" y="388.84" font-size="13.5" fill="#1a1a1a" text-anchor="middle">6</text>
+<text x="490.18" y="430.63" font-size="13.5" fill="#1a1a1a" text-anchor="middle">3</text>
+<text x="531.98" y="430.63" font-size="13.5" fill="#1a1a1a" text-anchor="middle">9</text>
+<text x="511.08" y="354.25" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">∂L/∂W (2, 2)</text>
+<text x="594.68" y="399.85" font-size="13" fill="#1a1a1a">green = blue row · orange column</text>
+<text x="594.68" y="419.35" font-size="13" fill="#1a1a1a">1·0 + 3·2 + 0·1 = 6</text>
+<text x="486" y="288.47" font-size="14" fill="#c62828" text-anchor="middle" font-weight="bold" xml:space="preserve">BACKWARD to W:  ∂L/∂W = Xᵀ G</text>
+<rect x="155.79" y="590.01" width="41.8" height="41.8" fill="white" stroke="black" stroke-width="1.2"/>
+<rect x="197.59" y="590.01" width="41.8" height="41.8" fill="white" stroke="black" stroke-width="1.2"/>
+<rect x="155.79" y="631.8" width="41.8" height="41.8" fill="white" stroke="black" stroke-width="1.2"/>
+<rect x="197.59" y="631.8" width="41.8" height="41.8" fill="white" stroke="black" stroke-width="1.2"/>
+<rect x="155.79" y="673.6" width="41.8" height="41.8" fill="#bfe3ff" stroke="black" stroke-width="1.2"/>
+<rect x="197.59" y="673.6" width="41.8" height="41.8" fill="#bfe3ff" stroke="black" stroke-width="1.2"/>
+<rect x="289.55" y="610.9" width="41.8" height="41.8" fill="white" stroke="black" stroke-width="1.2"/>
+<rect x="331.34" y="610.9" width="41.8" height="41.8" fill="#ffd59e" stroke="black" stroke-width="1.2"/>
+<rect x="289.55" y="652.7" width="41.8" height="41.8" fill="white" stroke="black" stroke-width="1.2"/>
+<rect x="331.34" y="652.7" width="41.8" height="41.8" fill="#ffd59e" stroke="black" stroke-width="1.2"/>
+<rect x="427.48" y="590.01" width="41.8" height="41.8" fill="white" stroke="black" stroke-width="1.2"/>
+<rect x="469.28" y="590.01" width="41.8" height="41.8" fill="white" stroke="black" stroke-width="1.2"/>
+<rect x="427.48" y="631.8" width="41.8" height="41.8" fill="white" stroke="black" stroke-width="1.2"/>
+<rect x="469.28" y="631.8" width="41.8" height="41.8" fill="white" stroke="black" stroke-width="1.2"/>
+<rect x="427.48" y="673.6" width="41.8" height="41.8" fill="white" stroke="black" stroke-width="1.2"/>
+<rect x="469.28" y="673.6" width="41.8" height="41.8" fill="#9be29b" stroke="black" stroke-width="1.2"/>
+<text x="176.69" y="614.55" font-size="13.5" fill="#1a1a1a" text-anchor="middle">1</text>
+<text x="218.49" y="614.55" font-size="13.5" fill="#1a1a1a" text-anchor="middle">0</text>
+<text x="176.69" y="656.35" font-size="13.5" fill="#1a1a1a" text-anchor="middle">0</text>
+<text x="218.49" y="656.35" font-size="13.5" fill="#1a1a1a" text-anchor="middle">2</text>
+<text x="176.69" y="698.15" font-size="13.5" fill="#1a1a1a" text-anchor="middle">1</text>
+<text x="218.49" y="698.15" font-size="13.5" fill="#1a1a1a" text-anchor="middle">1</text>
+<text x="197.59" y="579.96" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">G (3, 2)</text>
+<text x="264.47" y="658.1" font-size="20" fill="#1a1a1a" text-anchor="middle">@</text>
+<text x="310.45" y="635.45" font-size="13.5" fill="#1a1a1a" text-anchor="middle">1</text>
+<text x="352.24" y="635.45" font-size="13.5" fill="#1a1a1a" text-anchor="middle">2</text>
+<text x="310.45" y="677.25" font-size="13.5" fill="#1a1a1a" text-anchor="middle">0</text>
+<text x="352.24" y="677.25" font-size="13.5" fill="#1a1a1a" text-anchor="middle">1</text>
+<text x="331.34" y="600.86" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Wᵀ (2, 2)</text>
+<text x="398.22" y="658.1" font-size="20" fill="#1a1a1a" text-anchor="middle">=</text>
+<text x="448.38" y="614.55" font-size="13.5" fill="#1a1a1a" text-anchor="middle">1</text>
+<text x="490.18" y="614.55" font-size="13.5" fill="#1a1a1a" text-anchor="middle">2</text>
+<text x="448.38" y="656.35" font-size="13.5" fill="#1a1a1a" text-anchor="middle">0</text>
+<text x="490.18" y="656.35" font-size="13.5" fill="#1a1a1a" text-anchor="middle">2</text>
+<text x="448.38" y="698.15" font-size="13.5" fill="#1a1a1a" text-anchor="middle">1</text>
+<text x="490.18" y="698.15" font-size="13.5" fill="#1a1a1a" text-anchor="middle">3</text>
+<text x="469.28" y="579.96" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">∂L/∂X (3, 2)</text>
+<text x="552.88" y="646.46" font-size="13" fill="#1a1a1a">green = blue row · orange column</text>
+<text x="552.88" y="665.96" font-size="13" fill="#1a1a1a">1·2 + 1·1 = 3</text>
+<text x="486" y="535.09" font-size="14" fill="#c62828" text-anchor="middle" font-weight="bold" xml:space="preserve">BACKWARD to X:  ∂L/∂X = G Wᵀ</text>
+<text x="486" y="18" font-size="16" fill="#1a1a1a" text-anchor="middle" font-weight="bold">The pullback of a matrix product: two more matrix products</text>
+</svg>

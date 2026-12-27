@@ -9,6 +9,7 @@
 
 #include <deque>
 #include <memory>
+#include <unordered_set>
 
 #include "autograd/tensor.hpp"
 #include "common/archive.hpp"

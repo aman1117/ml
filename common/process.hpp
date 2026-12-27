@@ -27,7 +27,8 @@ class Child {
     ~Child();
     Child(const Child&) = delete;
     int wait();
-    void stop();
+    void stop();   ///< ask it to end (SIGTERM on Linux and macOS) and wait for it
+    void kill();   ///< end it at once, like a power cut: it cannot clean up
 
   private:
     std::intptr_t handle_ = -1;

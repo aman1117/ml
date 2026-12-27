@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="75.1 -1 821.79 650" width="1095.72" height="866.67" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="81.1" y="49.8" width="809.79" height="280.88"/></clipPath>
+<clipPath id="c1"><rect x="81.1" y="362.12" width="809.79" height="280.88"/></clipPath>
+</defs>
+<rect x="75.1" y="-1" width="821.79" height="650" fill="#ffffff"/>
+<rect x="110.95" y="122.92" width="48.08" height="48.08" fill="white" stroke="black" stroke-width="1.2"/>
+<rect x="159.04" y="122.92" width="48.08" height="48.08" fill="white" stroke="black" stroke-width="1.2"/>
+<rect x="110.95" y="171.01" width="48.08" height="48.08" fill="white" stroke="black" stroke-width="1.2"/>
+<rect x="159.04" y="171.01" width="48.08" height="48.08" fill="white" stroke="black" stroke-width="1.2"/>
+<rect x="110.95" y="219.09" width="48.08" height="48.08" fill="white" stroke="black" stroke-width="1.2"/>
+<rect x="159.04" y="219.09" width="48.08" height="48.08" fill="white" stroke="black" stroke-width="1.2"/>
+<rect x="293.67" y="171.01" width="48.08" height="48.08" fill="#fff3d6" stroke="black" stroke-width="1.2"/>
+<rect x="341.75" y="171.01" width="48.08" height="48.08" fill="#fff3d6" stroke="black" stroke-width="1.2"/>
+<rect x="486" y="122.92" width="48.08" height="48.08" fill="#fff3d6" stroke="black" stroke-width="1.2"/>
+<rect x="534.08" y="122.92" width="48.08" height="48.08" fill="#fff3d6" stroke="black" stroke-width="1.2"/>
+<rect x="486" y="171.01" width="48.08" height="48.08" fill="#fff3d6" stroke="black" stroke-width="1.2"/>
+<rect x="534.08" y="171.01" width="48.08" height="48.08" fill="#fff3d6" stroke="black" stroke-width="1.2"/>
+<rect x="486" y="219.09" width="48.08" height="48.08" fill="#fff3d6" stroke="black" stroke-width="1.2"/>
+<rect x="534.08" y="219.09" width="48.08" height="48.08" fill="#fff3d6" stroke="black" stroke-width="1.2"/>
+<rect x="678.33" y="122.92" width="48.08" height="48.08" fill="white" stroke="black" stroke-width="1.2"/>
+<rect x="726.41" y="122.92" width="48.08" height="48.08" fill="white" stroke="black" stroke-width="1.2"/>
+<rect x="678.33" y="171.01" width="48.08" height="48.08" fill="white" stroke="black" stroke-width="1.2"/>
+<rect x="726.41" y="171.01" width="48.08" height="48.08" fill="white" stroke="black" stroke-width="1.2"/>
+<rect x="678.33" y="219.09" width="48.08" height="48.08" fill="white" stroke="black" stroke-width="1.2"/>
+<rect x="726.41" y="219.09" width="48.08" height="48.08" fill="white" stroke="black" stroke-width="1.2"/>
+<text x="135" y="150.61" font-size="13.5" fill="#1a1a1a" text-anchor="middle">1</text>
+<text x="183.08" y="150.61" font-size="13.5" fill="#1a1a1a" text-anchor="middle">1</text>
+<text x="135" y="198.69" font-size="13.5" fill="#1a1a1a" text-anchor="middle">2</text>
+<text x="183.08" y="198.69" font-size="13.5" fill="#1a1a1a" text-anchor="middle">2</text>
+<text x="135" y="246.78" font-size="13.5" fill="#1a1a1a" text-anchor="middle">3</text>
+<text x="183.08" y="246.78" font-size="13.5" fill="#1a1a1a" text-anchor="middle">3</text>
+<text x="159.04" y="111.75" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">X W (3 examples)</text>
+<text x="245.59" y="200.99" font-size="22" fill="#1a1a1a" text-anchor="middle">+</text>
+<text x="317.71" y="198.69" font-size="13.5" fill="#1a1a1a" text-anchor="middle">10</text>
+<text x="365.79" y="198.69" font-size="13.5" fill="#1a1a1a" text-anchor="middle">20</text>
+<text x="341.75" y="159.83" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">b (one row)</text>
+<text x="437.92" y="200.99" font-size="22" fill="#1a1a1a" text-anchor="middle">→</text>
+<text x="437.92" y="163.47" font-size="13" fill="#1f5fbf" text-anchor="middle" font-weight="bold">copy</text>
+<text x="510.04" y="150.61" font-size="13.5" fill="#1a1a1a" text-anchor="middle">10</text>
+<text x="558.12" y="150.61" font-size="13.5" fill="#1a1a1a" text-anchor="middle">20</text>
+<text x="510.04" y="198.69" font-size="13.5" fill="#1a1a1a" text-anchor="middle">10</text>
+<text x="558.12" y="198.69" font-size="13.5" fill="#1a1a1a" text-anchor="middle">20</text>
+<text x="510.04" y="246.78" font-size="13.5" fill="#1a1a1a" text-anchor="middle">10</text>
+<text x="558.12" y="246.78" font-size="13.5" fill="#1a1a1a" text-anchor="middle">20</text>
+<text x="534.08" y="111.75" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">b, used 3 times</text>
+<text x="630.25" y="200.99" font-size="22" fill="#1a1a1a" text-anchor="middle">=</text>
+<text x="702.37" y="150.61" font-size="13.5" fill="#1a1a1a" text-anchor="middle">11</text>
+<text x="750.46" y="150.61" font-size="13.5" fill="#1a1a1a" text-anchor="middle">21</text>
+<text x="702.37" y="198.69" font-size="13.5" fill="#1a1a1a" text-anchor="middle">12</text>
+<text x="750.46" y="198.69" font-size="13.5" fill="#1a1a1a" text-anchor="middle">22</text>
+<text x="702.37" y="246.78" font-size="13.5" fill="#1a1a1a" text-anchor="middle">13</text>
+<text x="750.46" y="246.78" font-size="13.5" fill="#1a1a1a" text-anchor="middle">23</text>
+<text x="726.41" y="111.75" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Z</text>
+<text x="495.62" y="306.61" font-size="12.5" fill="#555555" text-anchor="middle">The computer does not really copy b. It reads the same row three times.</text>
+<text x="486" y="41.86" font-size="14" fill="#1f5fbf" text-anchor="middle" font-weight="bold">FORWARD: b is one row, and every example uses it</text>
+<rect x="110.95" y="435.24" width="48.08" height="48.08" fill="#ffd59e" stroke="black" stroke-width="1.2"/>
+<rect x="159.04" y="435.24" width="48.08" height="48.08" fill="white" stroke="black" stroke-width="1.2"/>
+<rect x="110.95" y="483.33" width="48.08" height="48.08" fill="#ffd59e" stroke="black" stroke-width="1.2"/>
+<rect x="159.04" y="483.33" width="48.08" height="48.08" fill="white" stroke="black" stroke-width="1.2"/>
+<rect x="110.95" y="531.41" width="48.08" height="48.08" fill="#ffd59e" stroke="black" stroke-width="1.2"/>
+<rect x="159.04" y="531.41" width="48.08" height="48.08" fill="white" stroke="black" stroke-width="1.2"/>
+<rect x="341.75" y="483.33" width="48.08" height="48.08" fill="#ffd59e" stroke="black" stroke-width="1.2"/>
+<rect x="389.83" y="483.33" width="48.08" height="48.08" fill="#fff6f6" stroke="black" stroke-width="1.2"/>
+<text x="135" y="462.93" font-size="13.5" fill="#1a1a1a" text-anchor="middle">1</text>
+<text x="183.08" y="462.93" font-size="13.5" fill="#1a1a1a" text-anchor="middle">2</text>
+<text x="135" y="511.01" font-size="13.5" fill="#1a1a1a" text-anchor="middle">3</text>
+<text x="183.08" y="511.01" font-size="13.5" fill="#1a1a1a" text-anchor="middle">4</text>
+<text x="135" y="559.1" font-size="13.5" fill="#1a1a1a" text-anchor="middle">5</text>
+<text x="183.08" y="559.1" font-size="13.5" fill="#1a1a1a" text-anchor="middle">6</text>
+<text x="159.04" y="424.07" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">∂L/∂Z (arrives)</text>
+<text x="274.44" y="513.31" font-size="22" fill="#1a1a1a" text-anchor="middle">→</text>
+<text x="274.44" y="475.79" font-size="13" fill="#c62828" text-anchor="middle" font-weight="bold">sum</text>
+<text x="365.79" y="511.01" font-size="13.5" fill="#1a1a1a" text-anchor="middle">9</text>
+<text x="413.88" y="511.01" font-size="13.5" fill="#1a1a1a" text-anchor="middle">12</text>
+<text x="389.83" y="472.15" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">∂L/∂b (one row)</text>
+<text x="505.23" y="500.89" font-size="13.5" fill="#1a1a1a">three uses, three gradients, added up:</text>
+<text x="505.23" y="521.14" font-size="13.5" fill="#1a1a1a" xml:space="preserve">1 + 3 + 5 = 9   and   2 + 4 + 6 = 12</text>
+<text x="495.62" y="618.93" font-size="12.5" fill="#555555" text-anchor="middle">The gradient always has the shape of the value: b is (2), so ∂L/∂b is (2), not (3, 2).</text>
+<text x="486" y="354.18" font-size="14" fill="#c62828" text-anchor="middle" font-weight="bold">BACKWARD: the gradients of all copies are summed</text>
+<text x="486" y="18" font-size="16" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Broadcasting: copied on the way forward, summed on the way back</text>
+</svg>

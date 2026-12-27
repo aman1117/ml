@@ -33,6 +33,7 @@ template <class T> class Optimizer {
                 }
                 ++k;
             }
+        if (Profiler* p = Profiler::active()) p->skip();  // the update is not part of the next operation
     }
     const std::vector<ParamGroup<T>>& groups() const { return groups_; }
 

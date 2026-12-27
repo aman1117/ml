@@ -104,9 +104,10 @@ int Child::wait() {
     handle_ = -1;
     return static_cast<int>(code);
 }
-void Child::stop() {
+void Child::kill() {
     if (handle_ != -1) TerminateProcess(reinterpret_cast<HANDLE>(handle_), 1), wait();
 }
+void Child::stop() { kill(); }
 std::string self_path() {
     char buf[4096];
     GetModuleFileNameA(nullptr, buf, sizeof buf);
@@ -195,7 +196,10 @@ int Child::wait() {
     return status_code(st);
 }
 void Child::stop() {
-    if (handle_ > 0) kill(static_cast<pid_t>(handle_), SIGTERM), wait();
+    if (handle_ > 0) ::kill(static_cast<pid_t>(handle_), SIGTERM), wait();
+}
+void Child::kill() {
+    if (handle_ > 0) ::kill(static_cast<pid_t>(handle_), SIGKILL), wait();
 }
 std::string self_path() {
 #if defined(__APPLE__)

@@ -18,12 +18,13 @@
 
 #include <atomic>
 #include <bit>
+#include <chrono>
 #include <cmath>
 #include <functional>
 #include <memory>
 #include <numbers>
 #include <string>
-#include <unordered_set>
+#include <unordered_map>
 #include <utility>
 #include <vector>
 
@@ -55,6 +56,98 @@ inline TorchRng& torch_rng() {
 }
 inline void manual_seed(u64 seed) { torch_rng().manual_seed(seed); }
 
+/// Where does the time of a training step go? While a Profiler is alive, the engine measures every
+/// operation of this thread. Without one it only tests a pointer.
+///
+///     Profiler p;
+///     ... one training step ...
+///     for (const auto& r : p.table(10)) print("{:14} {:5} {:8.4f} {:8.4f}", r.op, r.calls, r.forward, r.backward);
+///
+/// Forward time = time since the previous tensor was created, so work between two operations counts
+/// for the second one (call skip() to leave it out). Backward time = time inside the pullback. What
+/// a checkpoint runs again counts under its own name. "leaf" = tensors made from plain numbers.
+class Profiler {
+  public:
+    struct Row {
+        std::string op;
+        i64 calls = 0;                     ///< forward runs
+        double forward = 0, backward = 0;  ///< seconds
+    };
+    Profiler() : before_(active()) {
+        active() = this;
+        skip();
+    }
+    ~Profiler() {
+        active() = before_;
+        if (before_) before_->skip();
+    }
+    Profiler(const Profiler&) = delete;
+    Profiler& operator=(const Profiler&) = delete;
+
+    /// The n operations that took the most time, forward and backward together, slowest first.
+    std::vector<Row> table(std::size_t n = 10) const {
+        std::vector<Row> rows = rows_;
+        std::stable_sort(rows.begin(), rows.end(), [](const Row& a, const Row& b) { return a.forward + a.backward > b.forward + b.backward; });
+        if (rows.size() > n) rows.resize(n);
+        return rows;
+    }
+    /// Charge nobody for the time since the last event.
+    void skip() { last_ = Clock::now(); }
+
+    // The engine calls these.
+    static Profiler*& active() {
+        thread_local Profiler* p = nullptr;
+        return p;
+    }
+    void ran_forward(const char* op) {
+        const double s = lap();
+        Row& r = row(op);
+        r.forward += s;
+        ++r.calls;
+    }
+    void ran_backward(const char* op) {
+        const double s = lap();
+        row(op).backward += s;
+    }
+
+  private:
+    using Clock = std::chrono::steady_clock;
+    double lap() {
+        const auto now = Clock::now();
+        return std::chrono::duration<double>(now - std::exchange(last_, now)).count();
+    }
+    Row& row(const char* op) {
+        for (Row& r : rows_) if (r.op == op) return r;
+        rows_.push_back({op, 0, 0, 0});
+        return rows_.back();
+    }
+    std::vector<Row> rows_;
+    Clock::time_point last_;
+    Profiler* before_;
+};
+
+template <class T> class Tensor;
+
+namespace detail {
+/// Give a variable another value until the end of the block, also when an exception ends it.
+template <class V> class Scoped {
+  public:
+    Scoped(V& variable, V value) : variable_(variable), before_(std::exchange(variable, std::move(value))) {}
+    ~Scoped() { variable_ = std::move(before_); }
+    Scoped(const Scoped&) = delete;
+    Scoped& operator=(const Scoped&) = delete;
+
+  private:
+    V& variable_;
+    V before_;
+};
+/// While checkpoint() runs its part without a graph, the values from outside that the part uses.
+template <class T> std::vector<Tensor<T>>*& outside_values() {
+    thread_local std::vector<Tensor<T>>* list = nullptr;
+    return list;
+}
+}  // namespace detail
+
 template <class T> struct Node {
     Array<T> value;
     Array<T> grad;                                      // dL/d(value); empty until backward() reaches it
@@ -62,6 +155,7 @@ template <class T> struct Node {
     bool released = false;                              // backward() has used the pullback and dropped it
     std::vector<std::shared_ptr<Node>> parents;         // the inputs of the operation
     std::function<void(const Array<T>&)> pullback;      // dL/d(this) -> adds to the parents' grads
+    std::function<void(Array<T>&)> on_grad;             // leaves only: see Tensor::on_grad
     const char* op = "leaf";
     u64 id = 0;                                         // creation order: inputs always have smaller ids
 
@@ -73,6 +167,21 @@ template <class T> struct Node {
         if (g.shape() != value.shape()) g = std::move(g).reshape(value.shape());
         if (grad.shape() == value.shape() && !grad.empty()) grad += g;
         else grad = std::move(g);
+    }
+    /// The same for a gradient that belongs to positions lo, lo + 1, ... of one axis, added in
+    /// place: with a full-size array for every slice, a loop over T time steps would cost T^2.
+    void add_grad_slice(i64 lo, const Array<T>& g, int axis) {
+        if (!needs_grad) return;
+        if (grad.shape() != value.shape()) grad = Array<T>(value.shape());
+        i64 outer = 1, inner = 1;
+        for (int d = 0; d < axis; ++d) outer *= value.dim(d);
+        for (int d = axis + 1; d < value.ndim(); ++d) inner *= value.dim(d);
+        const i64 n = value.dim(axis), m = g.dim(axis);
+        for (i64 o = 0; o < outer; ++o) {
+            T* to = grad.data() + (o * n + lo) * inner;
+            const T* from = g.data() + o * m * inner;
+            for (i64 i = 0; i < m * inner; ++i) to[i] += from[i];
+        }
     }
     /// Release long chains one node at a time instead of recursively (a recurrent network over
     /// thousands of steps would otherwise overflow the call stack).
@@ -95,18 +204,21 @@ template <class T> class Tensor {
   public:
     using NodePtr = std::shared_ptr<Node<T>>;
     Tensor() = default;
-    explicit Tensor(Array<T> value, bool needs_grad = false) : n_(std::make_shared<Node<T>>()) {
-        n_->value = std::move(value);
+    explicit Tensor(Array<T> value, bool needs_grad = false) {
+        create(std::move(value), "leaf");
         n_->needs_grad = needs_grad;
-        n_->id = next_id();
     }
     /// The result of an operation. The pullback is kept only if some input needs a gradient.
     Tensor(Array<T> value, const char* op, std::initializer_list<Tensor> inputs, std::function<void(const Array<T>&)> pullback)
         : Tensor(std::move(value), op, std::vector<Tensor>(inputs), std::move(pullback)) {}
-    Tensor(Array<T> value, const char* op, const std::vector<Tensor>& inputs, std::function<void(const Array<T>&)> pullback)
-        : Tensor(std::move(value)) {
-        n_->op = op;
-        if (!grad_enabled()) return;
+    Tensor(Array<T> value, const char* op, const std::vector<Tensor>& inputs, std::function<void(const Array<T>&)> pullback) {
+        create(std::move(value), op);
+        if (!grad_enabled()) {
+            if (auto* list = detail::outside_values<T>())
+                for (const Tensor& t : inputs)
+                    if (t.needs_grad() && std::none_of(list->begin(), list->end(), [&](const Tensor& o) { return o.n_ == t.n_; })) list->push_back(t);
+            return;
+        }
         for (const Tensor& t : inputs) n_->needs_grad |= t.needs_grad();
         if (!n_->needs_grad) return;
         for (const Tensor& t : inputs) n_->parents.push_back(t.n_);
@@ -140,37 +252,57 @@ template <class T> class Tensor {
         if (size() != 1) throw std::invalid_argument("backward() starts from a single number (the loss)");
         backward(Array<T>(shape(), T{1}));
     }
-    /// Start from dL/d(this) = seed.
-    void backward(const Array<T>& seed) const {
+    /// Start from dL/d(this) = seed. Values older than the id `since` receive their gradient but
+    /// are not walked through: checkpoint() leaves them to the backward pass that called it.
+    void backward(const Array<T>& seed, u64 since = 0) const {
         if (!needs_grad()) throw std::logic_error("backward(): nothing in this graph needs a gradient");
-        // Collect everything the loss depends on. Ids grow with time, so sorting by id puts every
-        // operation after its inputs; walking that order backwards is all the scheduling we need.
+        // Collect everything the loss depends on, and count how often each value is used. Ids grow
+        // with time, so sorting by id puts every operation after its inputs; walking that order
+        // backwards is all the scheduling we need.
         std::vector<NodePtr> order;
-        std::unordered_set<Node<T>*> seen;
+        std::unordered_map<Node<T>*, int> uses = {{n_.get(), 1}};  // the seed is one use of the loss
         std::vector<NodePtr> todo = {n_};
         while (!todo.empty()) {
             NodePtr n = std::move(todo.back());
             todo.pop_back();
-            if (!seen.insert(n.get()).second) continue;
             for (const NodePtr& p : n->parents)
-                if (p->needs_grad) todo.push_back(p);
+                if (p->needs_grad && p->id >= since && uses[p.get()]++ == 0) todo.push_back(p);
             order.push_back(std::move(n));
         }
         std::sort(order.begin(), order.end(), [](const NodePtr& a, const NodePtr& b) { return a->id > b->id; });
+        // One use of p has sent its gradient. After the last one, the gradient is complete.
+        const auto arrived = [&uses](Node<T>& p) {
+            const auto it = uses.find(&p);
+            if (it != uses.end() && --it->second == 0 && p.on_grad && !p.grad.empty()) p.on_grad(p.grad);
+        };
+        Profiler* const profiler = Profiler::active();
         n_->add_grad(seed);
+        arrived(*n_);
         for (NodePtr& n : order) {
-            if (n->grad.empty()) continue;
-            if (n->released)  // silently stopping here would give wrong gradients
+            if (n->released && !n->grad.empty())  // silently stopping here would give wrong gradients
                 throw std::logic_error(std::string("backward(): the graph behind this '") + n->op + "' was released by an earlier backward(). Run the forward pass again, "
                                        "add the losses before a single backward(), or detach() the shared value");
             if (!n->pullback) continue;  // only leaves (parameters, inputs) keep their gradient
-            n->pullback(n->grad);
+            if (profiler) profiler->skip();
+            if (!n->grad.empty()) n->pullback(n->grad);
+            if (profiler) profiler->ran_backward(n->op);
+            for (const NodePtr& p : n->parents) arrived(*p);
             n->grad = Array<T>();
             n->pullback = nullptr;
             n->parents.clear();
             n->released = true;
             n.reset();  // no later pullback needs this value: free it now, unless someone else holds it
         }
+        if (profiler) profiler->skip();
+    }
+    /// Call fn once per backward(), as soon as the last operation that uses this leaf has added its
+    /// gradient, while the rest of the backward pass still has to run. fn receives the leaf's whole
+    /// gradient (with what earlier backward() calls left there) and may change it in place.
+    /// Data-parallel training starts sending gradients from here. A leaf has one hook: a new one
+    /// replaces it, on_grad(nullptr) removes it. A leaf that the loss does not use is not called.
+    void on_grad(std::function<void(Array<T>&)> fn) const {
+        if (n_->pullback || n_->released) throw std::logic_error("on_grad() is for leaves (parameters, inputs), not for the result of an operation");
+        n_->on_grad = std::move(fn);
     }
 
     // Shape operations, as methods because they read naturally that way.
@@ -200,9 +332,7 @@ template <class T> class Tensor {
         lo = std::clamp<i64>(lo, 0, n), hi = std::clamp<i64>(hi, lo, n);
         const auto a = n_;
         return Tensor(n_->value.slice(lo, hi, axis), "slice", {*this}, [a, lo, axis](const Array<T>& g) {
-            Array<T> full(a->value.shape());
-            full.set_slice(lo, g, axis);
-            a->add_grad(std::move(full));
+            a->add_grad_slice(lo, g, axis);
         });
     }
     /// Rows (or other slices) by position, repeats allowed. Negative positions count from the end.
@@ -225,9 +355,13 @@ template <class T> class Tensor {
     }
 
   private:
-    static u64 next_id() {
-        static std::atomic<u64> id{0};
-        return ++id;
+    void create(Array<T> value, const char* op) {
+        static std::atomic<u64> ids{0};
+        n_ = std::make_shared<Node<T>>();
+        n_->value = std::move(value);
+        n_->op = op;
+        n_->id = ++ids;
+        if (Profiler* p = Profiler::active()) p->ran_forward(op);
     }
     NodePtr n_;
 };
@@ -276,7 +410,7 @@ template <class T, class F, class D> Tensor<T> elementwise(const Tensor<T>& a, c
     parallel_for(a.size(), 16384, [&](i64 lo, i64 hi) {
         for (i64 i = lo; i < hi; ++i) out[i] = fn(in[i]);
     });
-    if (!grad_enabled() || !a.needs_grad()) return Tensor<T>(std::move(y));
+    if (!grad_enabled() || !a.needs_grad()) return Tensor<T>(std::move(y), name, {a}, nullptr);
     const auto x = a.node();
     auto keep = std::make_shared<Array<T>>(y);
     return Tensor<T>(std::move(y), name, {a}, [x, keep, deriv](const Array<T>& g) {
@@ -426,6 +560,7 @@ template <class T> Tensor<T> matmul(const Tensor<T>& a, const Tensor<T>& b) {
 template <class T> Tensor<T> linear(const Tensor<T>& x, const Tensor<T>& W, const Tensor<T>& b = {}) {
     const i64 in = W.dim(0), out = W.dim(1), rows = x.size() / std::max<i64>(1, in);
     if (x.dim(-1) != in) shape_error("linear", x.shape(), W.shape());
+    if (b.defined() && b.size() != out) shape_error("linear bias", W.shape(), b.shape());
     Shape s = x.shape();
     s.back() = out;
     Array<T> y(s);
@@ -477,6 +612,7 @@ template <class T> Tensor<T> stack(const std::vector<Tensor<T>>& parts, int axis
 /// Where mask is true, replace the value by a constant (and stop the gradient there).
 template <class T> Tensor<T> masked_fill(const Tensor<T>& a, const Mask& mask, std::type_identity_t<T> c) {
     const Mask m = broadcast_to(mask, a.shape());
+    if (m.shape() != a.shape()) shape_error("masked_fill", a.shape(), mask.shape());
     const auto x = a.node();
     return Tensor<T>(where(m, c, a.value()), "masked_fill", {a}, [x, m](const Array<T>& g) { x->add_grad(where(m, T{0}, g)); });
 }
@@ -611,6 +747,8 @@ template <class T> Tensor<T> embedding(const Tensor<T>& table, const ArrI& idx) 
 /// gamma * (x - mean) / sqrt(var + eps) + beta over the last axis.
 template <class T> Tensor<T> layer_norm(const Tensor<T>& x, const Tensor<T>& gamma, const Tensor<T>& beta, double eps = 1e-5) {
     const i64 D = x.dim(-1), rows = x.size() / D;
+    if (gamma.size() != D) shape_error("layer_norm gamma", x.shape(), gamma.shape());
+    if (beta.defined() && beta.size() != D) shape_error("layer_norm beta", x.shape(), beta.shape());
     auto z = std::make_shared<Array<T>>(x.shape());  // the normalised x
     auto inv = std::make_shared<std::vector<T>>(static_cast<std::size_t>(rows));
     Array<T> y(x.shape());
@@ -656,6 +794,7 @@ template <class T> Tensor<T> layer_norm(const Tensor<T>& x, const Tensor<T>& gam
 /// gamma * x / sqrt(mean(x^2) + eps) over the last axis: LayerNorm without centring.
 template <class T> Tensor<T> rms_norm(const Tensor<T>& x, const Tensor<T>& gamma, double eps = 1e-5) {
     const i64 D = x.dim(-1), rows = x.size() / D;
+    if (gamma.size() != D) shape_error("rms_norm gamma", x.shape(), gamma.shape());
     auto z = std::make_shared<Array<T>>(x.shape());
     auto inv = std::make_shared<std::vector<T>>(static_cast<std::size_t>(rows));
     Array<T> y(x.shape());
@@ -784,7 +923,8 @@ Tensor<T> attention(const Tensor<T>& q, const Tensor<T>& k, const Tensor<T>& v, 
 /// product of a filter with the patch under it.
 template <class T> Tensor<T> conv2d(const Tensor<T>& x, const Tensor<T>& w, const Tensor<T>& b, i64 stride = 1, i64 padding = 0) {
     const i64 N = x.dim(0), C = x.dim(1), H = x.dim(2), W = x.dim(3), F = w.dim(0), kh = w.dim(2), kw = w.dim(3);
-    if (w.dim(1) != C) shape_error("conv2d", x.shape(), w.shape());
+    if (w.dim(1) != C || kh > H + 2 * padding || kw > W + 2 * padding) shape_error("conv2d", x.shape(), w.shape());
+    if (b.defined() && b.size() != F) shape_error("conv2d bias", w.shape(), b.shape());
     const i64 oh = (H + 2 * padding - kh) / stride + 1, ow = (W + 2 * padding - kw) / stride + 1, P = C * kh * kw, L = oh * ow;
     auto cols = std::make_shared<Array<T>>(Shape{N, P, L});  // im2col: every patch as a column
     Array<T> y({N, F, oh, ow});
@@ -844,6 +984,7 @@ template <class T> Tensor<T> conv2d(const Tensor<T>& x, const Tensor<T>& w, cons
 template <class T> Tensor<T> max_pool2d(const Tensor<T>& x, i64 size, i64 stride = 0) {
     if (stride == 0) stride = size;
     const i64 N = x.dim(0), C = x.dim(1), H = x.dim(2), W = x.dim(3), oh = (H - size) / stride + 1, ow = (W - size) / stride + 1;
+    if (size > H || size > W) shape_error("max_pool2d", x.shape(), {size, size});
     Array<T> y({N, C, oh, ow});
     auto from = std::make_shared<std::vector<i64>>(static_cast<std::size_t>(y.size()));
     for (i64 p = 0; p < N * C; ++p)
@@ -869,27 +1010,25 @@ template <class T> Tensor<T> max_pool2d(const Tensor<T>& x, i64 size, i64 stride
 /// Run part of a network without storing its intermediate values, and recompute them when the
 /// backward pass needs them: less memory for more time (activation checkpointing).
 /// The second run draws the same numbers from torch_rng(), so dropout drops the same units again.
-/// `part` may use parameters freely, but a tensor computed outside must come in through x: the
-/// graph does not see the ones that `part` captures.
+/// `part` may use parameters and other tensors from outside: the first run writes down which ones,
+/// so the graph knows them as inputs and waits for their gradients.
 template <class T> Tensor<T> checkpoint(std::function<Tensor<T>(const Tensor<T>&)> part, const Tensor<T>& x) {
     const TorchRng rng = torch_rng();
+    std::vector<Tensor<T>> inputs = {x};
     Array<T> y;
     {
         const NoGrad off;
+        const detail::Scoped list(detail::outside_values<T>(), &inputs);
         y = part(x).value();
     }
     const auto xn = x.node();
-    // x is the only graph input we can see; parameters used inside `part` get their gradients
-    // directly when the recomputed piece runs its own backward pass.
-    Tensor<T> gate(Array<T>(Shape{1}), true);
-    return Tensor<T>(std::move(y), "checkpoint", {x, gate}, [xn, part, rng](const Array<T>& g) {
-        Tensor<T> again(xn->value, true);
-        const bool before = grad_enabled();
-        const TorchRng now = std::exchange(torch_rng(), rng);
-        grad_enabled() = true;
-        part(again).backward(g);
-        grad_enabled() = before;
-        torch_rng() = now;
+    return Tensor<T>(std::move(y), "checkpoint", inputs, [xn, part, rng](const Array<T>& g) {
+        const Tensor<T> again(xn->value, true);
+        {
+            const detail::Scoped recording(grad_enabled(), true);
+            const detail::Scoped generator(torch_rng(), rng);
+            part(again).backward(g, again.node()->id);  // stops at the values from outside
+        }
         if (again.has_grad()) xn->add_grad(again.grad());
     });
 }

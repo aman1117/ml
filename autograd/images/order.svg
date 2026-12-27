@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="42.14 -1 851.72 592.4" width="1135.63" height="789.87" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="48.14" y="24.92" width="839.72" height="560.48"/></clipPath>
+</defs>
+<rect x="42.14" y="-1" width="851.72" height="592.4" fill="#ffffff"/>
+<rect x="80.17" y="367.21" width="377.49" height="206.84" fill="#f3faf3" rx="6.21" ry="6.21" stroke="#267326" stroke-width="1.8"/>
+<rect x="488.68" y="367.21" width="377.49" height="206.84" fill="#fff6f6" rx="6.21" ry="6.21" stroke="#c62828" stroke-width="1.8"/>
+<path d="M138.08 180.02Q333.55 15.83 525.1 176.73" fill="none" stroke="#888888" stroke-width="1.8"/>
+<path d="M529.02 180.02L522.06 178.35 526.18 173.45Z" fill="#888888" stroke="#888888" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M272.53 180.02Q400.78 72.29 525.1 176.73" fill="none" stroke="#888888" stroke-width="1.8"/>
+<path d="M529.02 180.02L522.06 178.35 526.18 173.45Z" fill="#888888" stroke="#888888" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M406.98 180.02Q535.22 72.29 659.55 176.73" fill="none" stroke="#888888" stroke-width="1.8"/>
+<path d="M663.47 180.02L656.51 178.35 660.63 173.45Z" fill="#888888" stroke="#888888" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M541.43 180.02Q602.45 128.76 659.55 176.73" fill="none" stroke="#b35900" stroke-width="2.8"/>
+<path d="M663.47 180.02L656.51 178.35 660.63 173.45Z" fill="#b35900" stroke="#b35900" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M541.43 180.02Q669.67 72.29 794 176.73" fill="none" stroke="#b35900" stroke-width="2.8"/>
+<path d="M797.92 180.02L790.96 178.35 795.07 173.45Z" fill="#b35900" stroke="#b35900" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M675.88 180.02Q736.9 128.76 794 176.73" fill="none" stroke="#888888" stroke-width="1.8"/>
+<path d="M797.92 180.02L790.96 178.35 795.07 173.45Z" fill="#888888" stroke="#888888" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M824.81 302.57L511.24 302.57" fill="none" stroke="#c62828" stroke-width="3"/>
+<path d="M504.2 302.57L513 298.17 513 306.97Z" fill="#c62828" stroke="#c62828" stroke-width="0.6" stroke-linejoin="round"/>
+<circle cx="131.88" cy="212.08" r="29.99" fill="#fff3d6" stroke="black" stroke-width="1.8"/>
+<text x="131.88" y="263.11" font-size="11.5" fill="#555555" text-anchor="middle">id 1</text>
+<circle cx="266.33" cy="212.08" r="29.99" fill="#d8ecff" stroke="black" stroke-width="1.8"/>
+<text x="266.33" y="263.11" font-size="11.5" fill="#555555" text-anchor="middle">id 2</text>
+<circle cx="400.78" cy="212.08" r="29.99" fill="#fff3d6" stroke="black" stroke-width="1.8"/>
+<text x="400.78" y="263.11" font-size="11.5" fill="#555555" text-anchor="middle">id 3</text>
+<circle cx="535.22" cy="212.08" r="29.99" fill="white" stroke="black" stroke-width="1.8"/>
+<text x="535.22" y="263.11" font-size="11.5" fill="#555555" text-anchor="middle">id 4</text>
+<circle cx="669.67" cy="212.08" r="29.99" fill="white" stroke="black" stroke-width="1.8"/>
+<text x="669.67" y="263.11" font-size="11.5" fill="#555555" text-anchor="middle">id 5</text>
+<circle cx="804.12" cy="212.08" r="29.99" fill="#ffd6d6" stroke="black" stroke-width="1.8"/>
+<text x="804.12" y="263.11" font-size="11.5" fill="#555555" text-anchor="middle">id 6</text>
+<text x="664.5" y="322.67" font-size="13" fill="#c62828" text-anchor="middle" font-weight="bold">backward: L, then c, then a</text>
+<text x="281.84" y="298.45" font-size="12.5" fill="#1a1a1a" text-anchor="middle">Creation order = topological order:</text>
+<text x="281.84" y="313.45" font-size="12.5" fill="#1a1a1a" text-anchor="middle">every arrow points to the right.</text>
+<text x="268.91" y="391.54" font-size="13.5" fill="#267326" text-anchor="middle" font-weight="bold">Right: L, c, a</text>
+<text x="98.27" y="430.06" font-size="12.5" fill="#1a1a1a">L sends 7 to a and 6 to c</text>
+<text x="98.27" y="462.12" font-size="12.5" fill="#1a1a1a">c sends 6 to a: now 7 + 6 = 13</text>
+<text x="98.27" y="494.18" font-size="12.5" fill="#1a1a1a">a is complete and sends 13 × 3 to w</text>
+<text x="268.91" y="551.85" font-size="13.5" fill="#267326" text-anchor="middle" font-weight="bold">∂L/∂w = 39</text>
+<text x="677.43" y="391.54" font-size="13.5" fill="#c62828" text-anchor="middle" font-weight="bold">Wrong: L, a, c</text>
+<text x="506.78" y="430.06" font-size="12.5" fill="#1a1a1a">L sends 7 to a and 6 to c</text>
+<text x="506.78" y="462.12" font-size="12.5" fill="#1a1a1a">a does not wait: it sends 7 × 3 to w</text>
+<text x="506.78" y="494.18" font-size="12.5" fill="#1a1a1a">c sends 6 to a: too late, it stays there</text>
+<text x="677.43" y="551.85" font-size="13.5" fill="#c62828" text-anchor="middle" font-weight="bold">∂L/∂w = 21, and no error message</text>
+<text x="131.88" y="216.13" font-size="15" fill="#1a1a1a" text-anchor="middle">w</text>
+<text x="266.33" y="216.13" font-size="15" fill="#1a1a1a" text-anchor="middle">x</text>
+<text x="400.78" y="216.13" font-size="15" fill="#1a1a1a" text-anchor="middle">b</text>
+<text x="535.22" y="216.13" font-size="15" fill="#1a1a1a" text-anchor="middle">a</text>
+<text x="669.67" y="216.13" font-size="15" fill="#1a1a1a" text-anchor="middle">c</text>
+<text x="804.12" y="216.13" font-size="15" fill="#1a1a1a" text-anchor="middle">L</text>
+<text x="468" y="16.88" font-size="14.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Why going back in reverse order of creation is safe: a waits until everything that uses it has answered</text>
+</svg>
