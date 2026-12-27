@@ -18,7 +18,7 @@ descent, and overfitting**. Learn these well and the other models become
 | `mlp.hpp`, `mlp.cpp` | A full MLP from scratch: any number of layers, ReLU/tanh/sigmoid, softmax + cross-entropy, backprop, mini-batch SGD, L2 regularization. Learns to separate 3 spirals and draws the result in the terminal. |
 | `predict.cpp` | Type in a point and the trained model tells you its class and how confident it is. |
 | `gradient_check.cpp` | Verifies the backprop code against numerical gradients for every activation. |
-| `overfitting.cpp` | Shows overfitting, then fixes it with L2 regularization and more data (~45 s). |
+| `overfitting.cpp` | Shows overfitting, then fixes it with L2 regularization and more data (~35 s). |
 | `mlp_autograd.cpp` | Checks that our [autograd engine](../autograd/) gives the same gradients as the hand-written code, then trains the same model with it. |
 | `make_figures.cpp` → `images/` | Generates every picture in this README from real computations (`./run mlp/make_figures`, ~10 s). |
 

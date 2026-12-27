@@ -524,7 +524,7 @@ needs no generation at all:
 
 ```math
 \begin{aligned}
-\text{NLL} &= -\sum_t \log p(x_t \mid x_{<t}) \quad \text{(nats)} & \text{perplexity} &= \exp(\text{NLL} / n_{\text{tokens}}) \\
+\text{NLL} &= -\sum_t \log p(x_t \mid x_{\lt t}) \quad \text{(nats)} & \text{perplexity} &= \exp(\text{NLL} / n_{\text{tokens}}) \\
 \text{bits per char} &= \text{NLL} / \ln 2 / n_{\text{chars}} & \text{bits per byte} &= \text{NLL} / \ln 2 / n_{\text{bytes}}
 \end{aligned}
 ```

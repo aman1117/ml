@@ -86,8 +86,8 @@ papers. The code keeps one example per **row**, like `../mlp/`, so there the mat
 \text{context:} &\quad c_t = c && \text{(no attention: the same vector every step)} \\
 &\quad c_t = \textstyle\sum_j \alpha_{tj} h_j && \text{(attention: section 3)} \\
 \text{output:} &\quad \tilde{h}_t = \tanh(W_c [s_t ; c_t] + b_c) \\
-&\quad p(y_t \mid y_{<t}, x) = \mathrm{softmax}(W_o \tilde{h}_t + b_o) \\
-\text{loss:} &\quad L = -\textstyle\sum_t \log p(y^*_t \mid y^*_{<t}, x) && \text{cross-entropy on every output char (the code averages them)}
+&\quad p(y_t \mid y_{\lt t}, x) = \mathrm{softmax}(W_o \tilde{h}_t + b_o) \\
+\text{loss:} &\quad L = -\textstyle\sum_t \log p(y^*_t \mid y^*_{\lt t}, x) && \text{cross-entropy on every output char (the code averages them)}
 \end{aligned}
 ```
 

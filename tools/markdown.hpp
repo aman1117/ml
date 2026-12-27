@@ -15,6 +15,7 @@
 #include <cctype>
 #include <filesystem>
 #include <map>
+#include <optional>
 #include <set>
 #include <string>
 #include <vector>
@@ -258,6 +259,11 @@ inline std::vector<std::pair<int, std::string>> math_problems(const Doc& d) {
         budget += 1 + static_cast<long>(std::count(body.begin(), body.end(), '{'));
         if (const std::string why = refused_command(body); !why.empty()) out.push_back({f.line, why});
         if (const std::string why = broken_text(body); !why.empty()) out.push_back({f.line, why});
+        for (auto p = body.find('<'); p != std::string::npos; p = body.find('<', p + 1))
+            if (p + 1 < body.size() && std::isalpha(static_cast<unsigned char>(body[p + 1]))) {
+                out.push_back({f.line, "'<' followed by a letter is read as an HTML tag; write \\lt and a space"});
+                break;
+            }
     }
     static const std::vector<std::string> tex = {"\\times", "\\text", "\\approx", "\\frac", "\\cdot", "\\le ", "\\ge ", "\\sqrt", "\\sum", "\\lambda", "\\mu", "\\sigma"};
     std::vector<std::pair<int, std::string>> para;
@@ -318,6 +324,29 @@ inline std::vector<std::pair<int, std::string>> math_problems(const Doc& d) {
             if (const std::string why = refused_command(body); !why.empty()) bad(why);
             if (const std::string why = broken_text(body); !why.empty()) bad(why);
             budget += 1 + static_cast<long>(std::count(body.begin(), body.end(), '{'));
+        }
+        // Markdown reads "_ ... _" as italics before the maths is seen. By its rules a _ after punctuation, as in )_ or }_,
+        // can open italics, and a _ before punctuation, as in x_{, can close them.
+        std::optional<std::size_t> opener;
+        for (std::size_t k = 0; k + 1 < at.size(); k += 2) {
+            const std::size_t a = at[k], b = at[k + 1];
+            if (all.compare(a, 2, "$$") == 0) continue;  // display maths is safe
+            if (all[0] == '|' && k && all.substr(at[k - 1], a - at[k - 1]).find('|') != std::string::npos) opener.reset();  // the next table cell
+            for (std::size_t i = a + 1; i < b; ++i) {
+                if (all[i] != '_' || all[i - 1] == '\\') continue;
+                const auto space = [](char c) { return std::isspace(static_cast<unsigned char>(c)) != 0; };
+                const auto mark = [](char c) { return std::ispunct(static_cast<unsigned char>(c)) != 0; };
+                const char p = all[i - 1], n = all[i + 1];
+                const bool left = !space(n) && (!mark(n) || space(p) || mark(p)), right = !space(p) && (!mark(p) || space(n) || mark(n));
+                if (opener && right && (!left || mark(n))) {
+                    const std::size_t from = all.rfind('$', *opener), to = all.find('$', *opener);
+                    out.push_back({where(*opener), "not shown as maths: Markdown reads the two _ in \"" + replace_all(all.substr(*opener - 1, 3), "\n", " ") + "\" and \"" + replace_all(all.substr(i - 1, 3), "\n", " ") +
+                                                       "\" as italics; remove braces around single characters or use a ```math block: " + utf8_prefix(all.substr(from, to - from + 1), 60)});
+                    opener.reset();
+                } else if (left && (!right || mark(p))) {
+                    opener = i;
+                }
+            }
         }
         for (const std::string& t : tex)
             if (const auto p = outside.find(t); p != std::string::npos) {
