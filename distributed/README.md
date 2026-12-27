@@ -6,8 +6,8 @@ and works out, with code you can read line by line, every trick that makes big t
 runs possible: number formats and mixed precision with loss scaling, where every byte of
 GPU memory goes, activation checkpointing, gradient accumulation, data parallelism with a
 hand-written ring all-reduce, ZeRO/FSDP sharding, Megatron tensor parallelism and
-GPipe/1F1B pipeline parallelism, all simulated in NumPy and **proved equal** to
-single-device training; then the same ideas with real processes and `torch.distributed`
+GPipe/1F1B pipeline parallelism, all simulated in one process and **proved equal** to
+single-device training; then the same ideas with real processes that talk to each other
 on this CPU, and the arithmetic (FLOPs, bytes, MFU) that decides how real runs are laid out.
 
 > **Prerequisite:** [`../transformer/`](../transformer/) (the GPT trained and scaled
@@ -16,43 +16,51 @@ on this CPU, and the arithmetic (FLOPs, bytes, MFU) that decides how real runs a
 > GQA) whose real 7B/70B shapes appear in the memory tables here; nothing in this folder's
 > code depends on it.
 
+<!-- maths -->
+> **Maths for this module:** [Rates: amount, time and rate](https://github.com/aman1117/math/blob/main/units/README.md#rates-amount-time-and-rate) (how long a transfer takes) · [Rules for derivatives](https://github.com/aman1117/math/blob/main/derivatives/README.md#rules-for-derivatives) (why gradients can be averaged) · [Stochastic gradients](https://github.com/aman1117/math/blob/main/optimization/README.md#stochastic-gradients) (batch size and noise) · [Momentum and Adam](https://github.com/aman1117/math/blob/main/optimization/README.md#momentum-and-adam) (what the optimiser stores) · [Floating-point numbers](https://github.com/aman1117/math/blob/main/numerics/README.md#floating-point-numbers) (fp16 and bf16) · [Overflow, underflow and safe formulas](https://github.com/aman1117/math/blob/main/numerics/README.md#overflow-underflow-and-safe-formulas) (loss scaling) · [Length and distance](https://github.com/aman1117/math/blob/main/vectors/README.md#length-and-distance) (the global gradient norm) · [Limits of parallel speed-up](https://github.com/aman1117/math/blob/main/complexity/README.md#limits-of-parallel-speed-up) (why more GPUs help less). [Every section, with the lessons that explain it](https://github.com/aman1117/math/blob/main/where_used/ml.md#distributed).
+<!-- /maths -->
+
 ## Files
 
 | File | What it teaches |
 |------|-----------------|
-| `precision_numpy.py` | fp32 / fp16 / bf16 / FP8 (e4m3, e5m2) bit layouts from scratch; round-to-nearest-even to any format (checked against NumPy's float16 and the bf16 bit trick); why fp16 needs **loss scaling** (static and dynamic with overflow skipping) and bf16 doesn't; why weights need an **fp32 master copy** (in bf16, $1 + 10^{-4} = 1$) and what stochastic rounding does. Trains the mini-GPT under 7 precision recipes and compares. |
-| `memory.py` | Calculator: parameter counts of GPT-3 125M/1.3B and LLaMA-2 7B/70B, the **16 bytes/param** rule, activation memory per layer (Korthikanti et al. 2022), checkpointing, ZeRO-1/2/3 per GPU, $\text{TP} \times \text{PP} \times \text{DP}$ layouts, $6 \cdot N \cdot D$ FLOPs, training time, MFU, communication volume. |
-| `parallel_numpy.py` | $W$ workers simulated in one process, every message explicit: a **ring all-reduce** (reduce-scatter + all-gather), data parallelism, gradient accumulation, **ZeRO-1/2/3 (FSDP)** with gather-use-free of parameters, **Megatron tensor parallelism** (column/row-parallel MLP, attention split by heads), **pipeline parallelism** (GPipe and 1F1B schedules simulated in time, then executed on the real GPT). |
-| `equivalence_check.py` | The `gradient_check.py` of this folder: 60 checks that each trick computes exactly what one device computes (float64). Ends with `Equivalence check PASSED`. |
-| `allreduce_visual.py` | Step-by-step terminal walkthrough: 4 workers ring-all-reduce their gradients chunk by chunk (who sends what to whom, the partial sums), then one ZeRO-3 step (who holds which parameters when). |
-| `ddp_pytorch.py` | Real multi-process training with `torch.distributed` (gloo, CPU): (a) manual DDP with `broadcast` + `all_reduce`, (b) `DistributedDataParallel` + `DistributedSampler` + `no_sync()`, (c) FSDP2 `fully_shard`, each proved equal to one process on the full batch; (d) throughput vs number of processes. Runs with `mp.spawn` or under `torchrun`. |
-| `train_efficient.py` | Single-process tools on the PyTorch GPT: activation checkpointing (peak memory from `torch.profiler` vs time), gradient accumulation, bf16 autocast, `torch.compile`, the profiler's top ops, MFU on this CPU. |
-| `make_figures.py` → `images/` | Draws every picture in this README from real computations (~2 s once `runs/` exists, ~2 min from scratch). |
+| `precision.hpp`, `precision.cpp` | fp32 / fp16 / bf16 / FP8 (e4m3, e5m2) bit layouts from scratch; round-to-nearest-even to any format (checked against a list of all fp16 numbers, and against the bf16 bit trick); why fp16 needs **loss scaling** (static and dynamic with overflow skipping) and bf16 doesn't; why weights need an **fp32 master copy** (in bf16, $1 + 10^{-4} = 1$) and what stochastic rounding does. Trains the mini-GPT under 7 precision recipes and compares. |
+| `memory.hpp`, `memory.cpp` | Calculator: parameter counts of GPT-3 125M/1.3B and LLaMA-2 7B/70B, the **16 bytes/param** rule, activation memory per layer (Korthikanti et al. 2022), checkpointing, ZeRO-1/2/3 per GPU, $\text{TP} \times \text{PP} \times \text{DP}$ layouts, $6 \cdot N \cdot D$ FLOPs, training time, MFU, communication volume. |
+| `parallel_training.hpp`, `parallel_training.cpp` | $W$ workers simulated in one process, every message explicit: a **ring all-reduce** (reduce-scatter + all-gather), data parallelism, gradient accumulation, **ZeRO-1/2/3 (FSDP)** with gather-use-free of parameters, **Megatron tensor parallelism** (column/row-parallel MLP, attention split by heads), **pipeline parallelism** (GPipe and 1F1B schedules simulated in time, then executed on the real GPT). |
+| `equivalence_check.cpp` | The gradient check of this folder: 66 checks that each trick computes exactly what one device computes (in double precision). Ends with `Equivalence check PASSED`. |
+| `allreduce_visual.cpp` | Step-by-step terminal walkthrough: 4 workers ring-all-reduce their gradients chunk by chunk (who sends what to whom, the partial sums), then one ZeRO-3 step (who holds which parameters when). |
+| `collectives.hpp` | The same collectives between real processes: broadcast, ring all-reduce, reduce-scatter, all-gather and barrier over TCP on this computer. |
+| `ddp.cpp` | Real multi-process training on top of it: (a) manual DDP with `broadcast` + `all_reduce`, (b) DDP with gradient buckets that travel while the backward pass still runs, a sampler, and gradient accumulation, (c) FSDP, sharded by hand, each proved equal to one process on the full batch; (d) throughput vs number of processes. |
+| `train_efficient.cpp` | Tools for one process: activation checkpointing (peak memory, counted byte by byte, vs time), gradient accumulation, emulated bf16 autocast, what a compiler's loop fusion does, a profile of the operations, MFU on this CPU. |
+| `make_figures.cpp` → `images/` | Draws every picture in this README from real computations (~1 s once `out/` exists, ~1 min from scratch). |
 
 ### Suggested order
 
-1. Read sections 1–3. Run `python distributed/precision_numpy.py` (~80 s) and watch fp16
+1. Read sections 1–3. Run `./run distributed/precision` (~20 s) and watch fp16
    without loss scaling fall apart while every other recipe matches fp32.
-2. Read sections 4–6, then run `python distributed/memory.py` and
-   `python distributed/train_efficient.py` (~20 s).
-3. Read section 7 and run `python distributed/allreduce_visual.py`; press Enter to watch
+2. Read sections 4–6, then run `./run distributed/memory` and
+   `./run distributed/train_efficient` (~20 s).
+3. Read section 7 and run `./run distributed/allreduce_visual`; press Enter to watch
    the ring all-reduce happen chunk by chunk.
-4. Read sections 8–11 with `parallel_numpy.py` open: every function is one box of a
-   picture. Run `python distributed/parallel_numpy.py`, then
-   `python distributed/equivalence_check.py`.
-5. Run `python distributed/ddp_pytorch.py` (~12 s): the same ideas with real processes.
-   Then `torchrun --nproc_per_node=2 distributed/ddp_pytorch.py --torchrun` (see section 8
-   for a Python 3.9 caveat).
+4. Read sections 8–11 with `parallel_training.hpp` open: every function is one box of a
+   picture. Run `./run distributed/parallel_training`, then
+   `./run distributed/equivalence_check`.
+5. Run `./run distributed/ddp` (~20 s): the same ideas with real processes. Then start the
+   processes yourself, in two terminals (section 8 shows how).
 6. Read sections 12–16 (how real runs are laid out and how they fail), then answer the
    interview questions out loud and do the exercises.
 
-To redraw the pictures: `python distributed/make_figures.py`.
+To redraw the pictures: `./run distributed/make_figures`.
 
-Run the scripts from the repo root with the venv active (see the root `README.md`). The
-scripts write their raw results to `distributed/runs/` (gitignored); `make_figures.py`
-reads them or regenerates them. Timings in this README come from one run on an 18-core
+Run the programs from the repo root (see the root `README.md`). They write their raw
+results to `distributed/out/` (ignored by git); `make_figures.cpp` reads them or
+regenerates them. Timings in this README come from one run on an 18-core
 Apple-silicon Mac that was busy with other work; they move by 10–30% from run to run.
-Every loss, error and byte count is deterministic.
+(If your computer is busy too, `--rounds 30` makes `ddp` and `train_efficient` measure
+every time 30 times and keep the best.)
+Every loss and every error is the same in every run. (Another CPU or compiler may
+round differently: then the last digits of a loss after 1,000 steps can change.) A peak of
+memory can move by 0.1 MB: it depends on how many threads hold a 96 KB work buffer at that moment.
 
 ---
 
@@ -68,8 +76,12 @@ training run costs about
 \end{aligned}
 ```
 
-and, as section 4 below shows, training with Adam in mixed precision needs about
-**16 bytes per parameter** before storing a single activation. `python distributed/memory.py`:
+Why $2N$ and $4N$? Forward, $y = xW$ uses every weight once: one multiplication and one
+addition. Backward, there are two products of that size: $dW = x^\top dy$ for the weights and
+$dx = dy W^\top$ for the layer before.
+
+And, as section 4 below shows, training with Adam in mixed precision needs about
+**16 bytes per parameter** before storing a single activation. `./run distributed/memory` prints:
 
 | | LLaMA-2-7B shape | LLaMA-2-70B shape |
 |---|---|---|
@@ -78,9 +90,10 @@ and, as section 4 below shows, training with Adam in mixed precision needs about
 | 80 GB GPUs needed just to hold them | 1.3 | 13.8 |
 | FLOPs for 1T tokens, $6ND$ + attention | 4.69e22 | |
 
-1. **The compute wall.** 4.69e22 FLOPs on one H100 (989 TFLOP/s of dense bf16) at a
-   realistic 40% utilization takes 3.8 years. On 1,024 H100s: 32.1 hours. You need many
-   GPUs working on **one** model at the same time.
+1. **The compute wall.** One H100 does 989 TFLOP/s in dense bf16. At a realistic 40%
+   utilization, 4.69e22 FLOPs take $4.69 \times 10^{22} / (989 \times 10^{12} \cdot 0.4) = 1.19 \times 10^8$ seconds.
+   A year has $3.15 \times 10^7$ seconds, so that is 3.8 years. On 1,024 H100s: 32.1 hours.
+   You need many GPUs working on **one** model at the same time.
 2. **The memory wall.** A 7B model's training state does not fit on one 80 GB GPU, and a
    70B model's needs 14 of them, before activations. You need to **split the model's
    state** across GPUs.
@@ -100,24 +113,30 @@ Every technique in this folder attacks one or both walls:
 
 The rule that keeps all of this sane: **none of them may change the math**. A model
 trained on 1,024 GPUs must compute the same gradients as one (impossibly large) GPU
-would. `equivalence_check.py` verifies exactly that for every technique here.
+would. `equivalence_check.cpp` verifies exactly that for every technique here.
 
 ## 2. Number formats
 
-A floating-point number is $(-1)^{\text{sign}} \cdot 1.\text{mantissa} \cdot 2^{\text{exponent} - \text{bias}}$. The exponent
+Take the number 6.5. In binary it is $110.1_2$ (that is $4 + 2 + \frac12$). Move the point until
+one digit is left in front of it: $1.101_2 \cdot 2^2$. The digits after the point, 101, are the
+**mantissa**. The 1 in front is always there, so it is not stored. The exponent 2 is stored
+as $2 + 15 = 17$ in fp16, so that the field never has to be negative; 15 is fp16's **bias**
+($2^{e-1} - 1$ for $e$ exponent bits). One more bit holds the sign.
+
+So a floating-point number is $(-1)^{\text{sign}} \cdot 1.\text{mantissa} \cdot 2^{\text{exponent} - \text{bias}}$. The exponent
 bits decide the **range** (how big and how small), the mantissa bits the **precision**
 (how many significant digits).
 
-![Float formats](images/float_formats.png)
+![Float formats](images/float_formats.svg)
 
 **What to look at:** π stored in each format, bit by bit, as `encode_bits` in
-`precision_numpy.py` computes it. fp16 and bf16 both have 16 bits and both store π as
+`precision.hpp` computes it. fp16 and bf16 both have 16 bits and both store π as
 3.140625 (relative error 3.1e-4), but they spend their bits differently: bf16 keeps
 fp32's 8 exponent bits, so its range is fp32's (up to 3.39e38, down to 1.2e-38); fp16
 has 5 exponent bits and 10 mantissa bits, more precision but a tiny range (6.1e-5 to
 65,504). FP8 e4m3 rounds π to 3.25, e5m2 to 3.
 
-`python distributed/precision_numpy.py` prints the table from the bit counts alone:
+`./run distributed/precision` prints the table from the bit counts alone:
 
 ```
   format    bits s|exp|man        max  min normal min subnorm  eps (1→next) digits
@@ -137,9 +156,20 @@ has 5 exponent bits and 10 mantissa bits, more precision but a tiny range (6.1e-
 \end{aligned}
 ```
 
+Here $e$ and $m$ are the numbers of exponent and mantissa bits. Two notes on the table:
+
+- The largest mantissa has all bits set: $1 + \frac12 + \frac14 + \dots + 2^{-m} = 2 - 2^{-m}$. The format e4m3 is
+  special: it uses the top exponent for numbers too, except its last code (NaN). So its
+  largest number is $1.75 \cdot 2^8 = 448$.
+- `digits` is $(m + 1) \cdot \log_{10} 2$, the same precision in decimal digits: fp32's 24 binary digits
+  (23 stored ones and the 1 in front) are worth $24 \cdot 0.301 = 7.2$ decimal ones.
+
+The formats in practice:
+
 - **fp32** (IEEE single): the default for weights, optimizer state and reductions.
 - **fp16** (IEEE half): fast on every GPU since Volta, but 70,000 overflows to `inf` and
-  values below $2^{-24} \approx 6 \times 10^{-8}$ become 0. That is why it needs loss scaling (section 3).
+  values below $2^{-25} \approx 3 \times 10^{-8}$ become 0 (they are nearer to 0 than to fp16's smallest
+  number, $2^{-24}$). That is why it needs loss scaling (section 3).
 - **bf16** (Google Brain's "brain float"; Kalamkar et al. 2019): the top 16 bits of an
   fp32. Same range as fp32, only ~2.4 significant digits. The default for LLM training
   on A100/H100/TPU since ~2020.
@@ -148,17 +178,23 @@ has 5 exponent bits and 10 mantissa bits, more precision but a tiny range (6.1e-
   its own scale factor so its values sit inside the tiny range. DeepSeek-V3 (2024) ran
   most of its training matmuls in FP8.
 
-Rounding to bf16 is a two-line bit trick on the float32 bits (round to nearest, ties to
-even), which `equivalence_check.py` verifies against the generic `round_to_format`:
+Rounding to bf16 is a two-line bit trick on the bits of a `float` (round to nearest, ties to
+even), which `equivalence_check.cpp` verifies against the generic `round_to_format`:
 
-```python
-u = x.astype(np.float32).view(np.uint32)
-bf16 = ((u + 0x7FFF + ((u >> 16) & 1)) & 0xFFFF0000).view(np.float32)
+```cpp
+const u32 u = std::bit_cast<u32>(x);
+const float r = std::bit_cast<float>((u + 0x7FFF + (u >> 16 & 1)) & 0xFFFF0000);
 ```
 
-Adding `0x7FFF` rounds the discarded 16 bits up when they are above one half; the extra
-`+1` when the last kept bit is 1 sends exact halves to the even neighbour; a carry
-ripples into the exponent correctly (and the largest finite value rounds to `inf`).
+First the same trick in decimal. To round 3,750 to thousands, add 499 (plus 1 if the
+thousands digit is odd) and cut off the rest: $3750 + 499 + 1 = 4250$, so 4,000. A tie goes to
+the even digit: $2500 + 499 = 2999$ gives 2,000, but $3500 + 499 + 1 = 4000$ gives 4,000.
+
+In binary, the 16 bits that we drop can count to 65,536. Adding `0x7FFF` = 32,767, one less
+than half of that, rounds them up when they are above one half; the extra `+1` when the last
+kept bit is 1 sends exact halves to the even neighbour; `& 0xFFFF0000` cuts off the low 16
+bits. A carry ripples into the exponent correctly (and the largest finite value rounds to
+`inf`).
 
 ## 3. Mixed precision and loss scaling
 
@@ -173,42 +209,43 @@ gradients           fp16/bf16 -> cast to fp32 -> optimizer (Adam m, v in fp32)
 fp16 only:          multiply the loss by S before backward, divide the gradients by S after
 ```
 
-`precision_numpy.py` emulates this on the NumPy GPT of `../transformer/`: `emulate_precision`
-wraps every layer so that every tensor crossing a layer boundary (activations forward,
-gradients backward, parameter gradients) is rounded to the chosen format, the way an
-fp16/bf16 kernel stores its output, while the arithmetic inside a layer stays fp32.
+`precision.hpp` emulates this on the hand-written GPT of `../transformer/`: in `RoundedGPT`
+every tensor that crosses a layer boundary (activations forward, gradients backward,
+parameter gradients) is rounded to the chosen format, the way an fp16/bf16 kernel stores
+its output, while the arithmetic inside a layer stays fp32.
 
 ### Why fp16 gradients underflow
 
-The gradient of the mean cross-entropy is $d\text{logits} = (\operatorname{softmax} - \operatorname{onehot}) / (\text{number of tokens})$.
+The gradient of the mean cross-entropy is $d\text{logits} = (\mathrm{softmax} - \mathrm{onehot}) / (\text{number of tokens})$.
 Once the model is confident, the wrong-class probabilities are tiny; divided by the
-number of tokens in the batch, many fall below fp16's smallest number. Real runs average
-over **far** more tokens than our 512 per step: with gradient accumulation, each
+number of tokens in the batch, many are so far below fp16's smallest number that they round
+to 0. Real runs average over **far** more tokens than our 512 per step: with gradient accumulation, each
 micro-batch's loss is divided by the number of micro-batches before its fp16 backward.
-So `precision_numpy.py` emulates one micro-batch of a 1024-way accumulation, a
+So `precision.cpp` emulates one micro-batch of a 1024-way accumulation, a
 524,288-token (0.5M) batch, GPT-3 Small's batch size: divide by 1024 before the backward,
 multiply by 1024 in fp32 after (`--accum 1` turns this off).
 
-Real gradients of the fp32-trained mini-GPT (`precision_numpy.py`, part 5):
+Real gradients of the fp32-trained mini-GPT (`precision.cpp`, part 5):
 
 ```
                                              flushed to 0 in fp16
   gradient           median |g|  512-tok batch  0.5M-tok batch   0.5M + S=2^16
   dL/dlogits            2.0e-08          54.0%           94.1%           14.0%
-  activation grads      2.6e-05           2.8%           52.4%            0.3%
+  activation grads      2.6e-05           2.9%           52.5%            0.3%
   parameter grads       1.6e-03           0.1%            1.7%            0.1%
 ```
 
-![fp16 underflow](images/fp16_underflow.png)
+![fp16 underflow](images/fp16_underflow.svg)
 
 **What to look at:** the activation gradients (every `dy` entering a layer's backward)
-on a log2 scale at a 0.5M-token batch. Left: 52% are below $2^{-25}$ and round to exactly 0
-in fp16, the other 48% are subnormal (fewer than 10 bits of precision), none is a normal
+on a log2 scale at a 0.5M-token batch. Left: 53% are below $2^{-25}$ and round to exactly 0
+in fp16, the other 47% are subnormal (fewer than 10 bits of precision), none is a normal
 fp16 number. Right: multiplying the loss by $S = 2^{16}$ multiplies every gradient by $S$
 (the chain rule is linear), which slides the histogram 16 bins right: 0% flush to 0,
 86% are normal fp16 numbers. Dividing by $S$ in fp32 afterwards gives back the true
-gradient. With a power of two, $(S \cdot g)/S = g$ exactly; `equivalence_check.py` checks
-that bit for bit.
+gradient. With a power of two, $(S \cdot g)/S = g$ exactly, because it only changes the exponent,
+never the digits: $1.101_2 \cdot 2^{-20}$ times $2^{16}$ is $1.101_2 \cdot 2^{-4}$. (With $S = 1000$ the digits would
+change, and be rounded.) `equivalence_check.cpp` checks that bit for bit.
 
 ### Training under 7 recipes
 
@@ -216,27 +253,28 @@ Same init, same batches, 1,000 steps, only the rounding differs:
 
 ```
   fp32                   loss (last 100 steps) 0.400 | whole text 0.399
-  fp16, no scaling       loss (last 100 steps) 3.005 | whole text 3.005 | = 0 in fp16: dlogits 63%, param grads 96%
-  fp16 + static scale    loss (last 100 steps) 0.399 | whole text 0.397 | S = 2^10
-  fp16 + dynamic scale   loss (last 100 steps) 0.399 | whole text 0.390 | skipped 9 steps, final S = 2^26
-  bf16 (fp32 master)     loss (last 100 steps) 0.402 | whole text 0.400
-  bf16, no master        loss (last 100 steps) 0.460 | whole text 0.454
-  bf16, no master + SR   loss (last 100 steps) 0.401 | whole text 0.393
+  fp16, no scaling       loss (last 100 steps) 2.986 | whole text 2.989 | = 0 in fp16: dlogits 62%, param grads 96%
+  fp16 + static scale    loss (last 100 steps) 0.400 | whole text 0.397 | S = 2^10
+  fp16 + dynamic scale   loss (last 100 steps) 0.399 | whole text 0.391 | skipped 9 steps, final S = 2^26
+  bf16 (fp32 master)     loss (last 100 steps) 0.402 | whole text 0.399
+  bf16, no master        loss (last 100 steps) 0.463 | whole text 0.462
+  bf16, no master + SR   loss (last 100 steps) 0.404 | whole text 0.391
 ```
 
-![Precision recipes](images/precision_training.png)
+![Precision recipes](images/precision_training.svg)
 
 **What to look at:** left, five recipes lie on top of fp32. **fp16 without scaling**
-learns slowly at first (the big gradients survive), then collapses around step 280: as the
+learns slowly at first (the big gradients survive), then collapses around step 300: as the
 model gets confident, the gradient reaching the lower layers underflows completely (96%
 of all parameter gradients are exactly 0 over the last 100 steps), the body stops
 learning and the model falls back to predicting character frequencies: its final loss,
-3.005, is the unigram entropy of the text (2.979). **bf16 without an fp32 master copy**
-learns visibly slower (0.454): see below. Right: the dynamic loss scale starts at $2^{32}$
+2.989, is close to the **unigram entropy** of the text, $-\sum_c p(c) \ln p(c) = 2.979$. That is the
+best possible loss if you only know how often each character $c$ occurs.
+**bf16 without an fp32 master copy** learns visibly slower (0.462): see below. Right: the dynamic loss scale starts at $2^{32}$
 (deliberately too high), overflows and halves 5 times in the first 5 steps, then
 settles between $2^{25}$ and $2^{26}$, growing every 200 clean steps and backing off when it
 overflows (9 skipped steps in total). Honest caveats: at a plain 512-token batch
-(`--accum 1`), fp16 without scaling ends at 0.399, as good as fp32 (55% of `dlogits` still
+(`--accum 1`), fp16 without scaling ends at 0.397, as good as fp32 (55% of `dlogits` still
 flush to 0, but Adam normalizes whatever survives); the failure needs the realistic
 batch size. And our emulation rounds at layer boundaries only; real kernels also round
 some intermediates.
@@ -245,18 +283,24 @@ some intermediates.
 too small and gradients underflow, too big and they overflow to `inf`. The dynamic
 scaler (`DynamicLossScaler`, the algorithm of `torch.cuda.amp.GradScaler`) finds it:
 
-```python
-if any gradient is inf or NaN:   skip this optimizer step; S /= 2      # never let inf into Adam
-else:                            count += 1; if count % 200 == 0: S *= 2
+```cpp
+if (found_inf) {                  // the training loop also skips this step: never let inf into Adam
+    scale /= factor;              // factor = 2
+    good_steps = 0;
+} else if (++good_steps % growth_interval == 0) {  // growth_interval = 200
+    scale *= factor;
+}
 ```
 
 **Why bf16 needs none of this.** bf16 has fp32's exponent: its smallest normal number is
 1.2e-38, so the same gradients never underflow (the `bf16 (fp32 master)` run needs no
 scale and matches fp32). Its weakness is precision, which is why it still needs:
 
-**fp32 master weights.** Adam's update is about `lr` per step relative to the weight, e.g.
-1e-4. In bf16, the numbers next to 1.0 are $1 - 2^{-8}$ and $1 + 2^{-7} = 1.0078$: anything
-smaller than half a step is rounded away.
+**fp32 master weights.** Adam's update is about `lr` per step, whatever the size of the
+weight, e.g. 1e-4. In bf16, the numbers next to 1.0 are $1 - 2^{-8}$ and $1 + 2^{-7} = 1.0078$: anything
+smaller than half a step is rounded away. (Near 0.01 the bf16 numbers are only 0.00006
+apart, and the same update survives. That is why the run without a master copy still
+learns, only worse.)
 
 ```
   fp32: 1 + 1e-4 = 1.000100016593933
@@ -269,9 +313,12 @@ smaller than half a step is rounded away.
 ```
 
 So the optimizer keeps an fp32 copy and updates that; the bf16 copy is only for compute.
-**Stochastic rounding** (round up with probability equal to the distance to the lower
-neighbour) is unbiased, $\mathbb{E}[\operatorname{SR}(x)] = x$, so tiny updates survive on average: the
-`bf16, no master + SR` run recovers fp32's loss (0.393) without the 4 extra bytes per
+**Stochastic rounding** rounds up with probability (distance to the lower neighbour) ÷ (gap).
+For $x = 1.0001$ the neighbours are 1 and 1.0078, so $p = 0.0001 / 0.0078 = 0.0128$, and the average
+result is $1 \cdot (1 - p) + 1.0078 \cdot p = 1.0001$: exactly $x$. So it is unbiased, $\mathbb{E}[\mathrm{SR}(x)] = x$, and
+tiny updates survive on average. (The ± 0.093 above is the spread of 10,000 coin flips with
+that $p$: $\sqrt{10000 \cdot p (1 - p)} = 11.2$ steps of 0.0078 are 0.088.) The
+`bf16, no master + SR` run recovers fp32's loss (0.391) without the 4 extra bytes per
 parameter. Some hardware (and some FP8/bf16 optimizers) does this; most training
 stacks just keep the fp32 master.
 
@@ -288,9 +335,10 @@ stacks just keep the fp32 master.
 | Adam second moment $v$ | fp32 | 4 |
 | **total** | | **16** |
 
-(The ZeRO paper writes it $2\Psi + 2\Psi + K\Psi$ with $K = 12$ for the optimizer states.)
+(The ZeRO paper writes it $2\Psi + 2\Psi + K\Psi$, where $\Psi$ is the number of parameters and $K = 12$ the
+bytes of the optimizer states.)
 Inference needs only the 2 bytes of weights plus the KV cache; training needs 8× that.
-`memory.py` computes the parameter counts from the layer shapes and matches the published
+`memory.cpp` computes the parameter counts from the layer shapes and matches the published
 totals (125M, 1.32B for GPT-3 XL, 6.74B, 68.98B):
 
 ```
@@ -310,13 +358,22 @@ sequence $s$, micro-batch $b$, width $h$, $a$ heads:
 \begin{aligned}
 \text{activations per layer} &= s \cdot b \cdot h \cdot \left(34 + \frac{5 \cdot a \cdot s}{h}\right) \text{ bytes} \\
 34 \cdot s \cdot b \cdot h &= \underbrace{11sbh}_{\text{attention}} + \underbrace{19sbh}_{\text{MLP}} + \underbrace{4sbh}_{\text{two LayerNorms}} \\
-5 \cdot a \cdot s^2 \cdot b &= \underbrace{(2 + 2) \cdot a s^2 b}_{\text{scores and softmax}} + \underbrace{1 \cdot a s^2 b}_{\text{dropout mask}}
+5 \cdot a \cdot s^2 \cdot b &= \underbrace{2 \cdot a s^2 b}_{\text{softmax output}} + \underbrace{1 \cdot a s^2 b}_{\text{dropout mask}} + \underbrace{2 \cdot a s^2 b}_{\text{dropout output}}
 \end{aligned}
 ```
 
-- attention $11sbh$: LN input, QKV input, $Q$, $K$, $V$, dropout mask, $W_o$ input
-- MLP $19sbh$: input, the $4h$ GELU input and output, dropout mask
-- $5 \cdot a \cdot s^2 \cdot b$: the $a \times s \times s$ attention scores and softmax (2 + 2 bytes) + its dropout mask (1)
+A 16-bit number costs 2 bytes, an entry of a dropout mask 1 byte:
+
+- attention $11sbh$: QKV input (2), $Q$, $K$, $V$ (6), dropout mask (1), $W_o$ input (2)
+- MLP $19sbh$: input (2), the $4h$ wide GELU input and output (8 + 8), dropout mask (1)
+- two LayerNorms $4sbh$: their inputs (2 + 2)
+- $5 \cdot a \cdot s^2 \cdot b$: the $a \times s \times s$ attention matrix after the softmax (2), its dropout mask (1), and the
+  matrix after dropout (2)
+
+For the 7B shape, $5 \cdot a \cdot s / h = 5 \cdot 32 \cdot 4096 / 4096 = 160$. So one layer stores
+$4096 \cdot 4096 \cdot (34 + 160) = 3.25$ GB for one sequence, and the attention matrix is $160/194 = 82$% of it.
+All 32 layers, plus 0.5 GB for the fp32 scores of the output layer ($4 \cdot s \cdot b \cdot V$), make
+$32 \cdot 3.25 + 0.5 = 104.7$ GB:
 
 ```
   model    seq  per layer  no recompute  selective  full ckpt attn share
@@ -331,13 +388,15 @@ its model states (107.8 GB), and 82% of that is the $s \times s$ attention matri
 activations grow with batch × sequence length. That is why FlashAttention (which never
 stores the $s \times s$ matrix), activation checkpointing and sequence parallelism exist.
 
-We can measure this on the PyTorch GPT. `train_efficient.py` counts the bytes autograd
-saves (a `saved_tensors_hooks` callback, leaving out the weights, which autograd also
-saves) for a 6-layer, $d = 256$ GPT on $8 \times 256$ tokens: 206.5 MB of activations, 33.7 MB
-per layer = **$32.1 \cdot s \cdot b \cdot h$** in 16-bit units. The paper's 34 includes two 1-byte dropout
-masks ($2 \cdot s \cdot b \cdot h$); with dropout 0 it predicts 32. The $5 \cdot a \cdot s^2 \cdot b$ term ($40 \cdot s \cdot b \cdot h$ here) is
-gone because PyTorch's fused `scaled_dot_product_attention` kernel keeps no $T \times T$
-matrix.
+We can measure this on our own engine. `train_efficient.cpp` counts every byte on the heap
+(it replaces `operator new`), so the growth during a forward pass is what the graph keeps
+for the backward pass: 550.6 MB for a 6-layer, $d = 256$ GPT on $8 \times 256$ tokens, 90.2 MB
+per layer = **$86 \cdot s \cdot b \cdot h$** in 16-bit units. What is really needed? Without dropout there are no
+masks and no second attention matrix, so the paper's count becomes $32 \cdot s \cdot b \cdot h + 2 \cdot a \cdot s^2 \cdot b$, which is
+$48 \cdot s \cdot b \cdot h$ here. Our simple engine keeps the output of **every** operation, needed or not:
+$22 \cdot s \cdot b \cdot h$ are only copies made by `slice`, `reshape` and `swapaxes`. A production framework
+makes no such copies, and with a fused attention kernel (`F.scaled_dot_product_attention` in
+PyTorch) it does not keep the $s \times s$ matrix either: about $32 \cdot s \cdot b \cdot h$ remain.
 
 ## 5. Activation checkpointing
 
@@ -346,27 +405,34 @@ Store only some activations in the forward; recompute the rest during the backwa
 block keeps only each block's input ($2 \cdot s \cdot b \cdot h$ bytes per layer) and re-runs the block's
 forward when its gradient arrives:
 
-```python
-class Checkpointed(nn.Module):           # train_efficient.py
-    def forward(self, x):
-        return torch.utils.checkpoint.checkpoint(self.block, x, use_reentrant=False)
+```cpp
+// train_efficient.cpp: the loop over the blocks, with every k-th one checkpointed
+if (every > 0 && i % every == 0) x = checkpoint<R>([&block](const Tensor<R>& h) { return block(h); }, x);
+else x = block(x);
 ```
 
+`checkpoint` (a short function in `../autograd/tensor.hpp`) runs the block without building a graph;
+its backward step runs the block again, this time with a graph, and sends the gradient through it.
+(In PyTorch: `torch.utils.checkpoint.checkpoint(block, x, use_reentrant=False)`.)
+
 Cost: one extra forward, and the forward is about 1/3 of a training step ($2N$ of $6N$
-FLOPs), so $\approx$ +33% compute. Chen et al.'s $\sqrt{L}$ segments trade between the two extremes;
-**selective recomputation** (Korthikanti et al. 2022) recomputes only the attention
+FLOPs), so $\approx$ +33% compute. Chen et al.'s $\sqrt{L}$ segments trade between the two extremes:
+with $k$ segments you store $k$ inputs, plus the $L/k$ layers of the one segment that is being
+recomputed, and $k + L/k$ is smallest at $k = \sqrt{L}$. For 36 layers that is $6 + 6 = 12$ instead of 36.
+**Selective recomputation** (Korthikanti et al. 2022) recomputes only the attention
 scores/softmax: the $5 \cdot a \cdot s^2 \cdot b$ term, 82% of the memory at 2–5% of the FLOPs. With
 FlashAttention that part is never stored in the first place.
 
-![Checkpointing](images/checkpointing.png)
+![Checkpointing](images/checkpointing.svg)
 
-**What to look at:** peak memory of one training step from `torch.profiler`
-(`profile_memory=True`: each op records the bytes it allocated; their running sum is the
-allocation timeline), against the step time. Checkpointing every 3rd / 2nd / every block
-cuts the peak from 207.2 MB to 144.1 / 114.0 / 55.2 MB (27%) for +11% / +17% / **+33%**
-time (75 → 100 ms), the theoretical third. The 55.2 MB floor includes the 19.3 MB of
-gradients the backward creates. Orange: gradient accumulation (next section) also trades
-time for memory, by shrinking the micro-batch instead.
+**What to look at:** peak memory of one training step (the highest number of live bytes on
+the heap), against the step time. Checkpointing every 3rd / 2nd / every block
+cuts the peak from 564.7 MB to 388.5 / 309.8 / 137.8 MB (24%) for +10% / +16% / **+34%**
+time (~208 → ~279 ms).
+That is the one extra forward pass: about a third of a step. The 137.8 MB floor
+includes the 19.3 MB of gradients the backward creates, and one block that is being recomputed.
+Orange: gradient accumulation (next section) also trades time for memory, by shrinking the
+micro-batch instead.
 
 ## 6. Gradient accumulation
 
@@ -380,25 +446,27 @@ L &= \frac{1}{k} \sum_j L_j && L_j = \text{mean loss of micro-batch } j \ (B/k \
 ```
 
 So a batch of $B$ can be processed as $k$ micro-batches of $B/k$ at $1/k$ of the
-activation memory, with exactly the same update. `train_efficient.py` (float64):
+activation memory, with exactly the same update. `train_efficient.cpp` (gradients compared in
+double):
 
 ```
    micro-batch x steps   peak memory  step time  max |grad - batch-8 grad|
-   8 x 1                    207.2 MB       75 ms                    0.0e+00
-   4 x 2                    122.9 MB       81 ms                    6.7e-16
-   2 x 4                     73.7 MB       91 ms                    6.9e-16
-   1 x 8                     47.1 MB      116 ms                    7.2e-16
+   8 x 1                    564.7 MB      208 ms                    0.0e+00
+   4 x 2                    301.8 MB      227 ms                    1.2e-15
+   2 x 4                    161.3 MB      247 ms                    1.3e-15
+   1 x 8                     91.6 MB      298 ms                    1.1e-15
 ```
 
-Same gradients to 7e-16; time per sample rises once the micro-batch gets too small to
-keep the cores busy. `parallel_numpy.accumulated_grads` is the same 6 lines in NumPy
-(`equivalence_check.py`: equal to 1e-16).
+Same gradients to 1e-15; time per sample rises once the micro-batch gets too small to
+keep the cores busy. `accumulated_grads` in `parallel_training.hpp` is the whole idea in 6 lines
+(`equivalence_check.cpp`: equal to 1e-16).
 
 Two traps. (1) Forgetting the $/k$ multiplies the gradient by $k$ (with Adam this mostly
 cancels, with SGD it is a $k\times$ larger learning rate, and gradient clipping thresholds
 change). (2) With variable-length sequences, "mean of the micro-batch means" is **not**
-the mean over all tokens: weight each micro-batch by its token count, or sum the losses
-and divide by the global token count once. Real frameworks have shipped this bug.
+the mean over all tokens. Say one micro-batch has two tokens with loss 1, the other six
+tokens with loss 3: the mean of the means is 2, the true mean is $20/8 = 2.5$. So weight each
+micro-batch by its token count, or sum the losses and divide by the global token count once. Real frameworks have shipped this bug.
 
 ## 7. Data parallelism and the ring all-reduce
 
@@ -419,18 +487,20 @@ rank 0's link each way: it does not scale. The **ring all-reduce** (Patarasuk & 
 2009; popularized for deep learning by Baidu and Horovod, Sergeev & Del Balso 2018) keeps
 every link busy all the time:
 
-Cut each rank's vector into $W$ chunks, then:
+Cut each rank's vector into $W$ chunks, then (the steps count from $s = 0$ to $W - 2$, and after
+rank $W - 1$ comes rank 0 again):
 
-- reduce-scatter, $W-1$ steps: rank $r$ sends its partial sum of chunk $(r - s - 1) \bmod W$ to rank $r+1$,
-  which ADDS it. After $W-1$ steps rank $r$ holds the full sum of chunk $r$.
-- all-gather, $W-1$ steps: rank $r$ forwards the complete chunk $(r - s) \bmod W$ to rank $r+1$,
+- reduce-scatter, $W-1$ steps: in step $s$, rank $r$ sends its partial sum of chunk $(r - s - 1) \bmod W$ to
+  rank $r+1$, which ADDS it. After $W-1$ steps rank $r$ holds the full sum of chunk $r$. (For $W = 4$,
+  rank 0 starts with chunk $-1 \bmod 4 = 3$.)
+- all-gather, $W-1$ steps: in step $s$, rank $r$ forwards the complete chunk $(r - s) \bmod W$ to rank $r+1$,
   which COPIES it.
 
 ```math
 \text{each rank sends } 2(W-1) \text{ chunks of } \frac{n}{W} \text{ numbers} = \frac{2(W-1)}{W} \cdot n \;\to\; 2n, \text{ independent of } W
 ```
 
-![Ring all-reduce](images/ring_allreduce.png)
+![Ring all-reduce](images/ring_allreduce.svg)
 
 **What to look at:** top, the simulation's state after each of the 6 steps for 4
 workers: each cell counts how many workers' gradients are summed into that copy. After 3
@@ -439,7 +509,7 @@ Bottom right, measured by counting the bytes in `CommLog`: the busiest ring work
 receives $4(W-1)/W \cdot n \to 4n$ numbers for any $W$, while the naive root handles
 $2(W-1) \cdot n$: $126n$ at $W = 64$.
 
-`python distributed/parallel_numpy.py` with 1M fp32 numbers per worker:
+`./run distributed/parallel_training` with 1M fp32 numbers per worker:
 
 ```
       W  steps  ring: MB sent/worker  = 2(W-1)/W·n·4  naive: MB via rank 0
@@ -449,35 +519,41 @@ $2(W-1) \cdot n$: $126n$ at $W = 64$.
      16     30                  7.50            7.50                  60.0
 ```
 
-A useful cost model (the $\alpha\text{--}\beta$ model) for an all-reduce of $n$ bytes on $W$ GPUs with
-per-message latency $\alpha$ and link bandwidth $\beta$:
+A useful cost model (the $\alpha\text{--}\beta$ model) for an all-reduce of $M$ bytes on $W$ GPUs with
+per-message latency $\alpha$ and link bandwidth $\beta$ (in bytes per second):
 
 ```math
-T_{\text{ring}} \approx 2(W-1) \cdot \alpha + \frac{2(W-1)}{W} \cdot \frac{n}{\beta}
+T_{\text{ring}} \approx 2(W-1) \cdot \alpha + \frac{2(W-1)}{W} \cdot \frac{M}{\beta}
 ```
 
-Bandwidth cost is flat in $W$; latency grows with $W$. That is why NCCL also uses tree
-algorithms for large W and small messages, and why DDP sends gradients in big buckets.
-`memory.py` turns it into seconds: all-reducing a 7B model's bf16 gradients means each
+Bandwidth cost is flat in $W$; latency grows with $W$. An example with $W = 64$ and
+$\alpha = 5$ microseconds: for a message of 1 KB the ring spends $126 \cdot 5 = 630$ microseconds on
+latency alone. A tree (pairs add up, then pairs of pairs, and the sum goes back down the same
+way) needs only $2 \log_2 64 = 12$ messages in a row: 60 microseconds. For 1 GB the second term
+decides, and the ring wins. That is why NCCL also uses tree
+algorithms for large $W$ and small messages, and why DDP sends gradients in big buckets.
+`memory.cpp` turns it into seconds: all-reducing a 7B model's bf16 gradients means each
 GPU sends 26.5 GB per step on 64 GPUs: 0.53 s at 50 GB/s (a 400 Gb/s InfiniBand NIC),
 0.06 s over NVLink (450 GB/s). It must hide behind the backward pass.
 
-**It is exact.** `parallel_numpy.py` trains 4 replicas for 3 AdamW steps:
+**It is exact.** `parallel_training.cpp` trains 4 replicas for 3 AdamW steps:
 
 ```
    max |param difference| between replicas      : 0.0e+00
-   max |param difference| replica 0 vs 1 worker : 3.3e-16, and 6.7e-12 in the key biases b_k
+   max |param difference| replica 0 vs 1 worker : 2.2e-16, and 6.8e-12 in the key biases b_k
 ```
 
 The replicas are bit-identical (they apply identical updates), and they match one worker
-on the full batch to 3e-16, except in one place worth understanding: the key bias $b_k$,
+on the full batch to 2e-16. Why not to 0? Because with rounding the order of a sum matters:
+in fp64, (0.1 + 0.2) + 0.3 and 0.1 + (0.2 + 0.3) differ in the 16th digit. In one place the
+difference is bigger, and that is worth understanding: the key bias $b_k$,
 whose true gradient is exactly 0 (softmax ignores a constant shift, `../transformer/`
 section 7). Its computed gradient is pure round-off (~1e-16), and Adam divides each
 gradient by its own RMS, so a different summation order becomes a 1e-12 difference.
 Real-world corollary: two "identical" runs with different DP sizes are equal in exact
 arithmetic, not bitwise.
 
-Watch it step by step: `python distributed/allreduce_visual.py`.
+Watch it step by step: `./run distributed/allreduce_visual`.
 
 ## 8. DDP internals, and real processes on this CPU
 
@@ -503,89 +579,113 @@ engineering that hides the communication:
 - `find_unused_parameters=True` is needed if some parameters get no gradient in a step
   (otherwise DDP waits for them forever); it costs an extra graph traversal.
 
-`python distributed/ddp_pytorch.py` spawns 4 CPU processes (`torch.multiprocessing.spawn`,
-gloo backend) and trains the PyTorch GPT of `../transformer/transformer_pytorch.py` in
-float64:
+**Now with real processes.** `./run distributed/ddp` starts 4 copies of itself. They train the GPT
+of `../transformer/transformer_autograd.hpp` in double, and they talk through `collectives.hpp`: every
+process has one TCP connection to its right neighbour and one from its left neighbour. That
+is the job of gloo (CPUs) or NCCL (GPUs) in PyTorch.
 
 ```
-(a) manual DDP, W = 4, float64, 5 AdamW steps, 4 sequences per rank
+(a) manual DDP, W = 4, double, 5 AdamW steps, 4 sequences per rank
     weights differ across ranks before broadcast: max |Δ| = 0.13; after: 0.0e+00
-    after training: ranks differ by 0.0e+00; rank 0 vs ONE process on the concatenated batch: 1.4e-14
-    29 all-reduce calls per step, 13.8 ms of communication per step on rank 0
+    after training: ranks differ by 0.0e+00; rank 0 vs ONE process on the concatenated batch: 8.5e-15
+    29 all-reduce calls per step, 4.3 ms of communication per step on rank 0
 
-(b) DistributedDataParallel, W = 4: DistributedSampler gives each rank 966 of the 3865 windows;
-    2 micro-batches of 2 per step (no_sync on the first), global batch = 4·2·2 = 16 sequences
-    weights identical after DDP(model) (it broadcasts rank 0's): 0.0e+00; after 4 steps: 0.0e+00
-    rank 0 vs ONE process on the union of all ranks' micro-batches: 1.0e-14
-    gradient buckets (bucket_cap_mb=0.1): 7 buckets of 155, 133, 134, 133, 133, 134, 40 kB
+(b) bucketed DDP, W = 4: the sampler gives each rank 966 of the 3865 windows;
+    2 micro-batches of 2 per step (only the last one sends), global batch = 4·2·2 = 16 sequences
+    weights identical after the start (rank 0's are broadcast): 0.0e+00; after 4 steps: 0.0e+00
+    rank 0 vs ONE process on the union of all ranks' micro-batches: 5.5e-15
+    gradient buckets (0.1 MB or a little more): 7 buckets of 155, 133, 134, 133, 133, 134, 40 kB;
+    each one is all-reduced as soon as it is full, while the backward pass goes on:
+    in the last step, 3 of the 7 came back before it ended
 
-(c) FSDP2 (fully_shard per block + root), W = 4, on cpu/gloo
-    parameters per rank: 26,944, 26,944, 26,944, 26,944 of 107,776 (25%); Adam m+v per rank:
-    53,888 numbers (vs 215,552 unsharded)
-    after 5 steps, gathered params vs ONE process on the full batch: 1.4e-14
+(c) FSDP: one unit per block + root, sharded over W = 4
+    parameters per rank: 26,944, 26,944, 26,944, 26,944 of 107,776 (25%)
+    Adam m+v per rank: 53,888 numbers (vs 215,552 unsharded)
+    most parameters in memory at once: 70,288 (own shards + the whole root + one block)
+    after 5 steps, gathered params vs ONE process on the full batch: 7.8e-15
 ```
 
-The manual version (a) is the whole idea in 5 lines:
+The manual version (a) is the whole idea in a few lines:
 
-```python
-for p in model.parameters():
-    dist.broadcast(p.data, src=0)              # once: everyone starts from rank 0's weights
+```cpp
+for (Tensor<double>& p : model->parameters()) g.broadcast(p.value());  // everyone starts from rank 0's weights
 ...
-loss.backward()
-for p in model.parameters():
-    dist.all_reduce(p.grad, op=dist.ReduceOp.SUM)
-    p.grad /= W                                # sum of per-rank means / W = global mean
-opt.step()
+model->loss(mine.x, mine.y).backward();
+for (Tensor<double>& p : model->parameters()) {
+    g.all_reduce(p.grad());
+    p.grad() /= g.world;  // the sum of the ranks' means / W = the mean over the whole batch
+}
+opt.step();
 ```
 
-Part (b) rebuilds, on rank 0, exactly which windows every rank's `DistributedSampler`
-handed out and checks that one process training on their union gets the same weights.
-Part (c) shows FSDP2 works on CPU with gloo in torch 2.8: every rank holds a quarter of
-every parameter (as a `DTensor` shard) and a quarter of Adam's state.
+**The ring over TCP** has one trap that the simulation hides. If every process first sent its
+whole chunk and then read, nobody would be reading: the buffers of the connections fill up, and
+all processes wait for each other for ever (a **deadlock**). So `collectives.hpp` sends and
+receives in turns, 32 kB at a time, which always fits into a buffer.
 
-![DDP scaling](images/ddp_scaling.png)
+Part (b) hides the communication behind the backward pass, as `DistributedDataParallel` does.
+The engine calls a **hook** when the gradient of a parameter is complete. The hook copies it into
+its bucket, and a second thread all-reduces every full bucket while the backward pass goes on:
+
+```cpp
+p.on_grad([this, &b, at = at](Array<R>& grad) {   // called in the middle of backward()
+    if (!sync) return;                            // no_sync(): only accumulate
+    std::copy(grad.begin(), grad.end(), b.flat.begin() + at);
+    const std::lock_guard lock(m_);
+    if (--b.missing == 0) wake_.notify_all();     // the bucket is full: the second thread sends it
+});
+```
+
+How many buckets come back before the backward pass ends changes a little from run to run; the
+last one never can, because its gradients are ready only at the very end.
+The part also rebuilds, on rank 0, exactly which windows every rank's sampler
+handed out and checks that one process training on their union gets the same weights.
+Part (c) does by hand what PyTorch's FSDP2 (`fully_shard`) does: every rank holds a quarter of
+every parameter and a quarter of Adam's state, gathers one block at a time, and frees it again
+(section 9).
+
+![DDP scaling](images/ddp_scaling.svg)
 
 **What to look at:** part (d), weak scaling (16 sequences × 64 tokens per process per
-step, a 4-layer $d = 128$ GPT, 2 threads per process):
+step, a 4-layer $d = 128$ GPT, 2 threads per process, the best of several rounds):
 
 ```
       W  no comm: tok/s  DDP: tok/s  DDP speed-up  step alone/DDP (ms)  1 all-reduce (ms)
-      1          62,360      61,253         0.98x        16.4 /  16.7               0.01
-      2         106,343      95,065         1.52x        19.3 /  21.5               1.16
-      4         172,737     145,823         2.34x        23.7 /  28.1               2.89
-      8         248,718     195,367         3.13x        32.9 /  41.9               5.11
+      1          26,051      26,028         1.00x        39.3 /  39.3               0.00
+      2          49,685      47,944         1.84x        41.2 /  42.7               2.39
+      4          83,432      78,113         3.00x        49.1 /  52.4               3.77
+      8         134,572     121,342         4.66x        60.9 /  67.5               6.83
 ```
 
-Honest reading: 8 processes are 3.13× faster than one, not 8×, and most of the loss is
-not communication. Blue: the same 8 processes training **without** talking to each other
-already run at 50% per-process speed, because they share one CPU's memory bandwidth,
-caches and a mix of performance and efficiency cores. DDP then costs another 21% (one
-3.3 MB all-reduce over localhost TCP takes 5.1 ms vs a 33 ms step). On a real cluster each
+Honest reading: 8 processes are 4.7× faster than one, not 8×: an efficiency of 58%. It is
+the product of two losses. Blue: the same 8 processes training **without** talking to each other
+already run at 65% per-process speed ($134{,}572 / (8 \cdot 26{,}051) = 0.65$), because they share one CPU's memory
+bandwidth, caches and a mix of performance and efficiency cores. DDP keeps 90% of that
+($121{,}342 / 134{,}572$): its step takes ~68 ms instead of ~61 ms. One 3.3 MB all-reduce over localhost
+TCP takes ~7 ms. A part of it is hidden behind the backward pass, but now every step also waits for
+the slowest of the 8 processes. Together: $0.65 \cdot 0.90 = 0.58$. On a real cluster each
 GPU has its own memory, and NVLink/InfiniBand all-reduces are overlapped with the
 backward; Li et al. (2020) report near-linear scaling of DDP on 256 GPUs.
 
-**Launching.** Two modes, same code:
+**Launching.** Two ways, same code:
 
 ```bash
-python distributed/ddp_pytorch.py                                # mp.spawn: W processes, sets MASTER_ADDR/PORT itself
-torchrun --nproc_per_node=2 distributed/ddp_pytorch.py --torchrun   # torchrun sets RANK, WORLD_SIZE, LOCAL_RANK, MASTER_*
+./run distributed/ddp                                       # starts all processes itself
+./run distributed/ddp --rank 0 --world 2 --port 29500       # or start each one yourself: terminal 1
+./run distributed/ddp --rank 1 --world 2 --port 29500       # terminal 2
 ```
 
-Under `torchrun --nproc_per_node=2` the same checks pass ($W = 2$: 1.1e-14, 5.2e-14 and
-1.1e-14). **Caveat for Python 3.9:** torch 2.8's `torchrun` launcher imports the
-`importlib_metadata` backport; without it, `torchrun` exits with
-`ModuleNotFoundError: No module named 'importlib_metadata'` before starting any worker.
-`requirements.txt` installs it on Python < 3.10 (on 3.10+ it is not needed). The
-`mp.spawn` mode needs nothing extra.
+A process must know three things: its **rank**, the number of ranks (the **world size**), and where
+to meet the others. Only rank 0's address is known in advance. So every process opens a port of
+its own, tells rank 0 which one, and gets the complete list back; then the ring is connected.
+This meeting is called the **rendezvous**. Started by hand with $W = 2$, the same checks pass
+(1.1e-14, 3.7e-14 and 1.1e-14).
 
-**On GPUs** (untested here, no GPU on this machine; the code paths exist):
-
-```bash
-torchrun --nproc_per_node=8 distributed/ddp_pytorch.py --torchrun --backend nccl
-torchrun --nnodes=2 --nproc_per_node=8 --rdzv_backend=c10d --rdzv_endpoint=<node0>:29500 \
-         distributed/ddp_pytorch.py --torchrun --backend nccl          # run on both nodes
-```
-
+**In PyTorch and on GPUs** the same three facts travel in environment variables. The launcher
+`torchrun --nproc_per_node=8` starts your program 8 times and sets `RANK`, `WORLD_SIZE`,
+`LOCAL_RANK`, `MASTER_ADDR` and `MASTER_PORT` for each copy; with several machines you run it on every
+one of them and add `--nnodes=2 --rdzv_backend=c10d --rdzv_endpoint=<node0>:29500`. Every process
+then calls `init_process_group("nccl")`.
 What changes with `nccl`: one process per GPU, `torch.cuda.set_device(LOCAL_RANK)`, the
 model and every batch on `cuda:LOCAL_RANK`, `DDP(model, device_ids=[LOCAL_RANK])`, the
 FSDP device mesh on `"cuda"`, and the collectives run on NVLink inside a node and
@@ -609,13 +709,13 @@ Per-GPU model states, $N$ params, $W$ data-parallel GPUs:
 \end{array}
 ```
 
-![ZeRO stages](images/zero_stages.png)
+![ZeRO stages](images/zero_stages.svg)
 
 **What to look at:** with 4 ranks, each rank owns one quarter of each block (filled). The
 per-rank cost drops from 16 to 7, 5.5 and 4 bytes per parameter.
 
-How a ZeRO-3 / FSDP step works (`parallel_numpy.ZeroSimulator`, and
-`python distributed/allreduce_visual.py` part 2):
+How a ZeRO-3 / FSDP step works (`ZeroSimulator` in `parallel_training.hpp`, `ShardedGPT` in `ddp.cpp`
+with real processes, and part 2 of `./run distributed/allreduce_visual`):
 
 ```
 parameters are grouped into units (FSDP wraps each block); each unit is flattened,
@@ -642,16 +742,17 @@ parameter that was not gathered at that moment would poison the loss. Results ($
 - ZeRO-1 and ZeRO-2 send the **same** bytes as DP: an all-reduce is a reduce-scatter
   plus an all-gather, and ZeRO just puts the optimizer step in between (reduce-scatter
   the gradients, update your shard, all-gather the new parameters). Memory for free.
-- ZeRO-3 sends ~1.5× (17,112 vs 12,192 numbers): the parameters are gathered twice
-  (forward and backward). Peak gathered parameters on a rank: 4,848 of 8,128 (the root
-  unit + one block). Real FSDP prefetches the next unit during the current one's compute,
+- ZeRO-3 sends 1.4× as much here (17,112 vs 12,192 numbers): each block is gathered twice
+  (forward and backward), and then its gradient is reduce-scattered. That makes three trips
+  instead of two, so it would be 1.5×, but our root unit is gathered only once. Peak gathered
+  parameters on a rank: 4,848 of 8,128 (the root unit + one block). Real FSDP prefetches the next unit during the current one's compute,
   so ~2 units are live, and reduce-scatters each block's gradients as soon as its backward
   finishes, overlapping communication with compute.
 - In this sequential simulation, stages 1 and 2 run the same collectives; the difference
   is what each rank keeps (ZeRO-2 drops the non-owned gradient parts as soon as they are
   reduced, bucket by bucket).
 
-![Memory breakdown](images/memory_breakdown.png)
+![Memory breakdown](images/memory_breakdown.svg)
 
 **What to look at:** per-GPU memory on 64 GPUs, model states by ZeRO stage plus the
 activations of one sequence (selective recompute). For 7B, plain DP needs 127 GB (doesn't
@@ -669,11 +770,24 @@ which is what Llama 3 did for its model shards).
 ## 10. Tensor parallelism (Megatron-LM)
 
 When even one layer's weights or activations are too big, split **every matrix**
-(Shoeybi et al. 2019). For the MLP $Y = \operatorname{GELU}(X W_1) W_2$:
+(Shoeybi et al. 2019). There are two ways to split a product. Take
+
+```math
+\begin{bmatrix} 1 & 2 \end{bmatrix} \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix} = \begin{bmatrix} 7 & 10 \end{bmatrix}
+```
+
+- **By columns** of the matrix: GPU 0 has the column (1, 3) and gets 7, GPU 1 has (2, 4) and gets 10.
+  Each GPU has a finished **part** of the result.
+- **By rows**: GPU 0 has the row (1, 2) and needs only the input 1: it gets (1, 2). GPU 1 has (3, 4) and
+  the input 2: it gets (6, 8). Each GPU has a **partial sum** of the whole result, and the two must be
+  added: $(1 + 6, 2 + 8) = (7, 10)$. That addition is an all-reduce.
+
+Megatron uses both, one after the other. For the MLP $Y = \mathrm{GELU}(X W_1) W_2$ on $t$ GPUs, with $n$
+tokens of width $C$ in $X$:
 
 ```math
 \begin{aligned}
-&\text{column-parallel } W_1: && W_1 = \begin{bmatrix} W_{1,0} & W_{1,1} & \cdots \end{bmatrix} && \text{rank } i: \; H_i = \operatorname{GELU}(X W_{1,i}) \quad (n, 4C/t) \\
+&\text{column-parallel } W_1: && W_1 = \begin{bmatrix} W_{1,0} & W_{1,1} & \cdots \end{bmatrix} && \text{rank } i: \; H_i = \mathrm{GELU}(X W_{1,i}) \quad (n, 4C/t) \\
 & && X \text{ is replicated; GELU is element-wise, so no communication} \\
 &\text{row-parallel } W_2: && W_2 = \begin{bmatrix} W_{2,0} \\ W_{2,1} \\ \vdots \end{bmatrix} && \text{rank } i: \; Y_i = H_i W_{2,i} \quad (n, C) \text{, a PARTIAL sum} \\
 & && Y = \text{all-reduce}\Big(\sum_i Y_i\Big) + b_2 && \leftarrow 1 \text{ all-reduce forward} \\
@@ -683,16 +797,18 @@ When even one layer's weights or activations are too big, split **every matrix**
 ```
 
 Megatron calls the two conjugate operators $f$ (identity forward, all-reduce backward)
-and $g$ (all-reduce forward, identity backward). Attention is split by **heads**: rank $i$
+and $g$ (all-reduce forward, identity backward). Why does a copy in the forward pass become a sum in
+the backward pass? If $x$ is used on two GPUs, a small change of $x$ acts through both, so the two
+slopes add up: $y = 3x + 4x$ has slope 7. Attention is split by **heads**: rank $i$
 gets the q, k and v columns of its heads (column-parallel $W_{qkv}$) and the matching rows
 of $W_o$ (row-parallel); heads never interact until $W_o$, so again one all-reduce
 forward and one backward.
 
-![Tensor parallelism](images/tensor_parallel.png)
+![Tensor parallelism](images/tensor_parallel.svg)
 
 **What to look at:** each GPU holds half of $W_1$ (its columns) and half of $W_2$ (its
 rows) and does half the FLOPs; the only communication is summing the partial outputs.
-`parallel_numpy.tp_mlp` / `tp_attention` reuse `../transformer/`'s `Linear`, `GELU` and
+`tp_mlp` and `tp_attention` (in `parallel_training.hpp`) reuse `../transformer/`'s `MLP` and
 `CausalSelfAttention` classes on the shards (the attention shard is the same class with
 fewer heads) and match the unsharded layers: outputs, input gradients and all weight
 gradients equal to 1e-14 for $t = 2$ and $4$.
@@ -702,7 +818,7 @@ backward, **on the critical path** (the next op needs the result). That needs NV
 bandwidth, so TP stays inside a node: $t \le 8$ in practice. **Sequence parallelism**
 (Korthikanti et al. 2022) splits the LayerNorm/dropout regions between the TP blocks along
 the sequence, turning each all-reduce into a reduce-scatter + all-gather (same bytes) and
-dividing the remaining replicated activations by $t$: that is the $/t$ in `memory.py`.
+dividing the remaining replicated activations by $t$: that is the division by `tp` in `memory.hpp`.
 
 ## 11. Pipeline parallelism
 
@@ -715,11 +831,15 @@ micro-batches at once:
 \text{bubble (idle) fraction} = \frac{p - 1}{m + p - 1} \qquad \text{for both GPipe and 1F1B}
 ```
 
+Where it comes from: call the work of one stage on one micro-batch one unit. Every stage works
+for $m$ units. The last stage gets its first micro-batch after $p - 1$ units and then needs $m$ more, so
+everything takes $m + p - 1$ units. Each stage is idle for the rest: $p - 1$ of $m + p - 1$.
+
 - GPipe: all $m$ forwards, then all $m$ backwards → stage stashes activations of $m$ micro-batches
 - 1F1B: $p-s-1$ warm-up forwards, then alternate one forward / one backward
   → stage $s$ stashes at most $p - s$ micro-batches (PipeDream-Flush; Narayanan et al. 2021)
 
-![Pipeline schedules](images/pipeline_schedule.png)
+![Pipeline schedules](images/pipeline_schedule.svg)
 
 **What to look at:** `simulate_schedule` runs the per-stage op lists in time (forward 1
 unit, backward 2) with the dependencies $F(s, i) \leftarrow F(s-1, i)$ and $B(s, i) \leftarrow B(s+1, i)$. With
@@ -734,7 +854,8 @@ micro-batch's loss divided by $m$, in the simulated time order: gradients equal 
 full-batch ones to 1e-16, for GPipe and 1F1B.
 
 Refinements: **interleaved 1F1B** (Narayanan et al. 2021) gives each GPU $v$
-non-contiguous chunks of layers, dividing the bubble by $v$ at the cost of more
+non-contiguous chunks of layers. Filling the pipeline then takes only $(p-1)/v$ units, so the bubble
+drops to $(p-1)/(v \cdot m + p - 1)$: for $p = 4$, $m = 8$ and $v = 2$ from 27% to 16%. The price is more
 communication (Llama 3 used it); **zero-bubble** schedules (Qi et al. 2023) split the
 backward into input-gradient and weight-gradient parts to fill the bubble. PP sends only
 activations between neighbours (point-to-point, $b \cdot s \cdot h$ per micro-batch), so it tolerates
@@ -787,7 +908,7 @@ not resharded after the forward), PP uses an interleaved schedule, and they trai
 sequences **without activation checkpointing**. MFU drops on 16K GPUs because the batch
 per DP group halves (16M tokens is fixed by optimization, not hardware).
 
-`memory.py` does the same arithmetic for our four shapes (micro-batch 1, selective
+`memory.cpp` does the same arithmetic for our four shapes (micro-batch 1, selective
 recompute, sequence parallelism, 1F1B):
 
 ```
@@ -802,7 +923,7 @@ recompute, sequence parallelism, 1F1B):
 
 A 7B model trains fine with FSDP alone; a 70B model with 4K sequences needs TP = 8 to cut
 its activations, then FSDP/ZeRO-1 over DP for the states. Try your own:
-`python distributed/memory.py --model 70B --gpus 1024 --tp 8 --pp 4 --micro-batch 1`.
+`./run distributed/memory --model 70B --gpus 1024 --tp 8 --pp 4 --micro-batch 1`.
 
 ## 14. Collectives cheat sheet
 
@@ -821,8 +942,9 @@ $n$ = numbers per rank's buffer, $W$ ranks, ring algorithms (bandwidth term only
 
 Identities worth knowing: all-reduce = reduce-scatter + all-gather (that is how the ring
 does it, and why ZeRO-1/2 cost no extra bandwidth); all-gather is the "transpose" of
-reduce-scatter (FSDP's forward gather becomes a reduce-scatter in the backward). The
-`equivalence_check.py` checks the first one.
+reduce-scatter (FSDP's forward gather becomes a reduce-scatter in the backward).
+`equivalence_check.cpp` checks the first one, in the simulation and with `collectives.hpp`, which
+implements broadcast, all-reduce, reduce-scatter, all-gather and barrier between real processes.
 
 ## 15. torch.compile, profiling and MFU
 
@@ -830,35 +952,51 @@ reduce-scatter (FSDP's forward gather becomes a reduce-scatter in the backward).
 needs per token ($6N + 12 \cdot L \cdot s \cdot d$ for attention), times tokens per second, divided by the
 hardware's peak. Recomputation does not count (that would be HFU, hardware FLOPs
 utilization), so MFU measures useful work. PaLM 540B: 46.2% on 6,144 TPU v4 chips; Llama 3
-405B: 38–43%. `memory.py` back-solves LLaMA-2's published GPU-hours (Touvron et al. 2023:
-184,320 A100-hours for 7B on 2T tokens) to an implied 39% (43% for 70B).
+405B: 38–43%. `memory.cpp` back-solves LLaMA-2's published GPU-hours (Touvron et al. 2023:
+184,320 A100-hours for 7B on 2T tokens) to an implied 45% (46% for 70B). Always ask which
+FLOPs were counted: with $6N$ only, without the attention term, the same runs give 39% and 43%.
 
-`python distributed/train_efficient.py` on this CPU:
+`./run distributed/train_efficient` on this CPU:
 
 ```
-   best fp32 matmul (2048 x 2048): 1909 GFLOP/s  <- our 'peak'
-   training: 27,381 tokens/s x 33.3 MFLOP/token (6N + 12·L·T·d) = 911 GFLOP/s
-   MFU = 48% of the measured fp32 matmul peak
+   best fp32 matmul (2048 x 2048): 540 GFLOP/s  <- our 'peak'
+   training: 9,825 tokens/s x 33.3 MFLOP/token (6N + 12·L·T·d) = 327 GFLOP/s
+   MFU = 61% of the measured fp32 matmul peak
 ```
 
-The profiler shows where the rest goes (one eager fp32 training step, top rows by self
-time): `aten::mm` 31.6% and `aten::addmm` 18.4% (the matmuls, forward and backward), the
-fused attention kernels 15.8% + 8.4%, `gelu_backward` 7.7%, `gelu` 6.9%, then LayerNorm
-backward, sums, copies and in-place adds. Everything that is not a matmul is memory-bound
-element-wise work.
+Its profile shows where the rest goes (one fp32 training step, slowest operations first):
 
-- **torch.compile** (TorchDynamo + Inductor) fuses those element-wise ops into a few
-  generated kernels. Here: 78 ms per step compiled vs 75 ms eager (0.96×, no gain on this
-  CPU, where Accelerate's matmuls dominate), and a 0.9 s first step (Inductor caches its
-  generated kernels on disk, so the very first compile on a machine takes longer). On
-  GPUs, where element-wise kernels are a bigger share of the step, fusion pays off more.
-- **bf16 autocast on this CPU is a trap**: a $512 \times 512$ matmul runs at 1,578 GFLOP/s in fp32
-  (Apple Accelerate) and 3.8 GFLOP/s in bf16 (417× slower: this PyTorch build has no bf16
-  matrix kernels for this CPU). On transformer/'s small GPT a training step takes 2.0 ms in
-  fp32 and 18 ms with `torch.autocast("cpu", dtype=torch.bfloat16)`. The numerics are
-  fine: same weights, loss 3.77970 vs 3.77977; after 60 identical steps 2.1076 vs 2.1083.
-  On GPUs bf16 tensor cores are several times faster than fp32. Always measure.
-- Other habits: profile before optimizing (`torch.profiler`, then
+```
+   operation        calls    forward   backward   share
+   linear              25    39.2 ms    95.4 ms   64.4%
+   attention            6    15.0 ms    34.5 ms   23.7%
+   layer_norm          13     2.6 ms     5.5 ms    3.9%
+   gelu                 6     3.6 ms     3.4 ms    3.4%
+   slice               18     1.3 ms     2.3 ms    1.7%
+   permute             24     1.5 ms     1.4 ms    1.4%
+   +                   13     0.9 ms     0.8 ms    0.8%
+   reshape             24     0.7 ms     0.8 ms    0.7%
+```
+
+`linear` and `attention` are the matmuls, forward and backward. Everything that is not a matmul
+is memory-bound element-wise work.
+
+- **torch.compile** (TorchDynamo + Inductor) fuses such element-wise ops into a few
+  generated kernels. `train_efficient.cpp` shows what that means, on a residual sum +
+  LayerNorm + GELU. Written as separate array operations, each one reads whole arrays from
+  memory and writes a new one: ~1.2 ms and 31.5 MB of new arrays. Written as one loop, each
+  row goes through all operations while it is in the cache: ~0.7 ms, 2.1 MB, and the same
+  result up to rounding. The matmuls do not change, so the whole step gains little here: they
+  take 88% of it, and with everything else for free it would be 1.1× faster at most
+  (Amdahl's law). On GPUs, where element-wise kernels are a bigger share of the step, fusion
+  pays off more.
+- **bf16 autocast** is only emulated here: every product is computed in fp32, and its inputs and
+  outputs are rounded to bf16. So this shows its accuracy, not its speed. The numerics are
+  fine: same weights, loss 3.77970 vs 3.77976; after 60 identical steps 2.1076 vs 2.1080.
+  On GPUs bf16 tensor cores are several times faster than fp32. On a CPU without bf16
+  instructions it is the other way round: frameworks fall back to slow generic loops, and
+  autocast makes the step slower. Always measure.
+- Other habits: profile before optimizing (in PyTorch `torch.profiler`, then
   `prof.export_chrome_trace` and look at the timeline for gaps), keep matmul dimensions
   multiples of 64/128, use fused optimizers (`foreach`/`fused=True` AdamW), pin memory and
   prefetch data so the GPU never waits for the loader.
@@ -868,7 +1006,9 @@ element-wise work.
 At 16,000 GPUs something is always broken. Llama 3's pre-training saw **466 job
 interruptions in 54 days**, 419 unexpected; about 78% were confirmed or suspected hardware
 issues (GPUs alone 58.7%), yet automation kept effective training time above 90%
-(Grattafiori et al. 2024, section 3.3.4).
+(Grattafiori et al. 2024, section 3.3.4). That is one interruption every $54 \cdot 24 / 466 = 2.8$ hours.
+It is no sign of bad hardware: spread over 16,384 GPUs it is one per GPU every 5 years. Many
+reliable parts together are unreliable.
 
 - **Loss spikes.** Bad data batches, too high an LR, attention logits growing (fix:
   QK-LayerNorm, z-loss; Wortsman et al. 2023), Adam's `v` underestimating rare large
@@ -879,17 +1019,20 @@ issues (GPUs alone 58.7%), yet automation kept effective training time above 90%
   stop; `torch.autograd.set_detect_anomaly(True)` finds the op (slowly). One NaN on one
   rank becomes NaN everywhere after the next all-reduce.
 - **Stragglers.** Collectives are synchronous: the step takes as long as the slowest
-  rank (a throttling GPU, a bad NIC, a noisy neighbour, a slow data loader). Log per-rank
-  step times and find the outlier.
+  rank (a throttling GPU, a bad NIC, a noisy neighbour, a slow data loader). If each GPU is
+  slow in only 1% of the steps, a step with 1,024 GPUs is slow with probability
+  $1 - 0.99^{1024} = 0.99997$: practically always. Log per-rank step times and find the outlier.
 - **Hangs and NCCL timeouts.** Every rank must call the same collectives in the same order
   with the same shapes. Classic causes: one rank takes a different code path
   (`if rank == 0: dist.all_reduce(...)`), uneven data (one rank has an extra batch), an
   exception on one rank while the others wait, or a dead link. Symptoms: GPUs at 100% with
   no progress, then a watchdog error after `timeout` (an `init_process_group` argument;
-  30 min by default for gloo in this torch, shorter for NCCL in recent versions). Tools:
+  30 min by default with gloo, shorter with NCCL in recent versions of PyTorch). Tools:
   `TORCH_DISTRIBUTED_DEBUG=DETAIL` (checks collective consistency), `NCCL_DEBUG=INFO`,
   PyTorch's NCCL flight recorder (`torchfrtrace`), and `py-spy dump` on every rank to see
-  who is stuck where.
+  who is stuck where. Our `ddp.cpp` has small versions of the first two: `--timeout 20` gives up
+  after 20 s of silence, and `--verify` makes neighbours compare the name and size of every
+  collective before it starts.
 - **Silent data corruption.** A GPU that computes wrong numbers without crashing (Llama 3
   attributes 6 interruptions to it). Detect with loss/grad-norm anomalies across ranks
   and periodic deterministic re-computation checks.
@@ -903,7 +1046,15 @@ issues (GPUs alone 58.7%), yet automation kept effective training time above 90%
 
 - **Prove equivalence first, at tiny scale.** Run the distributed version and the
   single-process version on the same data in float64 and compare weights after a few
-  steps (`equivalence_check.py`, `ddp_pytorch.py`). Then scale.
+  steps (`equivalence_check.cpp`, `ddp.cpp`). Then scale.
+- **Test your check:** break one line on purpose and watch it fail. The classic hole is NaN: in
+  C++ `std::max(m, NaN)` returns `m`, so a "largest difference" computed with it is 0 for a
+  result that is all NaN. All checks of this repo use `worse(m, x)` from `common/worse.hpp` instead,
+  which keeps the NaN.
+- **Test your measuring tool.** Our first byte counter wrote the size of each block in front of it. An
+  array of exactly 2 MB then needed a little more than 2 MB, and macOS took that memory back after
+  every use. This made the step without checkpointing over 10% slower, and checkpointing looked only
+  half as expensive as it is. Run your program with and without the tool, and compare the times.
 - **Start simple:** one GPU → DDP → FSDP (ZeRO-3) → add TP inside the node → add PP across
   nodes, only when memory or scaling efficiency forces you to.
 - **Pick the micro-batch from memory, the global batch from optimization.** The global batch
@@ -913,25 +1064,26 @@ issues (GPUs alone 58.7%), yet automation kept effective training time above 90%
   shuffles per rank (`DistributedSampler`), different dropout masks per rank.
 - **Only rank 0 logs and saves** (but every rank must join the collectives that produce what
   rank 0 logs). Reduce metrics across ranks before logging them.
-- **Check the bytes:** `memory.py`-style estimates before you launch; `torch.cuda.max_memory_allocated()`
+- **Check the bytes:** `memory.cpp`-style estimates before you launch; `torch.cuda.max_memory_allocated()`
   after a step. If the measurement is far above the estimate, look for activations you
   didn't expect (logits in fp32 at a 128k vocabulary are huge) and fragmentation.
 - **Communication:** overlap it (DDP buckets, FSDP prefetch), make it big (bucket sizes),
   and keep it on the right links (TP inside a node).
 - **bf16 by default**, fp32 for master weights, optimizer state, softmax/LayerNorm/loss and
   gradient reductions across many ranks (Llama 3 reduce-scatters gradients in fp32).
-- **On a Mac/CPU:** use gloo, give each process a fixed number of threads
-  (`torch.set_num_threads`), and remember that processes compete for one memory system.
+- **On a Mac/CPU:** give each process a fixed number of threads (`--threads` in `ddp.cpp`; in
+  PyTorch `torch.set_num_threads`, with the gloo backend), and remember that processes compete
+  for one memory system.
 
 ## 18. From this folder to production / frontier labs (why this matters for an AI engineer)
 
-Every frontier model is trained by code that does what `parallel_numpy.py` does, at a
+Every frontier model is trained by code that does what `parallel_training.hpp` does, at a
 scale where a 1% efficiency gain is worth millions of dollars and a hang at 3 a.m. stops
 16,000 GPUs. The skills here are exactly what training-infrastructure and pretraining
 teams interview for:
 
 - **Back-of-the-envelope math:** given a model and a cluster, estimate memory per GPU,
-  FLOPs, days and dollars in five minutes (`memory.py`). Nobody launches a run without it.
+  FLOPs, days and dollars in five minutes (`memory.cpp`). Nobody launches a run without it.
 - **Choosing a parallelism layout:** FSDP for up to tens of billions of parameters,
   $\text{TP} \times \text{PP} \times \text{DP}$ ($\times$ CP, $\times$ EP for MoE) beyond, ordered by bandwidth (section 13).
 - **Reading a profile:** where are the bubbles, is communication overlapped, what is MFU?
@@ -992,38 +1144,42 @@ Answer each one out loud in under a minute:
 
 ## 20. Exercises
 
-1. Break `data_parallel_grads` in `parallel_numpy.py` by removing the `/ W`
-   (`return [s / W for s in summed], keys` → `return summed, keys`). Run
-   `equivalence_check.py`: which checks fail, and why does the AdamW parameter check fail
+1. Break `data_parallel_grads` in `parallel_training.hpp`: delete the line that divides every
+   gradient by $W$. Run
+   `equivalence_check`: which checks fail, and why does the AdamW parameter check fail
    only a little while the gradient check fails by a factor of $W$?
-2. In `run_pipeline`, change `c.dlogits = dlogits / m` to `c.dlogits = dlogits` and watch the
-   pipeline checks fail. Then delete `self._gather(r, u)` from the ZeRO-3 `backward`
-   wrapper: the NaN poison makes the ZeRO-3 check fail. Explain why the forward gather alone
-   is not enough.
+2. In `run_pipeline`, remove the division by `m` from the line `c.dlogits = ...` and watch the
+   pipeline checks fail. Then delete the second `gather(r, i + 1)` in `gather_use_free` (the one in
+   the backward loop): the NaN poison makes the ZeRO-3 check fail. Explain why the forward
+   gather alone is not enough.
 3. Implement a **tree all-reduce** (reduce up a binary tree, broadcast down) in
-   `parallel_numpy.py`, count its bytes and steps with `CommLog`, and compare with the ring
+   `parallel_training.hpp`, count its bytes and steps with `CommLog`, and compare with the ring
    for $W = 4 \dots 1024$ under the $\alpha\text{--}\beta$ model with $\alpha = 5 \thinspace \mu\text{s}$, $\beta = 50\text{ GB/s}$, for messages of 1 KB and
    1 GB.
 4. Add **bucketing** to `data_parallel_grads`: all-reduce the gradients in buckets of
-   ~1,000 numbers in reverse layer order, and print how many collectives you launch. Why do
+   ~1,000 numbers in reverse layer order, and print how many collectives you launch. Then
+   change the bucket size of part (b) in `ddp.cpp` to 0.01 and to 10 MB. Why do
    small buckets hurt and huge buckets also hurt?
 5. Extend `ZeroSimulator` with **prefetching** (gather block $i+1$ while block $i$ computes) and
-   report the new peak gathered parameters. Then add `reshard_after_forward=False` and
+   report the new peak gathered parameters. Then add an option that keeps the weights between
+   the forward and the backward pass (`reshard_after_forward=False` in PyTorch's FSDP) and
    compare the bytes sent per step.
 6. Make the tensor-parallel version of a whole `Block` (TP attention + TP MLP, LayerNorms
-   replicated) and add it to `equivalence_check.py`. Then add **sequence parallelism**:
+   replicated) and add it to `equivalence_check.cpp`. Then add **sequence parallelism**:
    replace each all-reduce with a reduce-scatter + all-gather along $T$.
 7. Implement **interleaved 1F1B** ($v = 2$ chunks per stage) in `schedule_1f1b` /
-   `simulate_schedule` and check that the bubble drops to about $(p-1)/(v \cdot m)$.
-8. Train with `python distributed/precision_numpy.py --accum 1 --modes fp32,fp16` and
+   `simulate_schedule` and check that the bubble drops to $(p-1)/(v \cdot m + p - 1)$.
+8. Train with `./run distributed/precision --accum 1 --modes fp32,fp16` and
    `--accum 8192`. At what batch size does fp16 without scaling start to fail? Add an
-   FP8-e5m2 gradient mode with a per-tensor scale (`round_to_format(g * s, "fp8_e5m2") / s`).
-9. In `ddp_pytorch.py`, make rank 1 skip one `all_reduce` (`if rank != 1:`). Watch the job
-   hang; add `timeout=datetime.timedelta(seconds=20)` to `init_process_group` and read the
-   error. Then try `TORCH_DISTRIBUTED_DEBUG=DETAIL`.
-10. In `train_efficient.py`, checkpoint only the MLP of each block (selective) and place it
+   FP8-e5m2 gradient mode with a per-tensor scale
+   (`round_to_format(g * s, format("fp8_e5m2")) / s`).
+9. In part (a) of `ddp.cpp`, make rank 1 skip the all-reduce of one parameter. There is no error
+   message at first, only wrong numbers: explain why (TCP delivers bytes, it does not know
+   which call they belong to). Run it again with `--verify` and read the error. Then let rank 1
+   sleep for 10 s before its all-reduce and start with `--timeout 5`.
+10. In `train_efficient.cpp`, checkpoint only the MLP of each block (selective) and place it
     on the memory–time plot. Which is the better trade here: MLP-only or attention-only?
-11. Use `memory.py` to find the smallest number of 80 GB GPUs that can train the 70B shape
+11. Use `memory.cpp` to find the smallest number of 80 GB GPUs that can train the 70B shape
     with 8K sequences, micro-batch 1, for each of: ZeRO-3 only; TP = 8 + ZeRO-1; TP = 8,
     PP = 4 + ZeRO-1. Then add the KV-head count (GQA) to the activation formula.
 12. Add gradient clipping to `ZeroSimulator`: the global norm needs every rank's shard. Which
@@ -1056,7 +1212,7 @@ Answer each one out loud in under a minute:
 - Grattafiori et al. / Llama Team (2024), *The Llama 3 Herd of Models*: 4D parallelism,
   Table 4, reliability statistics.
 - Touvron et al. (2023), *Llama 2: Open Foundation and Fine-Tuned Chat Models* (shapes and
-  GPU-hours used in `memory.py`); Brown et al. (2020), *Language Models are Few-Shot
+  GPU-hours used in `memory.cpp`); Brown et al. (2020), *Language Models are Few-Shot
   Learners* (GPT-3 shapes).
 - Patarasuk & Yuan (2009), *Bandwidth Optimal All-reduce Algorithms for Clusters of
   Workstations*; Sergeev & Del Balso (2018), *Horovod: fast and easy distributed deep

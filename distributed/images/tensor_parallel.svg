@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 1082 398" width="1442.67" height="530.67" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="5" y="24.92" width="1070" height="366.08"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="1082" height="398" fill="#ffffff"/>
+<rect x="19.35" y="87.49" width="106.8" height="91.02" fill="#eeeeee" rx="16.02" ry="16.02" stroke="#222222" stroke-width="1.4"/>
+<rect x="169.54" y="87.49" width="106.8" height="91.02" fill="#1f77b4" rx="16.02" ry="16.02" stroke="#222222" stroke-width="1.4"/>
+<rect x="323.06" y="99.54" width="133.5" height="66.93" fill="white" rx="12.52" ry="12.52" stroke="#1f77b4" stroke-width="2"/>
+<rect x="499.95" y="87.49" width="106.8" height="91.02" fill="#1f77b4" rx="16.02" ry="16.02" stroke="#222222" stroke-width="1.4"/>
+<rect x="650.14" y="99.54" width="126.82" height="66.93" fill="white" rx="12.52" ry="12.52" stroke="#1f77b4" stroke-width="2"/>
+<path d="M129.49 133L161.08 133" fill="none" stroke="black" stroke-width="1.8"/>
+<path d="M166.2 133L159.8 136.2 159.8 129.8Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M279.67 133L314.61 133" fill="none" stroke="black" stroke-width="1.8"/>
+<path d="M319.73 133L313.33 136.2 313.33 129.8Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M459.9 133L491.49 133" fill="none" stroke="black" stroke-width="1.8"/>
+<path d="M496.61 133L490.21 136.2 490.21 129.8Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M610.09 133L641.68 133" fill="none" stroke="black" stroke-width="1.8"/>
+<path d="M646.8 133L640.4 136.2 640.4 129.8Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M780.3 133L827.05 188" fill="none" stroke="#1f77b4" stroke-width="2.4"/>
+<path d="M830.36 191.9L823.78 189.09 828.66 184.95Z" fill="#1f77b4" stroke="#1f77b4" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="19.35" y="245.44" width="106.8" height="91.02" fill="#eeeeee" rx="16.02" ry="16.02" stroke="#222222" stroke-width="1.4"/>
+<rect x="169.54" y="245.44" width="106.8" height="91.02" fill="#ff7f0e" rx="16.02" ry="16.02" stroke="#222222" stroke-width="1.4"/>
+<rect x="323.06" y="257.49" width="133.5" height="66.93" fill="white" rx="12.52" ry="12.52" stroke="#ff7f0e" stroke-width="2"/>
+<rect x="499.95" y="245.44" width="106.8" height="91.02" fill="#ff7f0e" rx="16.02" ry="16.02" stroke="#222222" stroke-width="1.4"/>
+<rect x="650.14" y="257.49" width="126.82" height="66.93" fill="white" rx="12.52" ry="12.52" stroke="#ff7f0e" stroke-width="2"/>
+<path d="M129.49 290.95L161.08 290.95" fill="none" stroke="black" stroke-width="1.8"/>
+<path d="M166.2 290.95L159.8 294.15 159.8 287.75Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M279.67 290.95L314.61 290.95" fill="none" stroke="black" stroke-width="1.8"/>
+<path d="M319.73 290.95L313.33 294.15 313.33 287.75Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M459.9 290.95L491.49 290.95" fill="none" stroke="black" stroke-width="1.8"/>
+<path d="M496.61 290.95L490.21 294.15 490.21 287.75Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M610.09 290.95L641.68 290.95" fill="none" stroke="black" stroke-width="1.8"/>
+<path d="M646.8 290.95L640.4 294.15 640.4 287.75Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M780.3 290.95L827.05 235.95" fill="none" stroke="#ff7f0e" stroke-width="2.4"/>
+<path d="M830.36 232.05L828.66 239 823.78 234.86Z" fill="#ff7f0e" stroke="#ff7f0e" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="833.7" y="178.78" width="113.47" height="66.93" fill="#fdf1c7" rx="12.52" ry="12.52" stroke="#222222" stroke-width="1.4"/>
+<path d="M950.51 212.24L978.77 212.24" fill="none" stroke="black" stroke-width="1.8"/>
+<path d="M983.89 212.24L977.49 215.44 977.49 209.04Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="987.22" y="185.47" width="73.43" height="53.54" fill="#eeeeee" rx="10.01" ry="10.01" stroke="#222222" stroke-width="1.4"/>
+<text x="72.75" y="122.77" font-size="11" fill="#1a1a1a" text-anchor="middle"><tspan font-style="italic">X</tspan></text>
+<text x="72.75" y="135.97" font-size="11" fill="#1a1a1a" text-anchor="middle">(n, C)</text>
+<text x="72.75" y="149.17" font-size="11" fill="#1a1a1a" text-anchor="middle">on both GPUs</text>
+<text x="222.94" y="116.94" font-size="10.5" fill="white" text-anchor="middle"><tspan font-style="italic">W</tspan><tspan dy="2.1" font-size="7.56">1,0</tspan></text>
+<text x="222.94" y="129.54" font-size="10.5" fill="white" text-anchor="middle">first half</text>
+<text x="222.94" y="142.14" font-size="10.5" fill="white" text-anchor="middle">of the columns</text>
+<text x="222.94" y="154.74" font-size="10.5" fill="white" text-anchor="middle">(C, 4C/t)</text>
+<text x="389.81" y="129.37" font-size="11" fill="#1a1a1a" text-anchor="middle"><tspan font-style="italic">H</tspan><tspan dy="2.2" font-size="7.92">0</tspan><tspan dy="-2.2"> = GELU(</tspan><tspan font-style="italic">XW</tspan><tspan dy="2.2" font-size="7.92">1,0</tspan><tspan dy="-2.2">)</tspan></text>
+<text x="389.81" y="142.57" font-size="11" fill="#1a1a1a" text-anchor="middle">(n, 4C/t)</text>
+<text x="553.35" y="116.94" font-size="10.5" fill="white" text-anchor="middle"><tspan font-style="italic">W</tspan><tspan dy="2.1" font-size="7.56">2,0</tspan></text>
+<text x="553.35" y="129.54" font-size="10.5" fill="white" text-anchor="middle">first half</text>
+<text x="553.35" y="142.14" font-size="10.5" fill="white" text-anchor="middle">of the rows</text>
+<text x="553.35" y="154.74" font-size="10.5" fill="white" text-anchor="middle">(4C/t, C)</text>
+<text x="713.55" y="129.37" font-size="11" fill="#1a1a1a" text-anchor="middle"><tspan font-style="italic">Y</tspan><tspan dy="2.2" font-size="7.92">0</tspan><tspan dy="-2.2"> = </tspan><tspan font-style="italic">H</tspan><tspan dy="2.2" font-size="7.92">0</tspan><tspan dy="-2.2" font-style="italic">W</tspan><tspan dy="2.2" font-size="7.92">2,0</tspan></text>
+<text x="713.55" y="142.57" font-size="11" fill="#1a1a1a" text-anchor="middle">(n, C), partial</text>
+<text x="72.75" y="280.72" font-size="11" fill="#1a1a1a" text-anchor="middle"><tspan font-style="italic">X</tspan></text>
+<text x="72.75" y="293.92" font-size="11" fill="#1a1a1a" text-anchor="middle">(n, C)</text>
+<text x="72.75" y="307.12" font-size="11" fill="#1a1a1a" text-anchor="middle">on both GPUs</text>
+<text x="222.94" y="274.88" font-size="10.5" fill="white" text-anchor="middle"><tspan font-style="italic">W</tspan><tspan dy="2.1" font-size="7.56">1,1</tspan></text>
+<text x="222.94" y="287.48" font-size="10.5" fill="white" text-anchor="middle">second half</text>
+<text x="222.94" y="300.08" font-size="10.5" fill="white" text-anchor="middle">of the columns</text>
+<text x="222.94" y="312.68" font-size="10.5" fill="white" text-anchor="middle">(C, 4C/t)</text>
+<text x="389.81" y="287.32" font-size="11" fill="#1a1a1a" text-anchor="middle"><tspan font-style="italic">H</tspan><tspan dy="2.2" font-size="7.92">1</tspan><tspan dy="-2.2"> = GELU(</tspan><tspan font-style="italic">XW</tspan><tspan dy="2.2" font-size="7.92">1,1</tspan><tspan dy="-2.2">)</tspan></text>
+<text x="389.81" y="300.52" font-size="11" fill="#1a1a1a" text-anchor="middle">(n, 4C/t)</text>
+<text x="553.35" y="274.88" font-size="10.5" fill="white" text-anchor="middle"><tspan font-style="italic">W</tspan><tspan dy="2.1" font-size="7.56">2,1</tspan></text>
+<text x="553.35" y="287.48" font-size="10.5" fill="white" text-anchor="middle">second half</text>
+<text x="553.35" y="300.08" font-size="10.5" fill="white" text-anchor="middle">of the rows</text>
+<text x="553.35" y="312.68" font-size="10.5" fill="white" text-anchor="middle">(4C/t, C)</text>
+<text x="713.55" y="287.32" font-size="11" fill="#1a1a1a" text-anchor="middle"><tspan font-style="italic">Y</tspan><tspan dy="2.2" font-size="7.92">1</tspan><tspan dy="-2.2"> = </tspan><tspan font-style="italic">H</tspan><tspan dy="2.2" font-size="7.92">1</tspan><tspan dy="-2.2" font-style="italic">W</tspan><tspan dy="2.2" font-size="7.92">2,1</tspan></text>
+<text x="713.55" y="300.52" font-size="11" fill="#1a1a1a" text-anchor="middle">(n, C), partial</text>
+<text x="890.44" y="208.61" font-size="11" fill="#1a1a1a" text-anchor="middle">all-reduce</text>
+<text x="890.44" y="221.81" font-size="11" fill="#1a1a1a" text-anchor="middle"><tspan font-style="italic">Y</tspan><tspan dy="2.2" font-size="7.92">0</tspan><tspan dy="-2.2"> + </tspan><tspan font-style="italic">Y</tspan><tspan dy="2.2" font-size="7.92">1</tspan><tspan dy="-2.2">, then </tspan>+<tspan font-style="italic">b</tspan><tspan dy="2.2" font-size="7.92">2</tspan></text>
+<text x="1023.94" y="208.45" font-size="11.5" fill="#1a1a1a" text-anchor="middle"><tspan font-style="italic">Y</tspan></text>
+<text x="1023.94" y="222.25" font-size="11.5" fill="#1a1a1a" text-anchor="middle">(n, C)</text>
+<text x="19.35" y="78.39" font-size="14" fill="#1f77b4" font-weight="bold">GPU 0</text>
+<text x="19.35" y="236.34" font-size="14" fill="#ff7f0e" font-weight="bold">GPU 1</text>
+<text x="306.38" y="55.22" font-size="11.5" fill="#1a1a1a" text-anchor="middle">column-parallel <tspan font-style="italic">W</tspan><tspan dy="2.3" font-size="8.28">1</tspan><tspan dy="-2.3">: each GPU computes half of the</tspan></text>
+<text x="306.38" y="69.02" font-size="11.5" fill="#1a1a1a" text-anchor="middle">hidden units (GELU works on each number alone)</text>
+<text x="633.45" y="55.22" font-size="11.5" fill="#1a1a1a" text-anchor="middle">row-parallel <tspan font-style="italic">W</tspan><tspan dy="2.3" font-size="8.28">2</tspan><tspan dy="-2.3">: each GPU's</tspan></text>
+<text x="633.45" y="69.02" font-size="11.5" fill="#1a1a1a" text-anchor="middle">output is a partial sum of <tspan font-style="italic">Y</tspan></text>
+<text x="540" y="381.97" font-size="11" fill="#1a1a1a" text-anchor="middle">Forward: one all-reduce. Backward: one more, for dX. Simulated with t = 2: largest difference from the whole layer 4e-15. Attention: the same idea, split by heads.</text>
+<text x="540" y="16.88" font-size="14.5" fill="#1a1a1a" text-anchor="middle">Megatron tensor parallelism for the MLP: <tspan font-style="italic">Y</tspan> = GELU(<tspan font-style="italic">XW</tspan><tspan dy="2.9" font-size="10.44">1</tspan><tspan dy="-2.9">) </tspan><tspan font-style="italic">W</tspan><tspan dy="2.9" font-size="10.44">2</tspan><tspan dy="-2.9"> on 2 GPUs</tspan></text>
+</svg>

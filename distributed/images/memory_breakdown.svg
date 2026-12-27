@@ -1,0 +1,216 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 1082.45 362" width="1443.27" height="482.67" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="40.27" y="46.92" width="232.92" height="292.46"/></clipPath>
+<clipPath id="c1"><rect x="302.25" y="46.92" width="232.92" height="292.46"/></clipPath>
+<clipPath id="c2"><rect x="569.52" y="46.92" width="232.92" height="292.46"/></clipPath>
+<clipPath id="c3"><rect x="842.08" y="46.92" width="232.92" height="292.46"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="1082.45" height="362" fill="#ffffff"/>
+<g clip-path="url(#c0)">
+<rect x="51.76" y="317.87" width="44.2" height="20.51" fill="#1f77b4"/>
+<rect x="107.01" y="317.87" width="44.2" height="20.51" fill="#1f77b4"/>
+<rect x="162.25" y="317.87" width="44.2" height="20.51" fill="#1f77b4"/>
+<rect x="217.5" y="338.06" width="44.2" height="0.32" fill="#1f77b4"/>
+<rect x="51.76" y="297.35" width="44.2" height="20.51" fill="#ff7f0e"/>
+<rect x="107.01" y="297.35" width="44.2" height="20.51" fill="#ff7f0e"/>
+<rect x="162.25" y="317.55" width="44.2" height="0.32" fill="#ff7f0e"/>
+<rect x="217.5" y="337.74" width="44.2" height="0.32" fill="#ff7f0e"/>
+<rect x="51.76" y="174.27" width="44.2" height="123.08" fill="#2ca02c"/>
+<rect x="107.01" y="295.43" width="44.2" height="1.92" fill="#2ca02c"/>
+<rect x="162.25" y="315.62" width="44.2" height="1.92" fill="#2ca02c"/>
+<rect x="217.5" y="335.82" width="44.2" height="1.92" fill="#2ca02c"/>
+<rect x="51.76" y="87.98" width="44.2" height="86.28" fill="#9467bd"/>
+<rect x="107.01" y="209.14" width="44.2" height="86.28" fill="#9467bd"/>
+<rect x="162.25" y="229.34" width="44.2" height="86.28" fill="#9467bd"/>
+<rect x="217.5" y="249.53" width="44.2" height="86.28" fill="#9467bd"/>
+</g>
+<path d="M41.27 47.92L41.27 338.38" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M41.27 338.38L272.19 338.38" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M73.86 338.38L73.86 341.88" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="73.86" y="352" font-size="9.5" fill="#1a1a1a" text-anchor="middle">DP</text>
+<path d="M129.1 338.38L129.1 341.88" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="129.1" y="352" font-size="9.5" fill="#1a1a1a" text-anchor="middle">ZeRO-1</text>
+<path d="M184.35 338.38L184.35 341.88" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="184.35" y="352" font-size="9.5" fill="#1a1a1a" text-anchor="middle">ZeRO-2</text>
+<path d="M239.59 338.38L239.59 341.88" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="239.59" y="352" font-size="9.5" fill="#1a1a1a" text-anchor="middle">ZeRO-3</text>
+<path d="M41.27 338.38L37.77 338.38" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="34.77" y="340.94" font-size="9.5" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M41.27 297.43L37.77 297.43" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="34.77" y="299.99" font-size="9.5" fill="#1a1a1a" text-anchor="end">0.5</text>
+<path d="M41.27 256.47L37.77 256.47" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="34.77" y="259.04" font-size="9.5" fill="#1a1a1a" text-anchor="end">1.0</text>
+<path d="M41.27 215.52L37.77 215.52" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="34.77" y="218.08" font-size="9.5" fill="#1a1a1a" text-anchor="end">1.5</text>
+<path d="M41.27 174.56L37.77 174.56" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="34.77" y="177.13" font-size="9.5" fill="#1a1a1a" text-anchor="end">2.0</text>
+<path d="M41.27 133.61L37.77 133.61" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="34.77" y="136.18" font-size="9.5" fill="#1a1a1a" text-anchor="end">2.5</text>
+<path d="M41.27 92.66L37.77 92.66" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="34.77" y="95.22" font-size="9.5" fill="#1a1a1a" text-anchor="end">3.0</text>
+<path d="M41.27 51.7L37.77 51.7" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="34.77" y="54.27" font-size="9.5" fill="#1a1a1a" text-anchor="end">3.5</text>
+<text x="11.28" y="196.12" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 11.28 193.15)">GB per GPU (64 GPUs)</text>
+<text x="73.86" y="82.29" font-size="10.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">3.1</text>
+<text x="129.1" y="203.45" font-size="10.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">1.6</text>
+<text x="184.35" y="223.65" font-size="10.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">1.3</text>
+<text x="239.59" y="243.84" font-size="10.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">1.1</text>
+<text x="156.73" y="39.3" font-size="12.5" fill="#1a1a1a" text-anchor="middle">125M parameters</text>
+<g clip-path="url(#c1)">
+<rect x="313.75" y="311.9" width="44.2" height="26.48" fill="#1f77b4"/>
+<rect x="368.99" y="311.9" width="44.2" height="26.48" fill="#1f77b4"/>
+<rect x="424.24" y="311.9" width="44.2" height="26.48" fill="#1f77b4"/>
+<rect x="479.48" y="337.97" width="44.2" height="0.41" fill="#1f77b4"/>
+<rect x="313.75" y="285.43" width="44.2" height="26.48" fill="#ff7f0e"/>
+<rect x="368.99" y="285.43" width="44.2" height="26.48" fill="#ff7f0e"/>
+<rect x="424.24" y="311.49" width="44.2" height="0.41" fill="#ff7f0e"/>
+<rect x="479.48" y="337.55" width="44.2" height="0.41" fill="#ff7f0e"/>
+<rect x="313.75" y="126.56" width="44.2" height="158.86" fill="#2ca02c"/>
+<rect x="368.99" y="282.94" width="44.2" height="2.48" fill="#2ca02c"/>
+<rect x="424.24" y="309.01" width="44.2" height="2.48" fill="#2ca02c"/>
+<rect x="479.48" y="335.07" width="44.2" height="2.48" fill="#2ca02c"/>
+<rect x="313.75" y="87.98" width="44.2" height="38.58" fill="#9467bd"/>
+<rect x="368.99" y="244.36" width="44.2" height="38.58" fill="#9467bd"/>
+<rect x="424.24" y="270.43" width="44.2" height="38.58" fill="#9467bd"/>
+<rect x="479.48" y="296.49" width="44.2" height="38.58" fill="#9467bd"/>
+</g>
+<path d="M303.25 47.92L303.25 338.38" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M303.25 338.38L534.18 338.38" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M335.85 338.38L335.85 341.88" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="335.85" y="352" font-size="9.5" fill="#1a1a1a" text-anchor="middle">DP</text>
+<path d="M391.09 338.38L391.09 341.88" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="391.09" y="352" font-size="9.5" fill="#1a1a1a" text-anchor="middle">ZeRO-1</text>
+<path d="M446.34 338.38L446.34 341.88" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="446.34" y="352" font-size="9.5" fill="#1a1a1a" text-anchor="middle">ZeRO-2</text>
+<path d="M501.58 338.38L501.58 341.88" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="501.58" y="352" font-size="9.5" fill="#1a1a1a" text-anchor="middle">ZeRO-3</text>
+<path d="M303.25 338.38L299.75 338.38" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="296.75" y="340.94" font-size="9.5" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M303.25 288.07L299.75 288.07" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="296.75" y="290.64" font-size="9.5" fill="#1a1a1a" text-anchor="end">5</text>
+<path d="M303.25 237.76L299.75 237.76" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="296.75" y="240.33" font-size="9.5" fill="#1a1a1a" text-anchor="end">10</text>
+<path d="M303.25 187.45L299.75 187.45" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="296.75" y="190.02" font-size="9.5" fill="#1a1a1a" text-anchor="end">15</text>
+<path d="M303.25 137.14L299.75 137.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="296.75" y="139.71" font-size="9.5" fill="#1a1a1a" text-anchor="end">20</text>
+<path d="M303.25 86.83L299.75 86.83" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="296.75" y="89.4" font-size="9.5" fill="#1a1a1a" text-anchor="end">25</text>
+<text x="335.85" y="82.29" font-size="10.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">25</text>
+<text x="391.09" y="238.67" font-size="10.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">9.3</text>
+<text x="446.34" y="264.74" font-size="10.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">6.8</text>
+<text x="501.58" y="290.8" font-size="10.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">4.2</text>
+<text x="418.72" y="39.3" font-size="12.5" fill="#1a1a1a" text-anchor="middle">1.3B (1.32B parameters)</text>
+<rect x="362.98" y="53.92" width="165.2" height="58.9" fill="#ffffff" rx="3" ry="3" stroke="#cccccc" stroke-width="0.8" opacity="0.88"/>
+<rect x="368.21" y="60.29" width="19.95" height="6.84" fill="#1f77b4"/>
+<text x="393.86" y="66.27" font-size="9.5" fill="#1a1a1a">bf16 parameters</text>
+<rect x="368.21" y="73.39" width="19.95" height="6.84" fill="#ff7f0e"/>
+<text x="393.86" y="79.38" font-size="9.5" fill="#1a1a1a">bf16 gradients</text>
+<rect x="368.21" y="86.5" width="19.95" height="6.84" fill="#2ca02c"/>
+<text x="393.86" y="92.49" font-size="9.5" fill="#1a1a1a">fp32 master copy + Adam m, v</text>
+<rect x="368.21" y="99.61" width="19.95" height="6.84" fill="#9467bd"/>
+<text x="393.86" y="105.6" font-size="9.5" fill="#1a1a1a">activations (1 sequence)</text>
+<g clip-path="url(#c2)">
+<rect x="579.58" y="311.72" width="36.22" height="26.66" fill="#1f77b4"/>
+<rect x="624.86" y="311.72" width="36.22" height="26.66" fill="#1f77b4"/>
+<rect x="670.14" y="311.72" width="36.22" height="26.66" fill="#1f77b4"/>
+<rect x="715.42" y="337.96" width="36.22" height="0.42" fill="#1f77b4"/>
+<rect x="579.58" y="285.07" width="36.22" height="26.66" fill="#ff7f0e"/>
+<rect x="624.86" y="285.07" width="36.22" height="26.66" fill="#ff7f0e"/>
+<rect x="670.14" y="311.31" width="36.22" height="0.42" fill="#ff7f0e"/>
+<rect x="715.42" y="337.55" width="36.22" height="0.42" fill="#ff7f0e"/>
+<rect x="579.58" y="125.13" width="36.22" height="159.94" fill="#2ca02c"/>
+<rect x="624.86" y="282.57" width="36.22" height="2.5" fill="#2ca02c"/>
+<rect x="670.14" y="308.81" width="36.22" height="2.5" fill="#2ca02c"/>
+<rect x="715.42" y="335.05" width="36.22" height="2.5" fill="#2ca02c"/>
+<rect x="579.58" y="87.98" width="36.22" height="37.14" fill="#9467bd"/>
+<rect x="624.86" y="245.43" width="36.22" height="37.14" fill="#9467bd"/>
+<rect x="670.14" y="271.67" width="36.22" height="37.14" fill="#9467bd"/>
+<rect x="715.42" y="297.91" width="36.22" height="37.14" fill="#9467bd"/>
+<path d="M570.52 180.14L801.45 180.14" fill="none" stroke="black" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="4.81 2.08"/>
+</g>
+<path d="M570.52 47.92L570.52 338.38" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M570.52 338.38L801.45 338.38" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M597.69 338.38L597.69 341.88" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="597.69" y="352" font-size="9.5" fill="#1a1a1a" text-anchor="middle">DP</text>
+<path d="M642.97 338.38L642.97 341.88" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="642.97" y="352" font-size="9.5" fill="#1a1a1a" text-anchor="middle">ZeRO-1</text>
+<path d="M688.25 338.38L688.25 341.88" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="688.25" y="352" font-size="9.5" fill="#1a1a1a" text-anchor="middle">ZeRO-2</text>
+<path d="M733.53 338.38L733.53 341.88" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="733.53" y="352" font-size="9.5" fill="#1a1a1a" text-anchor="middle">ZeRO-3</text>
+<path d="M570.52 338.38L567.02 338.38" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="564.02" y="340.94" font-size="9.5" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M570.52 298.82L567.02 298.82" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="564.02" y="301.39" font-size="9.5" fill="#1a1a1a" text-anchor="end">20</text>
+<path d="M570.52 259.26L567.02 259.26" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="564.02" y="261.83" font-size="9.5" fill="#1a1a1a" text-anchor="end">40</text>
+<path d="M570.52 219.7L567.02 219.7" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="564.02" y="222.27" font-size="9.5" fill="#1a1a1a" text-anchor="end">60</text>
+<path d="M570.52 180.14L567.02 180.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="564.02" y="182.71" font-size="9.5" fill="#1a1a1a" text-anchor="end">80</text>
+<path d="M570.52 140.58L567.02 140.58" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="564.02" y="143.15" font-size="9.5" fill="#1a1a1a" text-anchor="end">100</text>
+<path d="M570.52 101.02L567.02 101.02" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="564.02" y="103.59" font-size="9.5" fill="#1a1a1a" text-anchor="end">120</text>
+<path d="M570.52 61.46L567.02 61.46" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="564.02" y="64.03" font-size="9.5" fill="#1a1a1a" text-anchor="end">140</text>
+<text x="597.69" y="82.29" font-size="10.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">127</text>
+<text x="642.97" y="239.73" font-size="10.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">47</text>
+<text x="688.25" y="265.97" font-size="10.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">34</text>
+<text x="733.53" y="292.22" font-size="10.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">20</text>
+<text x="801.45" y="162.56" font-size="10" fill="#1a1a1a" text-anchor="end">one GPU:</text>
+<text x="801.45" y="174.56" font-size="10" fill="#1a1a1a" text-anchor="end">80 GB</text>
+<text x="685.99" y="39.3" font-size="12.5" fill="#1a1a1a" text-anchor="middle">7B (6.74B parameters)</text>
+<g clip-path="url(#c3)">
+<rect x="852.13" y="309.48" width="36.22" height="28.9" fill="#1f77b4"/>
+<rect x="897.41" y="309.48" width="36.22" height="28.9" fill="#1f77b4"/>
+<rect x="942.69" y="309.48" width="36.22" height="28.9" fill="#1f77b4"/>
+<rect x="987.97" y="337.93" width="36.22" height="0.45" fill="#1f77b4"/>
+<rect x="852.13" y="280.59" width="36.22" height="28.9" fill="#ff7f0e"/>
+<rect x="897.41" y="280.59" width="36.22" height="28.9" fill="#ff7f0e"/>
+<rect x="942.69" y="309.03" width="36.22" height="0.45" fill="#ff7f0e"/>
+<rect x="987.97" y="337.48" width="36.22" height="0.45" fill="#ff7f0e"/>
+<rect x="852.13" y="107.21" width="36.22" height="173.38" fill="#2ca02c"/>
+<rect x="897.41" y="277.88" width="36.22" height="2.71" fill="#2ca02c"/>
+<rect x="942.69" y="306.32" width="36.22" height="2.71" fill="#2ca02c"/>
+<rect x="987.97" y="334.77" width="36.22" height="2.71" fill="#2ca02c"/>
+<rect x="852.13" y="87.98" width="36.22" height="19.23" fill="#9467bd"/>
+<rect x="897.41" y="258.65" width="36.22" height="19.23" fill="#9467bd"/>
+<rect x="942.69" y="287.1" width="36.22" height="19.23" fill="#9467bd"/>
+<rect x="987.97" y="315.54" width="36.22" height="19.23" fill="#9467bd"/>
+<path d="M843.08 321.62L1074 321.62" fill="none" stroke="black" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="4.81 2.08"/>
+</g>
+<path d="M843.08 47.92L843.08 338.38" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M843.08 338.38L1074 338.38" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M870.24 338.38L870.24 341.88" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="870.24" y="352" font-size="9.5" fill="#1a1a1a" text-anchor="middle">DP</text>
+<path d="M915.52 338.38L915.52 341.88" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="915.52" y="352" font-size="9.5" fill="#1a1a1a" text-anchor="middle">ZeRO-1</text>
+<path d="M960.8 338.38L960.8 341.88" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="960.8" y="352" font-size="9.5" fill="#1a1a1a" text-anchor="middle">ZeRO-2</text>
+<path d="M1006.08 338.38L1006.08 341.88" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="1006.08" y="352" font-size="9.5" fill="#1a1a1a" text-anchor="middle">ZeRO-3</text>
+<path d="M843.08 338.38L839.58 338.38" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="836.58" y="340.94" font-size="9.5" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M843.08 296.49L839.58 296.49" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="836.58" y="299.05" font-size="9.5" fill="#1a1a1a" text-anchor="end">200</text>
+<path d="M843.08 254.59L839.58 254.59" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="836.58" y="257.16" font-size="9.5" fill="#1a1a1a" text-anchor="end">400</text>
+<path d="M843.08 212.7L839.58 212.7" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="836.58" y="215.27" font-size="9.5" fill="#1a1a1a" text-anchor="end">600</text>
+<path d="M843.08 170.81L839.58 170.81" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="836.58" y="173.37" font-size="9.5" fill="#1a1a1a" text-anchor="end">800</text>
+<path d="M843.08 128.92L839.58 128.92" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="836.58" y="131.48" font-size="9.5" fill="#1a1a1a" text-anchor="end">1000</text>
+<path d="M843.08 87.02L839.58 87.02" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="836.58" y="89.59" font-size="9.5" fill="#1a1a1a" text-anchor="end">1200</text>
+<text x="870.24" y="82.29" font-size="10.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">1195</text>
+<text x="915.52" y="252.96" font-size="10.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">381</text>
+<text x="960.8" y="281.41" font-size="10.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">245</text>
+<text x="1006.08" y="309.85" font-size="10.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">109</text>
+<text x="1074" y="304.04" font-size="10" fill="#1a1a1a" text-anchor="end">one GPU:</text>
+<text x="1074" y="316.04" font-size="10" fill="#1a1a1a" text-anchor="end">80 GB</text>
+<text x="958.54" y="39.3" font-size="12.5" fill="#1a1a1a" text-anchor="middle">70B (68.98B parameters)</text>
+<text x="557.63" y="16.88" font-size="14.5" fill="#1a1a1a" text-anchor="middle">Training memory per GPU: ZeRO shards the 16 bytes/parameter of model states, but not the activations</text>
+</svg>
