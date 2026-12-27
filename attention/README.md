@@ -16,6 +16,10 @@ Transformer layer is built on.
 > **Next:** [`../transformer/`](../transformer/). "Attention is all you need" = drop the RNN,
 > keep the attention from this folder, and let a sequence attend to *itself* (self-attention).
 
+<!-- maths -->
+> **Maths for this module:** [The dot product](https://github.com/aman1117/math/blob/main/vectors/README.md#the-dot-product) (the scores) · [Softmax, temperature and log-sum-exp](https://github.com/aman1117/math/blob/main/exponents_logs/README.md#softmax-temperature-and-log-sum-exp) (the weights) · [Weighted averages and interpolation](https://github.com/aman1117/math/blob/main/functions/README.md#weighted-averages-and-interpolation) (the context vector) · [Adding random quantities](https://github.com/aman1117/math/blob/main/expectation/README.md#adding-random-quantities) (why we divide by the root of d) · [Matrix multiplication](https://github.com/aman1117/math/blob/main/matrices/README.md#matrix-multiplication) (all queries at once) · [Transpose, reshape and broadcasting](https://github.com/aman1117/math/blob/main/matrices/README.md#transpose-reshape-and-broadcasting) (batches and heads) · [Gradient of softmax with cross-entropy](https://github.com/aman1117/math/blob/main/backprop/README.md#gradient-of-softmax-with-cross-entropy) (the softmax gradient). [Every section, with the lessons that explain it](https://github.com/aman1117/math/blob/main/where_used/ml.md#attention).
+<!-- /maths -->
+
 ## Files
 
 | File | What it teaches |

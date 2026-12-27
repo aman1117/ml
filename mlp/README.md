@@ -5,6 +5,10 @@ folder: **neurons, activations, forward pass, loss, backpropagation, gradient
 descent, and overfitting**. Learn these well and the other models become
 "the same thing, wired differently."
 
+<!-- maths -->
+> **Maths for this module:** [The dot product](https://github.com/aman1117/math/blob/main/vectors/README.md#the-dot-product) (one neuron) · [Matrix multiplication](https://github.com/aman1117/math/blob/main/matrices/README.md#matrix-multiplication) (a whole layer) · [S-curves and non-linearity](https://github.com/aman1117/math/blob/main/functions/README.md#s-curves-and-non-linearity) (activation functions) · [Softmax, temperature and log-sum-exp](https://github.com/aman1117/math/blob/main/exponents_logs/README.md#softmax-temperature-and-log-sum-exp) (scores to probabilities) · [Cross-entropy and perplexity](https://github.com/aman1117/math/blob/main/information/README.md#cross-entropy-and-perplexity) (the loss) · [The chain rule](https://github.com/aman1117/math/blob/main/derivatives/README.md#the-chain-rule) (how backprop works) · [Gradient of softmax with cross-entropy](https://github.com/aman1117/math/blob/main/backprop/README.md#gradient-of-softmax-with-cross-entropy) (the famous "p - y") · [Starting weights](https://github.com/aman1117/math/blob/main/optimization/README.md#starting-weights) (Xavier and He) · [Momentum and Adam](https://github.com/aman1117/math/blob/main/optimization/README.md#momentum-and-adam) (the optimisers) · [Checking a gradient](https://github.com/aman1117/math/blob/main/backprop/README.md#checking-a-gradient) (the gradient check). [Every section, with the lessons that explain it](https://github.com/aman1117/math/blob/main/where_used/ml.md#mlp).
+<!-- /maths -->
+
 ## Files
 
 | File | What it teaches |

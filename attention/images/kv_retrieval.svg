@@ -92,28 +92,28 @@
 <text x="296.55" y="179.11" font-size="10.5" fill="#1a1a1a">accuracy, q = 0 (uniform average)</text>
 <g clip-path="url(#c1)">
 <g shape-rendering="crispEdges">
-<rect x="525.94" y="48.88" width="68.51" height="66.41" fill="#f6faff"/>
-<rect x="594.45" y="48.88" width="137.01" height="66.41" fill="#f7fbff"/>
-<rect x="731.47" y="48.88" width="68.51" height="66.41" fill="#f6faff"/>
-<rect x="799.97" y="48.88" width="68.51" height="66.41" fill="#f7fbff"/>
-<rect x="868.48" y="48.88" width="68.51" height="66.41" fill="#08326e"/>
-<rect x="936.99" y="48.88" width="137.01" height="66.41" fill="#f7fbff"/>
-<rect x="525.94" y="115.29" width="137.01" height="66.41" fill="#f7fbff"/>
-<rect x="662.96" y="115.29" width="68.51" height="66.41" fill="#08316d"/>
-<rect x="731.47" y="115.29" width="68.51" height="66.41" fill="#f7fbff"/>
-<rect x="799.97" y="115.29" width="274.03" height="66.41" fill="#d9d9d9"/>
-<rect x="525.94" y="181.7" width="137.01" height="66.41" fill="#f7fbff"/>
-<rect x="662.96" y="181.7" width="68.51" height="66.41" fill="#08306b"/>
-<rect x="731.47" y="181.7" width="137.01" height="66.41" fill="#f7fbff"/>
-<rect x="868.48" y="181.7" width="205.52" height="66.41" fill="#d9d9d9"/>
-<rect x="525.94" y="248.12" width="68.51" height="66.41" fill="#08326e"/>
-<rect x="594.45" y="248.12" width="68.51" height="66.41" fill="#f6faff"/>
-<rect x="662.96" y="248.12" width="342.53" height="66.41" fill="#f7fbff"/>
-<rect x="1005.49" y="248.12" width="68.51" height="66.41" fill="#d9d9d9"/>
-<rect x="525.94" y="314.53" width="68.51" height="66.41" fill="#f5fafe"/>
-<rect x="594.45" y="314.53" width="68.51" height="66.41" fill="#08326e"/>
-<rect x="662.96" y="314.53" width="274.03" height="66.41" fill="#f7fbff"/>
-<rect x="936.99" y="314.53" width="137.01" height="66.41" fill="#d9d9d9"/>
+<path d="M525.94 48.88H594.45V115.29H525.94Z" fill="#f6faff"/>
+<path d="M594.45 48.88H731.47V115.29H594.45Z" fill="#f7fbff"/>
+<path d="M731.47 48.88H799.97V115.29H731.47Z" fill="#f6faff"/>
+<path d="M799.97 48.88H868.48V115.29H799.97Z" fill="#f7fbff"/>
+<path d="M868.48 48.88H936.99V115.29H868.48Z" fill="#08326e"/>
+<path d="M936.99 48.88H1074V115.29H936.99Z" fill="#f7fbff"/>
+<path d="M525.94 115.29H662.96V181.7H525.94Z" fill="#f7fbff"/>
+<path d="M662.96 115.29H731.47V181.7H662.96Z" fill="#08316d"/>
+<path d="M731.47 115.29H799.97V181.7H731.47Z" fill="#f7fbff"/>
+<path d="M799.97 115.29H1074V181.7H799.97Z" fill="#d9d9d9"/>
+<path d="M525.94 181.7H662.96V248.12H525.94Z" fill="#f7fbff"/>
+<path d="M662.96 181.7H731.47V248.12H662.96Z" fill="#08306b"/>
+<path d="M731.47 181.7H868.48V248.12H731.47Z" fill="#f7fbff"/>
+<path d="M868.48 181.7H1074V248.12H868.48Z" fill="#d9d9d9"/>
+<path d="M525.94 248.12H594.45V314.53H525.94Z" fill="#08326e"/>
+<path d="M594.45 248.12H662.96V314.53H594.45Z" fill="#f6faff"/>
+<path d="M662.96 248.12H1005.49V314.53H662.96Z" fill="#f7fbff"/>
+<path d="M1005.49 248.12H1074V314.53H1005.49Z" fill="#d9d9d9"/>
+<path d="M525.94 314.53H594.45V380.94H525.94Z" fill="#f5fafe"/>
+<path d="M594.45 314.53H662.96V380.94H594.45Z" fill="#08326e"/>
+<path d="M662.96 314.53H936.99V380.94H662.96Z" fill="#f7fbff"/>
+<path d="M936.99 314.53H1074V380.94H936.99Z" fill="#d9d9d9"/>
 </g>
 </g>
 <path d="M525.94 48.88L525.94 380.94" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>

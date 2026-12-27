@@ -95,17 +95,17 @@
 <text x="232.46" y="350.15" font-size="12" fill="#1a1a1a" text-anchor="middle">blue = attend, grey = score set to −∞ (weight exactly 0)</text>
 <g clip-path="url(#c1)">
 <g shape-rendering="crispEdges">
-<rect x="451.94" y="112.52" width="44.19" height="44.19" fill="#70c274"/>
-<rect x="496.12" y="112.52" width="220.93" height="44.19" fill="#ddf2d8"/>
-<rect x="451.94" y="156.71" width="88.37" height="44.19" fill="#70c274"/>
-<rect x="540.31" y="156.71" width="176.75" height="44.19" fill="#ddf2d8"/>
-<rect x="451.94" y="200.89" width="132.56" height="44.19" fill="#70c274"/>
-<rect x="584.5" y="200.89" width="132.56" height="44.19" fill="#ddf2d8"/>
-<rect x="451.94" y="245.08" width="176.75" height="44.19" fill="#70c274"/>
-<rect x="628.68" y="245.08" width="88.37" height="44.19" fill="#ddf2d8"/>
-<rect x="451.94" y="289.27" width="220.93" height="44.19" fill="#70c274"/>
-<rect x="672.87" y="289.27" width="44.19" height="44.19" fill="#ddf2d8"/>
-<rect x="451.94" y="333.45" width="265.12" height="44.19" fill="#70c274"/>
+<path d="M451.94 112.52H496.12V156.71H451.94Z" fill="#70c274"/>
+<path d="M496.12 112.52H717.06V156.71H496.12Z" fill="#ddf2d8"/>
+<path d="M451.94 156.71H540.31V200.89H451.94Z" fill="#70c274"/>
+<path d="M540.31 156.71H717.06V200.89H540.31Z" fill="#ddf2d8"/>
+<path d="M451.94 200.89H584.5V245.08H451.94Z" fill="#70c274"/>
+<path d="M584.5 200.89H717.06V245.08H584.5Z" fill="#ddf2d8"/>
+<path d="M451.94 245.08H628.68V289.27H451.94Z" fill="#70c274"/>
+<path d="M628.68 245.08H717.06V289.27H628.68Z" fill="#ddf2d8"/>
+<path d="M451.94 289.27H672.87V333.45H451.94Z" fill="#70c274"/>
+<path d="M672.87 289.27H717.06V333.45H672.87Z" fill="#ddf2d8"/>
+<path d="M451.94 333.45H717.06V377.64H451.94Z" fill="#70c274"/>
 </g>
 </g>
 <path d="M451.94 112.52L451.94 377.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>

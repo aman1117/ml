@@ -10,6 +10,10 @@ weight sharing really buys you.
 > cross-entropy and SGD are exactly the same, so learn them there first.
 > **Next:** [`../rnn/`](../rnn/): the same weight-sharing idea, but across **time** instead of space.
 
+<!-- maths -->
+> **Maths for this module:** [Convolution](https://github.com/aman1117/math/blob/main/signals/README.md#convolution) (the sliding filter) · [Shift the input, shift the output](https://github.com/aman1117/math/blob/main/signals/README.md#shift-the-input-shift-the-output) (why weight sharing works) · [Fenceposts and windows](https://github.com/aman1117/math/blob/main/counting/README.md#fenceposts-and-windows) (the output size) · [Multiply choices, add cases](https://github.com/aman1117/math/blob/main/counting/README.md#multiply-choices-add-cases) (counting weights) · [Transpose, reshape and broadcasting](https://github.com/aman1117/math/blob/main/matrices/README.md#transpose-reshape-and-broadcasting) (im2col) · [Gradient of a matrix product](https://github.com/aman1117/math/blob/main/backprop/README.md#gradient-of-a-matrix-product) (the backward pass) · [Gradients through normalisation](https://github.com/aman1117/math/blob/main/backprop/README.md#gradients-through-normalisation) (BatchNorm). [Every section, with the lessons that explain it](https://github.com/aman1117/math/blob/main/where_used/ml.md#cnn).
+<!-- /maths -->
+
 ## Files
 
 | File | What it teaches |

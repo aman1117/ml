@@ -15,6 +15,10 @@ where a vanilla RNN fails and the gated models succeed.
 > **Next:** [`../attention/`](../attention/), seq2seq with attention, which fixes
 > the fixed-size-memory bottleneck that even LSTMs have.
 
+<!-- maths -->
+> **Maths for this module:** [S-curves and non-linearity](https://github.com/aman1117/math/blob/main/functions/README.md#s-curves-and-non-linearity) (gates) · [Weighted averages and interpolation](https://github.com/aman1117/math/blob/main/functions/README.md#weighted-averages-and-interpolation) (the GRU update) · [Exponential decay and half-life](https://github.com/aman1117/math/blob/main/exponents_logs/README.md#exponential-decay-and-half-life) (how long a cell remembers) · [Rules for derivatives](https://github.com/aman1117/math/blob/main/derivatives/README.md#rules-for-derivatives) (the backward pass) · [The chain rule over many paths](https://github.com/aman1117/math/blob/main/backprop/README.md#the-chain-rule-over-many-paths) (three paths into the past) · [Vanishing and exploding gradients](https://github.com/aman1117/math/blob/main/backprop/README.md#vanishing-and-exploding-gradients) (what the cell state repairs) · [Special matrices](https://github.com/aman1117/math/blob/main/matrices/README.md#special-matrices) (diagonal Jacobians). [Every section, with the lessons that explain it](https://github.com/aman1117/math/blob/main/where_used/ml.md#lstm).
+<!-- /maths -->
+
 ## Files
 
 | File | What it teaches |

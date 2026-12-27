@@ -230,6 +230,23 @@ inline std::string refused_command(const std::string& formula) {
     return "";
 }
 
+/// Inside \text{...} only plain letters are allowed: the renderer stops at _ and ^ (and at $, # and &).
+inline std::string broken_text(const std::string& formula) {
+    for (const char* command : {"\\text{", "\\textbf{", "\\textit{", "\\mbox{"})
+        for (auto p = formula.find(command); p != std::string::npos; p = formula.find(command, p + 1)) {
+            int depth = 0;
+            bool inner = false;  // $...$ inside \text{...} is maths again
+            for (std::size_t i = p + std::string(command).size() - 1; i < formula.size(); ++i) {
+                const char c = formula[i];
+                if (c == '{') ++depth;
+                if (c == '}' && --depth == 0) break;
+                if (c == '$') inner = !inner;
+                if (!inner && formula[i - 1] != '\\' && (c == '_' || c == '^' || c == '#' || c == '&')) return std::string("'") + c + "' is not allowed inside " + command + "...}; use a space or a hyphen";
+            }
+        }
+    return "";
+}
+
 /// One message per formula that GitHub will not show as written.
 inline std::vector<std::pair<int, std::string>> math_problems(const Doc& d) {
     std::vector<std::pair<int, std::string>> out;
@@ -240,6 +257,7 @@ inline std::vector<std::pair<int, std::string>> math_problems(const Doc& d) {
         const std::string body = join(f.content, "\n");
         budget += 1 + static_cast<long>(std::count(body.begin(), body.end(), '{'));
         if (const std::string why = refused_command(body); !why.empty()) out.push_back({f.line, why});
+        if (const std::string why = broken_text(body); !why.empty()) out.push_back({f.line, why});
     }
     static const std::vector<std::string> tex = {"\\times", "\\text", "\\approx", "\\frac", "\\cdot", "\\le ", "\\ge ", "\\sqrt", "\\sum", "\\lambda", "\\mu", "\\sigma"};
     std::vector<std::pair<int, std::string>> para;
@@ -298,6 +316,7 @@ inline std::vector<std::pair<int, std::string>> math_problems(const Doc& d) {
             for (const char* word : {"select", "begin"})
                 if (const auto w = body.find(word); !wide && w != std::string::npos && (w == 0 || body[w - 1] != '\\')) bad(std::string("GitHub hides a formula that contains the letters '") + word + "'; use another word");
             if (const std::string why = refused_command(body); !why.empty()) bad(why);
+            if (const std::string why = broken_text(body); !why.empty()) bad(why);
             budget += 1 + static_cast<long>(std::count(body.begin(), body.end(), '{'));
         }
         for (const std::string& t : tex)

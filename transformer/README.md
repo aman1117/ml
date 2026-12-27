@@ -12,6 +12,10 @@ can compare the two models number for number.
 > [`../attention/`](../attention/) (queries, keys, values and scaled dot-product
 > attention in seq2seq). Section 3 recaps attention, so this folder also stands alone.
 
+<!-- maths -->
+> **Maths for this module:** [Matrix multiplication](https://github.com/aman1117/math/blob/main/matrices/README.md#matrix-multiplication) (queries, keys, values) · [Softmax, temperature and log-sum-exp](https://github.com/aman1117/math/blob/main/exponents_logs/README.md#softmax-temperature-and-log-sum-exp) (attention weights) · [Special matrices](https://github.com/aman1117/math/blob/main/matrices/README.md#special-matrices) (the causal mask) · [Adding random quantities](https://github.com/aman1117/math/blob/main/expectation/README.md#adding-random-quantities) (the root of the head size) · [Gradients through normalisation](https://github.com/aman1117/math/blob/main/backprop/README.md#gradients-through-normalisation) (LayerNorm) · [Cross-entropy and perplexity](https://github.com/aman1117/math/blob/main/information/README.md#cross-entropy-and-perplexity) (the loss) · [Sampling from a model](https://github.com/aman1117/math/blob/main/randomness/README.md#sampling-from-a-model) (temperature, top-k, top-p) · [Multiply choices, add cases](https://github.com/aman1117/math/blob/main/counting/README.md#multiply-choices-add-cases) (counting parameters) · [Remember instead of recompute](https://github.com/aman1117/math/blob/main/complexity/README.md#remember-instead-of-recompute) (the KV cache). [Every section, with the lessons that explain it](https://github.com/aman1117/math/blob/main/where_used/ml.md#transformer).
+<!-- /maths -->
+
 ## Files
 
 | File | What it teaches |

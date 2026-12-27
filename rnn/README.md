@@ -6,6 +6,10 @@ implementation, and the same model on our own autograd engine.
 > **Prerequisite:** [`../mlp/`](../mlp/). An RNN is an MLP layer reused at every
 > timestep, so learn backprop and gradient descent there first.
 
+<!-- maths -->
+> **Maths for this module:** [Recurrences and fixed points](https://github.com/aman1117/math/blob/main/sequences_sums/README.md#recurrences-and-fixed-points) (the hidden state) · [S-curves and non-linearity](https://github.com/aman1117/math/blob/main/functions/README.md#s-curves-and-non-linearity) (tanh) · [Cross-entropy and perplexity](https://github.com/aman1117/math/blob/main/information/README.md#cross-entropy-and-perplexity) (the loss per character) · [The chain rule over many paths](https://github.com/aman1117/math/blob/main/backprop/README.md#the-chain-rule-over-many-paths) (backpropagation through time) · [Vanishing and exploding gradients](https://github.com/aman1117/math/blob/main/backprop/README.md#vanishing-and-exploding-gradients) (why plain RNNs forget) · [Length and distance](https://github.com/aman1117/math/blob/main/vectors/README.md#length-and-distance) (gradient clipping) · [Sampling from a model](https://github.com/aman1117/math/blob/main/randomness/README.md#sampling-from-a-model) (writing text). [Every section, with the lessons that explain it](https://github.com/aman1117/math/blob/main/where_used/ml.md#rnn).
+<!-- /maths -->
+
 ## Files
 
 | File | What it teaches |
